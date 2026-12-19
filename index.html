@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn the flags of the world.">
+  <title>Flageeks</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main>
+    <section id="home">
+      <h1>Flageeks</h1>
+      <p>Learn the flags of the world.</p>
+      <button id="learn-button" type="button">Learn</button>
+    </section>
+
+    <section id="learn" hidden>
+      <button id="prev" type="button" aria-label="Previous country">←</button>
+      <article class="card" aria-live="polite">
+        <img id="flag" src="" alt="">
+        <h2 id="country-name"></h2>
+        <dl>
+          <dt>Capital</dt>
+          <dd id="country-capital"></dd>
+          <dt>Population</dt>
+          <dd id="country-population"></dd>
+        </dl>
+        <p id="position"></p>
+      </article>
+      <button id="next" type="button" aria-label="Next country">→</button>
+    </section>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
