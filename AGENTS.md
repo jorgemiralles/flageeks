@@ -90,7 +90,7 @@ npx playwright test --ui  # run and debug tests in a window
 - Write **one test per scenario** in the `.feature` file, with the scenario's exact name, steps and values.
 - Find elements by their ids. Write expected values out instead of importing them from `js/`, so wrong data makes a test fail.
 - `npm test` starts its own server, which serves the repo under `/flageeks/` like Pages does. Live Server isn't needed.
-- GitHub Actions runs the tests on every push, on any branch. On `main`, a failed test stops the deployment. This project doesn't use pull requests.
+- GitHub Actions runs the tests on every push, on any branch. On `main`, a failed test stops the deployment. Pushes that only change `.claude/`, `specs/` or Markdown files start no run. This project doesn't use pull requests.
 
 ## Commits
 
