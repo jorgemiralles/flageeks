@@ -1,14 +1,14 @@
 Feature: Learn countries
   As a person who wants to learn the flags of the world
   I want to browse countries one at a time
-  So that I can see each country's flag, name, capital and population
+  So that I can see each country's flag, name, capital and population, and the year of that population
 
   Background:
     Given the available countries are, in order:
-      | name      | capital      | population |
-      | Argentina | Buenos Aires | 45,892,285 |
-      | Spain     | Madrid       | 47,400,798 |
-      | Ghana     | Accra        | 30,832,019 |
+      | name      | capital      | population | census year |
+      | Argentina | Buenos Aires | 45,892,285 | 2022        |
+      | Spain     | Madrid       | 47,400,798 | 2021        |
+      | Ghana     | Accra        | 30,832,019 | 2021        |
 
   Scenario: The home page offers a way to start learning
     Given I am on the home page
@@ -21,12 +21,14 @@ Feature: Learn countries
     And I see the name "Argentina"
     And I see the capital "Buenos Aires"
     And I see the population "45,892,285"
+    And I see the population source "2022 census"
 
   Scenario: Moving to the next country
     Given I am learning "Argentina"
     When I press the next arrow
     Then I see the name "Spain"
     And I see the capital "Madrid"
+    And I see the population source "2021 census"
 
   Scenario: Moving to the previous country
     Given I am learning "Spain"

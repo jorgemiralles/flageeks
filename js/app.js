@@ -6,6 +6,7 @@ const flag = document.getElementById("flag");
 const countryName = document.getElementById("country-name");
 const countryCapital = document.getElementById("country-capital");
 const countryPopulation = document.getElementById("country-population");
+const populationYear = document.getElementById("population-year");
 const position = document.getElementById("position");
 
 const populationFormat = new Intl.NumberFormat("en-US");
@@ -19,6 +20,7 @@ function render() {
   countryName.textContent = country.name;
   countryCapital.textContent = country.capital;
   countryPopulation.textContent = populationFormat.format(country.population);
+  populationYear.textContent = `${country.censusYear} census`;
   position.textContent = `${currentIndex + 1} / ${COUNTRIES.length}`;
 }
 

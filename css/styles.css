@@ -139,6 +139,14 @@ button:focus-visible {
   font-weight: 600;
 }
 
+#population-year {
+  grid-column: 2;
+  margin-top: -0.25rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
 #position {
   margin: 1rem 0 0;
   color: var(--muted);
