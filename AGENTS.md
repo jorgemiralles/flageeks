@@ -7,6 +7,7 @@ Flageeks: a web app to learn the flags of the world.
 ## Tech stack and constraints
 
 - Plain HTML5, CSS3 and JavaScript (ES2020). No frameworks, libraries, dependencies or build step.
+- The only exception is the test tooling: `@playwright/test`, as a dev dependency. The app never imports anything from `node_modules`.
 - The app is always served over HTTP(S). Opening `index.html` from disk (`file://`) is **not** supported.
 - Use **native ES modules**: one entry point, `<script type="module" src="js/app.js">`, which imports everything else. Write imports with `./` and the `.js` extension (`import { COUNTRIES } from "./countries.js"`), because browsers don't resolve bare names.
 - Keep data in JS modules that export constants. They load with the module graph, so no `fetch` or async loading is needed.
@@ -40,6 +41,10 @@ js/app.js             # entry module: state, rendering, events
 js/countries.js       # module exporting COUNTRIES
 assets/flags/<code>.svg
 specs/<feature>/      # one folder per feature
+tests/<story>.spec.js # automated tests, one file per .feature file
+tests/server.js       # static server used by the tests
+playwright.config.js  # browsers and test settings
+.github/workflows/    # runs the tests on GitHub Actions
 ```
 
 - Flag files are named with the lowercase ISO 3166-1 alpha-2 code (`ar.svg`, `es.svg`).
@@ -73,7 +78,19 @@ Each feature has its own folder, `specs/<feature>/`, containing:
 
 ## Testing
 
-Check every scenario in the feature's `.feature` file by hand in the browser.
+The tests use [Playwright](https://playwright.dev/) and need Node.js LTS.
+
+```
+npm ci                    # first time, and when package-lock.json changes
+npx playwright install    # first time, and when Playwright is updated
+npm test                  # all tests, in Chromium, Firefox, WebKit and a 320 px wide phone
+npx playwright test --ui  # run and debug tests in a window
+```
+
+- Write **one test per scenario** in the `.feature` file, with the scenario's exact name, steps and values.
+- Find elements by their ids. Write expected values out instead of importing them from `js/`, so wrong data makes a test fail.
+- `npm test` starts its own server, which serves the repo under `/flageeks/` like Pages does. Live Server isn't needed.
+- GitHub Actions runs the tests on every push, on any branch. Pages deploys `main` even if they fail, so push the feature branch first and merge it into `main` once they pass. This project doesn't use pull requests.
 
 ## Commits
 
