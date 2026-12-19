@@ -8,9 +8,18 @@ const countryName = document.getElementById("country-name");
 const countryCapital = document.getElementById("country-capital");
 const countryPopulation = document.getElementById("country-population");
 const populationYear = document.getElementById("population-year");
+const countryLanguage = document.getElementById("country-language");
+const countryReligion = document.getElementById("country-religion");
+const countryCurrency = document.getElementById("country-currency");
+const countryHdi = document.getElementById("country-hdi");
+const hdiYear = document.getElementById("hdi-year");
+const countryGdp = document.getElementById("country-gdp");
+const gdpYear = document.getElementById("gdp-year");
 const position = document.getElementById("position");
 
 const populationFormat = new Intl.NumberFormat("en-US");
+const hdiFormat = new Intl.NumberFormat("en-US", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+const gdpFormat = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 
 let currentIndex = 0;
 
@@ -22,6 +31,13 @@ function render() {
   countryCapital.textContent = country.capital;
   countryPopulation.textContent = populationFormat.format(country.population);
   populationYear.textContent = `${country.censusYear} census`;
+  countryLanguage.textContent = country.language;
+  countryReligion.textContent = country.religion;
+  countryCurrency.textContent = `${country.currency} (${country.currencyCode})`;
+  countryHdi.textContent = hdiFormat.format(country.hdi);
+  hdiYear.textContent = country.hdiYear;
+  countryGdp.textContent = gdpFormat.format(country.gdpPerCapita);
+  gdpYear.textContent = country.gdpYear;
   position.textContent = `${currentIndex + 1} / ${COUNTRIES.length}`;
 }
 

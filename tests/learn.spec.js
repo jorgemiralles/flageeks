@@ -46,6 +46,13 @@ test("Opening Learn shows the first country", async ({ page }) => {
   await expect(page.locator("#country-capital")).toHaveText("Buenos Aires");
   await expect(page.locator("#country-population")).toHaveText("45,892,285");
   await expect(page.locator("#population-year")).toHaveText("2022 census");
+  await expect(page.locator("#country-language")).toHaveText("Spanish");
+  await expect(page.locator("#country-religion")).toHaveText("Catholicism");
+  await expect(page.locator("#country-currency")).toHaveText("Argentine peso (ARS)");
+  await expect(page.locator("#country-hdi")).toHaveText("0.861");
+  await expect(page.locator("#hdi-year")).toHaveText("2025");
+  await expect(page.locator("#country-gdp")).toHaveText("$14,898");
+  await expect(page.locator("#gdp-year")).toHaveText("2025");
   await expect(page.locator("#home")).toBeHidden();
 });
 
@@ -56,6 +63,33 @@ test("Moving to the next country", async ({ page }) => {
   await expect(page.locator("#country-capital")).toHaveText("Madrid");
   await expect(page.locator("#population-year")).toHaveText("2021 census");
 });
+
+for (const { name, language, religion, currency } of [
+  { name: "Argentina", language: "Spanish", religion: "Catholicism", currency: "Argentine peso (ARS)" },
+  { name: "Spain", language: "Spanish", religion: "Catholicism", currency: "Euro (EUR)" },
+  { name: "Ghana", language: "English", religion: "Christianity", currency: "Ghanaian cedi (GHS)" },
+]) {
+  test(`Each country shows its language, main religion and currency (${name})`, async ({ page }) => {
+    await startLearning(page, name);
+    await expect(page.locator("#country-language")).toHaveText(language);
+    await expect(page.locator("#country-religion")).toHaveText(religion);
+    await expect(page.locator("#country-currency")).toHaveText(currency);
+  });
+}
+
+for (const { name, hdi, hdiYear, gdp, gdpYear } of [
+  { name: "Argentina", hdi: "0.861", hdiYear: "2025", gdp: "$14,898", gdpYear: "2025" },
+  { name: "Spain", hdi: "0.926", hdiYear: "2025", gdp: "$38,627", gdpYear: "2025" },
+  { name: "Ghana", hdi: "0.640", hdiYear: "2025", gdp: "$3,257", gdpYear: "2025" },
+]) {
+  test(`Each country shows its HDI and GDP per capita with their years (${name})`, async ({ page }) => {
+    await startLearning(page, name);
+    await expect(page.locator("#country-hdi")).toHaveText(hdi);
+    await expect(page.locator("#hdi-year")).toHaveText(hdiYear);
+    await expect(page.locator("#country-gdp")).toHaveText(gdp);
+    await expect(page.locator("#gdp-year")).toHaveText(gdpYear);
+  });
+}
 
 test("Moving to the previous country", async ({ page }) => {
   await startLearning(page, "Spain");

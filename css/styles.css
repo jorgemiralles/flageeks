@@ -174,7 +174,12 @@ header label {
   font-weight: 600;
 }
 
-#population-year {
+/* A label that wraps doesn't push the year away from its figure. */
+.card dt:has(+ dd + .year) {
+  grid-row: span 2;
+}
+
+.card .year {
   grid-column: 2;
   margin-top: -0.25rem;
   color: var(--muted);

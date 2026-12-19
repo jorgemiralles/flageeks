@@ -7,7 +7,7 @@
 This first feature adds:
 
 - A **home screen** with a **Learn** button.
-- A **Learn screen** that shows one country at a time: its flag, name, capital and population, with the census year of the population.
+- A **Learn screen** that shows one country at a time: its flag, name, capital, population, language, main religion, currency, Human Development Index (HDI) and GDP per capita. The population, HDI and GDP per capita show their year.
 - **Previous/next arrows** (and the keyboard ← and → keys) to move between countries. They wrap around at both ends.
 
 The first data set is Argentina, Spain and Ghana, in that order.
@@ -22,9 +22,21 @@ The order of `COUNTRIES` is the display order.
 
 ```js
 export const COUNTRIES = [
-  { code: "ar", name: "Argentina", capital: "Buenos Aires", population: 45892285, censusYear: 2022, flag: "assets/flags/ar.svg" },
-  { code: "es", name: "Spain",     capital: "Madrid",       population: 47400798, censusYear: 2021, flag: "assets/flags/es.svg" },
-  { code: "gh", name: "Ghana",     capital: "Accra",        population: 30832019, censusYear: 2021, flag: "assets/flags/gh.svg" },
+  {
+    code: "ar", name: "Argentina", capital: "Buenos Aires", population: 45892285, censusYear: 2022,
+    language: "Spanish", religion: "Catholicism", currency: "Argentine peso", currencyCode: "ARS",
+    hdi: 0.861, hdiYear: 2025, gdpPerCapita: 14898.09, gdpYear: 2025, flag: "assets/flags/ar.svg",
+  },
+  {
+    code: "es", name: "Spain", capital: "Madrid", population: 47400798, censusYear: 2021,
+    language: "Spanish", religion: "Catholicism", currency: "Euro", currencyCode: "EUR",
+    hdi: 0.926, hdiYear: 2025, gdpPerCapita: 38627.25, gdpYear: 2025, flag: "assets/flags/es.svg",
+  },
+  {
+    code: "gh", name: "Ghana", capital: "Accra", population: 30832019, censusYear: 2021,
+    language: "English", religion: "Christianity", currency: "Ghanaian cedi", currencyCode: "GHS",
+    hdi: 0.64, hdiYear: 2025, gdpPerCapita: 3257.16, gdpYear: 2025, flag: "assets/flags/gh.svg",
+  },
 ];
 ```
 
@@ -35,9 +47,34 @@ export const COUNTRIES = [
 | `capital` | string | English name of the capital. |
 | `population` | integer | Official total from a national census. |
 | `censusYear` | integer | Year of that census. |
+| `language` | string | English name of the official language used nationwide. Regional languages are left out. |
+| `religion` | string | Religion with the most followers. A branch, such as Catholicism, is named only when more than half of the population belongs to it. |
+| `currency` | string | English name of the currency, with a capital first letter. |
+| `currencyCode` | string | ISO 4217 code. |
+| `hdi` | number | Human Development Index, from 0 to 1. |
+| `hdiYear` | integer | Year the HDI describes, not the year of the report. |
+| `gdpPerCapita` | number | Nominal GDP per capita in current US dollars, not adjusted for purchasing power. |
+| `gdpYear` | integer | Year of the GDP figure. |
 | `flag` | string | Path to the SVG. |
 
 **Population display:** `new Intl.NumberFormat("en-US").format(population)`, which gives `45,892,285` and matches the story. The year appears below it as `{censusYear} census`, for example `2022 census`.
+
+**Currency display:** `{currency} ({currencyCode})`, for example `Euro (EUR)`.
+
+**HDI display:** `Intl.NumberFormat("en-US")` with `minimumFractionDigits` and `maximumFractionDigits` set to 3, so that `0.64` is shown as `0.640`. `{hdiYear}` appears below it.
+
+**GDP per capita display:** `Intl.NumberFormat("en-US")` with `style: "currency"`, `currency: "USD"` and `maximumFractionDigits: 0`, which gives `$14,898`. `{gdpYear}` appears below it.
+
+### Sources
+
+| Data | Source |
+|---|---|
+| HDI | [UNDP Human Development Report 2026](https://hdr.undp.org/data-center/country-insights) |
+| GDP per capita | [World Bank, NY.GDP.PCAP.CD](https://data.worldbank.org/indicator/NY.GDP.PCAP.CD) |
+| Religion, Argentina | [CONICET survey, 2019](https://www.conicet.gov.ar/wp-content/uploads/Infografía-Encuesta-Religión-1.pdf): 62.9% Catholic |
+| Religion, Spain | CIS barometers, 2026, [as reported by Aleteia](https://aleteia.org/2026/06/06/what-is-the-situation-of-the-catholic-church-in-spain/): about 55% Catholic |
+| Religion, Ghana | 2021 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Ghana): 71.3% Christian, with no branch over half |
+| Languages | [List of official languages](https://en.wikipedia.org/wiki/List_of_official_languages) |
 
 ## 3. Flags
 
@@ -73,7 +110,15 @@ export const COUNTRIES = [
         <dl>
           <dt>Capital</dt>    <dd id="country-capital"></dd>
           <dt>Population</dt> <dd id="country-population"></dd>
-                              <dd id="population-year"></dd>   <!-- e.g. "2022 census" -->
+                              <dd id="population-year" class="year"></dd>   <!-- e.g. "2022 census" -->
+          <dt>Language</dt>   <dd id="country-language"></dd>
+          <dt>Main religion</dt> <dd id="country-religion"></dd>
+          <dt>Currency</dt>   <dd id="country-currency"></dd>     <!-- e.g. "Euro (EUR)" -->
+          <dt><abbr title="Human Development Index">HDI</abbr></dt>
+                              <dd id="country-hdi"></dd>
+                              <dd id="hdi-year" class="year"></dd>   <!-- e.g. "2025" -->
+          <dt>GDP per capita</dt> <dd id="country-gdp"></dd>
+                              <dd id="gdp-year" class="year"></dd>   <!-- e.g. "2025" -->
         </dl>
         <p id="position"></p>   <!-- e.g. "1 / 3" -->
       </article>
@@ -96,7 +141,7 @@ export const COUNTRIES = [
 |---|---|
 | `showLearn()` | Hide `#home`, show `#learn`, set `currentIndex = 0`, call `render()`. |
 | `move(step)` | `currentIndex = (currentIndex + step + n) % n`, then `render()`. This handles the wrap-around both ways. |
-| `render()` | Set the flag's `src`, its `alt` (`Flag of {name}`), the name, capital, formatted population, census year and `"{i+1} / {n}"`. |
+| `render()` | Set the flag's `src`, its `alt` (`Flag of {name}`), the name, every fact and year formatted as in section 2, and `"{i+1} / {n}"`. |
 
 ### Events
 
@@ -115,6 +160,8 @@ export const COUNTRIES = [
 | The home page offers a way to start learning | `#home` visible on load, with `#learn-button` |
 | Opening Learn shows the first country | `showLearn()` → index 0 → `render()` |
 | Moving to the next country | `#next` → `move(1)` |
+| Each country shows its language, main religion and currency | `render()` → `#country-language`, `#country-religion`, `#country-currency` |
+| Each country shows its HDI and GDP per capita with their years | `render()` → `#country-hdi`, `#hdi-year`, `#country-gdp`, `#gdp-year` |
 | Moving to the previous country | `#prev` → `move(-1)` |
 | Next arrow wraps around after the last country | modulo in `move()` (2 → 0) |
 | Previous arrow wraps around before the first country | modulo in `move()` (0 → 2) |
@@ -124,7 +171,8 @@ export const COUNTRIES = [
 
 - **Layout:** the body is centred with CSS Grid (`place-items: center`). The Learn screen is a Flexbox row: arrow, card, arrow.
 - **Card:** `width: min(360px, 70vw)`, rounded corners and a soft shadow. The flag image is full width with a 1px border, so white stripes stay visible.
-- **Census year:** smaller, muted text directly under the population.
+- **Years:** the `.year` class gives smaller, muted text directly under the figure.
+- **Facts:** labels and values are two columns. Long values wrap inside their column, so the card never scrolls sideways at 320px.
 - **Buttons:** the primary **Learn** button is a pill, and the arrows are round. Buttons size to their content, never to fixed widths.
 - **Responsive:** under 480px, the arrows move below the card, side by side.
 - **Font:** the system font stack.
