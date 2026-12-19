@@ -9,7 +9,6 @@ Flageeks: a web app to learn the flags of the world.
 - Plain HTML5, CSS3 and JavaScript (ES2020). No frameworks, libraries, dependencies or build step.
 - The app is always served over HTTP(S). Opening `index.html` from disk (`file://`) is **not** supported.
 - Use **native ES modules**: one entry point, `<script type="module" src="js/app.js">`, which imports everything else. Write imports with `./` and the `.js` extension (`import { COUNTRIES } from "./countries.js"`), because browsers don't resolve bare names.
-- The one exception is `js/preferences.js`, a small classic script in `<head>` that must run before the page draws. It can't import anything.
 - Keep data in JS modules that export constants. They load with the module graph, so no `fetch` or async loading is needed.
 - Target the latest Chrome, Edge, Firefox and Safari, on desktop and mobile.
 
@@ -68,14 +67,13 @@ specs/<feature>/      # one folder per feature
 Each feature has its own folder, `specs/<feature>/`, containing:
 
 1. `<feature>.feature`: the user story, in Gherkin. Write this first.
-2. `spec.md`: the technical specification. It maps every scenario to the code that satisfies it, has a manual test checklist, and lists open questions. A spec that builds on another one links to it and describes only what changes.
+2. `spec.md`: the technical specification. It maps every scenario to the code that satisfies it. It doesn't repeat what's in this file, and has no status, plans, open questions or test checklists. A spec that builds on another one links to it and describes only what changes.
 
 `specs/start/` is the first feature, and the base the others build on.
 
 ## Testing
 
-- For now, check each feature against the manual checklist in its `spec.md`.
-- Planned for later: run the `.feature` files with Playwright + playwright-bdd, using the element ids.
+Check every scenario in the feature's `.feature` file by hand in the browser.
 
 ## Commits
 
