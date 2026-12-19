@@ -187,13 +187,6 @@ header label {
   font-weight: 400;
 }
 
-#position {
-  margin: 1rem 0 0;
-  color: var(--muted);
-  font-size: 0.875rem;
-  text-align: center;
-}
-
 /* Small screens: arrows side by side below the card */
 
 @media (max-width: 479px) {

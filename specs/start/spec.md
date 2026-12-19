@@ -120,7 +120,6 @@ export const COUNTRIES = [
           <dt>GDP per capita</dt> <dd id="country-gdp"></dd>
                               <dd id="gdp-year" class="year"></dd>   <!-- e.g. "2025" -->
         </dl>
-        <p id="position"></p>   <!-- e.g. "1 / 3" -->
       </article>
       <button id="next" type="button" aria-label="Next country">→</button>
     </section>
@@ -141,7 +140,7 @@ export const COUNTRIES = [
 |---|---|
 | `showLearn()` | Hide `#home`, show `#learn`, set `currentIndex = 0`, call `render()`. |
 | `move(step)` | `currentIndex = (currentIndex + step + n) % n`, then `render()`. This handles the wrap-around both ways. |
-| `render()` | Set the flag's `src`, its `alt` (`Flag of {name}`), the name, every fact and year formatted as in section 2, and `"{i+1} / {n}"`. |
+| `render()` | Set the flag's `src`, its `alt` (`Flag of {name}`), the name, and every fact and year formatted as in section 2. |
 
 ### Events
 

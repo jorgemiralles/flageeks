@@ -15,7 +15,6 @@ const countryHdi = document.getElementById("country-hdi");
 const hdiYear = document.getElementById("hdi-year");
 const countryGdp = document.getElementById("country-gdp");
 const gdpYear = document.getElementById("gdp-year");
-const position = document.getElementById("position");
 
 const populationFormat = new Intl.NumberFormat("en-US");
 const hdiFormat = new Intl.NumberFormat("en-US", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
@@ -38,7 +37,6 @@ function render() {
   hdiYear.textContent = country.hdiYear;
   countryGdp.textContent = gdpFormat.format(country.gdpPerCapita);
   gdpYear.textContent = country.gdpYear;
-  position.textContent = `${currentIndex + 1} / ${COUNTRIES.length}`;
 }
 
 function showLearn() {
