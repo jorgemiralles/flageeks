@@ -9,7 +9,7 @@ Flageeks: a web app to learn the flags of the world.
 - Plain HTML5, CSS3 and JavaScript (ES2020). No frameworks, libraries, dependencies or build step.
 - The only exception is the test tooling: `@playwright/test`, as a dev dependency. The app never imports anything from `node_modules`.
 - The app is always served over HTTP(S). Opening `index.html` from disk (`file://`) is **not** supported.
-- Use **native ES modules**: one entry point, `<script type="module" src="js/app.js">`, which imports everything else. Write imports with `./` and the `.js` extension (`import { COUNTRIES } from "./countries.js"`), because browsers don't resolve bare names.
+- Use **native ES modules**: one entry point, `<script type="module" src="js/app.js">`, which imports everything else. Write imports with `./` and the `.js` extension (`import { COUNTRIES } from "./countries.js"`), because browsers don't resolve bare names. The only script outside the modules is the small inline one in the `<head>` of `index.html`, which applies the saved theme before the first paint.
 - Keep data in JS modules that export constants. They load with the module graph, so no `fetch` or async loading is needed.
 - Target the latest Chrome, Edge, Firefox and Safari, on desktop and mobile.
 
@@ -39,6 +39,7 @@ index.html
 css/styles.css
 js/app.js             # entry module: state, rendering, events
 js/countries.js       # module exporting COUNTRIES
+js/theme.js           # theme picker: system, light or dark
 assets/flags/<code>.svg
 specs/<feature>/      # one folder per feature
 tests/<story>.spec.js # automated tests, one file per .feature file

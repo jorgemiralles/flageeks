@@ -6,9 +6,24 @@
   <meta name="description" content="Learn the flags of the world.">
   <title>Flageeks</title>
   <link rel="icon" href="data:,">
+  <script>
+    // Apply the saved theme before the first paint, so the wrong one never flashes.
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem("flageeks-theme") ?? "";
+    } catch {}
+  </script>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+  <header>
+    <label for="theme-select">Theme</label>
+    <select id="theme-select" autocomplete="off">
+      <option value="system">System</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </header>
+
   <main>
     <section id="home">
       <h1>Flageeks</h1>

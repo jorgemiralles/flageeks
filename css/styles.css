@@ -1,13 +1,22 @@
 :root {
-  --bg: #f4f6fb;
-  --surface: #ffffff;
-  --text: #1d2433;
-  --muted: #5a6478;
-  --accent: #2f5bea;
-  --accent-hover: #2449c4;
-  --on-accent: #ffffff;
-  --border: #d7dce6;
-  --shadow: rgba(0, 0, 0, 0.12);
+  color-scheme: light dark;
+  --bg: light-dark(#f4f6fb, #12161f);
+  --surface: light-dark(#ffffff, #1d2433);
+  --text: light-dark(#1d2433, #e8ecf5);
+  --muted: light-dark(#5a6478, #a3adc2);
+  --accent: light-dark(#2f5bea, #8aa4ff);
+  --accent-hover: light-dark(#2449c4, #a5b9ff);
+  --on-accent: light-dark(#ffffff, #12161f);
+  --border: light-dark(#d7dce6, #3a445a);
+  --shadow: light-dark(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.5));
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 *,
@@ -23,6 +32,8 @@
 body {
   display: grid;
   place-items: center;
+  align-content: center;
+  gap: 1.5rem;
   min-height: 100vh;
   margin: 0;
   padding: 1rem;
@@ -40,9 +51,33 @@ button {
   cursor: pointer;
 }
 
-button:focus-visible {
+button:focus-visible,
+select:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
+}
+
+/* Theme picker */
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+header label {
+  color: var(--muted);
+}
+
+#theme-select {
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
 }
 
 /* Home screen */

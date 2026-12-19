@@ -1,4 +1,5 @@
 import { COUNTRIES } from "./countries.js";
+import "./theme.js";
 
 const home = document.getElementById("home");
 const learn = document.getElementById("learn");
@@ -42,6 +43,8 @@ document.getElementById("next").addEventListener("click", () => move(1));
 
 document.addEventListener("keydown", (event) => {
   if (learn.hidden) return;
+  // The arrow keys change the option in the theme picker.
+  if (event.target.id === "theme-select") return;
   // Leave browser shortcuts such as Alt+Left (back) alone.
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   if (event.key === "ArrowLeft") move(-1);
