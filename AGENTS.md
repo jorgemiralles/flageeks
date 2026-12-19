@@ -25,7 +25,7 @@ Use the **Live Server** extension for VS Code (`ritwickdey.LiveServer`):
 
 The app is deployed to **GitHub Pages** at `https://jorgemiralles.github.io/flageeks/`.
 
-- **Source:** Pages publishes the `main` branch from the repository root (`/`). There is no build: the files in the repo are the site.
+- **Source:** GitHub Actions. On every push to `main`, `.github/workflows/test-and-deploy.yml` runs the tests and then publishes the repository root (`/`), only if they pass. There is no build: the files in the repo are the site.
 - **Subpath:** the site is served under `/flageeks/`, not at the domain root. Always use **relative paths** (`css/styles.css`, `assets/flags/ar.svg`), never root-absolute ones (`/css/styles.css`), which would break on Pages.
 - **Case-sensitive:** Pages runs on a case-sensitive file system, unlike Windows. File names and the paths that point to them must match exactly. Keep all file names lowercase.
 - **Entry point:** `index.html` stays at the repository root.
@@ -44,7 +44,7 @@ specs/<feature>/      # one folder per feature
 tests/<story>.spec.js # automated tests, one file per .feature file
 tests/server.js       # static server used by the tests
 playwright.config.js  # browsers and test settings
-.github/workflows/    # runs the tests on GitHub Actions
+.github/workflows/    # runs the tests, then deploys main to Pages
 ```
 
 - Flag files are named with the lowercase ISO 3166-1 alpha-2 code (`ar.svg`, `es.svg`).
@@ -90,7 +90,7 @@ npx playwright test --ui  # run and debug tests in a window
 - Write **one test per scenario** in the `.feature` file, with the scenario's exact name, steps and values.
 - Find elements by their ids. Write expected values out instead of importing them from `js/`, so wrong data makes a test fail.
 - `npm test` starts its own server, which serves the repo under `/flageeks/` like Pages does. Live Server isn't needed.
-- GitHub Actions runs the tests on every push, on any branch. Pages deploys `main` even if they fail, so push the feature branch first and merge it into `main` once they pass. This project doesn't use pull requests.
+- GitHub Actions runs the tests on every push, on any branch. On `main`, a failed test stops the deployment. This project doesn't use pull requests.
 
 ## Commits
 
