@@ -4,6 +4,79 @@
 
 Flageeks: a web app to learn the flags of the world.
 
+## Tech stack and constraints
+
+- Plain HTML5, CSS3 and JavaScript (ES2020). No frameworks, libraries, dependencies or build step.
+- The app is always served over HTTP(S). Opening `index.html` from disk (`file://`) is **not** supported.
+- Use **native ES modules**: one entry point, `<script type="module" src="js/app.js">`, which imports everything else. Write imports with `./` and the `.js` extension (`import { COUNTRIES } from "./countries.js"`), because browsers don't resolve bare names.
+- The one exception is `js/preferences.js`, a small classic script in `<head>` that must run before the page draws. It can't import anything.
+- Keep data in JS modules that export constants. They load with the module graph, so no `fetch` or async loading is needed.
+- Target the latest Chrome, Edge, Firefox and Safari, on desktop and mobile.
+
+## Running locally
+
+Use the **Live Server** extension for VS Code (`ritwickdey.LiveServer`):
+
+1. Open the repository root folder in VS Code.
+2. Click **Go Live** in the status bar, or right-click `index.html` → **Open with Live Server**.
+3. The app opens at `http://127.0.0.1:5500/` and reloads on every save.
+
+## Deployment
+
+The app is deployed to **GitHub Pages** at `https://jorgemiralles.github.io/flageeks/`.
+
+- **Source:** Pages publishes the `main` branch from the repository root (`/`). There is no build: the files in the repo are the site.
+- **Subpath:** the site is served under `/flageeks/`, not at the domain root. Always use **relative paths** (`css/styles.css`, `assets/flags/ar.svg`), never root-absolute ones (`/css/styles.css`), which would break on Pages.
+- **Case-sensitive:** Pages runs on a case-sensitive file system, unlike Windows. File names and the paths that point to them must match exactly. Keep all file names lowercase.
+- **Entry point:** `index.html` stays at the repository root.
+- **No Jekyll:** keep an empty `.nojekyll` file at the root, so Pages serves the files as they are and doesn't skip files or folders that start with `_`.
+- **Everything is public:** every file in the repo is served, including `specs/` and `AGENTS.md`. Never put secrets or private data anywhere in the repo.
+
+## Project structure
+
+```
+index.html
+css/styles.css
+js/app.js             # entry module: state, rendering, events
+js/countries.js       # module exporting COUNTRIES
+assets/flags/<code>.svg
+specs/<feature>/      # one folder per feature
+```
+
+- Flag files are named with the lowercase ISO 3166-1 alpha-2 code (`ar.svg`, `es.svg`).
+
+## Coding conventions
+
+- **JavaScript:** no global variables. Share code and data through `export` / `import` only. Modules already run in strict mode and are deferred, so they don't need a `"use strict"` line or a `DOMContentLoaded` listener.
+- **Rendering:** write to the page with `textContent` only, never `innerHTML`.
+- **Element ids:** the ids in `index.html` are a contract between the JS modules, later features and tests. Don't rename them; add new ones instead.
+- **Data:** store raw values (for example population as an integer) and format them only when they're shown, with `Intl.NumberFormat`.
+- **CSS:** every colour is a CSS custom property. Components use the variables only, never hard-coded colours.
+- **Hidden elements:** use the `hidden` attribute. The stylesheet keeps `[hidden] { display: none !important; }`.
+- **Flags:** one SVG file per flag with a 3:2 viewBox (`0 0 300 200`), shown with `<img>`. Never use emoji flags, because Windows doesn't render them.
+
+## Accessibility
+
+- Use native `<button>` and form elements for every control.
+- Give icon-only buttons an `aria-label`, and give every flag `<img>` a descriptive `alt`.
+- Make tap targets at least 44×44 px, with a visible `:focus-visible` outline.
+- Text must meet WCAG AA contrast (4.5:1).
+- Keep `<html lang>` in sync with the language shown.
+
+## Specs workflow
+
+Each feature has its own folder, `specs/<feature>/`, containing:
+
+1. `<feature>.feature`: the user story, in Gherkin. Write this first.
+2. `spec.md`: the technical specification. It maps every scenario to the code that satisfies it, has a manual test checklist, and lists open questions. A spec that builds on another one links to it and describes only what changes.
+
+`specs/start/` is the first feature, and the base the others build on.
+
+## Testing
+
+- For now, check each feature against the manual checklist in its `spec.md`.
+- Planned for later: run the `.feature` files with Playwright + playwright-bdd, using the element ids.
+
 ## Commits
 
 Use [Conventional Commits](https://www.conventionalcommits.org/): `<type>(<optional scope>): <description>`
