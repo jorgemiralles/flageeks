@@ -1,0 +1,76 @@
+---
+name: new-feature-workflow
+description: Step-by-step workflow for building a feature in this project, from branch to Gherkin user story, technical spec, user review, build, run and tests. Use whenever the user asks to add, create or build a new feature, or to change how an existing feature behaves. Not for typos, docs-only edits or small fixes that don't change behaviour.
+argument-hint: <feature description>
+---
+
+# New feature workflow
+
+Feature requested: $ARGUMENTS
+
+If that line is empty, take the feature from the conversation. If it still isn't clear, ask what to build.
+
+Do the steps in order and don't skip any. `AGENTS.md` has the project's rules for code, specs, accessibility and commits: follow them in every step. Commit, push or merge only when the user asks.
+
+## 1. Create a branch
+
+1. Run `git status`. If there are uncommitted changes, ask the user what to do with them first.
+2. Update `main`: `git switch main`, then `git pull --ff-only`. If GitHub can't be reached, say so and continue from local `main`.
+3. Run `git switch -c feat/<feature-name>`, with a short kebab-case name.
+
+Never build on `main`: every push to it publishes the live site.
+
+## 2. Review the existing user stories
+
+Read every `specs/**/*.feature` file. Note which scenarios the request touches, repeats or contradicts.
+
+## 3. Update or create the user story
+
+- **Update an existing story** if the request changes or extends behaviour that it already describes. Edit that `.feature` file, and change or remove any scenario that is no longer true.
+- **Create a new story** if it is an entirely new feature: `specs/<feature-name>/<feature-name>.feature`.
+
+Tell the user which one you chose and why. If both are reasonable, ask.
+
+Write the story in Gherkin:
+
+- Start with `Feature:` and the "As a / I want / So that" lines.
+- Describe what the user sees and does, not ids, functions or files.
+- Give each scenario one behaviour, with concrete example values. Cover edge cases as well as the main path.
+- Check facts such as capitals and populations against a source. Never write them from memory.
+
+## 4. Write the technical specification
+
+From the story, create or update `specs/<feature-name>/spec.md`, in the same folder as the story. Follow "Specs workflow" in `AGENTS.md`, and use `specs/start/spec.md` as the model for structure and level of detail.
+
+Every scenario must appear in the scenario mapping table.
+
+## 5. Ask the user to review
+
+**Stop here.** Give the paths of the story and the spec, a short summary, and any decision you made that the user didn't ask for. Ask them to approve or request changes, then end your turn.
+
+- Don't write any app code until the user clearly approves.
+- If they ask for changes, update the story and the spec together, then ask for review again.
+
+## 6. Build
+
+Implement what the approved spec says, and nothing more. If the spec turns out to be wrong or incomplete, update it and tell the user. If the change affects what the user sees or does, ask first.
+
+## 7. Run
+
+Serve the app over HTTP and go through it in a real browser:
+
+- Walk through every scenario in the story, and the existing stories the change could affect.
+- Check a phone width (320 px) and a desktop width.
+- Check that the console has no errors and that no file returns 404.
+
+Fix what fails and run it again. If no browser is available, say so. Don't claim that it works. Ask the user to try it with Live Server, as described in `AGENTS.md`.
+
+## 8. Create tests from the user story
+
+1. Write one automated test per scenario, named after the scenario, with the same steps and values. Find elements by the ids in the spec.
+2. Use the project's existing test setup. If there is none, propose one and ask before adding it, because `AGENTS.md` doesn't allow dependencies. Once it's agreed, update the "Testing" section of `AGENTS.md`.
+3. Run the whole suite, and check that each new test can fail: break the behaviour briefly, see the test fail, then restore it.
+
+## Finish
+
+Report what was built, the test results, anything not checked, and the files changed. Suggest a commit message, and ask whether to commit.
