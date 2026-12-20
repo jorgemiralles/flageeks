@@ -91,3 +91,15 @@ Feature: Learn countries
     Then I see the name "Spain"
     When I press the left arrow key
     Then I see the name "Argentina"
+
+  Scenario: Going back to the home page
+    Given I am learning "Spain"
+    When I press the "Home" button
+    Then I see the "Learn" button
+    And I do not see the name "Spain"
+
+  Scenario: Learning continues where I left it
+    Given I am learning "Spain"
+    When I press the "Home" button
+    And I press the "Learn" button
+    Then I see the name "Spain"

@@ -52,18 +52,22 @@ Feature: System, light and dark theme
     Then the "Theme" picker shows "Dark"
     And I see the dark theme
 
-  Scenario: Changing the theme while learning keeps my place
-    Given my device uses the light theme
-    And I am learning "Spain"
-    When I choose the "Dark" theme
-    Then I see the dark theme
-    And I see the name "Spain"
-
-  Scenario: Arrow keys in the theme picker do not change the country
-    Given I am learning "Argentina"
-    And the "Theme" picker has the keyboard focus
-    When I press the right arrow key
+  Scenario: The theme picker is only on the home page
+    Given I am on the home page
+    When I press the "Learn" button
     Then I see the name "Argentina"
+    And I do not see the "Theme" picker
+    When I press the next arrow
+    Then I see the name "Spain"
+    And I do not see the "Theme" picker
+
+  Scenario: My choice stays while learning
+    Given my device uses the light theme
+    And I am on the home page
+    When I choose the "Dark" theme
+    And I press the "Learn" button
+    Then I see the name "Argentina"
+    And I see the dark theme
 
   Scenario: The theme can be changed when choices cannot be saved
     Given my device uses the light theme

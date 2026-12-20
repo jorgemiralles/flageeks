@@ -15,48 +15,50 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <header>
-    <label for="theme-select">Theme</label>
-    <select id="theme-select" autocomplete="off">
-      <option value="system">System</option>
-      <option value="light">Light</option>
-      <option value="dark">Dark</option>
-    </select>
-  </header>
-
   <main>
     <section id="home">
+      <div id="theme-picker">
+        <label for="theme-select">Theme</label>
+        <select id="theme-select" autocomplete="off">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
       <h1>Flageeks</h1>
       <p>Learn the flags of the world.</p>
       <button id="learn-button" type="button">Learn</button>
     </section>
 
     <section id="learn" hidden>
-      <button id="prev" type="button" aria-label="Previous country">←</button>
-      <article class="card" aria-live="polite">
-        <img id="flag" src="" alt="">
-        <h2 id="country-name"></h2>
-        <dl>
-          <dt>Capital</dt>
-          <dd id="country-capital"></dd>
-          <dt>Population</dt>
-          <dd id="country-population"></dd>
-          <dd id="population-year" class="year"></dd>
-          <dt>Language</dt>
-          <dd id="country-language"></dd>
-          <dt>Main religion</dt>
-          <dd id="country-religion"></dd>
-          <dt>Currency</dt>
-          <dd id="country-currency"></dd>
-          <dt><abbr title="Human Development Index">HDI</abbr></dt>
-          <dd id="country-hdi"></dd>
-          <dd id="hdi-year" class="year"></dd>
-          <dt>GDP per capita</dt>
-          <dd id="country-gdp"></dd>
-          <dd id="gdp-year" class="year"></dd>
-        </dl>
-      </article>
-      <button id="next" type="button" aria-label="Next country">→</button>
+      <button id="home-button" type="button">Home</button>
+      <div id="country-browser">
+        <button id="prev" type="button" aria-label="Previous country">←</button>
+        <article class="card" aria-live="polite">
+          <img id="flag" src="" alt="">
+          <h2 id="country-name"></h2>
+          <dl>
+            <dt>Capital</dt>
+            <dd id="country-capital"></dd>
+            <dt>Population</dt>
+            <dd id="country-population"></dd>
+            <dd id="population-year" class="year"></dd>
+            <dt>Language</dt>
+            <dd id="country-language"></dd>
+            <dt>Main religion</dt>
+            <dd id="country-religion"></dd>
+            <dt>Currency</dt>
+            <dd id="country-currency"></dd>
+            <dt><abbr title="Human Development Index">HDI</abbr></dt>
+            <dd id="country-hdi"></dd>
+            <dd id="hdi-year" class="year"></dd>
+            <dt>GDP per capita</dt>
+            <dd id="country-gdp"></dd>
+            <dd id="gdp-year" class="year"></dd>
+          </dl>
+        </article>
+        <button id="next" type="button" aria-label="Next country">→</button>
+      </div>
     </section>
   </main>
 

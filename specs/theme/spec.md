@@ -9,7 +9,7 @@
 This feature adds:
 
 - A **dark theme** next to the existing light one, whose colours don't change.
-- A **theme picker** centred above the content of every screen, with three options: **System**, **Light** and **Dark**.
+- A **theme picker** at the top of the home screen only, with three options: **System**, **Light** and **Dark**.
 - **System** is the default and follows the device, also when the device changes while the app is open.
 - The choice is remembered in that browser.
 
@@ -44,17 +44,17 @@ In `<head>`, before the stylesheet:
 
 Modules are deferred, so `js/app.js` can run after the first paint. This script is therefore the one exception to the single module entry point. It declares no variables.
 
-First element in `<body>`, before `<main>`:
+First element in `#home`, before the `<h1>`, so it is hidden together with the home screen:
 
 ```html
-<header>
+<div id="theme-picker">
   <label for="theme-select">Theme</label>
   <select id="theme-select" autocomplete="off">
     <option value="system">System</option>
     <option value="light">Light</option>
     <option value="dark">Dark</option>
   </select>
-</header>
+</div>
 ```
 
 `autocomplete="off"` stops browsers from restoring an old picker value on reload.
@@ -77,9 +77,7 @@ A new module, imported by `js/app.js` with `import "./theme.js";`. It exports no
 
 Device theme changes need no JavaScript: the CSS follows them.
 
-### `js/app.js`
-
-The `keydown` handler also ignores events whose target is `#theme-select`. The arrow keys can change the picker's option, and must not change the country too.
+`showLearn()` in `js/app.js` hides `#home`, and the picker with it. The theme stays, because it is set on `<html>`.
 
 ### Scenario mapping
 
@@ -91,8 +89,8 @@ The `keydown` handler also ignores events whose target is `#theme-select`. The a
 | The system theme follows the device when it changes | `color-scheme: light dark` |
 | Going back to the system theme | `applyTheme("system")` removes `data-theme` and the saved choice |
 | My choice is remembered on the next visit | `localStorage`, read by the script in `<head>`, then `renderPicker()` |
-| Changing the theme while learning keeps my place | `applyTheme()` doesn't touch `currentIndex` or the screens |
-| Arrow keys in the theme picker do not change the country | target check in the `keydown` handler |
+| The theme picker is only on the home page | the picker is inside `#home`, which `showLearn()` hides |
+| My choice stays while learning | `data-theme` is on `<html>`, not on a screen |
 | The theme can be changed when choices cannot be saved | `try`/`catch` around `localStorage` |
 
 ## 5. Styling (`css/styles.css`)
@@ -117,7 +115,7 @@ The `keydown` handler also ignores events whose target is `#theme-select`. The a
 | `--border` | `#d7dce6` | `#3a445a` |
 | `--shadow` | `rgba(0, 0, 0, 0.12)` | `rgba(0, 0, 0, 0.5)` |
 
-- **Layout:** the header and `main` are two rows of the body grid, centred together in the window with a gap of `1.5rem`. The picker therefore stays next to the content on large screens, and never covers the card on small ones.
+- **Layout:** `#theme-picker` is a centred Flexbox row with `1.5rem` below it. `main` is the only item in the body grid.
 - **Theme picker:** a native `<select>` at least 44px high, with the `--surface`, `--text` and `--border` colours, a muted label, and the same `:focus-visible` outline as the buttons.
 - **Flags:** their colours are the same in both themes.
 

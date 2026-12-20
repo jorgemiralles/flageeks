@@ -90,22 +90,23 @@ test("My choice is remembered on the next visit", async ({ page }) => {
   await expectTheme(page, "dark");
 });
 
-test("Changing the theme while learning keeps my place", async ({ page }) => {
+test("The theme picker is only on the home page", async ({ page }) => {
   await openHome(page, "light");
+  await expect(page.locator("#theme-select")).toBeVisible();
   await page.locator("#learn-button").click();
+  await expect(page.locator("#country-name")).toHaveText("Argentina");
+  await expect(page.locator("#theme-select")).toBeHidden();
   await page.locator("#next").click();
   await expect(page.locator("#country-name")).toHaveText("Spain");
-  await chooseTheme(page, "Dark");
-  await expectTheme(page, "dark");
-  await expect(page.locator("#country-name")).toHaveText("Spain");
+  await expect(page.locator("#theme-select")).toBeHidden();
 });
 
-test("Arrow keys in the theme picker do not change the country", async ({ page }) => {
+test("My choice stays while learning", async ({ page }) => {
   await openHome(page, "light");
+  await chooseTheme(page, "Dark");
   await page.locator("#learn-button").click();
-  await page.locator("#theme-select").focus();
-  await page.keyboard.press("ArrowRight");
   await expect(page.locator("#country-name")).toHaveText("Argentina");
+  await expectTheme(page, "dark");
 });
 
 test("The theme can be changed when choices cannot be saved", async ({ page }) => {

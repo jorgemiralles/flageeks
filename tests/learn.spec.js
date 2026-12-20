@@ -116,3 +116,19 @@ test("Keyboard arrows move between countries", async ({ page }) => {
   await page.keyboard.press("ArrowLeft");
   await expect(page.locator("#country-name")).toHaveText("Argentina");
 });
+
+test("Going back to the home page", async ({ page }) => {
+  await startLearning(page, "Spain");
+  await expect(page.locator("#home-button")).toHaveText("Home");
+  await page.locator("#home-button").click();
+  await expect(page.locator("#learn-button")).toBeVisible();
+  await expect(page.locator("#country-name")).toBeHidden();
+});
+
+test("Learning continues where I left it", async ({ page }) => {
+  await startLearning(page, "Spain");
+  await page.locator("#home-button").click();
+  await page.locator("#learn-button").click();
+  await expect(page.locator("#country-name")).toBeVisible();
+  await expect(page.locator("#country-name")).toHaveText("Spain");
+});

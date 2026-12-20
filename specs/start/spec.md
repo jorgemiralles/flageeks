@@ -9,12 +9,13 @@ This first feature adds:
 - A **home screen** with a **Learn** button.
 - A **Learn screen** that shows one country at a time: its flag, name, capital, population, language, main religion, currency, Human Development Index (HDI) and GDP per capita. The population, HDI and GDP per capita show their year.
 - **Previous/next arrows** (and the keyboard ← and → keys) to move between countries. They wrap around at both ends.
+- A **Home** button on the Learn screen. Pressing **Learn** again continues with the same country.
 
 The first data set is Argentina, Spain and Ghana, in that order.
 
 ### Out of scope
 
-Quizzes, scores, routing/URLs, saving progress, a back-to-home button, and fetching data from an external API.
+Quizzes, scores, routing/URLs, saving progress after the page is closed or reloaded, and fetching data from an external API.
 
 ## 2. Data model (`js/countries.js`)
 
@@ -103,25 +104,28 @@ export const COUNTRIES = [
     </section>
 
     <section id="learn" hidden>
-      <button id="prev" type="button" aria-label="Previous country">←</button>
-      <article class="card" aria-live="polite">
-        <img id="flag" src="" alt="">
-        <h2 id="country-name"></h2>
-        <dl>
-          <dt>Capital</dt>    <dd id="country-capital"></dd>
-          <dt>Population</dt> <dd id="country-population"></dd>
-                              <dd id="population-year" class="year"></dd>   <!-- e.g. "2022 census" -->
-          <dt>Language</dt>   <dd id="country-language"></dd>
-          <dt>Main religion</dt> <dd id="country-religion"></dd>
-          <dt>Currency</dt>   <dd id="country-currency"></dd>     <!-- e.g. "Euro (EUR)" -->
-          <dt><abbr title="Human Development Index">HDI</abbr></dt>
-                              <dd id="country-hdi"></dd>
-                              <dd id="hdi-year" class="year"></dd>   <!-- e.g. "2025" -->
-          <dt>GDP per capita</dt> <dd id="country-gdp"></dd>
-                              <dd id="gdp-year" class="year"></dd>   <!-- e.g. "2025" -->
-        </dl>
-      </article>
-      <button id="next" type="button" aria-label="Next country">→</button>
+      <button id="home-button" type="button">Home</button>
+      <div id="country-browser">
+        <button id="prev" type="button" aria-label="Previous country">←</button>
+        <article class="card" aria-live="polite">
+          <img id="flag" src="" alt="">
+          <h2 id="country-name"></h2>
+          <dl>
+            <dt>Capital</dt>    <dd id="country-capital"></dd>
+            <dt>Population</dt> <dd id="country-population"></dd>
+                                <dd id="population-year" class="year"></dd>   <!-- e.g. "2022 census" -->
+            <dt>Language</dt>   <dd id="country-language"></dd>
+            <dt>Main religion</dt> <dd id="country-religion"></dd>
+            <dt>Currency</dt>   <dd id="country-currency"></dd>     <!-- e.g. "Euro (EUR)" -->
+            <dt><abbr title="Human Development Index">HDI</abbr></dt>
+                                <dd id="country-hdi"></dd>
+                                <dd id="hdi-year" class="year"></dd>   <!-- e.g. "2025" -->
+            <dt>GDP per capita</dt> <dd id="country-gdp"></dd>
+                                <dd id="gdp-year" class="year"></dd>   <!-- e.g. "2025" -->
+          </dl>
+        </article>
+        <button id="next" type="button" aria-label="Next country">→</button>
+      </div>
     </section>
   </main>
 </body>
@@ -132,13 +136,14 @@ export const COUNTRIES = [
 
 ### State
 
-- `currentIndex`: an integer from 0 to `COUNTRIES.length - 1`.
+- `currentIndex`: an integer from 0 to `COUNTRIES.length - 1`. It starts at 0 and is kept when going back to the home screen.
 
 ### Functions
 
 | Function | Responsibility |
 |---|---|
-| `showLearn()` | Hide `#home`, show `#learn`, set `currentIndex = 0`, call `render()`. |
+| `showLearn()` | Hide `#home`, show `#learn`, call `render()`. |
+| `showHome()` | Hide `#learn`, show `#home`. |
 | `move(step)` | `currentIndex = (currentIndex + step + n) % n`, then `render()`. This handles the wrap-around both ways. |
 | `render()` | Set the flag's `src`, its `alt` (`Flag of {name}`), the name, and every fact and year formatted as in section 2. |
 
@@ -147,6 +152,7 @@ export const COUNTRIES = [
 | Trigger | Action |
 |---|---|
 | Click `#learn-button` | `showLearn()` |
+| Click `#home-button` | `showHome()` |
 | Click `#prev` | `move(-1)` |
 | Click `#next` | `move(1)` |
 | `keydown` on `document`, `ArrowLeft` | `move(-1)`, only while `#learn` is visible |
@@ -165,14 +171,16 @@ export const COUNTRIES = [
 | Next arrow wraps around after the last country | modulo in `move()` (2 → 0) |
 | Previous arrow wraps around before the first country | modulo in `move()` (0 → 2) |
 | Keyboard arrows move between countries | `keydown` handler |
+| Going back to the home page | `#home-button` → `showHome()` |
+| Learning continues where I left it | `showLearn()` doesn't change `currentIndex` |
 
 ## 6. Styling (`css/styles.css`)
 
-- **Layout:** the body is centred with CSS Grid (`place-items: center`). The Learn screen is a Flexbox row: arrow, card, arrow.
+- **Layout:** the body is centred with CSS Grid (`place-items: center`). On the Learn screen, the **Home** button is centred above `#country-browser`, a Flexbox row: arrow, card, arrow.
 - **Card:** `width: min(360px, 70vw)`, rounded corners and a soft shadow. The flag image is full width with a 1px border, so white stripes stay visible.
 - **Years:** the `.year` class gives smaller, muted text directly under the figure.
 - **Facts:** labels and values are two columns. Long values wrap inside their column, so the card never scrolls sideways at 320px.
-- **Buttons:** the primary **Learn** button is a pill, and the arrows are round. Buttons size to their content, never to fixed widths.
+- **Buttons:** the primary **Learn** button is a pill, the **Home** button is a smaller pill in the surface colour, and the arrows are round. Buttons size to their content, never to fixed widths.
 - **Responsive:** under 480px, the arrows move below the card, side by side.
 - **Font:** the system font stack.
 
