@@ -5,6 +5,7 @@ export const COUNTRIES = [
     language: "Spanish", religion: "Catholicism", currency: "Argentine peso", currencyCode: "ARS",
     hdi: 0.861, hdiYear: 2025, gdpPerCapita: 14944.08, gdpYear: 2025, flag: "assets/flags/ar.svg",
     neighbours: ["Bolivia", "Brazil", "Chile", "Paraguay", "Uruguay"], map: "assets/maps/ar.svg",
+    president: "Javier Milei",
   },
   {
     code: "es", name: "Spain", capital: "Madrid", population: 47400798, populationYear: 2021, populationSource: "census",

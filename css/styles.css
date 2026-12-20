@@ -266,6 +266,22 @@ select:focus-visible {
   user-select: none;
 }
 
+.card .president {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Keeps the place of the photo, which isn't in the app yet. */
+.card .photo-space {
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--bg);
+}
+
 .flip-button {
   /* Both buttons stay at the bottom of the card, in the same place. */
   margin: auto auto 0;

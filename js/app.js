@@ -26,6 +26,9 @@ const mapButton = document.getElementById("map-button");
 const flagButton = document.getElementById("flag-button");
 const mapCountryName = document.getElementById("map-country-name");
 const countryNeighbours = document.getElementById("country-neighbours");
+const presidentLabel = document.getElementById("president-label");
+const countryPresident = document.getElementById("country-president");
+const presidentName = document.getElementById("president-name");
 const countryMap = document.getElementById("country-map");
 const countryMapShape = document.getElementById("country-map-shape");
 const countryMapNames = document.getElementById("country-map-names");
@@ -48,6 +51,13 @@ function renderFigure(figure, yearLabel, format, value, year) {
   yearLabel.hidden = !hasData;
 }
 
+/** Shows the president, or hides the fact for countries without one in the data. */
+function renderPresident({ president }) {
+  presidentLabel.hidden = !president;
+  countryPresident.hidden = !president;
+  presidentName.textContent = president ?? "";
+}
+
 /** Fills the back of the card. */
 function renderMap(country) {
   const language = getLanguage();
@@ -60,6 +70,7 @@ function renderMap(country) {
   countryMapShape.setAttribute("href", `${country.map}#map`);
   countryMapNames.setAttribute("href", `${country.map}#names-${language}`);
   countryMap.setAttribute("aria-label", texts.mapOf(name));
+  renderPresident(country);
 }
 
 function render() {
