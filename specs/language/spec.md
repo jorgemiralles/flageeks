@@ -283,6 +283,7 @@ Changing the language doesn't need to update the card: the picker is only on the
 ## 7. Styling (`css/styles.css`)
 
 - **Pickers:** `#pickers` is a centred Flexbox row that wraps, with the `1.5rem` below it that `#theme-picker` had. Both pickers share the styles of the theme picker.
+- **Country name:** `min(1.75rem, 7vw)`, so it is smaller under 400px and long names such as Liechtenstein fit in the card with any system font.
 - **Before translation:** `:root:not([lang="en"], [data-translated]) body { visibility: hidden; }`
 
 ## 8. Accessibility
