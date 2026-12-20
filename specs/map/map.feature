@@ -3,13 +3,14 @@ Feature: See each country on a map
   I want to see each country on a map with the countries around it
   So that I can connect its flag with its place in the world and its neighbours
 
-  Scenario Outline: The back of each card shows the map and the neighbours
+  Scenario Outline: The back of each card shows the map with the names of the neighbours
     Given I am on the home page
     When I am learning "<name>"
     And I press the "See map" button
     Then I see the map of "<name>"
-    And I see the names of "<name>" and its neighbours on the map
-    And I see the neighbours "<neighbours>"
+    And I see the names of "<name>" and its neighbours "<neighbours>" on the map
+    And I do not see a list of the neighbours below the map
+    And a screen reader describes the map as "Map of <name> and the surrounding area: <neighbours>"
 
     Examples:
       | name      | neighbours                                |
@@ -53,17 +54,17 @@ Feature: See each country on a map
     And other land, such as "Algeria", has a third colour
     And the sea has a fourth colour
 
-  Scenario: A country without land borders says so
+  Scenario: A country without land borders shows the nearest land
     Given I am on the home page
     When I look at the map of "Malta"
-    Then I see the neighbours "None"
-    And I see the map of "Malta" with the nearest land around it
+    Then I see the map of "Malta" with the nearest land around it
+    And a screen reader describes the map as "Map of Malta and the surrounding area"
 
   Scenario: A tiny country is circled on its map
     Given I am on the home page
     When I look at the map of "Vatican City"
     Then I see a circle around "Vatican City" on the map
-    And I see the neighbours "Italy"
+    And I see the name "Italy" on the map
 
   Scenario: The map follows the theme
     Given I am looking at the map of "Argentina" with the light theme

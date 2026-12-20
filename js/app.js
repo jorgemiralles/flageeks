@@ -25,7 +25,6 @@ const cardBack = document.getElementById("card-back");
 const mapButton = document.getElementById("map-button");
 const flagButton = document.getElementById("flag-button");
 const mapCountryName = document.getElementById("map-country-name");
-const countryNeighbours = document.getElementById("country-neighbours");
 const presidentLabel = document.getElementById("president-label");
 const countryPresident = document.getElementById("country-president");
 const presidentPhoto = document.getElementById("president-photo");
@@ -70,10 +69,9 @@ function renderMap(country) {
   const neighbours = country.neighbours.map((neighbour) => translate("name", neighbour));
   neighbours.sort((a, b) => a.localeCompare(b, language));
   mapCountryName.textContent = name;
-  countryNeighbours.textContent = neighbours.join(", ") || texts.noNeighbours;
   countryMapShape.setAttribute("href", `${country.map}#map`);
   countryMapNames.setAttribute("href", `${country.map}#names-${language}`);
-  countryMap.setAttribute("aria-label", texts.mapOf(name));
+  countryMap.setAttribute("aria-label", texts.mapOf(name, neighbours));
   renderPresident(country);
 }
 

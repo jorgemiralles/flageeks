@@ -6,7 +6,7 @@
 
 ## 1. Overview
 
-The back of Argentina's card gets a new fact below **Neighbours**: **President**, with a small photo and the name. The other cards don't change.
+The back of Argentina's card gets a new fact below the map: **President**, with a small photo and the name. The other cards don't change.
 
 ### Out of scope
 
@@ -49,7 +49,7 @@ When the president changes, edit the name and replace the photo and its credit b
 
 ## 4. HTML structure (`index.html`)
 
-In the `<dl>` of `#card-back`, after `#country-neighbours`:
+In the `<dl>` of `#card-back`, which has nothing else:
 
 ```html
 <dt id="president-label" data-text="president" hidden>President</dt>

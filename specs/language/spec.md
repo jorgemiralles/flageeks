@@ -100,14 +100,12 @@ A new module that exports `TEXTS`, with the same keys in both languages. A text 
 | `hdi` | HDI | IDH |
 | `hdiTitle` | Human Development Index | Índice de Desarrollo Humano |
 | `gdp` | GDP per capita | PIB per cápita |
-| `neighbours` | Neighbours | Países vecinos |
 | `seeMap`, `seeFlag` | See map, See flag | Ver mapa, Ver bandera |
 | `noData` | No data | Sin datos |
-| `noNeighbours` | None | Ninguno |
 | `census(year)` | 2022 census | censo de 2022 |
 | `estimate(year)` | 2024 estimate | estimación de 2024 |
 | `flagOf(name)` | Flag of Spain | Bandera de España |
-| `mapOf(name)` | Map of Spain and the surrounding area | Mapa de España y sus alrededores |
+| `mapOf(name, neighbours)` | Map of Spain and the surrounding area: Andorra, France, Morocco, Portugal | Mapa de España y sus alrededores: Andorra, Francia, Marruecos, Portugal |
 
 ### Country data (`js/spanish.js`)
 
@@ -256,7 +254,7 @@ When the texts are set, `<html>` gets the attribute `data-translated`. Until the
 
 ### `js/app.js`
 
-`render()` takes every text from `getTexts()`, every value from `translate()`, and the number formats of the current language. `renderMap()` also sets the `href` of `#country-map-names` to `{map}#names-{language}`, and sorts the translated neighbours with `localeCompare()` in the current language.
+`render()` takes every text from `getTexts()`, every value from `translate()`, and the number formats of the current language. `renderMap()` also sets the `href` of `#country-map-names` to `{map}#names-{language}`, and sorts the translated neighbours in its label with `localeCompare()` in the current language.
 
 Changing the language doesn't need to update the card: the picker is only on the home screen, and `showLearn()` calls `render()`.
 
@@ -274,7 +272,7 @@ Changing the language doesn't need to update the card: the picker is only on the
 | A chosen language wins over the device language and is remembered | `localStorage`, read by the script in `<head>` |
 | Each country shows its facts in Spanish | `render()` → `getTexts()`, `translate()` and the `es-ES` formats |
 | Estimates and missing figures are in Spanish | `estimate()` and `noData` in `TEXTS` |
-| The map and the neighbours are in Spanish | `#country-map-names` → `#names-es`; `renderMap()` translates and sorts the neighbours |
+| The map is in Spanish | `#country-map-names` → `#names-es`; `renderMap()` translates and sorts the neighbours in the label |
 | Screen readers get Spanish too | `lang` on `<html>`, `flagOf()`, `mapOf()`, `data-label` and `data-title` |
 | Changing the language keeps my country | the picker is inside `#home`; `currentIndex` doesn't change |
 | The language can be changed when choices cannot be saved | `try`/`catch` around `localStorage` |

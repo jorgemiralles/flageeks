@@ -8,7 +8,7 @@ Feature: See the president of Argentina
     When I press the "See map" button
     Then I see the president "Javier Milei"
     And I see a photo of "Javier Milei"
-    And I still see the map and the neighbours of "Argentina"
+    And I still see the map of "Argentina"
 
   Scenario: Other countries don't show a president
     Given I am looking at the back of the "Argentina" card

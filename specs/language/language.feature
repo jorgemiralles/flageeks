@@ -71,27 +71,27 @@ Feature: Use the app in Spanish
     And I see the HDI "Sin datos" without a year
     And I see the GDP per capita "Sin datos" without a year
 
-  Scenario Outline: The map and the neighbours are in Spanish
+  Scenario Outline: The map is in Spanish
     Given the app is in Spanish
     And I am learning "<name>"
     When I press the "Ver mapa" button
     Then I see the names of "<name>" and its neighbours on the map, in Spanish only
-    And I see the "Países vecinos" "<neighbours>", in Spanish alphabetical order
+    And a screen reader describes the map as "<description>", with the neighbours in Spanish alphabetical order
     And I see the "Ver bandera" button
 
     Examples:
-      | name   | neighbours                                        |
-      | España | Andorra, Francia, Marruecos, Portugal             |
-      | Ghana  | Burkina Faso, Costa de Marfil, Togo               |
-      | Suiza  | Alemania, Austria, Francia, Italia, Liechtenstein |
-      | Malta  | Ninguno                                           |
+      | name   | description                                                                        |
+      | España | Mapa de España y sus alrededores: Andorra, Francia, Marruecos, Portugal             |
+      | Ghana  | Mapa de Ghana y sus alrededores: Burkina Faso, Costa de Marfil, Togo               |
+      | Suiza  | Mapa de Suiza y sus alrededores: Alemania, Austria, Francia, Italia, Liechtenstein |
+      | Malta  | Mapa de Malta y sus alrededores                                                    |
 
   Scenario: Screen readers get Spanish too
     Given the app is in Spanish
     When I am learning "España"
     Then the page says that its language is Spanish
     And the flag is described as "Bandera de España"
-    And the map is described as "Mapa de España y sus alrededores"
+    And the map is described as "Mapa de España y sus alrededores: Andorra, Francia, Marruecos, Portugal"
     And the arrows are called "País anterior" and "País siguiente"
     And "IDH" is explained as "Índice de Desarrollo Humano"
 

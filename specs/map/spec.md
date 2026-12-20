@@ -9,7 +9,7 @@
 This feature gives every card a back:
 
 - The **front** keeps the flag and the facts, with a new **See map** button.
-- The **back** has the country's name, a **map** and the **Neighbours**: the countries that share a land border. A **See flag** button turns the card back.
+- The **back** has the country's name and a **map**. A **See flag** button turns the card back. The neighbours, the countries that share a land border, are named on the map and in its description for screen readers, but not listed below it.
 - A **flip animation** turns the card over.
 
 On the map, the country is highlighted, its neighbours have a second colour, and other land and the sea are around them. The country and its neighbours have their **names** on it. Every country opens on its front.
@@ -31,7 +31,7 @@ neighbours: ["Andorra", "France", "Morocco", "Portugal"], map: "assets/maps/es.s
 | `neighbours` | array of strings | English short names, in alphabetical order. Empty when there is no land border. They can be countries that aren't in the app. |
 | `map` | string | Path to the SVG. |
 
-**Neighbours display:** `neighbours.join(", ")`, or `None` when the array is empty.
+**Neighbours in the map's label:** `neighbours.join(", ")` after the label, as in section 5. A country without land borders has only the label. `tools/maps.py` also reads the field, to name and colour the neighbours.
 
 ### Values
 
@@ -142,9 +142,7 @@ Inside `.card`, the existing content moves into the front, and the back follows 
     <svg id="country-map" class="map" viewBox="0 0 300 200" role="img" aria-label="">
       <use id="country-map-shape"></use>
     </svg>
-    <dl>
-      <dt>Neighbours</dt> <dd id="country-neighbours"></dd>
-    </dl>
+    <dl><!-- Only the president, in specs/president/spec.md. --></dl>
     <button id="flag-button" class="flip-button" type="button">See flag</button>
   </div>
 </article>
@@ -172,7 +170,7 @@ The old side turns from 0° to 90° in 180 ms, and then the new side turns from 
 | Function | Change |
 |---|---|
 | `render()` | Also calls `renderMap()` and shows the front. If the focus was on the back, it moves to `#map-button`. |
-| `renderMap(country)` | Set `#map-country-name`, `#country-neighbours` (as in section 2), the `href` of `#country-map-shape` to `{map}#map`, and the `aria-label` of `#country-map` to `Map of {name} and the surrounding area`. |
+| `renderMap(country)` | Set `#map-country-name`, the `href` of `#country-map-shape` to `{map}#map`, and the `aria-label` of `#country-map` to `Map of {name} and the surrounding area: {neighbours}`, or without the colon and the list when there are none. |
 | `showMap()` | On click on `#map-button`: flip to the back and focus `#flag-button`. |
 | `showFlag()` | On click on `#flag-button`: flip to the front and focus `#map-button`. |
 
@@ -182,13 +180,13 @@ The slide and the swipe work on both sides. `js/slide.js` doesn't change: its gh
 
 | Scenario in `map.feature` | Satisfied by |
 |---|---|
-| The back of each card shows the map and the neighbours | `neighbours` and `map` in `COUNTRIES`, `render()` → `#country-neighbours`, `#country-map` |
+| The back of each card shows the map with the names of the neighbours | `neighbours` and `map` in `COUNTRIES`, `renderMap()` → `#country-map` and its `aria-label` |
 | The card turns over to the map and back to the flag | `showMap()` and `showFlag()` → `flip()` |
 | The next country starts with its flag | `render()` → `showSide()` |
 | The card doesn't turn when my device asks for less motion | reduced motion check in `flip()` |
 | The card turns over with the keyboard | native buttons, and the focus moves to the button on the new side |
 | The country stands out from its neighbours | the `country`, `neighbour` and `land` paths, and the variables in section 6 |
-| A country without land borders says so | `neighbours: []` → `None`, and the wider frame in section 3 |
+| A country without land borders shows the nearest land | `neighbours: []` → label without a list, and the wider frame in section 3 |
 | A tiny country is circled on its map | the circle in `assets/maps/va.svg` |
 | The map follows the theme | `<use>` inherits the `--map-*` variables, which use `light-dark()` |
 | The map fits on a small phone | `.map` is never wider than the card, and its names are larger under 480px |
@@ -212,5 +210,5 @@ The slide and the swipe work on both sides. `js/slide.js` doesn't change: its gh
 
 - The hidden side is `inert`, so it can't be focused or read aloud, and the focus follows the card when it turns.
 - `prefers-reduced-motion` turns the flip off.
-- The map has `role="img"` and a label. The **Neighbours** fact gives the same information as text, so nobody depends on the map or its colours.
+- The map has `role="img"` and a label that lists the neighbours, so nobody depends on the map or its colours.
 - The country has a contrast of at least 3:1 with its neighbours, other land and the sea, in both themes.
