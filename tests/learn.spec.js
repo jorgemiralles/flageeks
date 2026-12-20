@@ -51,7 +51,7 @@ test("Opening Learn shows the first country", async ({ page }) => {
   await expect(page.locator("#country-currency")).toHaveText("Argentine peso (ARS)");
   await expect(page.locator("#country-hdi")).toHaveText("0.861");
   await expect(page.locator("#hdi-year")).toHaveText("2025");
-  await expect(page.locator("#country-gdp")).toHaveText("$14,898");
+  await expect(page.locator("#country-gdp")).toHaveText("$14,944");
   await expect(page.locator("#gdp-year")).toHaveText("2025");
   await expect(page.locator("#home")).toBeHidden();
 });
@@ -78,8 +78,8 @@ for (const { name, language, religion, currency } of [
 }
 
 for (const { name, hdi, hdiYear, gdp, gdpYear } of [
-  { name: "Argentina", hdi: "0.861", hdiYear: "2025", gdp: "$14,898", gdpYear: "2025" },
-  { name: "Spain", hdi: "0.926", hdiYear: "2025", gdp: "$38,627", gdpYear: "2025" },
+  { name: "Argentina", hdi: "0.861", hdiYear: "2025", gdp: "$14,944", gdpYear: "2025" },
+  { name: "Spain", hdi: "0.926", hdiYear: "2025", gdp: "$38,690", gdpYear: "2025" },
   { name: "Ghana", hdi: "0.640", hdiYear: "2025", gdp: "$3,257", gdpYear: "2025" },
 ]) {
   test(`Each country shows its HDI and GDP per capita with their years (${name})`, async ({ page }) => {

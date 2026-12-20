@@ -16,8 +16,8 @@ Feature: Learn countries
       | Ghana     | English  | Christianity  | Ghanaian cedi (GHS)  |
     And their development figures are:
       | name      | HDI   | HDI year | GDP per capita | GDP year |
-      | Argentina | 0.861 | 2025     | $14,898        | 2025     |
-      | Spain     | 0.926 | 2025     | $38,627        | 2025     |
+      | Argentina | 0.861 | 2025     | $14,944        | 2025     |
+      | Spain     | 0.926 | 2025     | $38,690        | 2025     |
       | Ghana     | 0.640 | 2025     | $3,257         | 2025     |
 
   Scenario: The home page offers a way to start learning
@@ -36,7 +36,7 @@ Feature: Learn countries
     And I see the main religion "Catholicism"
     And I see the currency "Argentine peso (ARS)"
     And I see the HDI "0.861" with the year "2025"
-    And I see the GDP per capita "$14,898" with the year "2025"
+    And I see the GDP per capita "$14,944" with the year "2025"
 
   Scenario: Moving to the next country
     Given I am learning "Argentina"
@@ -66,8 +66,8 @@ Feature: Learn countries
 
     Examples:
       | name      | hdi   | hdi year | gdp     | gdp year |
-      | Argentina | 0.861 | 2025     | $14,898 | 2025     |
-      | Spain     | 0.926 | 2025     | $38,627 | 2025     |
+      | Argentina | 0.861 | 2025     | $14,944 | 2025     |
+      | Spain     | 0.926 | 2025     | $38,690 | 2025     |
       | Ghana     | 0.640 | 2025     | $3,257  | 2025     |
 
   Scenario: Moving to the previous country
