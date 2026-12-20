@@ -10,7 +10,7 @@ Flageeks: a web app to learn the flags of the world.
 - There are two exceptions, and the app never uses either of them: the test tooling (`@playwright/test`, as a dev dependency) and `tools/maps.py`, a Python script that draws the country maps.
 - The app is always served over HTTP(S). Opening `index.html` from disk (`file://`) is **not** supported.
 - Use **native ES modules**: one entry point, `<script type="module" src="js/app.js">`, which imports everything else. Write imports with `./` and the `.js` extension (`import { COUNTRIES } from "./countries.js"`), because browsers don't resolve bare names. Only two scripts are outside the modules: the small inline one in the `<head>` of `index.html`, which applies the saved theme and language before the first paint, and the service worker, `sw.js`.
-- The app works offline. When you add, rename or remove a stylesheet or a module, update `APP_FILES` in `sw.js` and `APP_FILE_COUNT` in `tests/pwa.spec.js`. Flags and maps need no change: `js/pwa.js` saves those of every country in `COUNTRIES`, and the photos of their leaders. When you add a photo, update `PHOTO_COUNT` in `tests/pwa.spec.js`.
+- The app works offline. When you add, rename or remove a stylesheet or a module, update `APP_FILES` in `sw.js` and `APP_FILE_COUNT` in `tests/pwa.spec.js`. Flags and maps need no change: `js/pwa.js` saves those of every country in `COUNTRIES`, and the photos of their leaders and famous people. When you add a photo, update `PHOTO_COUNT` in `tests/pwa.spec.js`.
 - Keep data in JS modules that export constants. They load with the module graph, so no `fetch` or async loading is needed.
 - Target the latest Chrome, Edge, Firefox and Safari, on desktop and mobile.
 
@@ -54,6 +54,8 @@ assets/flags/license.txt # licence of the flag-icons artwork
 assets/maps/<code>.svg # map of each country, made from Natural Earth (public domain)
 assets/leaders/<code>.jpg # photo of the leader of each country
 assets/leaders/license.txt # author, source and licence of each photo
+assets/famous/<code>-<role>.jpg # photo of each famous person of a country
+assets/famous/license.txt # author, source and licence of each photo
 assets/icons/         # app icons: icon.svg and the PNG files exported from it
 specs/<feature>/      # one folder per feature
 tests/<story>.spec.js # automated tests, one file per tested .feature file

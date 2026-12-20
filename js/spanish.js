@@ -170,4 +170,8 @@ export const SPANISH = {
     "Raffaella Petrini": "Presidenta de la Gobernación",
     "Xavier Espot Zamora": "Presidente del Gobierno",
   },
+  // The names of famous people that are different in Spanish.
+  famousName: {
+    "Pope Francis": "Papa Francisco",
+  },
 };

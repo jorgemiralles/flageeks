@@ -1,0 +1,18 @@
+Photos of famous people, from Wikimedia Commons. Each one was cropped to a square and scaled to 192 x 192 px.
+
+ar-sportsperson.jpg: Lionel Messi, 7 July 2026, during Argentina v Egypt at the 2026 FIFA World Cup.
+Author: Bryan Berlin.
+Source: https://commons.wikimedia.org/wiki/File:Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg
+Licence: CC BY-SA 4.0.
+
+ar-movie-star.jpg: Ricardo Darín, 11 April 2023, Buenos Aires. Cropped to show only him.
+Author: Mauro Rico / Ministerio de Cultura de la Nación.
+Source: https://commons.wikimedia.org/wiki/File:Alejandra_Dar%C3%ADn_y_Ricardo_Dar%C3%ADn_(cropped).jpg
+Original: https://www.flickr.com/photos/52498302@N08/52810865599/
+Licence: CC BY-SA 2.0.
+
+ar-famous-person.jpg: Pope Francis, 17 August 2014, Haemi Castle, South Korea.
+Author: Korea.net / Korean Culture and Information Service (Jeon Han).
+Source: https://commons.wikimedia.org/wiki/File:Pope_Francis_Korea_Haemi_Castle_19_(4x5_cropped).jpg
+Original: https://www.flickr.com/photos/koreanet/14758513027/
+Licence: CC BY-SA 2.0.

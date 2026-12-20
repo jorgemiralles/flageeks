@@ -34,6 +34,18 @@ const leaderSlots = ["president", "second-leader"].map((prefix) => ({
   space: document.getElementById(`${prefix}-photo-space`),
   name: document.getElementById(`${prefix}-name`),
 }));
+// One entry per kind of famous person, in the order shown.
+const famousSlots = [
+  ["sportsperson", "sportsperson"],
+  ["movieStar", "movie-star"],
+  ["famousPerson", "famous-person"],
+].map(([role, id]) => ({
+  role,
+  label: document.getElementById(`${id}-label`),
+  item: document.getElementById(id),
+  photo: document.getElementById(`${id}-photo`),
+  name: document.getElementById(`${id}-name`),
+}));
 const countryMap = document.getElementById("country-map");
 const countryMapShape = document.getElementById("country-map-shape");
 const countryMapNames = document.getElementById("country-map-names");
@@ -74,6 +86,25 @@ function renderLeader({ leader }) {
   });
 }
 
+/** Shows the famous people of the country, if it has any: a label, a photo and a name each. */
+function renderFamous({ famous = [] }) {
+  famousSlots.forEach((slot) => {
+    const person = famous.find(({ role }) => role === slot.role);
+    slot.label.hidden = !person;
+    slot.item.hidden = !person;
+    if (!person) {
+      slot.name.textContent = "";
+      slot.photo.alt = "";
+      slot.photo.removeAttribute("src");
+      return;
+    }
+    const name = translate("famousName", person.name);
+    slot.name.textContent = name;
+    slot.photo.alt = getTexts().photoOf(name);
+    slot.photo.src = person.photo;
+  });
+}
+
 /** Fills the back of the card. */
 function renderMap(country) {
   const language = getLanguage();
@@ -86,6 +117,7 @@ function renderMap(country) {
   countryMapNames.setAttribute("href", `${country.map}#names-${language}`);
   countryMap.setAttribute("aria-label", texts.mapOf(name, neighbours));
   renderLeader(country);
+  renderFamous(country);
 }
 
 function render() {

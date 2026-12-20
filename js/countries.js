@@ -6,6 +6,11 @@ export const COUNTRIES = [
     hdi: 0.861, hdiYear: 2025, gdpPerCapita: 14944.08, gdpYear: 2025, flag: "assets/flags/ar.svg",
     neighbours: ["Bolivia", "Brazil", "Chile", "Paraguay", "Uruguay"], map: "assets/maps/ar.svg",
     leader: { title: "President", people: [{ name: "Javier Milei", photo: "assets/leaders/ar.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Lionel Messi", photo: "assets/famous/ar-sportsperson.jpg" },
+      { role: "movieStar", name: "Ricardo Darín", photo: "assets/famous/ar-movie-star.jpg" },
+      { role: "famousPerson", name: "Pope Francis", photo: "assets/famous/ar-famous-person.jpg" },
+    ],
   },
   {
     code: "es", name: "Spain", capital: "Madrid", population: 47400798, populationYear: 2021, populationSource: "census",
