@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import { pressArrow } from "./helpers.js";
 
 const COUNTRY_COUNT = 47;
-const APP_FILE_COUNT = 13;
+const APP_FILE_COUNT = 16;
 
 let problems = [];
 
@@ -122,11 +122,11 @@ test("A new version is shown as soon as I open the app with a connection", async
   await openHomeAndSave(page);
   await context.route("**/flageeks/", async (route) => {
     const response = await route.fetch();
-    const body = (await response.text()).replace("Learn the flags of the world.</p>", "New version</p>");
+    const body = (await response.text()).replace("<h1>Flageeks</h1>", "<h1>New version</h1>");
     await route.fulfill({ response, body });
   });
   await page.goto("./");
-  await expect(page.locator("#home p")).toHaveText("New version");
+  await expect(page.locator("#home h1")).toHaveText("New version");
 });
 
 test("The app works when its files cannot be saved", async ({ page }) => {

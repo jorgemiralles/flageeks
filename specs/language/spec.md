@@ -1,0 +1,291 @@
+# Technical Specification: Spanish
+
+**User story:** [`language.feature`](./language.feature)
+
+**Builds on:** [`specs/start/spec.md`](../start/spec.md), [`specs/europe/spec.md`](../europe/spec.md), [`specs/theme/spec.md`](../theme/spec.md), [`specs/map/spec.md`](../map/spec.md) and [`specs/pwa/spec.md`](../pwa/spec.md). Only the changes are described here.
+
+## 1. Overview
+
+This feature adds:
+
+- The whole app in **Spanish**: the interface, the country data, the number formats, the names on the maps and the texts for screen readers.
+- A **language picker** at the top of the home screen only, with **English** and **Español**, each written in its own language.
+- The first time, the language follows the device: the first of its preferred languages that is English or Spanish, in any regional variant, or English if there is none. A choice in the picker wins, and is remembered in that browser.
+
+Countries keep the same order in both languages, so the arrows and the current country don't depend on the language.
+
+### Out of scope
+
+Other languages, regional variants of Spanish, a language in the URL, syncing open tabs, and translating the manifest and the page's meta description, which are static files.
+
+## 2. Language state
+
+| Saved in `localStorage["flageeks-language"]` | Language |
+|---|---|
+| `"en"` or `"es"` | that one |
+| absent, or any other value | follows `navigator.languages` |
+
+The current language is the `lang` attribute of `<html>`: `en` or `es`. Every access to `localStorage` is wrapped in `try`/`catch`, like the theme.
+
+## 3. HTML structure (`index.html`)
+
+The script in `<head>` also sets the language, before the first paint. Saved and device languages are read separately, so that blocked storage doesn't stop the app from following the device.
+
+```html
+<script>
+  // Apply the saved theme and language before the first paint, so the wrong ones never flash.
+  try {
+    document.documentElement.dataset.theme = localStorage.getItem("flageeks-theme") ?? "";
+  } catch {}
+  document.documentElement.lang =
+    navigator.languages.map((tag) => tag.split("-")[0]).find((code) => code === "en" || code === "es") ?? "en";
+  try {
+    if (/^(en|es)$/.test(localStorage.getItem("flageeks-language"))) {
+      document.documentElement.lang = localStorage.getItem("flageeks-language");
+    }
+  } catch {}
+</script>
+```
+
+The texts in the HTML stay in English. Those that change have an attribute with their key in `TEXTS`:
+
+| Attribute | Sets | Example |
+|---|---|---|
+| `data-text` | `textContent` | `<button id="learn-button" type="button" data-text="learn">Learn</button>` |
+| `data-label` | `aria-label` | `<button id="prev" … data-label="previous">←</button>` |
+| `data-title` | `title` | `<abbr data-text="hdi" data-title="hdiTitle" …>HDI</abbr>` |
+
+The two pickers share a new container, the first element in `#home`:
+
+```html
+<div id="pickers">
+  <div id="language-picker">
+    <label for="language-select" data-text="languagePicker">Language</label>
+    <select id="language-select" autocomplete="off">
+      <option value="en" lang="en">English</option>
+      <option value="es" lang="es">Español</option>
+    </select>
+  </div>
+  <div id="theme-picker"><!-- unchanged, with data-text in its label and options --></div>
+</div>
+```
+
+In `#country-map`, the names are drawn over the shapes by a second `<use>`:
+
+```html
+<use id="country-map-shape"></use>
+<use id="country-map-names"></use>
+```
+
+## 4. Data
+
+### Interface texts (`js/texts.js`)
+
+A new module that exports `TEXTS`, with the same keys in both languages. A text with a value inside is a function.
+
+| Key | `en` | `es` |
+|---|---|---|
+| `tagline` | Learn the flags of the world. | Aprende las banderas del mundo. |
+| `learn` | Learn | Aprender |
+| `home` | Home | Inicio |
+| `languagePicker` | Language | Idioma |
+| `theme` | Theme | Tema |
+| `system`, `light`, `dark` | System, Light, Dark | Sistema, Claro, Oscuro |
+| `previous`, `next` | Previous country, Next country | País anterior, País siguiente |
+| `capital` | Capital | Capital |
+| `population` | Population | Población |
+| `language` | Language | Idioma |
+| `religion` | Main religion | Religión principal |
+| `currency` | Currency | Moneda |
+| `hdi` | HDI | IDH |
+| `hdiTitle` | Human Development Index | Índice de Desarrollo Humano |
+| `gdp` | GDP per capita | PIB per cápita |
+| `neighbours` | Neighbours | Países vecinos |
+| `seeMap`, `seeFlag` | See map, See flag | Ver mapa, Ver bandera |
+| `noData` | No data | Sin datos |
+| `noNeighbours` | None | Ninguno |
+| `census(year)` | 2022 census | censo de 2022 |
+| `estimate(year)` | 2024 estimate | estimación de 2024 |
+| `flagOf(name)` | Flag of Spain | Bandera de España |
+| `mapOf(name)` | Map of Spain and the surrounding area | Mapa de España y sus alrededores |
+
+### Country data (`js/spanish.js`)
+
+`js/countries.js` doesn't change. A new module exports `SPANISH`, which gives the Spanish for each English value, grouped by field:
+
+```js
+export const SPANISH = {
+  name: { "Spain": "España", "Ivory Coast": "Costa de Marfil", … },  // Also the neighbours that aren't in the app.
+  capital: { "Accra": "Acra", … },
+  language: { "Dutch, French, German": "Neerlandés, francés, alemán", … },
+  religion: { "Catholicism": "Catolicismo", … },
+  currency: { "Argentine peso": "Peso argentino", … },
+};
+```
+
+Values that are the same in Spanish, such as `Portugal` and `Madrid`, are left out: a value that isn't in the list is shown as it is. A new country therefore needs its Spanish values here, too.
+
+### Countries and capitals
+
+| English | Spanish | Capital |
+|---|---|---|
+| Argentina | Argentina | Buenos Aires |
+| Spain | España | Madrid |
+| Ghana | Ghana | Acra |
+| Albania | Albania | Tirana |
+| Andorra | Andorra | Andorra la Vieja |
+| Austria | Austria | Viena |
+| Belarus | Bielorrusia | Minsk |
+| Belgium | Bélgica | Bruselas |
+| Bosnia and Herzegovina | Bosnia y Herzegovina | Sarajevo |
+| Bulgaria | Bulgaria | Sofía |
+| Croatia | Croacia | Zagreb |
+| Cyprus | Chipre | Nicosia |
+| Czechia | Chequia | Praga |
+| Denmark | Dinamarca | Copenhague |
+| Estonia | Estonia | Tallin |
+| Finland | Finlandia | Helsinki |
+| France | Francia | París |
+| Germany | Alemania | Berlín |
+| Greece | Grecia | Atenas |
+| Hungary | Hungría | Budapest |
+| Iceland | Islandia | Reikiavik |
+| Ireland | Irlanda | Dublín |
+| Italy | Italia | Roma |
+| Latvia | Letonia | Riga |
+| Liechtenstein | Liechtenstein | Vaduz |
+| Lithuania | Lituania | Vilna |
+| Luxembourg | Luxemburgo | Luxemburgo |
+| Malta | Malta | La Valeta |
+| Moldova | Moldavia | Chisináu |
+| Monaco | Mónaco | Mónaco |
+| Montenegro | Montenegro | Podgorica |
+| Netherlands | Países Bajos | Ámsterdam |
+| North Macedonia | Macedonia del Norte | Skopie |
+| Norway | Noruega | Oslo |
+| Poland | Polonia | Varsovia |
+| Portugal | Portugal | Lisboa |
+| Romania | Rumanía | Bucarest |
+| Russia | Rusia | Moscú |
+| San Marino | San Marino | San Marino |
+| Serbia | Serbia | Belgrado |
+| Slovakia | Eslovaquia | Bratislava |
+| Slovenia | Eslovenia | Liubliana |
+| Sweden | Suecia | Estocolmo |
+| Switzerland | Suiza | Berna |
+| Ukraine | Ucrania | Kiev |
+| United Kingdom | Reino Unido | Londres |
+| Vatican City | Ciudad del Vaticano | Ciudad del Vaticano |
+
+Neighbours that aren't in the app: Azerbaiyán, Bolivia, Brasil, Burkina Faso, Chile, China, Corea del Norte, Costa de Marfil, Georgia, Kazajistán, Marruecos, Mongolia, Paraguay, Togo, Turquía, Uruguay.
+
+### Languages, religions and currencies
+
+| Field | Values |
+|---|---|
+| Languages | albanés, alemán, bielorruso, bosnio, búlgaro, catalán, checo, croata, danés, eslovaco, esloveno, español, estonio, finés, francés, griego, húngaro, inglés, irlandés, islandés, italiano, letón, lituano, luxemburgués, macedonio, maltés, montenegrino, neerlandés, noruego, polaco, portugués, romanche, rumano, ruso, serbio, sueco, turco, ucraniano |
+| Religions | Catolicismo, Cristianismo, Cristianismo ortodoxo (Eastern Orthodoxy), Islam, Luteranismo |
+| Currencies | Cedi ghanés, Corona checa, Corona danesa, Corona islandesa, Corona noruega, Corona sueca, Dinar macedonio, Dinar serbio, Esloti polaco, Euro, Forinto húngaro, Franco suizo, Grivna ucraniana, Lek albanés, Leu moldavo, Leu rumano, Libra esterlina, Marco convertible, Peso argentino, Rublo bielorruso, Rublo ruso |
+
+Spanish writes these in lowercase, so only the first letter of the whole value is a capital: `Neerlandés, francés, alemán`.
+
+### Formats
+
+| Figure | English (`en-US`) | Spanish (`es-ES`) |
+|---|---|---|
+| Population | `45,892,285` | `45.892.285` |
+| HDI | `0.861` | `0,861` |
+| GDP per capita | `$14,944` | `14.944 US$` |
+| GDP per capita, four digits | `$3,257` | `3257 US$` |
+
+The options of `Intl.NumberFormat` are the same in both languages. In Spanish, four-digit numbers have no separator.
+
+### Choices in the data
+
+| Value | Choice |
+|---|---|
+| Costa de Marfil | The traditional Spanish name, used by the RAE, not CLDR's main form, "Côte d'Ivoire". |
+| Kiev | The form used by the RAE and CLDR, although English uses "Kyiv". |
+| San Marino, Luxemburgo | Capitals with the same name as the country, as the RAE and CLDR list them. English adds "City". |
+| Ciudad del Vaticano | The same name as the country, like in English. |
+| Andorra la Vieja, La Valeta, Berna | Traditional Spanish forms, used by the RAE. |
+
+### Sources
+
+| Data | Source |
+|---|---|
+| Countries, languages and currencies | [Unicode CLDR](https://github.com/unicode-org/cldr-json), Spanish (`es`), except "Marco convertible", shortened like in English, and "montenegrino", which CLDR doesn't list |
+| Capitals | City names in Unicode CLDR, Spanish (`es`), except the rows below. Cities that it doesn't list separately keep their English spelling. |
+| Andorra la Vieja, La Valeta, Berna, Costa de Marfil | [RAE, Diccionario panhispánico de dudas](https://www.rae.es/dpd/ayuda/paises-y-capitales-con-sus-gentilicios) |
+| San Marino, Kiev | [RAE, Libro de estilo de la lengua española](https://www.rae.es/libro-estilo-lengua-española/s) |
+
+## 5. Maps
+
+`tools/maps.py` reads the Spanish names from `js/spanish.js` and draws all 47 maps again. The shapes, the frame and the colours don't change. Each file has three groups instead of one:
+
+```html
+<g id="map"><!-- areas, the Kosovo line and the circle --></g>
+<g id="names-en"><!-- English names, and the lines that join them to tiny neighbours --></g>
+<g id="names-es"><!-- the same in Spanish --></g>
+```
+
+- One file holds both languages, because the shapes are nearly all of its size. Everything is saved for offline use with the same number of files.
+- The names are placed separately for each language, because their widths differ. Positions in `SETTINGS` (`at`) are used for both, unless a country has an `at_es` entry.
+- Bosnia y Herzegovina, Macedonia del Norte and Reino Unido take two lines, like in English.
+
+**Limit:** someone who used the app before this feature has the old maps saved. Without a connection, those keep their English names until each one has been shown once with a connection, because `js/pwa.js` doesn't save again what it already has.
+
+## 6. Behaviour
+
+### `js/language.js`
+
+A new module, imported by `js/app.js`.
+
+| Export | Responsibility |
+|---|---|
+| `getLanguage()` | The current language, `"en"` or `"es"`. |
+| `getTexts()` | `TEXTS` in the current language. |
+| `translate(field, value)` | The value in the current language: from `SPANISH[field]` in Spanish, or the value itself. |
+
+| Trigger | Action |
+|---|---|
+| Module loads | Select the current language in `#language-select`, and set every text with a `data-` attribute. |
+| `change` on `#language-select` | Set `lang` on `<html>`, set the texts again, and save the choice. |
+
+When the texts are set, `<html>` gets the attribute `data-translated`. Until then, the stylesheet hides a page that isn't in English, so the English texts in the HTML never flash.
+
+### `js/app.js`
+
+`render()` takes every text from `getTexts()`, every value from `translate()`, and the number formats of the current language. `renderMap()` also sets the `href` of `#country-map-names` to `{map}#names-{language}`, and sorts the translated neighbours with `localeCompare()` in the current language.
+
+Changing the language doesn't need to update the card: the picker is only on the home screen, and `showLearn()` calls `render()`.
+
+### `sw.js`
+
+`APP_FILES` gets `js/language.js`, `js/spanish.js` and `js/texts.js`.
+
+### Scenario mapping
+
+| Scenario in `language.feature` | Satisfied by |
+|---|---|
+| The language picker offers English and Spanish | `#language-select` and its label |
+| The first language follows the device | `navigator.languages`, read by the script in `<head>` |
+| The home page changes language at once | `change` on `#language-select` → `data-text` |
+| A chosen language wins over the device language and is remembered | `localStorage`, read by the script in `<head>` |
+| Each country shows its facts in Spanish | `render()` → `getTexts()`, `translate()` and the `es-ES` formats |
+| Estimates and missing figures are in Spanish | `estimate()` and `noData` in `TEXTS` |
+| The map and the neighbours are in Spanish | `#country-map-names` → `#names-es`; `renderMap()` translates and sorts the neighbours |
+| Screen readers get Spanish too | `lang` on `<html>`, `flagOf()`, `mapOf()`, `data-label` and `data-title` |
+| Changing the language keeps my country | the picker is inside `#home`; `currentIndex` doesn't change |
+| The language can be changed when choices cannot be saved | `try`/`catch` around `localStorage` |
+| Spanish fits on a small phone | `#pickers` wraps, and long values wrap in their column |
+
+## 7. Styling (`css/styles.css`)
+
+- **Pickers:** `#pickers` is a centred Flexbox row that wraps, with the `1.5rem` below it that `#theme-picker` had. Both pickers share the styles of the theme picker.
+- **Before translation:** `:root:not([lang="en"], [data-translated]) body { visibility: hidden; }`
+
+## 8. Accessibility
+
+- The picker is a native `<select>` with a visible label. Each option has its own `lang`, so screen readers pronounce it correctly.
+- `<html lang>` always matches the language shown.

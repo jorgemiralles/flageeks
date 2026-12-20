@@ -1,5 +1,6 @@
 import { COUNTRIES } from "./countries.js";
 import { flip, showSide } from "./flip.js";
+import { getLanguage, getTexts, translate } from "./language.js";
 import { onSwipe, slide } from "./slide.js";
 import "./pwa.js";
 import "./theme.js";
@@ -27,42 +28,56 @@ const mapCountryName = document.getElementById("map-country-name");
 const countryNeighbours = document.getElementById("country-neighbours");
 const countryMap = document.getElementById("country-map");
 const countryMapShape = document.getElementById("country-map-shape");
+const countryMapNames = document.getElementById("country-map-names");
 
-const populationFormat = new Intl.NumberFormat("en-US");
-const hdiFormat = new Intl.NumberFormat("en-US", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
-const gdpFormat = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+const createFormats = (locale) => ({
+  population: new Intl.NumberFormat(locale),
+  hdi: new Intl.NumberFormat(locale, { minimumFractionDigits: 3, maximumFractionDigits: 3 }),
+  gdp: new Intl.NumberFormat(locale, { style: "currency", currency: "USD", maximumFractionDigits: 0 }),
+});
+
+const FORMATS = { en: createFormats("en-US"), es: createFormats("es-ES") };
 
 let currentIndex = 0;
 
-/** Shows a figure with its year, or "No data" when the figure is null. */
+/** Shows a figure with its year, or that there is no data when the figure is null. */
 function renderFigure(figure, yearLabel, format, value, year) {
   const hasData = value !== null;
-  figure.textContent = hasData ? format.format(value) : "No data";
+  figure.textContent = hasData ? format.format(value) : getTexts().noData;
   yearLabel.textContent = hasData ? year : "";
   yearLabel.hidden = !hasData;
 }
 
 /** Fills the back of the card. */
 function renderMap(country) {
-  mapCountryName.textContent = country.name;
-  countryNeighbours.textContent = country.neighbours.join(", ") || "None";
+  const language = getLanguage();
+  const texts = getTexts();
+  const name = translate("name", country.name);
+  const neighbours = country.neighbours.map((neighbour) => translate("name", neighbour));
+  neighbours.sort((a, b) => a.localeCompare(b, language));
+  mapCountryName.textContent = name;
+  countryNeighbours.textContent = neighbours.join(", ") || texts.noNeighbours;
   countryMapShape.setAttribute("href", `${country.map}#map`);
-  countryMap.setAttribute("aria-label", `Map of ${country.name} and the surrounding area`);
+  countryMapNames.setAttribute("href", `${country.map}#names-${language}`);
+  countryMap.setAttribute("aria-label", texts.mapOf(name));
 }
 
 function render() {
   const country = COUNTRIES[currentIndex];
+  const texts = getTexts();
+  const formats = FORMATS[getLanguage()];
+  const name = translate("name", country.name);
   flag.src = country.flag;
-  flag.alt = `Flag of ${country.name}`;
-  countryName.textContent = country.name;
-  countryCapital.textContent = country.capital;
-  countryPopulation.textContent = populationFormat.format(country.population);
-  populationYear.textContent = `${country.populationYear} ${country.populationSource}`;
-  countryLanguage.textContent = country.language;
-  countryReligion.textContent = country.religion;
-  countryCurrency.textContent = `${country.currency} (${country.currencyCode})`;
-  renderFigure(countryHdi, hdiYear, hdiFormat, country.hdi, country.hdiYear);
-  renderFigure(countryGdp, gdpYear, gdpFormat, country.gdpPerCapita, country.gdpYear);
+  flag.alt = texts.flagOf(name);
+  countryName.textContent = name;
+  countryCapital.textContent = translate("capital", country.capital);
+  countryPopulation.textContent = formats.population.format(country.population);
+  populationYear.textContent = texts[country.populationSource](country.populationYear);
+  countryLanguage.textContent = translate("language", country.language);
+  countryReligion.textContent = translate("religion", country.religion);
+  countryCurrency.textContent = `${translate("currency", country.currency)} (${country.currencyCode})`;
+  renderFigure(countryHdi, hdiYear, formats.hdi, country.hdi, country.hdiYear);
+  renderFigure(countryGdp, gdpYear, formats.gdp, country.gdpPerCapita, country.gdpYear);
   renderMap(country);
   const focusWasOnBack = cardBack.contains(document.activeElement);
   showSide(cardFront, cardBack);

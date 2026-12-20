@@ -9,7 +9,7 @@ Flageeks: a web app to learn the flags of the world.
 - Plain HTML5, CSS3 and JavaScript (ES2020). No frameworks, libraries, dependencies or build step.
 - There are two exceptions, and the app never uses either of them: the test tooling (`@playwright/test`, as a dev dependency) and `tools/maps.py`, a Python script that draws the country maps.
 - The app is always served over HTTP(S). Opening `index.html` from disk (`file://`) is **not** supported.
-- Use **native ES modules**: one entry point, `<script type="module" src="js/app.js">`, which imports everything else. Write imports with `./` and the `.js` extension (`import { COUNTRIES } from "./countries.js"`), because browsers don't resolve bare names. Only two scripts are outside the modules: the small inline one in the `<head>` of `index.html`, which applies the saved theme before the first paint, and the service worker, `sw.js`.
+- Use **native ES modules**: one entry point, `<script type="module" src="js/app.js">`, which imports everything else. Write imports with `./` and the `.js` extension (`import { COUNTRIES } from "./countries.js"`), because browsers don't resolve bare names. Only two scripts are outside the modules: the small inline one in the `<head>` of `index.html`, which applies the saved theme and language before the first paint, and the service worker, `sw.js`.
 - The app works offline. When you add, rename or remove a stylesheet or a module, update `APP_FILES` in `sw.js` and `APP_FILE_COUNT` in `tests/pwa.spec.js`. Flags and maps need no change: `js/pwa.js` saves those of every country in `COUNTRIES`.
 - Keep data in JS modules that export constants. They load with the module graph, so no `fetch` or async loading is needed.
 - Target the latest Chrome, Edge, Firefox and Safari, on desktop and mobile.
@@ -43,8 +43,11 @@ css/styles.css
 js/app.js             # entry module: state, rendering, events
 js/countries.js       # module exporting COUNTRIES
 js/flip.js            # flip animation between the two sides of the card
+js/language.js        # language picker, and the functions that give texts and values in that language
 js/pwa.js             # registers sw.js and saves the flags and maps for offline use
 js/slide.js           # slide animation and swipe gesture for the card
+js/spanish.js         # module exporting SPANISH: the Spanish for the values in countries.js
+js/texts.js           # module exporting TEXTS: the interface texts in English and Spanish
 js/theme.js           # theme picker: system, light or dark
 assets/flags/<code>.svg
 assets/flags/license.txt # licence of the flag-icons artwork
@@ -73,8 +76,9 @@ uv run tools/maps.py                      # all of them, in about 2 minutes
 To add a country:
 
 1. Add it to `js/countries.js`, with its `neighbours` and its `map` path. The script reads the names and the neighbours from there.
-2. Run the script with its name. If it says that a name isn't in Natural Earth, add the name used there to `NATURAL_EARTH_NAMES`.
-3. Look at the map in the app, on a desktop and on a phone. If a name is badly placed or the country is too small, adjust it in `SETTINGS` and run the script again.
+2. Add its values to `js/spanish.js`, and the names of new neighbours, unless they are the same in Spanish. The script reads the Spanish names from there.
+3. Run the script with its name. If it says that a name isn't in Natural Earth, add the name used there to `NATURAL_EARTH_NAMES`.
+4. Look at the map in the app, on a desktop and on a phone, in both languages. If a name is badly placed or the country is too small, adjust it in `SETTINGS` and run the script again.
 
 Don't edit the map files by hand, because the script overwrites them. The choices about borders are in `specs/map/spec.md`.
 
@@ -82,6 +86,7 @@ Don't edit the map files by hand, because the script overwrites them. The choice
 
 - **JavaScript:** no global variables. Share code and data through `export` / `import` only. Modules already run in strict mode and are deferred, so they don't need a `"use strict"` line or a `DOMContentLoaded` listener.
 - **Rendering:** write to the page with `textContent` only, never `innerHTML`.
+- **Languages:** every text the user sees is in English and in Spanish. Interface texts go in `js/texts.js`, with the same key in both languages, and country data in `js/spanish.js`. The texts in `index.html` are the English ones, with a `data-text`, `data-label` or `data-title` attribute that names their key. Check Spanish names against a source.
 - **Element ids:** the ids in `index.html` are a contract between the JS modules, later features and tests. Don't rename them; add new ones instead.
 - **Data:** store raw values (for example population as an integer) and format them only when they're shown, with `Intl.NumberFormat`.
 - **CSS:** every colour is a CSS custom property. Components use the variables only, never hard-coded colours.

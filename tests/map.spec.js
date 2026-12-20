@@ -60,7 +60,7 @@ test("The back of each card shows the map and the neighbours", async ({ page }) 
       const names = await page.locator("#country-map-shape").evaluate(async (use) => {
         const response = await fetch(use.getAttribute("href"));
         const map = new DOMParser().parseFromString(await response.text(), "image/svg+xml");
-        return [...map.querySelectorAll("text")].map((text) => text.textContent);
+        return [...map.querySelectorAll("#names-en text")].map((text) => text.textContent);
       });
       expect(names.sort()).toEqual([name, ...neighbours].sort());
     });

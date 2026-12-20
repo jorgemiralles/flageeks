@@ -7,7 +7,7 @@
     uv run tools/maps.py                  # every country in js/countries.js
     uv run tools/maps.py Spain "San Marino"  # only these
 
-The names and the neighbours come from js/countries.js. See specs/map/spec.md for the design.
+The names and the neighbours come from js/countries.js, and the Spanish names from js/spanish.js. See specs/map/spec.md for the design.
 Always look at the new maps: if a name is badly placed, set its position in SETTINGS.
 """
 
@@ -43,6 +43,9 @@ TWO_LINES = {
     "Bosnia and Herzegovina": ["Bosnia and", "Herzegovina"],
     "North Macedonia": ["North", "Macedonia"],
     "United Kingdom": ["United", "Kingdom"],
+    "Bosnia y Herzegovina": ["Bosnia y", "Herzegovina"],
+    "Macedonia del Norte": ["Macedonia", "del Norte"],
+    "Reino Unido": ["Reino", "Unido"],
 }
 
 # Adjustments for each country. All are optional. Positions are in map units (300 x 200).
@@ -51,6 +54,7 @@ TWO_LINES = {
 #   shift:  moves the country right and down, to make room for names
 #   near:   how far an island can be and still count for the frame (0.35 of the country's size)
 #   at:     centre of a name, when the automatic position isn't good
+#   at_es:  the same for the Spanish names, where it has to be different. Both use the English name as key
 #   font:   size of the names (1)
 #   tol:    simplification of the outlines (0.3)
 #   speck:  smallest island drawn in other countries (0.15)
@@ -98,6 +102,13 @@ def read_countries():
     source = (ROOT / "js" / "countries.js").read_text(encoding="utf-8")
     entry = r'code: "(\w\w)", name: "([^"]+)".*?neighbours: (\[.*?\])'
     return {name: (code, json.loads(names)) for code, name, names in re.findall(entry, source, re.S)}
+
+
+def read_spanish_names():
+    """Returns {English name: Spanish name} from js/spanish.js, only for the names that change."""
+    source = (ROOT / "js" / "spanish.js").read_text(encoding="utf-8")
+    names = re.search(r"name: \{(.*?)\}", source, re.S)[1]
+    return dict(re.findall(r'"([^"]+)": "([^"]+)"', names))
 
 
 def natural_earth_name(name):
@@ -243,7 +254,7 @@ def draw_name(name, position, is_country, em, font):
     )
 
 
-def draw_map(name, neighbour_names, world, kosovo_line):
+def draw_map(name, neighbour_names, world, kosovo_line, spanish_names):
     settings = SETTINGS.get(name, {})
     tolerance = settings.get("tol", 0.3)
     font = settings.get("font", 1)
@@ -309,16 +320,26 @@ def draw_map(name, neighbour_names, world, kosovo_line):
     is_small = max(width, height) * scale < CIRCLE_RADIUS
     circle = Point(circle_x, circle_y).buffer(CIRCLE_RADIUS) if is_small else None
 
-    # Place the names.
+    # Place the names, separately in each language.
     inner = box(0, 0, FRAME_WIDTH, FRAME_HEIGHT)
     areas = {name: country, **{n: visible[key] for key, n in neighbour_keys.items()}}
-    fixed = settings.get("at", {})
-    names = place_names({
-        n: find_positions(
-            n, area.intersection(inner), n == name, is_small, country, neighbours, land, circle, em, fixed.get(n)
-        )
-        for n, area in areas.items()
-    })
+
+    def draw_names(language, translations, fixed):
+        positions = place_names({
+            n: find_positions(
+                translations.get(n, n), area.intersection(inner), n == name, is_small,
+                country, neighbours, land, circle, em, fixed.get(n),
+            )
+            for n, area in areas.items()
+        })
+        group = [f'  <g id="names-{language}">']
+        for position in positions.values():
+            if position[4] is not None:
+                (x1, y1), (x2, y2) = position[4].coords
+                data = f"M{x1:.1f} {y1:.1f}L{x2:.1f} {y2:.1f}"
+                group.append(f'    <path stroke="var(--text)" stroke-width=".8" d="{data}"/>')
+        group += [draw_name(translations.get(n, n), p, n == name, em, font) for n, p in positions.items()]
+        return [*group, "  </g>"]
 
     # Write the file.
     def draw_area(kind, belongs):
@@ -342,17 +363,16 @@ def draw_map(name, neighbour_names, world, kosovo_line):
             f'    <circle cx="{circle_x:g}" cy="{circle_y:g}" r="{CIRCLE_RADIUS}" fill="none" '
             'stroke="var(--map-country)" stroke-width="2.5"/>'
         )
-    for position in names.values():
-        if position[4] is not None:
-            (x1, y1), (x2, y2) = position[4].coords
-            data = f"M{x1:.1f} {y1:.1f}L{x2:.1f} {y2:.1f}"
-            svg.append(f'    <path stroke="var(--text)" stroke-width=".8" d="{data}"/>')
-    svg += [draw_name(n, position, n == name, em, font) for n, position in names.items()]
-    return "\n".join([*svg, "  </g>", "</svg>", ""])
+    svg.append("  </g>")
+    fixed = settings.get("at", {})
+    svg += draw_names("en", {}, fixed)
+    svg += draw_names("es", spanish_names, fixed | settings.get("at_es", {}))
+    return "\n".join([*svg, "</svg>", ""])
 
 
 def main():
     countries = read_countries()
+    spanish_names = read_spanish_names()
     chosen = sys.argv[1:] or list(countries)
     unknown = [name for name in chosen if name not in countries]
     if unknown:
@@ -368,7 +388,7 @@ def main():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     for name in chosen:
         code, neighbours = countries[name]
-        svg = draw_map(name, neighbours, world, kosovo_line)
+        svg = draw_map(name, neighbours, world, kosovo_line, spanish_names)
         (OUTPUT / f"{code}.svg").write_text(svg, encoding="utf-8", newline="\n")
         print(f"assets/maps/{code}.svg  {name}  {len(svg) / 1024:.0f} KB", flush=True)
 
