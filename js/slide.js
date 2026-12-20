@@ -37,6 +37,7 @@ function createGhost(card) {
   ghost.style.left = `${card.offsetLeft}px`;
   ghost.style.top = `${card.offsetTop}px`;
   ghost.style.width = `${card.offsetWidth}px`;
+  ghost.style.height = `${card.offsetHeight}px`;
   return ghost;
 }
 

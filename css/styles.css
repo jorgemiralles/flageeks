@@ -312,18 +312,52 @@ select:focus-visible {
 /* Small screens: arrows side by side below the card */
 
 @media (max-width: 479px) {
+  /* On the learn screen the card fills the phone, below a small home button. */
+  body:has(#learn:not([hidden])) {
+    place-items: stretch;
+    min-height: 100dvh;
+    padding: 0.5rem;
+  }
+
+  main:has(#learn:not([hidden])),
+  #learn:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  #learn:not([hidden]) {
+    flex: 1;
+  }
+
+  #home-button {
+    margin-bottom: 0.5rem;
+    padding: 0.25rem 1rem;
+    font-size: 0.875rem;
+  }
+
   #country-browser {
+    flex: 1;
     flex-wrap: wrap;
+    align-content: stretch;
   }
 
   .card {
     order: -1;
     /* Fill the row so that both arrows wrap below. */
-    margin-inline: calc((100% - min(360px, 70vw)) / 2);
+    flex: 1 0 100%;
+    width: 100%;
   }
 
-  /* Enlarge the names, so they stay readable. */
+  .card .side {
+    padding: 1rem;
+  }
+
+  /* The map still reaches the edges of the card. */
   .card .map {
+    width: calc(100% + 2rem);
+    margin-inline: -1rem;
+    /* Enlarge the names, so they stay readable. */
     font-size: 13px;
   }
 }
