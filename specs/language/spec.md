@@ -100,7 +100,7 @@ A new module that exports `TEXTS`, with the same keys in both languages. A text 
 | `hdi` | HDI | IDH |
 | `hdiTitle` | Human Development Index | Índice de Desarrollo Humano |
 | `gdp` | GDP per capita | PIB per cápita |
-| `seeMap`, `seeFlag` | See map, See flag | Ver mapa, Ver bandera |
+| `seeMap`, `seeFlag` | Back, Front | Reverso, Anverso |
 | `noData` | No data | Sin datos |
 | `census(year)` | 2022 census | censo de 2022 |
 | `estimate(year)` | 2024 estimate | estimación de 2024 |

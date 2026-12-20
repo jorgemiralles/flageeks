@@ -8,8 +8,8 @@
 
 This feature gives every card a back:
 
-- The **front** keeps the flag and the facts, with a new **See map** button.
-- The **back** has the country's name and a **map**. A **See flag** button turns the card back. The neighbours, the countries that share a land border, are named on the map and in its description for screen readers, but not listed below it.
+- The **front** keeps the flag and the facts, with a new **Back** button.
+- The **back** has the country's name and a **map**. A **Front** button turns the card back. The neighbours, the countries that share a land border, are named on the map and in its description for screen readers, but not listed below it.
 - A **flip animation** turns the card over.
 
 On the map, the country is highlighted, its neighbours have a second colour, and other land and the sea are around them. The country and its neighbours have their **names** on it. Every country opens on its front.
@@ -135,7 +135,7 @@ Inside `.card`, the existing content moves into the front, and the back follows 
 <article class="card" aria-live="polite">
   <div id="card-front" class="side">
     <!-- #flag, #country-name and the facts, unchanged -->
-    <button id="map-button" class="flip-button" type="button">See map</button>
+    <button id="map-button" class="flip-button" type="button">Back</button>
   </div>
   <div id="card-back" class="side" inert>
     <h2 id="map-country-name"></h2>
@@ -143,7 +143,7 @@ Inside `.card`, the existing content moves into the front, and the back follows 
       <use id="country-map-shape"></use>
     </svg>
     <dl><!-- Only the president, in specs/president/spec.md. --></dl>
-    <button id="flag-button" class="flip-button" type="button">See flag</button>
+    <button id="flag-button" class="flip-button" type="button">Front</button>
   </div>
 </article>
 ```
