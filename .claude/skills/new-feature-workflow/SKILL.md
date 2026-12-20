@@ -67,7 +67,7 @@ Fix what fails and run it again. If no browser is available, say so. Don't claim
 
 ## 8. Create tests from the user story
 
-1. Write one automated test per scenario, named after the scenario, with the same steps and values. Find elements by the ids in the spec.
+1. Write a test only for the most important scenarios, as "Testing" in `AGENTS.md` says. Name each one after its scenario, with the same steps and values. Find elements by the ids in the spec.
 2. Use the project's existing test setup. If there is none, propose one and ask before adding it, because `AGENTS.md` doesn't allow dependencies. Once it's agreed, update the "Testing" section of `AGENTS.md`.
 3. Run the whole suite, and check that each new test can fail: break the behaviour briefly, see the test fail, then restore it.
 

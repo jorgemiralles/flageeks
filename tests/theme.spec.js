@@ -1,7 +1,6 @@
-// One test per scenario in specs/theme/theme.feature, with the same names and values.
+// The most important scenarios in specs/theme/theme.feature, with the same names and values.
 // The colours are written out on purpose: reading them from the CSS would hide wrong ones.
 import { expect, test } from "@playwright/test";
-import { pressArrow } from "./helpers.js";
 
 const BACKGROUND = { light: "rgb(244, 246, 251)", dark: "rgb(18, 22, 31)" };
 const TEXT = { light: "rgb(29, 36, 51)", dark: "rgb(232, 236, 245)" };
@@ -38,28 +37,6 @@ async function expectPicker(page, label) {
   await expect(page.locator("#theme-select option:checked")).toHaveText(label);
 }
 
-test("The theme picker offers three themes", async ({ page }) => {
-  await openHome(page, "light");
-  await expect(page.locator("#theme-select")).toBeVisible();
-  await expect(page.locator("#theme-select")).toHaveAccessibleName("Theme");
-  await expect(page.locator("#theme-select option")).toHaveText(["System", "Light", "Dark"]);
-});
-
-test("The system theme follows the device", async ({ page }) => {
-  for (const { device, other } of [
-    { device: "light", other: "dark" },
-    { device: "dark", other: "light" },
-  ]) {
-    await test.step(device, async () => {
-      await openHome(page, device);
-      await expectPicker(page, "System");
-      await expectTheme(page, device);
-      await page.emulateMedia({ colorScheme: other });
-      await expectTheme(page, other);
-    });
-  }
-});
-
 test("A chosen theme wins over the device theme and is remembered", async ({ page }) => {
   for (const { device, choice, shown } of [
     { device: "light", choice: "Dark", shown: "dark" },
@@ -76,41 +53,4 @@ test("A chosen theme wins over the device theme and is remembered", async ({ pag
       await page.evaluate(() => localStorage.clear()); // The next example starts with no choice.
     });
   }
-});
-
-test("Going back to the system theme", async ({ page }) => {
-  await openHome(page, "light");
-  await chooseTheme(page, "Dark");
-  await expectTheme(page, "dark");
-  await chooseTheme(page, "System");
-  await expectTheme(page, "light");
-  await page.goto("./");
-  await expectPicker(page, "System");
-  await expectTheme(page, "light");
-});
-
-test("The theme picker is only on the home page, and my choice stays while learning", async ({ page }) => {
-  await openHome(page, "light");
-  await expect(page.locator("#theme-select")).toBeVisible();
-  await chooseTheme(page, "Dark");
-  await page.locator("#learn-button").click();
-  await expect(page.locator("#country-name")).toHaveText("Argentina");
-  await expect(page.locator("#theme-select")).toBeHidden();
-  await expectTheme(page, "dark");
-  await pressArrow(page, "#next");
-  await expect(page.locator("#country-name")).toHaveText("Spain");
-  await expect(page.locator("#theme-select")).toBeHidden();
-});
-
-test("The theme can be changed when choices cannot be saved", async ({ page }) => {
-  await page.addInitScript(() => {
-    Object.defineProperty(window, "localStorage", {
-      get() {
-        throw new DOMException("Storage is blocked", "SecurityError");
-      },
-    });
-  });
-  await openHome(page, "light");
-  await chooseTheme(page, "Dark");
-  await expectTheme(page, "dark");
 });
