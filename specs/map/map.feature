@@ -6,7 +6,7 @@ Feature: See each country on a map
   Scenario Outline: The back of each card shows the map with the names of the neighbours
     Given I am on the home page
     When I am learning "<name>"
-    And I press the "See map" button
+    And I press the "Back" button
     Then I see the map of "<name>"
     And I see the names of "<name>" and its neighbours "<neighbours>" on the map
     And I do not see a list of the neighbours below the map
@@ -21,10 +21,10 @@ Feature: See each country on a map
   Scenario: The card turns over to the map and back to the flag
     Given I am learning "Spain"
     Then I see the flag of "Spain" and not its map
-    When I press the "See map" button
+    When I press the "Back" button
     Then the card turns over
     And I see the map of "Spain" and not its flag
-    When I press the "See flag" button
+    When I press the "Front" button
     Then the card turns back
     And I see the flag of "Spain" and not its map
 
@@ -36,12 +36,12 @@ Feature: See each country on a map
   Scenario: The card doesn't turn when my device asks for less motion
     Given my device is set to reduce motion
     And I am learning "Spain"
-    When I press the "See map" button
+    When I press the "Back" button
     Then I see the map of "Spain" at once, without the card turning
 
   Scenario: The card turns over with the keyboard
     Given I am learning "Spain"
-    When I move the focus to the "See map" button and press Enter
+    When I move the focus to the "Back" button and press Enter
     Then I see the map of "Spain"
     When I press Enter again
     Then I see the flag of "Spain"

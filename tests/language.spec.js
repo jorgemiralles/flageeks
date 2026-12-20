@@ -75,7 +75,7 @@ test("Each country shows its facts in Spanish", async ({ page }) => {
       await expectFact(page, "#country-gdp", "PIB per cápita", gdp);
       await expect(page.locator("#gdp-year")).toHaveText("2025");
       await expect(page.locator("#home-button")).toHaveText("Inicio");
-      await expect(page.locator("#map-button")).toHaveText("Ver mapa");
+      await expect(page.locator("#map-button")).toHaveText("Reverso");
     });
   }
 });
@@ -93,7 +93,7 @@ test("The map is in Spanish", async ({ page }) => {
       await page.locator("#map-button").click();
       const description = `Mapa de ${name} y sus alrededores${neighbours.length ? `: ${neighbours.join(", ")}` : ""}`;
       await expect(page.locator("#country-map")).toHaveAttribute("aria-label", description);
-      await expect(page.locator("#flag-button")).toHaveText("Ver bandera");
+      await expect(page.locator("#flag-button")).toHaveText("Anverso");
       // The page draws each part of the file through <use>, so the names are read from the parts it uses.
       await expect
         .poll(() => page.locator("#country-map-names").evaluate((use) => use.getBBox().width))
