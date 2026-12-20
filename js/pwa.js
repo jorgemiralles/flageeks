@@ -2,13 +2,15 @@ import { COUNTRIES } from "./countries.js";
 
 const CACHE = "flageeks"; // The same cache as in sw.js.
 
-/** Saves the flags and maps that aren't saved yet, so they are shown without a connection. */
+/** Saves the flags, maps and photos that aren't saved yet, so they are shown without a connection. */
 async function saveImages() {
   const cache = await caches.open(CACHE);
   await Promise.all(
-    COUNTRIES.flatMap(({ flag, map }) => [flag, map]).map(async (image) => {
-      if (!(await cache.match(image))) await cache.add(image);
-    }),
+    COUNTRIES.flatMap(({ flag, map, president }) => [flag, map, ...(president ? [president.photo] : [])]).map(
+      async (image) => {
+        if (!(await cache.match(image))) await cache.add(image);
+      },
+    ),
   );
 }
 

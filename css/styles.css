@@ -273,13 +273,11 @@ select:focus-visible {
   gap: 0.5rem;
 }
 
-/* Keeps the place of the photo, which isn't in the app yet. */
-.card .photo-space {
+.card .president img {
   width: 64px;
   height: 64px;
-  border: 1px solid var(--border);
   border-radius: 0.5rem;
-  background: var(--bg);
+  object-fit: cover;
 }
 
 .flip-button {

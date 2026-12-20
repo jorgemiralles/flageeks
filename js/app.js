@@ -28,6 +28,7 @@ const mapCountryName = document.getElementById("map-country-name");
 const countryNeighbours = document.getElementById("country-neighbours");
 const presidentLabel = document.getElementById("president-label");
 const countryPresident = document.getElementById("country-president");
+const presidentPhoto = document.getElementById("president-photo");
 const presidentName = document.getElementById("president-name");
 const countryMap = document.getElementById("country-map");
 const countryMapShape = document.getElementById("country-map-shape");
@@ -55,7 +56,10 @@ function renderFigure(figure, yearLabel, format, value, year) {
 function renderPresident({ president }) {
   presidentLabel.hidden = !president;
   countryPresident.hidden = !president;
-  presidentName.textContent = president ?? "";
+  presidentName.textContent = president?.name ?? "";
+  presidentPhoto.alt = president ? getTexts().photoOf(president.name) : "";
+  if (president) presidentPhoto.src = president.photo;
+  else presidentPhoto.removeAttribute("src");
 }
 
 /** Fills the back of the card. */

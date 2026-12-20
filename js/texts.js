@@ -29,6 +29,7 @@ export const TEXTS = {
     estimate: (year) => `${year} estimate`,
     flagOf: (name) => `Flag of ${name}`,
     mapOf: (name) => `Map of ${name} and the surrounding area`,
+    photoOf: (name) => `Photo of ${name}`,
   },
   es: {
     tagline: "Aprende las banderas del mundo.",
@@ -59,5 +60,6 @@ export const TEXTS = {
     estimate: (year) => `estimación de ${year}`,
     flagOf: (name) => `Bandera de ${name}`,
     mapOf: (name) => `Mapa de ${name} y sus alrededores`,
+    photoOf: (name) => `Foto de ${name}`,
   },
 };

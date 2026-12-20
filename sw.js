@@ -4,7 +4,7 @@
 const CACHE = "flageeks";
 
 // Everything needed to open the app. Add new stylesheets and modules here.
-// The flags and maps are saved by js/pwa.js.
+// The flags, maps and photos are saved by js/pwa.js.
 const APP_FILES = [
   "./",
   "css/styles.css",

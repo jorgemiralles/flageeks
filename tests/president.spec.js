@@ -7,10 +7,14 @@ async function learnArgentina(page) {
   await expect(page.locator("#country-name")).toHaveText("Argentina");
 }
 
-async function expectPresident(page) {
+async function expectPresident(page, alt = "Photo of Javier Milei") {
   await expect(page.locator("#president-label")).toBeVisible();
   await expect(page.locator("#president-name")).toBeVisible();
   await expect(page.locator("#president-name")).toHaveText("Javier Milei");
+  const photo = page.locator("#president-photo");
+  await expect(photo).toBeVisible();
+  await expect(photo).toHaveAttribute("alt", alt);
+  await photo.evaluate((img) => img.decode()); // Fails if the image cannot be loaded.
 }
 
 test("The back of Argentina's card shows its president", async ({ page }) => {
@@ -18,8 +22,6 @@ test("The back of Argentina's card shows its president", async ({ page }) => {
   await page.locator("#map-button").click();
   await expect(page.locator("#president-label")).toHaveText("President");
   await expectPresident(page);
-  await expect(page.locator("#president-photo-space")).toBeVisible();
-  await expect(page.locator("#president-photo-space")).toBeEmpty();
   await expect(page.locator("#country-map")).toBeVisible();
   await expect(page.locator("#country-neighbours")).toHaveText("Bolivia, Brazil, Chile, Paraguay, Uruguay");
 });
@@ -46,6 +48,24 @@ test("The president is shown in Spanish", async ({ page }) => {
   await expect(page.locator("#map-button")).toHaveText("Ver mapa");
   await page.locator("#map-button").click();
   await expect(page.locator("#president-label")).toHaveText("Presidente");
+  await expectPresident(page, "Foto de Javier Milei");
+});
+
+test("The photo is shown without a connection", async ({ page, context }) => {
+  await page.goto("./");
+  await expect
+    .poll(() =>
+      page.evaluate(async () => {
+        const cache = await caches.open("flageeks");
+        const saved = await cache.match("assets/presidents/ar.jpg");
+        return Boolean(navigator.serviceWorker.controller && saved);
+      }),
+    )
+    .toBe(true);
+  await context.setOffline(true);
+  await context.route("**", (route) => route.abort("internetdisconnected"));
+  await page.locator("#learn-button").click();
+  await page.locator("#map-button").click();
   await expectPresident(page);
 });
 
@@ -56,7 +76,7 @@ test("The president fits on a small phone", async ({ page }) => {
   await page.locator("#map-button").click();
   await expectPresident(page);
   const card = await page.locator("#card-back").boundingBox();
-  for (const id of ["#president-photo-space", "#president-name"]) {
+  for (const id of ["#president-photo", "#president-name"]) {
     const box = await page.locator(id).boundingBox();
     expect(box.x).toBeGreaterThanOrEqual(card.x);
     expect(box.y).toBeGreaterThanOrEqual(card.y);
