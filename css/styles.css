@@ -330,23 +330,46 @@ select:focus-visible {
     flex: 1;
   }
 
+  /* A text link: no background or shadow. The button keeps its 44 px tap target. */
   #home-button {
-    margin-bottom: 0.5rem;
-    padding: 0.25rem 1rem;
+    margin: 0 auto;
+    padding: 0 0.5rem;
+    background: none;
+    box-shadow: none;
+    color: var(--accent);
     font-size: 0.875rem;
+    text-decoration: underline;
   }
 
+  #home-button:hover {
+    background: none;
+    color: var(--accent-hover);
+  }
+
+  /* The card takes every row of height left. The arrows go in a row below it, which
+     has no height when they are hidden. */
   #country-browser {
     flex: 1;
-    flex-wrap: wrap;
-    align-content: stretch;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr auto;
+    gap: 0.5rem;
   }
 
   .card {
-    order: -1;
-    /* Fill the row so that both arrows wrap below. */
-    flex: 1 0 100%;
+    grid-column: 1 / -1;
+    grid-row: 1;
     width: 100%;
+  }
+
+  #prev {
+    grid-row: 2;
+    justify-self: end;
+  }
+
+  #next {
+    grid-row: 2;
+    justify-self: start;
   }
 
   .card .side {
