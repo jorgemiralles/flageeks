@@ -21,34 +21,25 @@ Feature: Slide between countries
       | Argentina | right arrow key | left  | right | Spain     |
       | Spain     | left arrow key  | right | left  | Argentina |
 
-  Scenario: Swiping left shows the next country
+  Scenario: Swiping moves between countries
     Given I am learning "Argentina" on a touch screen
     When I swipe the card to the left
     Then the "Argentina" card slides out to the left
     And the "Spain" card slides in from the right
-
-  Scenario: Swiping right shows the previous country
-    Given I am learning "Spain" on a touch screen
     When I swipe the card to the right
     Then the "Spain" card slides out to the right
     And the "Argentina" card slides in from the left
-
-  Scenario: Swiping wraps around at both ends
-    Given I am learning "Argentina" on a touch screen
     When I swipe the card to the right
     Then I see the name "Vatican City"
     When I swipe the card to the left
     Then I see the name "Argentina"
 
-  Scenario: The card follows my finger
+  Scenario: The card follows my finger and goes back after a short swipe
     Given I am learning "Argentina" on a touch screen
     When I drag the card 30 pixels to the left without lifting my finger
     Then the card is 30 pixels to the left of its place
     And I see the name "Argentina"
-
-  Scenario: A short swipe doesn't change the country
-    Given I am learning "Argentina" on a touch screen
-    When I drag the card 30 pixels to the left and lift my finger
+    When I lift my finger
     Then the card goes back to its place
     And I see the name "Argentina"
 

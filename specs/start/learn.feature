@@ -39,52 +39,30 @@ Feature: Learn countries
     And I see the HDI "0.861" with the year "2025"
     And I see the GDP per capita "$14,944" with the year "2025"
 
-  Scenario: Moving to the next country
-    Given I am learning "Argentina"
-    When I press the next arrow
-    Then I see the name "Spain"
-    And I see the capital "Madrid"
-    And I see the population source "2021 census"
-
-  Scenario Outline: Each country shows its language, main religion and currency
+  Scenario Outline: Each country shows its facts
     Given I am on the home page
-    When I am learning "<name>"
-    Then I see the language "<language>"
+    When I press the "Learn" button
+    And I press the next arrow until I see the name "<name>"
+    Then I see the capital "<capital>"
+    And I see the population "<population>"
+    And I see the population source "<source>"
+    And I see the language "<language>"
     And I see the main religion "<religion>"
     And I see the currency "<currency>"
-
-    Examples:
-      | name      | language | religion     | currency             |
-      | Argentina | Spanish  | Catholicism  | Argentine peso (ARS) |
-      | Spain     | Spanish  | Catholicism  | Euro (EUR)           |
-      | Ghana     | English  | Christianity | Ghanaian cedi (GHS)  |
-
-  Scenario Outline: Each country shows its HDI and GDP per capita with their years
-    Given I am on the home page
-    When I am learning "<name>"
-    Then I see the HDI "<hdi>" with the year "<hdi year>"
+    And I see the HDI "<hdi>" with the year "<hdi year>"
     And I see the GDP per capita "<gdp>" with the year "<gdp year>"
 
     Examples:
-      | name      | hdi   | hdi year | gdp     | gdp year |
-      | Argentina | 0.861 | 2025     | $14,944 | 2025     |
-      | Spain     | 0.926 | 2025     | $38,690 | 2025     |
-      | Ghana     | 0.640 | 2025     | $3,257  | 2025     |
+      | name  | capital | population | source      | language | religion     | currency            | hdi   | hdi year | gdp     | gdp year |
+      | Spain | Madrid  | 47,400,798 | 2021 census | Spanish  | Catholicism  | Euro (EUR)          | 0.926 | 2025     | $38,690 | 2025     |
+      | Ghana | Accra   | 30,832,019 | 2021 census | English  | Christianity | Ghanaian cedi (GHS) | 0.640 | 2025     | $3,257  | 2025     |
 
-  Scenario: Moving to the previous country
-    Given I am learning "Spain"
-    When I press the previous arrow
-    Then I see the name "Argentina"
-
-  Scenario: Next arrow wraps around after the last country
-    Given I am learning "Vatican City"
-    When I press the next arrow
-    Then I see the name "Argentina"
-
-  Scenario: Previous arrow wraps around before the first country
+  Scenario: The arrows wrap around at both ends
     Given I am learning "Argentina"
     When I press the previous arrow
     Then I see the name "Vatican City"
+    When I press the next arrow
+    Then I see the name "Argentina"
 
   Scenario: Keyboard arrows move between countries
     Given I am learning "Argentina"
@@ -93,14 +71,10 @@ Feature: Learn countries
     When I press the left arrow key
     Then I see the name "Argentina"
 
-  Scenario: Going back to the home page
+  Scenario: Going home and coming back to the same country
     Given I am learning "Spain"
     When I press the "Home" button
     Then I see the "Learn" button
     And I do not see the name "Spain"
-
-  Scenario: Learning continues where I left it
-    Given I am learning "Spain"
-    When I press the "Home" button
-    And I press the "Learn" button
+    When I press the "Learn" button
     Then I see the name "Spain"

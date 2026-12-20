@@ -7,34 +7,34 @@ Feature: System, light and dark theme
     Given I am on the home page
     Then I see a "Theme" picker with the options "System", "Light" and "Dark"
 
-  Scenario Outline: The first visit uses the system theme
+  Scenario Outline: The system theme follows the device
     Given my device uses the <device> theme
     And I have never chosen a theme
     When I open the home page
     Then the "Theme" picker shows "System"
     And I see the <device> theme
+    When my device changes to the <other> theme
+    Then I see the <other> theme
 
     Examples:
-      | device |
-      | light  |
-      | dark   |
+      | device | other |
+      | light  | dark  |
+      | dark   | light |
 
-  Scenario Outline: A chosen theme wins over the device theme
+  Scenario Outline: A chosen theme wins over the device theme and is remembered
     Given my device uses the <device> theme
+    And I have never chosen a theme
     And I am on the home page
     When I choose the "<choice>" theme
     Then I see the <shown> theme
+    When I open the home page again
+    Then the "Theme" picker shows "<choice>"
+    And I see the <shown> theme
 
     Examples:
       | device | choice | shown |
       | light  | Dark   | dark  |
       | dark   | Light  | light |
-
-  Scenario: The system theme follows the device when it changes
-    Given my device uses the light theme
-    And I am on the home page with the "System" theme
-    When my device changes to the dark theme
-    Then I see the dark theme
 
   Scenario: Going back to the system theme
     Given my device uses the light theme
@@ -45,29 +45,18 @@ Feature: System, light and dark theme
     Then the "Theme" picker shows "System"
     And I see the light theme
 
-  Scenario: My choice is remembered on the next visit
-    Given my device uses the light theme
-    And I have chosen the "Dark" theme
-    When I open the home page again
-    Then the "Theme" picker shows "Dark"
-    And I see the dark theme
-
-  Scenario: The theme picker is only on the home page
-    Given I am on the home page
-    When I press the "Learn" button
-    Then I see the name "Argentina"
-    And I do not see the "Theme" picker
-    When I press the next arrow
-    Then I see the name "Spain"
-    And I do not see the "Theme" picker
-
-  Scenario: My choice stays while learning
+  Scenario: The theme picker is only on the home page, and my choice stays while learning
     Given my device uses the light theme
     And I am on the home page
+    Then I see the "Theme" picker
     When I choose the "Dark" theme
     And I press the "Learn" button
     Then I see the name "Argentina"
+    And I do not see the "Theme" picker
     And I see the dark theme
+    When I press the next arrow
+    Then I see the name "Spain"
+    And I do not see the "Theme" picker
 
   Scenario: The theme can be changed when choices cannot be saved
     Given my device uses the light theme

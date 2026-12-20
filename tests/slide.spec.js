@@ -29,11 +29,12 @@ async function startLearning(page, country) {
   await expect(ghost(page)).toHaveCount(0);
 }
 
-/** Runs an action in the page, then freezes the slide to read where each card starts and ends. */
+/** Runs an action in the page, freezes the slide to read where each card starts and ends, then finishes it. */
 async function captureSlide(page, action) {
   // Pause every animation as it is created, so that slow machines can't miss it.
   await page.evaluate(() => {
     const animate = Element.prototype.animate;
+    window.restoreAnimate = () => (Element.prototype.animate = animate);
     Element.prototype.animate = function (...args) {
       const animation = animate.apply(this, args);
       animation.pause();
@@ -42,7 +43,7 @@ async function captureSlide(page, action) {
   });
   await action();
   await expect(ghost(page)).toHaveCount(1);
-  return page.evaluate(() => {
+  const slide = await page.evaluate(() => {
     const read = (card) => {
       const [animation] = card.getAnimations();
       const xs = animation.effect.getKeyframes().map(({ transform }) => new DOMMatrix(transform).m41);
@@ -53,6 +54,12 @@ async function captureSlide(page, action) {
       in: read(document.querySelector(".card:not(.ghost)")),
     };
   });
+  await page.evaluate(() => {
+    window.restoreAnimate();
+    document.getAnimations().forEach((animation) => animation.finish());
+  });
+  await expect(ghost(page)).toHaveCount(0);
+  return slide;
 }
 
 function expectSlide(slide, { current, out, next, from }) {
@@ -84,6 +91,20 @@ async function touch(page, offsets, { lift = true } = {}) {
   }, { offsets, lift });
 }
 
+/** Lifts the finger that touch() left 30 pixels to the left of where it started. */
+const liftFinger = (page) =>
+  page.locator("#flag").evaluate((target) => {
+    const box = target.getBoundingClientRect(); // Already moved along with the card.
+    target.dispatchEvent(new PointerEvent("pointerup", {
+      bubbles: true,
+      pointerId: 2,
+      pointerType: "touch",
+      isPrimary: true,
+      clientX: box.x + box.width / 2,
+      clientY: box.y + box.height / 2,
+    }));
+  });
+
 const swipeLeft = (page) => touch(page, [[-20, 0], [-60, 2], [-100, 4]]);
 const swipeRight = (page) => touch(page, [[20, 0], [60, 2], [100, 4]]);
 
@@ -91,49 +112,40 @@ const swipeRight = (page) => touch(page, [[20, 0], [60, 2], [100, 4]]);
 const cardOffset = (page) =>
   page.locator(".card:not(.ghost)").evaluate((card) => new DOMMatrix(getComputedStyle(card).transform).m41);
 
-for (const { current, control, out, from, next, action } of [
-  { current: "Argentina", control: "next arrow", out: "left", from: "right", next: "Spain", action: (page) => pressArrow(page, "#next") },
-  { current: "Spain", control: "previous arrow", out: "right", from: "left", next: "Argentina", action: (page) => pressArrow(page, "#prev") },
-  { current: "Argentina", control: "right arrow key", out: "left", from: "right", next: "Spain", action: (page) => page.keyboard.press("ArrowRight") },
-  { current: "Spain", control: "left arrow key", out: "right", from: "left", next: "Argentina", action: (page) => page.keyboard.press("ArrowLeft") },
-]) {
-  test(`The cards slide in the direction I move (${control})`, async ({ page }) => {
-    await startLearning(page, current);
-    const slide = await captureSlide(page, () => action(page));
-    expectSlide(slide, { current, out, next, from });
-  });
-}
-
-test("Swiping left shows the next country", async ({ page }) => {
-  await startLearning(page, "Argentina");
-  const slide = await captureSlide(page, () => swipeLeft(page));
-  expectSlide(slide, { current: "Argentina", out: "left", next: "Spain", from: "right" });
+test("The cards slide in the direction I move", async ({ page }) => {
+  for (const { current, control, out, from, next, action } of [
+    { current: "Argentina", control: "next arrow", out: "left", from: "right", next: "Spain", action: () => pressArrow(page, "#next") },
+    { current: "Spain", control: "previous arrow", out: "right", from: "left", next: "Argentina", action: () => pressArrow(page, "#prev") },
+    { current: "Argentina", control: "right arrow key", out: "left", from: "right", next: "Spain", action: () => page.keyboard.press("ArrowRight") },
+    { current: "Spain", control: "left arrow key", out: "right", from: "left", next: "Argentina", action: () => page.keyboard.press("ArrowLeft") },
+  ]) {
+    await test.step(control, async () => {
+      await page.goto("./");
+      await startLearning(page, current);
+      const slide = await captureSlide(page, action);
+      expectSlide(slide, { current, out, next, from });
+    });
+  }
 });
 
-test("Swiping right shows the previous country", async ({ page }) => {
-  await startLearning(page, "Spain");
-  const slide = await captureSlide(page, () => swipeRight(page));
-  expectSlide(slide, { current: "Spain", out: "right", next: "Argentina", from: "left" });
-});
-
-test("Swiping wraps around at both ends", async ({ page }) => {
+test("Swiping moves between countries", async ({ page }) => {
   await startLearning(page, "Argentina");
+  const left = await captureSlide(page, () => swipeLeft(page));
+  expectSlide(left, { current: "Argentina", out: "left", next: "Spain", from: "right" });
+  const right = await captureSlide(page, () => swipeRight(page));
+  expectSlide(right, { current: "Spain", out: "right", next: "Argentina", from: "left" });
   await swipeRight(page);
   await expect(name(page)).toHaveText("Vatican City");
   await swipeLeft(page);
   await expect(name(page)).toHaveText("Argentina");
 });
 
-test("The card follows my finger", async ({ page }) => {
+test("The card follows my finger and goes back after a short swipe", async ({ page }) => {
   await startLearning(page, "Argentina");
   await touch(page, [[-15, 0], [-30, 0]], { lift: false });
   expect(await cardOffset(page)).toBe(-30);
   await expect(name(page)).toHaveText("Argentina");
-});
-
-test("A short swipe doesn't change the country", async ({ page }) => {
-  await startLearning(page, "Argentina");
-  await touch(page, [[-15, 0], [-30, 0]]);
+  await liftFinger(page);
   await expect.poll(() => cardOffset(page)).toBe(0);
   await expect(name(page)).toHaveText("Argentina");
 });
@@ -208,33 +220,32 @@ const isSeen = (page, id) =>
   });
 
 const PHONE = { viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true };
-const NO_TOUCH_DEVICES = "Firefox can't emulate touch devices";
 
-for (const { device, options, seen } of [
-  { device: "phone held upright", options: PHONE, seen: false },
-  { device: "phone held sideways", options: { ...PHONE, viewport: { width: 844, height: 390 } }, seen: false },
-  { device: "tablet", options: { ...PHONE, viewport: { width: 768, height: 1024 } }, seen: true },
-  { device: "desktop computer", options: { viewport: { width: 1280, height: 900 } }, seen: true },
-  { device: "desktop computer, small window", options: { viewport: { width: 400, height: 400 } }, seen: true },
-]) {
-  test(`The arrows are hidden only on phones (${device})`, async ({ browser, browserName }) => {
-    test.skip(browserName === "firefox" && options.isMobile, NO_TOUCH_DEVICES);
-    const page = await learnOn(browser, options);
-    expect(await isSeen(page, "#prev")).toBe(seen);
-    expect(await isSeen(page, "#next")).toBe(seen);
-  });
-}
+test("The arrows are hidden only on phones", async ({ browser }) => {
+  for (const { device, options, seen } of [
+    { device: "phone held upright", options: PHONE, seen: false },
+    { device: "phone held sideways", options: { ...PHONE, viewport: { width: 844, height: 390 } }, seen: false },
+    { device: "tablet", options: { ...PHONE, viewport: { width: 768, height: 1024 } }, seen: true },
+    { device: "desktop computer", options: { viewport: { width: 1280, height: 900 } }, seen: true },
+    { device: "desktop computer, small window", options: { viewport: { width: 400, height: 400 } }, seen: true },
+  ]) {
+    await test.step(device, async () => {
+      const page = await learnOn(browser, options);
+      expect(await isSeen(page, "#prev")).toBe(seen);
+      expect(await isSeen(page, "#next")).toBe(seen);
+      await page.context().close();
+    });
+  }
+});
 
-test("Screen readers can still use the arrows on a phone", async ({ browser, browserName }) => {
-  test.skip(browserName === "firefox", NO_TOUCH_DEVICES);
+test("Screen readers can still use the arrows on a phone", async ({ browser }) => {
   const page = await learnOn(browser, PHONE);
   // Found by role and name, and activated without a tap, like a screen reader does.
   await page.getByRole("button", { name: "Next country" }).dispatchEvent("click");
   await expect(name(page)).toHaveText("Spain");
 });
 
-test("The arrows appear on a phone when I reach them with a keyboard", async ({ browser, browserName }) => {
-  test.skip(browserName === "firefox", NO_TOUCH_DEVICES);
+test("The arrows appear on a phone when I reach them with a keyboard", async ({ browser }) => {
   const page = await learnOn(browser, PHONE);
   expect(await isSeen(page, "#next")).toBe(false);
   await page.locator("#prev").focus();

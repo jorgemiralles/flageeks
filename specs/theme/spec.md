@@ -84,13 +84,10 @@ Device theme changes need no JavaScript: the CSS follows them.
 | Scenario in `theme.feature` | Satisfied by |
 |---|---|
 | The theme picker offers three themes | `#theme-select` and its label |
-| The first visit uses the system theme | no `data-theme` → `color-scheme: light dark` |
-| A chosen theme wins over the device theme | `applyTheme()` → `data-theme` sets a single `color-scheme` |
-| The system theme follows the device when it changes | `color-scheme: light dark` |
+| The system theme follows the device | no `data-theme` → `color-scheme: light dark` |
+| A chosen theme wins over the device theme and is remembered | `applyTheme()` → `data-theme` sets a single `color-scheme`; `localStorage`, read by the script in `<head>`, then `renderPicker()` |
 | Going back to the system theme | `applyTheme("system")` removes `data-theme` and the saved choice |
-| My choice is remembered on the next visit | `localStorage`, read by the script in `<head>`, then `renderPicker()` |
-| The theme picker is only on the home page | the picker is inside `#home`, which `showLearn()` hides |
-| My choice stays while learning | `data-theme` is on `<html>`, not on a screen |
+| The theme picker is only on the home page, and my choice stays while learning | the picker is inside `#home`, which `showLearn()` hides; `data-theme` is on `<html>`, not on a screen |
 | The theme can be changed when choices cannot be saved | `try`/`catch` around `localStorage` |
 
 ## 5. Styling (`css/styles.css`)

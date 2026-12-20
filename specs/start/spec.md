@@ -166,15 +166,10 @@ export const COUNTRIES = [
 |---|---|
 | The home page offers a way to start learning | `#home` visible on load, with `#learn-button` |
 | Opening Learn shows the first country | `showLearn()` → index 0 → `render()` |
-| Moving to the next country | `#next` → `move(1)` |
-| Each country shows its language, main religion and currency | `render()` → `#country-language`, `#country-religion`, `#country-currency` |
-| Each country shows its HDI and GDP per capita with their years | `render()` → `#country-hdi`, `#hdi-year`, `#country-gdp`, `#gdp-year` |
-| Moving to the previous country | `#prev` → `move(-1)` |
-| Next arrow wraps around after the last country | modulo in `move()` (last → 0) |
-| Previous arrow wraps around before the first country | modulo in `move()` (0 → last) |
+| Each country shows its facts | `#next` → `move(1)` → `render()` sets every fact and year |
+| The arrows wrap around at both ends | `#prev` and `#next` → modulo in `move()` (0 → last, last → 0) |
 | Keyboard arrows move between countries | `keydown` handler |
-| Going back to the home page | `#home-button` → `showHome()` |
-| Learning continues where I left it | `showLearn()` doesn't change `currentIndex` |
+| Going home and coming back to the same country | `#home-button` → `showHome()`; `showLearn()` doesn't change `currentIndex` |
 
 ## 6. Styling (`css/styles.css`)
 

@@ -57,59 +57,42 @@ test("Opening Learn shows the first country", async ({ page }) => {
   await expect(page.locator("#home")).toBeHidden();
 });
 
-test("Moving to the next country", async ({ page }) => {
-  await startLearning(page, "Argentina");
-  await pressArrow(page, "#next");
-  await expect(page.locator("#country-name")).toHaveText("Spain");
-  await expect(page.locator("#country-capital")).toHaveText("Madrid");
-  await expect(page.locator("#population-year")).toHaveText("2021 census");
+test("Each country shows its facts", async ({ page }) => {
+  for (const { name, capital, population, source, language, religion, currency, hdi, hdiYear, gdp, gdpYear } of [
+    {
+      name: "Spain", capital: "Madrid", population: "47,400,798", source: "2021 census",
+      language: "Spanish", religion: "Catholicism", currency: "Euro (EUR)",
+      hdi: "0.926", hdiYear: "2025", gdp: "$38,690", gdpYear: "2025",
+    },
+    {
+      name: "Ghana", capital: "Accra", population: "30,832,019", source: "2021 census",
+      language: "English", religion: "Christianity", currency: "Ghanaian cedi (GHS)",
+      hdi: "0.640", hdiYear: "2025", gdp: "$3,257", gdpYear: "2025",
+    },
+  ]) {
+    await test.step(name, async () => {
+      await page.goto("./");
+      await startLearning(page, name);
+      await expect(page.locator("#country-capital")).toHaveText(capital);
+      await expect(page.locator("#country-population")).toHaveText(population);
+      await expect(page.locator("#population-year")).toHaveText(source);
+      await expect(page.locator("#country-language")).toHaveText(language);
+      await expect(page.locator("#country-religion")).toHaveText(religion);
+      await expect(page.locator("#country-currency")).toHaveText(currency);
+      await expect(page.locator("#country-hdi")).toHaveText(hdi);
+      await expect(page.locator("#hdi-year")).toHaveText(hdiYear);
+      await expect(page.locator("#country-gdp")).toHaveText(gdp);
+      await expect(page.locator("#gdp-year")).toHaveText(gdpYear);
+    });
+  }
 });
 
-for (const { name, language, religion, currency } of [
-  { name: "Argentina", language: "Spanish", religion: "Catholicism", currency: "Argentine peso (ARS)" },
-  { name: "Spain", language: "Spanish", religion: "Catholicism", currency: "Euro (EUR)" },
-  { name: "Ghana", language: "English", religion: "Christianity", currency: "Ghanaian cedi (GHS)" },
-]) {
-  test(`Each country shows its language, main religion and currency (${name})`, async ({ page }) => {
-    await startLearning(page, name);
-    await expect(page.locator("#country-language")).toHaveText(language);
-    await expect(page.locator("#country-religion")).toHaveText(religion);
-    await expect(page.locator("#country-currency")).toHaveText(currency);
-  });
-}
-
-for (const { name, hdi, hdiYear, gdp, gdpYear } of [
-  { name: "Argentina", hdi: "0.861", hdiYear: "2025", gdp: "$14,944", gdpYear: "2025" },
-  { name: "Spain", hdi: "0.926", hdiYear: "2025", gdp: "$38,690", gdpYear: "2025" },
-  { name: "Ghana", hdi: "0.640", hdiYear: "2025", gdp: "$3,257", gdpYear: "2025" },
-]) {
-  test(`Each country shows its HDI and GDP per capita with their years (${name})`, async ({ page }) => {
-    await startLearning(page, name);
-    await expect(page.locator("#country-hdi")).toHaveText(hdi);
-    await expect(page.locator("#hdi-year")).toHaveText(hdiYear);
-    await expect(page.locator("#country-gdp")).toHaveText(gdp);
-    await expect(page.locator("#gdp-year")).toHaveText(gdpYear);
-  });
-}
-
-test("Moving to the previous country", async ({ page }) => {
-  await startLearning(page, "Spain");
-  await pressArrow(page, "#prev");
-  await expect(page.locator("#country-name")).toHaveText("Argentina");
-});
-
-test("Next arrow wraps around after the last country", async ({ page }) => {
+test("The arrows wrap around at both ends", async ({ page }) => {
   await startLearning(page, "Argentina");
   await pressArrow(page, "#prev");
   await expect(page.locator("#country-name")).toHaveText("Vatican City");
   await pressArrow(page, "#next");
   await expect(page.locator("#country-name")).toHaveText("Argentina");
-});
-
-test("Previous arrow wraps around before the first country", async ({ page }) => {
-  await startLearning(page, "Argentina");
-  await pressArrow(page, "#prev");
-  await expect(page.locator("#country-name")).toHaveText("Vatican City");
 });
 
 test("Keyboard arrows move between countries", async ({ page }) => {
@@ -120,17 +103,12 @@ test("Keyboard arrows move between countries", async ({ page }) => {
   await expect(page.locator("#country-name")).toHaveText("Argentina");
 });
 
-test("Going back to the home page", async ({ page }) => {
+test("Going home and coming back to the same country", async ({ page }) => {
   await startLearning(page, "Spain");
   await expect(page.locator("#home-button")).toHaveText("Home");
   await page.locator("#home-button").click();
   await expect(page.locator("#learn-button")).toBeVisible();
   await expect(page.locator("#country-name")).toBeHidden();
-});
-
-test("Learning continues where I left it", async ({ page }) => {
-  await startLearning(page, "Spain");
-  await page.locator("#home-button").click();
   await page.locator("#learn-button").click();
   await expect(page.locator("#country-name")).toBeVisible();
   await expect(page.locator("#country-name")).toHaveText("Spain");

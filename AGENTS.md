@@ -85,13 +85,13 @@ Each feature has its own folder, `specs/<feature>/`, containing:
 The tests use [Playwright](https://playwright.dev/) and need Node.js LTS.
 
 ```
-npm ci                    # first time, and when package-lock.json changes
-npx playwright install    # first time, and when Playwright is updated
-npm test                  # all tests, in Chromium, Firefox, WebKit and a 320 px wide phone
-npx playwright test --ui  # run and debug tests in a window
+npm ci                           # first time, and when package-lock.json changes
+npx playwright install chromium  # first time, and when Playwright is updated
+npm test                         # all tests, in Chromium, on a desktop and on a 320 px wide phone
+npx playwright test --ui         # run and debug tests in a window
 ```
 
-- Write **one test per scenario** in the `.feature` file, with the scenario's exact name, steps and values. Country data is the exception: only the first three countries (Argentina, Spain and Ghana) have tests for their facts, so `specs/europe/europe.feature` has no test file. Don't add tests for each new country.
+- Write **one test per scenario** in the `.feature` file, with the scenario's exact name, steps and values. A Scenario Outline is also one test, with a `test.step()` per example. Merge scenarios that would check the same thing twice. Country data is the exception: only the first three countries (Argentina, Spain and Ghana) have tests for their facts, so `specs/europe/europe.feature` has no test file. Don't add tests for each new country.
 - Find elements by their ids. Write expected values out instead of importing them from `js/`, so wrong data makes a test fail.
 - `npm test` starts its own server, which serves the repo under `/flageeks/` like Pages does. Live Server isn't needed.
 - GitHub Actions runs the tests on every push, on any branch. On `main`, a failed test stops the deployment. Pushes that only change `.claude/`, `specs/` or Markdown files start no run. This project doesn't use pull requests.

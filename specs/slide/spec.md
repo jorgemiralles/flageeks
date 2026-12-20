@@ -63,11 +63,8 @@ A new module, imported by `js/app.js`. It knows nothing about countries.
 | Scenario in `slide.feature` | Satisfied by |
 |---|---|
 | The cards slide in the direction I move | `move(step)` → `slide()`, with the direction taken from `step` |
-| Swiping left shows the next country | `onSwipe()` → `move(1)` |
-| Swiping right shows the previous country | `onSwipe()` → `move(-1)` |
-| Swiping wraps around at both ends | modulo in `move()` |
-| The card follows my finger | `pointermove` sets the card's `transform` |
-| A short swipe doesn't change the country | 50 px threshold on release |
+| Swiping moves between countries | `onSwipe()` → `move(1)` or `move(-1)`, with the modulo in `move()` |
+| The card follows my finger and goes back after a short swipe | `pointermove` sets the card's `transform`; 50 px threshold on release |
 | Scrolling up or down doesn't change the country | direction check in the first 10 px, and `touch-action` |
 | Moving again doesn't wait for the slide to end | `slide()` finishes the running slide and removes its ghost first |
 | Opening Learn doesn't slide the card | `showLearn()` → `render()` |
