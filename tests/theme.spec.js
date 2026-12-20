@@ -1,6 +1,7 @@
 // One test per scenario in specs/theme/theme.feature, with the same names and values.
 // The colours are written out on purpose: reading them from the CSS would hide wrong ones.
 import { expect, test } from "@playwright/test";
+import { pressArrow } from "./helpers.js";
 
 const BACKGROUND = { light: "rgb(244, 246, 251)", dark: "rgb(18, 22, 31)" };
 const TEXT = { light: "rgb(29, 36, 51)", dark: "rgb(232, 236, 245)" };
@@ -96,7 +97,7 @@ test("The theme picker is only on the home page", async ({ page }) => {
   await page.locator("#learn-button").click();
   await expect(page.locator("#country-name")).toHaveText("Argentina");
   await expect(page.locator("#theme-select")).toBeHidden();
-  await page.locator("#next").click();
+  await pressArrow(page, "#next");
   await expect(page.locator("#country-name")).toHaveText("Spain");
   await expect(page.locator("#theme-select")).toBeHidden();
 });

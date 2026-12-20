@@ -10,8 +10,9 @@ This feature adds:
 
 - A **slide animation** each time the country changes. Moving to the next country slides the cards to the left; moving to the previous one slides them to the right. Wrapping around keeps the direction of the move.
 - A **swipe gesture** on the card for touch screens: left for the next country, right for the previous one. The card follows the finger.
+- **No arrows on phones**, where swiping replaces them. Tablets and desktop computers keep them.
 
-The arrows, the keyboard and the order of the countries don't change.
+The keyboard and the order of the countries don't change.
 
 ### Out of scope
 
@@ -71,17 +72,27 @@ A new module, imported by `js/app.js`. It knows nothing about countries.
 | Moving again doesn't wait for the slide to end | `slide()` finishes the running slide and removes its ghost first |
 | Opening Learn doesn't slide the card | `showLearn()` → `render()` |
 | The cards don't slide when my device asks for less motion | reduced motion check in `slide()` |
+| The arrows are hidden only on phones | phone media query in section 4 |
+| Screen readers can still use the arrows on a phone | the arrows are hidden visually, not with `display: none` |
+| The arrows appear on a phone when I reach them with a keyboard | the rule skips `:focus-visible` |
 
 ## 4. Styling (`css/styles.css`)
 
 - **Card:** `touch-action: pan-y pinch-zoom`, so the browser keeps vertical scrolling and zooming, and leaves horizontal movement to the app.
 - **Card contents:** the flag and the name are styled with `.card img` and `.card h2` instead of their ids, because the ghost has no ids.
 - **Ghost:** `position: absolute` over the card's place, with the card's size and `pointer-events: none`, so it doesn't affect the layout. `#country-browser` is `position: relative`.
-- **Arrows:** stay above the moving cards.
+- **Arrows:** stay above the moving cards. On phones, `#prev` and `#next` are visually hidden (`position: absolute` and `clip-path: inset(50%)`), except while they have `:focus-visible`.
+- **Phones:** a device counts as a phone when touch is its main input and its short side is under 480px. This covers both orientations, and leaves out tablets and small desktop windows:
+
+  ```css
+  @media (hover: none) and (pointer: coarse) and (max-width: 479px),
+         (hover: none) and (pointer: coarse) and (max-height: 479px) { … }
+  ```
 - **Overflow:** `overflow-x: clip` on both `html` and `body`, so moving cards never make the page scroll sideways. The browser applies the value on `html` to the window, where it only hides the scrollbar; the one on `body` does the clipping.
 
 ## 5. Accessibility
 
-- Swiping is an extra: the arrow buttons and keys do the same, so no action needs a gesture.
+- On phones, screen readers use swipes for their own navigation, so the arrow buttons stay available to them. Connected keyboards can use the arrow keys, or the buttons, which appear when focused.
+- Everywhere else, the visible arrow buttons and the arrow keys do the same as swiping.
 - `prefers-reduced-motion` turns the animations off.
 - The ghost is hidden from screen readers, so each country is announced once, by the real card.

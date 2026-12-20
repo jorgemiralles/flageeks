@@ -1,6 +1,7 @@
 // One test per scenario in specs/start/learn.feature, with the same names and values.
 // The values are written out on purpose: importing COUNTRIES would hide wrong data.
 import { expect, test } from "@playwright/test";
+import { pressArrow } from "./helpers.js";
 
 let problems = [];
 
@@ -22,7 +23,7 @@ async function startLearning(page, country) {
   const order = ["Argentina", "Spain", "Ghana"];
   await page.locator("#learn-button").click();
   for (const name of order.slice(0, order.indexOf(country) + 1)) {
-    if (name !== order[0]) await page.locator("#next").click();
+    if (name !== order[0]) await pressArrow(page, "#next");
     await expect(page.locator("#country-name")).toHaveText(name);
   }
 }
@@ -58,7 +59,7 @@ test("Opening Learn shows the first country", async ({ page }) => {
 
 test("Moving to the next country", async ({ page }) => {
   await startLearning(page, "Argentina");
-  await page.locator("#next").click();
+  await pressArrow(page, "#next");
   await expect(page.locator("#country-name")).toHaveText("Spain");
   await expect(page.locator("#country-capital")).toHaveText("Madrid");
   await expect(page.locator("#population-year")).toHaveText("2021 census");
@@ -93,21 +94,21 @@ for (const { name, hdi, hdiYear, gdp, gdpYear } of [
 
 test("Moving to the previous country", async ({ page }) => {
   await startLearning(page, "Spain");
-  await page.locator("#prev").click();
+  await pressArrow(page, "#prev");
   await expect(page.locator("#country-name")).toHaveText("Argentina");
 });
 
 test("Next arrow wraps around after the last country", async ({ page }) => {
   await startLearning(page, "Argentina");
-  await page.locator("#prev").click();
+  await pressArrow(page, "#prev");
   await expect(page.locator("#country-name")).toHaveText("Vatican City");
-  await page.locator("#next").click();
+  await pressArrow(page, "#next");
   await expect(page.locator("#country-name")).toHaveText("Argentina");
 });
 
 test("Previous arrow wraps around before the first country", async ({ page }) => {
   await startLearning(page, "Argentina");
-  await page.locator("#prev").click();
+  await pressArrow(page, "#prev");
   await expect(page.locator("#country-name")).toHaveText("Vatican City");
 });
 

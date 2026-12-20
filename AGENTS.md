@@ -46,6 +46,7 @@ assets/flags/license.txt # licence of the flag-icons artwork
 specs/<feature>/      # one folder per feature
 tests/<story>.spec.js # automated tests, one file per tested .feature file
 tests/server.js       # static server used by the tests
+tests/helpers.js      # functions shared by the tests
 playwright.config.js  # browsers and test settings
 .github/workflows/    # runs the tests, then deploys main to Pages
 ```

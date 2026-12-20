@@ -74,3 +74,26 @@ Feature: Slide between countries
     And I am learning "Argentina"
     When I press the next arrow
     Then the "Spain" card appears in its place without sliding
+
+  Scenario Outline: The arrows are hidden only on phones
+    Given I am on a <device>
+    When I am learning "Argentina"
+    Then I <arrows> the previous and next arrows
+
+    Examples:
+      | device                         | arrows    |
+      | phone held upright             | don't see |
+      | phone held sideways            | don't see |
+      | tablet                         | see       |
+      | desktop computer               | see       |
+      | desktop computer, small window | see       |
+
+  Scenario: Screen readers can still use the arrows on a phone
+    Given I am learning "Argentina" on a phone with a screen reader
+    When I activate the "Next country" button
+    Then I see the name "Spain"
+
+  Scenario: The arrows appear on a phone when I reach them with a keyboard
+    Given I am learning "Argentina" on a phone with a keyboard connected
+    When I move the focus to the "Next country" button
+    Then I see the next arrow

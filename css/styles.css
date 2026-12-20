@@ -231,3 +231,15 @@ select:focus-visible {
     margin-inline: calc((100% - min(360px, 70vw)) / 2);
   }
 }
+
+/* Phones: swiping replaces the arrows. They are only hidden from view, because screen
+   readers need them, and they appear when a keyboard reaches them. */
+
+@media (hover: none) and (pointer: coarse) and (max-width: 479px),
+  (hover: none) and (pointer: coarse) and (max-height: 479px) {
+  #prev:not(:focus-visible),
+  #next:not(:focus-visible) {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
