@@ -56,7 +56,8 @@ Feature: Use the app in Spanish
     And I see the "Moneda" "<currency>"
     And I see the "IDH" "<hdi>" with the year "2025"
     And I see the "PIB per cápita" "<gdp>" with the year "2025"
-    And I see the buttons "Inicio" and "Reverso"
+    And I see the "Inicio" button
+    And a screen reader finds the "Reverso" button on the card
 
     Examples:
       | name      | capital      | population | source        | language | religion     | currency             | hdi   | gdp        |
@@ -74,10 +75,10 @@ Feature: Use the app in Spanish
   Scenario Outline: The map is in Spanish
     Given the app is in Spanish
     And I am learning "<name>"
-    When I press the "Reverso" button
+    When I tap the card
     Then I see the names of "<name>" and its neighbours on the map, in Spanish only
     And a screen reader describes the map as "<description>", with the neighbours in Spanish alphabetical order
-    And I see the "Anverso" button
+    And a screen reader finds the "Anverso" button on the card
 
     Examples:
       | name   | description                                                                        |

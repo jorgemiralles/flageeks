@@ -8,9 +8,9 @@
 
 This feature gives every card a back:
 
-- The **front** keeps the flag and the facts, with a new **Back** button.
-- The **back** has the country's name and a **map**. A **Front** button turns the card back. The neighbours, the countries that share a land border, are named on the map and in its description for screen readers, but not listed below it.
-- A **flip animation** turns the card over.
+- The **front** keeps the flag and the facts.
+- The **back** has the country's name and a **map**. The neighbours, the countries that share a land border, are named on the map and in its description for screen readers, but not listed below it.
+- A **tap or click anywhere on the card** turns it over, with a **flip animation**. There is no visible button: a **hint** below the card says to tap or click it. Keyboard and screen reader users get a **Back** button on the front and a **Front** button on the back, which are shown only when the keyboard focuses them.
 
 On the map, the country is highlighted, its neighbours have a second colour, and other land and the sea are around them. The country and its neighbours have their **names** on it. Every country opens on its front.
 
@@ -148,6 +148,17 @@ Inside `.card`, the existing content moves into the front, and the back follows 
 </article>
 ```
 
+After `#country-browser`, inside `#learn`, the hint has a version for touchscreens and one for a mouse:
+
+```html
+<p id="flip-hint" class="hint" aria-hidden="true">
+  <span class="hint-tap" data-text="hintTap">Tap the card to turn it over</span>
+  <span class="hint-click" data-text="hintClick">Click the card to turn it over</span>
+</p>
+```
+
+It is `aria-hidden`, because screen readers use the buttons instead.
+
 The side that isn't shown has the `inert` attribute.
 
 `<use>` loads the file that its `href` points to, only when the country is shown. Unlike an `<img>`, it lets the map use the colour variables of the page, so it follows the theme.
@@ -173,6 +184,7 @@ The old side turns from 0° to 90° in 180 ms, and then the new side turns from 
 | `renderMap(country)` | Set `#map-country-name`, the `href` of `#country-map-shape` to `{map}#map`, and the `aria-label` of `#country-map` to `Map of {name} and the surrounding area: {neighbours}`, or without the colon and the list when there are none. |
 | `showMap()` | On click on `#map-button`: flip to the back and focus `#flag-button`. |
 | `showFlag()` | On click on `#flag-button`: flip to the front and focus `#map-button`. |
+| `turnCard(event)` | On click on `.card`: flip to the side that is hidden, without moving the focus, because a button that gets the focus from a script is shown. It does nothing when the click comes from `#map-button` or `#flag-button`, which turn the card themselves, or when the pointer moved more than 10 px between `pointerdown` and the click, which is a swipe, a drag or a text selection. |
 
 The slide and the swipe work on both sides. `js/slide.js` doesn't change: its ghost copies the side that was showing.
 
@@ -181,10 +193,14 @@ The slide and the swipe work on both sides. `js/slide.js` doesn't change: its gh
 | Scenario in `map.feature` | Satisfied by |
 |---|---|
 | The back of each card shows the map with the names of the neighbours | `neighbours` and `map` in `COUNTRIES`, `renderMap()` → `#country-map` and its `aria-label` |
-| The card turns over to the map and back to the flag | `showMap()` and `showFlag()` → `flip()` |
+| The card turns over to the map and back to the flag | `turnCard()` → `flip()`, and `.flip-button` hidden from view |
+| Tapping or clicking any part of the card turns it over | the click listener on `.card`, and `cursor: pointer` |
+| Swiping changes the country without turning the card | the 10 px check in `turnCard()` |
+| A hint below the card says how to turn it over | `#flip-hint`, `hintTap` and `hintClick` in `js/texts.js`, and the `pointer` media query in section 6 |
+| A short swipe doesn't turn the card | the 10 px check in `turnCard()` |
 | The next country starts with its flag | `render()` → `showSide()` |
 | The card doesn't turn when my device asks for less motion | reduced motion check in `flip()` |
-| The card turns over with the keyboard | native buttons, and the focus moves to the button on the new side |
+| The card turns over with the keyboard | native buttons, shown on `:focus-visible`, and the focus moves to the button on the new side |
 | The country stands out from its neighbours | the `country`, `neighbour` and `land` paths, and the variables in section 6 |
 | A country without land borders shows the nearest land | `neighbours: []` → label without a list, and the wider frame in section 3 |
 | A tiny country is circled on its map | the circle in `assets/maps/va.svg` |
@@ -202,7 +218,9 @@ The slide and the swipe work on both sides. `js/slide.js` doesn't change: its gh
 | `--map-line` | `#7c879d` | `#10141d` | borders and coasts |
 
 - **Sides:** `.card` is a grid and both sides share its one cell, so the card keeps its size when it turns. The padding, background, corners and shadow move from `.card` to `.side`. A side with `inert` has `visibility: hidden`.
-- **Buttons:** `.flip-button` is a pill in the accent colour, at the bottom of both sides.
+- **Card:** `.card` has `cursor: pointer`.
+- **Hint:** `.hint` is centred, 0.875rem, in `--muted`. `.hint-click` is shown only with `@media (pointer: fine)`, and `.hint-tap` only without it.
+- **Buttons:** `.flip-button` is a pill in the accent colour. It is always `position: absolute`, so it takes no space and the card keeps its size. It is hidden from view with `clip-path: inset(50%)`, as the arrows on phones, except on `:focus-visible`: then it appears centred over the bottom of its side (`.side` is `position: relative`). Screen readers find it either way.
 - **Map:** `.map` reaches the edges of the card, with `aspect-ratio: 3 / 2` and a 1px border above and below. It is styled by class, because the ghost has no ids.
 - **Names:** `font-size` on `.map` is in map units, and the names inherit it: 10.5 units, or 13 under 480px. The names are then about 10px high on a 320px phone.
 

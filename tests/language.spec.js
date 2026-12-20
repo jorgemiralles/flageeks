@@ -1,6 +1,7 @@
 // The most important scenarios in specs/language/language.feature, with the same names and values.
 // The texts are written out on purpose: importing them from js/ would hide wrong ones.
 import { expect, test } from "@playwright/test";
+import { tapCard } from "./helpers.js";
 
 let problems = [];
 
@@ -75,7 +76,7 @@ test("Each country shows its facts in Spanish", async ({ page }) => {
       await expectFact(page, "#country-gdp", "PIB per cápita", gdp);
       await expect(page.locator("#gdp-year")).toHaveText("2025");
       await expect(page.locator("#home-button")).toHaveText("Inicio");
-      await expect(page.locator("#map-button")).toHaveText("Reverso");
+      await expect(page.locator("#map-button")).toHaveAccessibleName("Reverso");
     });
   }
 });
@@ -90,10 +91,10 @@ test("The map is in Spanish", async ({ page }) => {
     await test.step(name, async () => {
       await openInSpanish(page);
       await learn(page, name);
-      await page.locator("#map-button").click();
+      await tapCard(page);
       const description = `Mapa de ${name} y sus alrededores${neighbours.length ? `: ${neighbours.join(", ")}` : ""}`;
       await expect(page.locator("#country-map")).toHaveAttribute("aria-label", description);
-      await expect(page.locator("#flag-button")).toHaveText("Anverso");
+      await expect(page.locator("#flag-button")).toHaveAccessibleName("Anverso");
       // The page draws each part of the file through <use>, so the names are read from the parts it uses.
       await expect
         .poll(() => page.locator("#country-map-names").evaluate((use) => use.getBBox().width))

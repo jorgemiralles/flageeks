@@ -6,7 +6,7 @@ Feature: See each country on a map
   Scenario Outline: The back of each card shows the map with the names of the neighbours
     Given I am on the home page
     When I am learning "<name>"
-    And I press the "Back" button
+    And I tap the card
     Then I see the map of "<name>"
     And I see the names of "<name>" and its neighbours "<neighbours>" on the map
     And I do not see a list of the neighbours below the map
@@ -21,12 +21,51 @@ Feature: See each country on a map
   Scenario: The card turns over to the map and back to the flag
     Given I am learning "Spain"
     Then I see the flag of "Spain" and not its map
-    When I press the "Back" button
+    And I do not see a button on the card
+    When I tap the card
     Then the card turns over
     And I see the map of "Spain" and not its flag
-    When I press the "Front" button
+    And I do not see a button on the card
+    When I tap the card again
     Then the card turns back
     And I see the flag of "Spain" and not its map
+
+  Scenario Outline: Tapping or clicking any part of the card turns it over
+    Given I am learning "Argentina"
+    When I <action> the <part> on the front
+    Then I see the map of "Argentina"
+    When I <action> the <back part> on the back
+    Then I see the flag of "Argentina"
+
+    Examples:
+      | action | part                      | back part                 |
+      | tap    | flag                      | map                       |
+      | tap    | capital                   | photo of the president    |
+      | click  | name                      | name                      |
+      | click  | empty space at the bottom | empty space at the bottom |
+
+  Scenario Outline: A hint below the card says how to turn it over
+    Given the app is in <language>
+    When I am learning "Argentina" on a device with <pointer>
+    Then I see the hint "<hint>" below the card
+
+    Examples:
+      | language | pointer       | hint                                        |
+      | English  | a touchscreen | Tap the card to turn it over                |
+      | English  | a mouse       | Click the card to turn it over              |
+      | Spanish  | a touchscreen | Toca la tarjeta para darle la vuelta        |
+      | Spanish  | a mouse       | Haz clic en la tarjeta para darle la vuelta |
+
+  Scenario: Swiping changes the country without turning the card
+    Given I am learning "Argentina" on a touch screen
+    When I swipe the card to the left
+    Then I see the flag of "Spain" and not its map
+
+  Scenario: A short swipe doesn't turn the card
+    Given I am learning "Argentina" on a touch screen
+    When I drag the card 30 pixels to the left and lift my finger
+    Then the card goes back to its place
+    And I see the flag of "Argentina" and not its map
 
   Scenario: The next country starts with its flag
     Given I am looking at the map of "Spain"
@@ -36,15 +75,20 @@ Feature: See each country on a map
   Scenario: The card doesn't turn when my device asks for less motion
     Given my device is set to reduce motion
     And I am learning "Spain"
-    When I press the "Back" button
+    When I tap the card
     Then I see the map of "Spain" at once, without the card turning
 
   Scenario: The card turns over with the keyboard
     Given I am learning "Spain"
-    When I move the focus to the "Back" button and press Enter
+    When I press Tab until the focus reaches the card
+    Then I see a "Back" button at the bottom of the card
+    When I press Enter
     Then I see the map of "Spain"
+    And I see a "Front" button at the bottom of the card
     When I press Enter again
     Then I see the flag of "Spain"
+    When I press Tab
+    Then I do not see a button on the card
 
   Scenario: The country stands out from its neighbours
     Given I am on the home page

@@ -5,7 +5,7 @@ Feature: Meet famous people from a country
 
   Scenario: The back of the Argentina card shows three famous people
     Given I am learning "Argentina"
-    When I press the "Back" button
+    When I tap the card
     Then I see the "Sportsperson" "Lionel Messi" with his photo
     And I see the "Movie star" "Ricardo Darín" with his photo
     And I see the "Famous person" "Pope Francis" with his photo
@@ -14,14 +14,14 @@ Feature: Meet famous people from a country
   Scenario: A country without famous people shows none
     Given I am learning "Argentina"
     When I press the next arrow
-    And I press the "Back" button
+    And I tap the card
     Then I see the map of "Spain" and the "Prime Minister" "Pedro Sánchez"
     And I do not see any famous people
 
   Scenario: Famous people are in Spanish
     Given the app is in Spanish
     And I am learning "Argentina"
-    When I press the "Reverso" button
+    When I tap the card
     Then I see the "Deportista" "Lionel Messi"
     And I see the "Estrella de cine" "Ricardo Darín"
     And I see the "Personaje famoso" "Papa Francisco"

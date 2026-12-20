@@ -1,5 +1,6 @@
 // The most important scenarios in specs/leader/leader.feature, with the same names and values.
 import { expect, test } from "@playwright/test";
+import { tapCard } from "./helpers.js";
 
 let problems = [];
 
@@ -23,7 +24,7 @@ async function lookAtBack(page, name) {
     await page.keyboard.press("ArrowRight");
   }
   await expect(countryName).toHaveText(name);
-  await page.locator("#map-button").click();
+  await tapCard(page);
 }
 
 async function expectLeader(page, title, leader, alt) {

@@ -1,5 +1,6 @@
 // The most important scenarios in specs/famous/famous.feature, with the same names and values.
 import { expect, test } from "@playwright/test";
+import { tapCard } from "./helpers.js";
 
 let problems = [];
 
@@ -30,7 +31,7 @@ test("The back of the Argentina card shows three famous people", async ({ page }
   await page.goto("./");
   await page.locator("#learn-button").click();
   await expect(page.locator("#country-name")).toHaveText("Argentina");
-  await page.locator("#map-button").click();
+  await tapCard(page);
   await expectFamous(page, "sportsperson", "Sportsperson", "Lionel Messi", "Photo of Lionel Messi");
   await expectFamous(page, "movie-star", "Movie star", "Ricardo Darín", "Photo of Ricardo Darín");
   await expectFamous(page, "famous-person", "Famous person", "Pope Francis", "Photo of Pope Francis");
@@ -45,7 +46,7 @@ test("Famous people are in Spanish", async ({ page }) => {
   await page.goto("./");
   await page.locator("#learn-button").click();
   await expect(page.locator("#country-name")).toHaveText("Argentina");
-  await page.locator("#map-button").click();
+  await tapCard(page);
   await expectFamous(page, "sportsperson", "Deportista", "Lionel Messi", "Foto de Lionel Messi");
   await expectFamous(page, "movie-star", "Estrella de cine", "Ricardo Darín", "Foto de Ricardo Darín");
   await expectFamous(page, "famous-person", "Personaje famoso", "Papa Francisco", "Foto de Papa Francisco");

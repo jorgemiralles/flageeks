@@ -181,10 +181,13 @@ select:focus-visible {
   width: min(360px, 70vw);
   /* Horizontal movement is a swipe; scrolling and zooming stay with the browser. */
   touch-action: pan-y pinch-zoom;
+  /* A tap or a click anywhere on the card turns it over. */
+  cursor: pointer;
 }
 
 /* The front and the back share one grid cell, so the card keeps its size when it turns over. */
 .card .side {
+  position: relative;
   display: flex;
   flex-direction: column;
   grid-area: 1 / 1;
@@ -295,9 +298,14 @@ select:focus-visible {
   object-fit: cover;
 }
 
+/* The buttons are for the keyboard and screen readers: they take no space, and are
+   hidden from view until the keyboard reaches them, then appear over the bottom of the card. */
 .flip-button {
-  /* Both buttons stay at the bottom of the card, in the same place. */
-  margin: auto auto 0;
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
   padding: 0.5rem 1.5rem;
   border-radius: 999px;
   background: var(--accent);
@@ -307,6 +315,35 @@ select:focus-visible {
 
 .flip-button:hover {
   background: var(--accent-hover);
+}
+
+.flip-button:not(:focus-visible) {
+  clip-path: inset(50%);
+}
+
+/* Says how to turn the card: "tap" on touchscreens, "click" with a mouse. */
+.hint {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.hint-click,
+.hint-tap {
+  display: none;
+}
+
+@media (pointer: fine) {
+  .hint-click {
+    display: inline;
+  }
+}
+
+@media not (pointer: fine) {
+  .hint-tap {
+    display: inline;
+  }
 }
 
 /* Small screens: arrows side by side below the card */

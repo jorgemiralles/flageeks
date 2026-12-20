@@ -5,7 +5,7 @@ Feature: See who leads each country
 
   Scenario Outline: The back of each card shows who leads the government
     Given I am learning "<name>"
-    When I press the "Back" button
+    When I tap the card
     Then I see the "<title>" "<leader>"
     And I see a photo of "<leader>"
     And I still see the map of "<name>"
@@ -20,14 +20,14 @@ Feature: See who leads each country
 
   Scenario: A country led by two people shows both
     Given I am learning "San Marino"
-    When I press the "Back" button
+    When I tap the card
     Then I see the "Captains Regent" "Gerardo Giovagnoli" and "William Casali"
     And I see an empty space for each photo, because there are no free photos of them
 
   Scenario Outline: Titles are in Spanish, for women too
     Given the app is in Spanish
     And I am learning "<name>"
-    When I press the "Reverso" button
+    When I tap the card
     Then I see the "<title>" "<leader>"
     And the photo is described as "Foto de <leader>"
 

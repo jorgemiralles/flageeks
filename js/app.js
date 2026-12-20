@@ -60,6 +60,8 @@ const FORMATS = { en: createFormats("en-US"), es: createFormats("es-ES") };
 
 let currentIndex = 0;
 
+const TAP_DISTANCE = 10; // px a press can move and still turn the card
+
 /** Shows a figure with its year, or that there is no data when the figure is null. */
 function renderFigure(figure, yearLabel, format, value, year) {
   const hasData = value !== null;
@@ -152,6 +154,17 @@ function showFlag() {
   mapButton.focus({ preventScroll: true });
 }
 
+/** Turns the card over after a tap or a click anywhere on it. The buttons turn it themselves. */
+function turnCard(event) {
+  const start = pressStart;
+  pressStart = null;
+  if (event.target.closest(".flip-button")) return;
+  if (start && Math.hypot(event.clientX - start.x, event.clientY - start.y) > TAP_DISTANCE) return;
+  // The focus stays where it is: moving it to the hidden button would show it.
+  if (cardBack.inert) flip(cardBack, cardFront, 1);
+  else flip(cardFront, cardBack, -1);
+}
+
 function showLearn() {
   home.hidden = true;
   learn.hidden = false;
@@ -170,6 +183,12 @@ function move(step) {
 
 document.getElementById("learn-button").addEventListener("click", showLearn);
 document.getElementById("home-button").addEventListener("click", showHome);
+// Where the last press on the card started, to tell a tap from a swipe, a drag or a text selection.
+let pressStart = null;
+card.addEventListener("pointerdown", (event) => {
+  if (event.isPrimary) pressStart = { x: event.clientX, y: event.clientY };
+});
+card.addEventListener("click", turnCard);
 mapButton.addEventListener("click", showMap);
 flagButton.addEventListener("click", showFlag);
 document.getElementById("prev").addEventListener("click", () => move(-1));

@@ -101,6 +101,8 @@ A new module that exports `TEXTS`, with the same keys in both languages. A text 
 | `hdiTitle` | Human Development Index | Índice de Desarrollo Humano |
 | `gdp` | GDP per capita | PIB per cápita |
 | `seeMap`, `seeFlag` | Back, Front | Reverso, Anverso |
+| `hintTap` | Tap the card to turn it over | Toca la tarjeta para darle la vuelta |
+| `hintClick` | Click the card to turn it over | Haz clic en la tarjeta para darle la vuelta |
 | `noData` | No data | Sin datos |
 | `census(year)` | 2022 census | censo de 2022 |
 | `estimate(year)` | 2024 estimate | estimación de 2024 |

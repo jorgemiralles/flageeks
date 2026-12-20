@@ -1,5 +1,6 @@
 // The most important scenarios in specs/map/map.feature, with the same names and values.
 import { expect, test } from "@playwright/test";
+import { tapCard } from "./helpers.js";
 
 const EXAMPLES = [
   { name: "Argentina", neighbours: ["Bolivia", "Brazil", "Chile", "Paraguay", "Uruguay"] },
@@ -48,11 +49,16 @@ const slowDown = (page) =>
     };
   });
 
+/** The button is there for the keyboard and screen readers, but hidden from view. */
+async function expectNoButton(page, id) {
+  await expect(page.locator(id)).toHaveCSS("clip-path", "inset(50%)");
+}
+
 test("The back of each card shows the map with the names of the neighbours", async ({ page }) => {
   for (const { name, neighbours } of EXAMPLES) {
     await test.step(name, async () => {
       await learn(page, name);
-      await page.locator("#map-button").click();
+      await tapCard(page);
       await expectMap(page, name, neighbours);
       await expect(page.locator("#card-back dl")).not.toContainText(neighbours[0]);
       // The page draws the file through <use>, so the names are read from the file itself.
@@ -72,12 +78,14 @@ test("The back of each card shows the map with the names of the neighbours", asy
 test("The card turns over to the map and back to the flag", async ({ page }) => {
   await learn(page, "Spain");
   await expectFlag(page, "Spain");
+  await expectNoButton(page, "#map-button");
   await slowDown(page);
-  await page.locator("#map-button").click();
+  await tapCard(page);
   expect(await countTurns(page)).toBe(2);
   await expect.poll(() => countTurns(page)).toBe(0);
   await expectMap(page, "Spain", EXAMPLES[1].neighbours);
-  await page.locator("#flag-button").click();
+  await expectNoButton(page, "#flag-button");
+  await tapCard(page);
   expect(await countTurns(page)).toBe(2);
   await expect.poll(() => countTurns(page)).toBe(0);
   await expectFlag(page, "Spain");
