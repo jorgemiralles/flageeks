@@ -1,0 +1,377 @@
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["numpy==2.5.5", "pillow==13.0.0", "shapely==2.2.0"]
+# ///
+"""Draws assets/maps/<code>.svg from Natural Earth data. The app never uses this file.
+
+    uv run tools/maps.py                  # every country in js/countries.js
+    uv run tools/maps.py Spain "San Marino"  # only these
+
+The names and the neighbours come from js/countries.js. See specs/map/spec.md for the design.
+Always look at the new maps: if a name is badly placed, set its position in SETTINGS.
+"""
+
+import json
+import math
+import random
+import re
+import sys
+import tempfile
+import urllib.request
+from pathlib import Path
+
+import numpy as np
+import shapely
+from PIL import ImageFont
+from shapely.geometry import LineString, MultiPolygon, Point, box, shape
+from shapely.ops import linemerge, unary_union
+
+ROOT = Path(__file__).resolve().parent.parent
+OUTPUT = ROOT / "assets" / "maps"
+CACHE = Path(tempfile.gettempdir()) / "flageeks-natural-earth"
+
+# A fixed commit, so the same script always draws the same maps.
+SOURCE = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/"
+COUNTRIES_FILE = "ne_10m_admin_0_countries_ukr.geojson"  # Crimea in Ukraine, Kosovo in Serbia.
+KOSOVO_FILE = "ne_10m_admin_0_countries.geojson"  # Only for the Kosovo line.
+
+# Names in js/countries.js that are different in Natural Earth.
+NATURAL_EARTH_NAMES = {"Serbia": "Republic of Serbia", "Vatican City": "Vatican"}
+
+# Long names that take two lines.
+TWO_LINES = {
+    "Bosnia and Herzegovina": ["Bosnia and", "Herzegovina"],
+    "North Macedonia": ["North", "Macedonia"],
+    "United Kingdom": ["United", "Kingdom"],
+}
+
+# Adjustments for each country. All are optional. Positions are in map units (300 x 200).
+#   fill:   part of the frame that the country can fill (0.6)
+#   min:    smallest width of the frame, in km (240)
+#   shift:  moves the country right and down, to make room for names
+#   near:   how far an island can be and still count for the frame (0.35 of the country's size)
+#   at:     centre of a name, when the automatic position isn't good
+#   font:   size of the names (1)
+#   tol:    simplification of the outlines (0.3)
+#   speck:  smallest island drawn in other countries (0.15)
+SETTINGS = {
+    "Argentina": {"fill": 0.85, "shift": [0, 8], "at": {"Argentina": [140, 78], "Bolivia": [142, 11], "Brazil": [226, 34], "Chile": [80, 96], "Paraguay": [171, 31], "Uruguay": [219, 88]}},
+    "Spain": {"at": {"Spain": [138, 94], "Andorra": [194, 43], "France": [200, 17], "Morocco": [122, 182], "Portugal": [44, 100]}},
+    "Ghana": {"at": {"Ghana": [148, 98], "Burkina Faso": [136, 24], "Ivory Coast": [64, 108], "Togo": [187, 82]}},
+    "Malta": {"min": 450, "at": {"Malta": [150, 122]}},
+    "Iceland": {"min": 1500},
+    "Cyprus": {"min": 700},
+    "Russia": {"near": 0.2, "tol": 0.5, "speck": 1.5, "font": 0.8, "shift": [38, 0], "fill": 0.72, "at": {"Norway": [96, 33], "Finland": [30, 38], "Estonia": [30, 52], "Latvia": [30, 66], "Lithuania": [30, 94], "Poland": [30, 80], "Belarus": [30, 108], "Ukraine": [30, 122], "Georgia": [30, 136], "Azerbaijan": [36, 160]}},
+    "Liechtenstein": {"min": 170, "at": {"Liechtenstein": [93, 92], "Switzerland": [70, 150]}},
+    "Norway": {"near": 0.15, "fill": 0.75, "tol": 0.4},
+    "Sweden": {"fill": 0.75},
+    "Finland": {"fill": 0.7},
+    "United Kingdom": {"fill": 0.8, "at": {"United Kingdom": [205, 80]}},
+    "France": {"fill": 0.7, "at": {"Luxembourg": [248, 50], "Germany": [245, 24]}},
+    "Germany": {"fill": 0.7},
+    "Italy": {"fill": 0.8},
+    "Greece": {"fill": 0.75},
+}
+
+FRAME_WIDTH, FRAME_HEIGHT = 300, 200
+EARTH_RADIUS = 6371  # km
+NAME_SIZE = 13  # The largest size the page uses: .map in css/styles.css, on phones.
+CIRCLE_RADIUS = 12
+FONT = ImageFont.load_default(100)  # Only to estimate how wide the names are.
+
+
+def read_shapes(file_name):
+    """Downloads a file once, and returns its shapes by country name."""
+    path = CACHE / file_name
+    if not path.exists():
+        print("Downloading", file_name)
+        CACHE.mkdir(parents=True, exist_ok=True)
+        partial = path.with_suffix(".part")
+        urllib.request.urlretrieve(SOURCE + file_name, partial)
+        partial.replace(path)
+    features = json.loads(path.read_text(encoding="utf-8"))["features"]
+    return {f["properties"]["ADMIN"]: shape(f["geometry"]).buffer(0) for f in features}
+
+
+def read_countries():
+    """Returns {name: (code, neighbours)} from js/countries.js."""
+    source = (ROOT / "js" / "countries.js").read_text(encoding="utf-8")
+    entry = r'code: "(\w\w)", name: "([^"]+)".*?neighbours: (\[.*?\])'
+    return {name: (code, json.loads(names)) for code, name, names in re.findall(entry, source, re.S)}
+
+
+def natural_earth_name(name):
+    return NATURAL_EARTH_NAMES.get(name, name)
+
+
+def polygons(shapes):
+    return [p for p in getattr(shapes, "geoms", [shapes]) if p.geom_type == "Polygon" and not p.is_empty]
+
+
+def projection(lon0, lat0):
+    """Lambert azimuthal equal-area, centred on a point. Returns km, with y pointing down."""
+    lon0, lat0 = math.radians(lon0), math.radians(lat0)
+
+    def project(c):
+        lon, lat = np.radians(c[:, 0]) - lon0, np.radians(c[:, 1])
+        cosine = math.sin(lat0) * np.sin(lat) + math.cos(lat0) * np.cos(lat) * np.cos(lon)
+        k = np.sqrt(2 / np.maximum(1 + cosine, 1e-9)) * EARTH_RADIUS
+        y = math.cos(lat0) * np.sin(lat) - math.sin(lat0) * np.cos(lat) * np.cos(lon)
+        return np.c_[k * np.cos(lat) * np.sin(lon), -k * y]
+
+    return lambda shapes: shapely.transform(shapely.segmentize(shapes, 0.5), project)
+
+
+def line_data(coords):
+    return "M" + "L".join(f"{round(x, 1):g} {round(y, 1):g}" for x, y in coords)
+
+
+def path_data(shapes):
+    rings = [ring for p in polygons(shapes) for ring in [p.exterior, *p.interiors]]
+    return "".join(line_data(ring.coords[:-1]) + "z" for ring in rings)
+
+
+def name_size(name, em):
+    lines = TWO_LINES.get(name, [name])
+    return max(FONT.getlength(line) for line in lines) / 100 * em * 1.06, em * (len(lines) - 0.05)
+
+
+def find_positions(name, area, is_country, is_small, country, neighbours, land, circle, em, fixed):
+    """Lists the places where a name can go, best first, with a cost for each one."""
+    width, height = name_size(name, em)
+    largest = max(polygons(area), key=lambda p: p.area)
+    target = largest.representative_point()
+    if fixed:
+        xs, ys = [fixed[0]], [fixed[1]]
+    else:
+        xs = np.arange(4 + width / 2, FRAME_WIDTH - 4 - width / 2 + 0.1, 4)
+        ys = np.arange(4 + height / 2, FRAME_HEIGHT - 4 - height / 2 + 0.1, 4)
+    positions = []
+    for x in xs:
+        for y in ys:
+            label = box(x - width / 2, y - height / 2, x + width / 2, y + height / 2)
+            distance = label.distance(largest)
+            if distance > 60 and not fixed:
+                continue
+            # The parts of the name that are over each kind of area.
+            on_own = label.intersection(area).area / label.area
+            on_country = 0 if is_country else label.intersection(country).area / label.area
+            on_neighbours = label.intersection(neighbours).area / label.area - (0 if is_country else on_own)
+            on_land = label.intersection(land).area / label.area
+            cost = (1 - on_own) * 10 + on_neighbours * 18 + on_land * 5 + on_country * 45 + distance * 0.35
+            if circle and label.intersects(circle):
+                cost += 8
+            pointer = None
+            is_inside = on_own > 0.5 or (is_country and not is_small and on_own > 0.35)
+            if not is_inside and (not is_country or largest.area < 60):
+                if largest.intersection(label).area / largest.area > 0.25:
+                    cost += 25  # It would hide the place that it names.
+                is_beside = distance < 3 and largest.area > 150 and on_neighbours < 0.05 and on_country < 0.05
+                if not is_beside and not (is_country and is_small):
+                    start = label.boundary.interpolate(label.boundary.project(target))
+                    pointer = LineString([start, target])
+                    if pointer.length < 3 and largest.area < 20:
+                        cost += 20
+                    crossed = 0 if is_country else pointer.intersection(country).length
+                    cost += 4 + pointer.length * 0.12 + crossed * 0.5
+            cost += abs(x - area.centroid.x) * 0.02 + abs(y - area.centroid.y) * 0.03
+            over = {"own": on_own, "country": on_country, "neighbour": on_neighbours, "land": on_land}
+            positions.append((cost, x, y, label, pointer, over))
+    positions.sort(key=lambda position: position[0])
+    return positions[:350]
+
+
+def clash(a, b):
+    """The extra cost of two names that get in each other's way."""
+    (_, _, _, label_a, pointer_a, _), (_, _, _, label_b, pointer_b, _) = a, b
+    cost = 100 if label_a.buffer(1.2).intersects(label_b) else 0
+    if pointer_a is not None and pointer_a.intersects(label_b):
+        cost += 40
+    if pointer_b is not None and pointer_b.intersects(label_a):
+        cost += 40
+    if pointer_a is not None and pointer_b is not None and pointer_a.intersects(pointer_b):
+        cost += 30
+    return cost
+
+
+def place_names(positions):
+    """Places the names one by one, in many different orders, and keeps the best result."""
+    best_cost, best = math.inf, None
+    shuffler = random.Random(1)
+    for attempt in range(150):
+        order = list(positions)
+        shuffler.shuffle(order)
+        if attempt == 0:
+            order.sort(key=lambda name: positions[name][0][0], reverse=True)
+        placed, total = {}, 0
+        for name in order:
+            lowest, choice = math.inf, None
+            for position in positions[name]:
+                if position[0] >= lowest:
+                    break
+                cost = position[0] + sum(clash(position, other) for other in placed.values())
+                if cost < lowest:
+                    lowest, choice = cost, position
+            placed[name] = choice
+            total += lowest
+            if total >= best_cost:
+                break
+        else:
+            best_cost, best = total, placed
+    return best
+
+
+def draw_name(name, position, is_country, em, font):
+    _, x, y, _, _, over = position
+    on_itself = is_country and over["own"] > 0.35
+    if on_itself:
+        behind = "country"
+    else:
+        neighbour = over["neighbour"] + (0 if is_country else over["own"])
+        areas = {"neighbour": neighbour, "land": over["land"], "sea": 1 - sum(over.values())}
+        behind = max(areas, key=areas.get)
+    colour = "--on-accent" if on_itself else "--text"
+    lines = TWO_LINES.get(name, [name])
+    baseline = y + em * 0.33 - em * 0.5 * (len(lines) - 1)
+    content = lines[0] + "".join(f' <tspan x="{x:.1f}" dy="1em">{line}</tspan>' for line in lines[1:])
+    weight = ' font-weight="700"' if is_country else ""
+    size = f' font-size="{font * 100:g}%"' if font != 1 else ""
+    return (
+        f'    <text x="{x:.1f}" y="{baseline:.1f}" text-anchor="middle" fill="var({colour})" '
+        f'stroke="var(--map-{behind})" stroke-width="2.5" stroke-linejoin="round" '
+        f'paint-order="stroke"{weight}{size}>{content}</text>'
+    )
+
+
+def draw_map(name, neighbour_names, world, kosovo_line):
+    settings = SETTINGS.get(name, {})
+    tolerance = settings.get("tol", 0.3)
+    font = settings.get("font", 1)
+    em = NAME_SIZE * font
+    own_key = natural_earth_name(name)
+    neighbour_keys = {natural_earth_name(n): n for n in neighbour_names}
+    for key in [own_key, *neighbour_keys]:
+        if key not in world:
+            sys.exit(f"{key} isn't in Natural Earth. Add its name there to NATURAL_EARTH_NAMES.")
+
+    # Project the country, and choose the frame around its main territory.
+    parts = polygons(world[own_key])
+    main = max(parts, key=lambda p: p.area)
+    is_russia = name == "Russia"  # It crosses the 180th meridian.
+    lon, lat = (95, 62) if is_russia else (main.centroid.x, main.centroid.y)
+    project = projection(lon, lat)
+    main = project(main)
+    size = math.hypot(main.bounds[2] - main.bounds[0], main.bounds[3] - main.bounds[1])
+    parts = [p for p in map(project, parts) if p.distance(main) < settings.get("near", 0.35) * size]
+    left, top, right, bottom = unary_union([p.envelope for p in parts]).bounds
+    width, height = right - left, bottom - top
+    fill = settings.get("fill", 0.6)
+    scale = FRAME_WIDTH / max(width / fill, height / fill * 1.5, settings.get("min", 240))
+    shift_x, shift_y = settings.get("shift", (0, 0))
+    centre_x, centre_y = (left + right) / 2 - shift_x / scale, (top + bottom) / 2 - shift_y / scale
+
+    def to_frame(shapes):
+        middle = [FRAME_WIDTH / 2, FRAME_HEIGHT / 2]
+        return shapely.transform(project(shapes), lambda c: (c - [centre_x, centre_y]) * scale + middle)
+
+    # Cut, simplify and clean every country that is in the frame.
+    if is_russia:
+        region = box(-180, 5, 180, 89)
+    else:
+        region = box(lon - 60, max(-89, lat - 35), lon + 60, min(89, lat + 35))
+    frame = box(-2, -2, FRAME_WIDTH + 2, FRAME_HEIGHT + 2)  # A little more, to hide the cut edges.
+    visible = {}
+    for key, area in world.items():
+        area = area if key == own_key else area.intersection(region)
+        if area.is_empty:
+            continue
+        area = to_frame(area).buffer(0)
+        if key == own_key and is_russia:
+            area = area.buffer(0.15).buffer(-0.15)  # Join the two halves.
+        area = area.intersection(frame)
+        if area.is_empty:
+            continue
+        is_named = key == own_key or key in neighbour_keys
+        smallest = 0.15 if is_named else settings.get("speck", 0.15)
+        kept = [p for p in polygons(area.simplify(tolerance)) if p.area > smallest]
+        if not kept and is_named:
+            kept = polygons(area)
+        if kept:
+            visible[key] = MultiPolygon(kept).buffer(0)
+    missing = [n for key, n in neighbour_keys.items() if key not in visible]
+    if missing:
+        sys.exit(f"{name}: {', '.join(missing)} can't be seen. Change its SETTINGS.")
+
+    country = visible[own_key]
+    neighbours = unary_union([MultiPolygon(), *(visible[key] for key in neighbour_keys)])
+    land = unary_union([MultiPolygon(), *(a for k, a in visible.items() if k != own_key and k not in neighbour_keys)])
+    circle_x, circle_y = FRAME_WIDTH / 2 + shift_x, FRAME_HEIGHT / 2 + shift_y
+    is_small = max(width, height) * scale < CIRCLE_RADIUS
+    circle = Point(circle_x, circle_y).buffer(CIRCLE_RADIUS) if is_small else None
+
+    # Place the names.
+    inner = box(0, 0, FRAME_WIDTH, FRAME_HEIGHT)
+    areas = {name: country, **{n: visible[key] for key, n in neighbour_keys.items()}}
+    fixed = settings.get("at", {})
+    names = place_names({
+        n: find_positions(
+            n, area.intersection(inner), n == name, is_small, country, neighbours, land, circle, em, fixed.get(n)
+        )
+        for n, area in areas.items()
+    })
+
+    # Write the file.
+    def draw_area(kind, belongs):
+        data = "".join(path_data(area) for key, area in visible.items() if belongs(key))
+        style = f'fill="var(--map-{kind})" stroke="var(--map-line)" stroke-width=".7" stroke-linejoin="round"'
+        return [f'    <path class="{kind}" {style} d="{data}"/>'] if data else []
+
+    svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200">', '  <g id="map">']
+    svg += draw_area("land", lambda key: key != own_key and key not in neighbour_keys)
+    svg += draw_area("neighbour", lambda key: key in neighbour_keys)
+    svg += draw_area("country", lambda key: key == own_key)
+    if kosovo_line.intersects(region):
+        line = to_frame(kosovo_line).simplify(tolerance).intersection(frame)
+        if line.length > 8:
+            colour = "--on-accent" if name == "Serbia" else "--map-line"
+            pieces = [p for p in getattr(line, "geoms", [line]) if p.geom_type == "LineString"]
+            data = "".join(line_data(p.coords) for p in pieces)
+            svg.append(f'    <path class="disputed" fill="none" stroke="var({colour})" stroke-dasharray="3 2" d="{data}"/>')
+    if is_small:
+        svg.append(
+            f'    <circle cx="{circle_x:g}" cy="{circle_y:g}" r="{CIRCLE_RADIUS}" fill="none" '
+            'stroke="var(--map-country)" stroke-width="2.5"/>'
+        )
+    for position in names.values():
+        if position[4] is not None:
+            (x1, y1), (x2, y2) = position[4].coords
+            data = f"M{x1:.1f} {y1:.1f}L{x2:.1f} {y2:.1f}"
+            svg.append(f'    <path stroke="var(--text)" stroke-width=".8" d="{data}"/>')
+    svg += [draw_name(n, position, n == name, em, font) for n, position in names.items()]
+    return "\n".join([*svg, "  </g>", "</svg>", ""])
+
+
+def main():
+    countries = read_countries()
+    chosen = sys.argv[1:] or list(countries)
+    unknown = [name for name in chosen if name not in countries]
+    if unknown:
+        sys.exit(f"Not in js/countries.js: {', '.join(unknown)}")
+
+    world = read_shapes(COUNTRIES_FILE)
+    world["Brazil"] = world["Brazil"].union(world.pop("Brazilian Island"))  # Disputed with Uruguay.
+    kosovo = read_shapes(KOSOVO_FILE)["Kosovo"]
+    kosovo_line = kosovo.boundary.intersection(world["Republic of Serbia"].buffer(-0.01))
+    if kosovo_line.geom_type != "LineString":
+        kosovo_line = linemerge(kosovo_line)
+
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    for name in chosen:
+        code, neighbours = countries[name]
+        svg = draw_map(name, neighbours, world, kosovo_line)
+        (OUTPUT / f"{code}.svg").write_text(svg, encoding="utf-8", newline="\n")
+        print(f"assets/maps/{code}.svg  {name}  {len(svg) / 1024:.0f} KB", flush=True)
+
+
+if __name__ == "__main__":
+    main()

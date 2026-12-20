@@ -7,7 +7,7 @@ Flageeks: a web app to learn the flags of the world.
 ## Tech stack and constraints
 
 - Plain HTML5, CSS3 and JavaScript (ES2020). No frameworks, libraries, dependencies or build step.
-- The only exception is the test tooling: `@playwright/test`, as a dev dependency. The app never imports anything from `node_modules`.
+- There are two exceptions, and the app never uses either of them: the test tooling (`@playwright/test`, as a dev dependency) and `tools/maps.py`, a Python script that draws the country maps.
 - The app is always served over HTTP(S). Opening `index.html` from disk (`file://`) is **not** supported.
 - Use **native ES modules**: one entry point, `<script type="module" src="js/app.js">`, which imports everything else. Write imports with `./` and the `.js` extension (`import { COUNTRIES } from "./countries.js"`), because browsers don't resolve bare names. The only script outside the modules is the small inline one in the `<head>` of `index.html`, which applies the saved theme before the first paint.
 - Keep data in JS modules that export constants. They load with the module graph, so no `fetch` or async loading is needed.
@@ -39,19 +39,39 @@ index.html
 css/styles.css
 js/app.js             # entry module: state, rendering, events
 js/countries.js       # module exporting COUNTRIES
+js/flip.js            # flip animation between the two sides of the card
 js/slide.js           # slide animation and swipe gesture for the card
 js/theme.js           # theme picker: system, light or dark
 assets/flags/<code>.svg
 assets/flags/license.txt # licence of the flag-icons artwork
+assets/maps/<code>.svg # map of each country, made from Natural Earth (public domain)
 specs/<feature>/      # one folder per feature
 tests/<story>.spec.js # automated tests, one file per tested .feature file
 tests/server.js       # static server used by the tests
 tests/helpers.js      # functions shared by the tests
+tools/maps.py         # draws the files in assets/maps/
 playwright.config.js  # browsers and test settings
 .github/workflows/    # runs the tests, then deploys main to Pages
 ```
 
-- Flag files are named with the lowercase ISO 3166-1 alpha-2 code (`ar.svg`, `es.svg`).
+- Flag and map files are named with the lowercase ISO 3166-1 alpha-2 code (`ar.svg`, `es.svg`).
+
+## Country maps
+
+`tools/maps.py` draws `assets/maps/<code>.svg` from [Natural Earth](https://www.naturalearthdata.com/) data. It isn't a build step: run it by hand and commit the files it writes. It needs [uv](https://docs.astral.sh/uv/), which installs Python and the libraries, and an internet connection the first time, to download the data to the system's temporary folder.
+
+```
+uv run tools/maps.py Japan "South Korea"  # only these countries
+uv run tools/maps.py                      # all of them, in about 2 minutes
+```
+
+To add a country:
+
+1. Add it to `js/countries.js`, with its `neighbours` and its `map` path. The script reads the names and the neighbours from there.
+2. Run the script with its name. If it says that a name isn't in Natural Earth, add the name used there to `NATURAL_EARTH_NAMES`.
+3. Look at the map in the app, on a desktop and on a phone. If a name is badly placed or the country is too small, adjust it in `SETTINGS` and run the script again.
+
+Don't edit the map files by hand, because the script overwrites them. The choices about borders are in `specs/map/spec.md`.
 
 ## Coding conventions
 

@@ -9,6 +9,11 @@
   --on-accent: light-dark(#ffffff, #12161f);
   --border: light-dark(#d7dce6, #3a445a);
   --shadow: light-dark(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.5));
+  --map-sea: light-dark(#e3ebf7, #151b28);
+  --map-land: light-dark(#ffffff, #2b3447);
+  --map-neighbour: light-dark(#b9c4d9, #4b5670);
+  --map-country: light-dark(#2f5bea, #8aa4ff);
+  --map-line: light-dark(#7c879d, #10141d);
 }
 
 :root[data-theme="light"] {
@@ -160,13 +165,26 @@ select:focus-visible {
 }
 
 .card {
+  display: grid;
   width: min(360px, 70vw);
+  /* Horizontal movement is a swipe; scrolling and zooming stay with the browser. */
+  touch-action: pan-y pinch-zoom;
+}
+
+/* The front and the back share one grid cell, so the card keeps its size when it turns over. */
+.card .side {
+  display: flex;
+  flex-direction: column;
+  grid-area: 1 / 1;
+  min-width: 0;
   padding: 1.5rem;
   border-radius: 1rem;
   background: var(--surface);
   box-shadow: 0 4px 16px var(--shadow);
-  /* Horizontal movement is a swipe; scrolling and zooming stay with the browser. */
-  touch-action: pan-y pinch-zoom;
+}
+
+.card .side[inert] {
+  visibility: hidden;
 }
 
 /* The copy of the card that slides out. It has no ids, so cards are styled without them. */
@@ -193,7 +211,7 @@ select:focus-visible {
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 0.25rem 1rem;
-  margin: 0;
+  margin: 0 0 1rem;
 }
 
 .card dt {
@@ -218,6 +236,37 @@ select:focus-visible {
   font-weight: 400;
 }
 
+.card .side > h2:first-child {
+  margin-top: 0;
+}
+
+/* The map reaches the edges of the card. */
+.card .map {
+  flex: none;
+  width: calc(100% + 3rem);
+  margin: 0.5rem -1.5rem 1rem;
+  aspect-ratio: 3 / 2;
+  border-block: 1px solid var(--border);
+  background: var(--map-sea);
+  /* The names inherit this size, in map units: the map is 300 units wide. */
+  font-size: 10.5px;
+  user-select: none;
+}
+
+.flip-button {
+  /* Both buttons stay at the bottom of the card, in the same place. */
+  margin: auto auto 0;
+  padding: 0.5rem 1.5rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.flip-button:hover {
+  background: var(--accent-hover);
+}
+
 /* Small screens: arrows side by side below the card */
 
 @media (max-width: 479px) {
@@ -229,6 +278,11 @@ select:focus-visible {
     order: -1;
     /* Fill the row so that both arrows wrap below. */
     margin-inline: calc((100% - min(360px, 70vw)) / 2);
+  }
+
+  /* Enlarge the names, so they stay readable. */
+  .card .map {
+    font-size: 13px;
   }
 }
 

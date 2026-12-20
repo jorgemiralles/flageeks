@@ -248,7 +248,7 @@ test("Screen readers can still use the arrows on a phone", async ({ browser }) =
 test("The arrows appear on a phone when I reach them with a keyboard", async ({ browser }) => {
   const page = await learnOn(browser, PHONE);
   expect(await isSeen(page, "#next")).toBe(false);
-  await page.locator("#prev").focus();
+  await page.locator("#map-button").focus(); // The last control before the arrow.
   await page.keyboard.press("Tab");
   await expect(page.locator("#next")).toBeFocused();
   expect(await isSeen(page, "#next")).toBe(true);

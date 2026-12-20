@@ -35,27 +35,41 @@
       <div id="country-browser">
         <button id="prev" type="button" aria-label="Previous country">←</button>
         <article class="card" aria-live="polite">
-          <img id="flag" src="" alt="">
-          <h2 id="country-name"></h2>
-          <dl>
-            <dt>Capital</dt>
-            <dd id="country-capital"></dd>
-            <dt>Population</dt>
-            <dd id="country-population"></dd>
-            <dd id="population-year" class="year"></dd>
-            <dt>Language</dt>
-            <dd id="country-language"></dd>
-            <dt>Main religion</dt>
-            <dd id="country-religion"></dd>
-            <dt>Currency</dt>
-            <dd id="country-currency"></dd>
-            <dt><abbr title="Human Development Index">HDI</abbr></dt>
-            <dd id="country-hdi"></dd>
-            <dd id="hdi-year" class="year"></dd>
-            <dt>GDP per capita</dt>
-            <dd id="country-gdp"></dd>
-            <dd id="gdp-year" class="year"></dd>
-          </dl>
+          <div id="card-front" class="side">
+            <img id="flag" src="" alt="">
+            <h2 id="country-name"></h2>
+            <dl>
+              <dt>Capital</dt>
+              <dd id="country-capital"></dd>
+              <dt>Population</dt>
+              <dd id="country-population"></dd>
+              <dd id="population-year" class="year"></dd>
+              <dt>Language</dt>
+              <dd id="country-language"></dd>
+              <dt>Main religion</dt>
+              <dd id="country-religion"></dd>
+              <dt>Currency</dt>
+              <dd id="country-currency"></dd>
+              <dt><abbr title="Human Development Index">HDI</abbr></dt>
+              <dd id="country-hdi"></dd>
+              <dd id="hdi-year" class="year"></dd>
+              <dt>GDP per capita</dt>
+              <dd id="country-gdp"></dd>
+              <dd id="gdp-year" class="year"></dd>
+            </dl>
+            <button id="map-button" class="flip-button" type="button">See map</button>
+          </div>
+          <div id="card-back" class="side" inert>
+            <h2 id="map-country-name"></h2>
+            <svg id="country-map" class="map" viewBox="0 0 300 200" role="img" aria-label="">
+              <use id="country-map-shape"></use>
+            </svg>
+            <dl>
+              <dt>Neighbours</dt>
+              <dd id="country-neighbours"></dd>
+            </dl>
+            <button id="flag-button" class="flip-button" type="button">See flag</button>
+          </div>
         </article>
         <button id="next" type="button" aria-label="Next country">→</button>
       </div>
