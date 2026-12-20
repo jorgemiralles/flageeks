@@ -11,7 +11,7 @@ This first feature adds:
 - **Previous/next arrows** (and the keyboard ← and → keys) to move between countries. They wrap around at both ends.
 - A **Home** button on the Learn screen. Pressing **Learn** again continues with the same country.
 
-The first data set is Argentina, Spain and Ghana, in that order.
+The first countries are Argentina, Spain and Ghana, in that order. [`specs/europe/spec.md`](../europe/spec.md) adds the rest.
 
 ### Out of scope
 
@@ -24,20 +24,21 @@ The order of `COUNTRIES` is the display order.
 ```js
 export const COUNTRIES = [
   {
-    code: "ar", name: "Argentina", capital: "Buenos Aires", population: 45892285, censusYear: 2022,
+    code: "ar", name: "Argentina", capital: "Buenos Aires", population: 45892285, populationYear: 2022, populationSource: "census",
     language: "Spanish", religion: "Catholicism", currency: "Argentine peso", currencyCode: "ARS",
     hdi: 0.861, hdiYear: 2025, gdpPerCapita: 14944.08, gdpYear: 2025, flag: "assets/flags/ar.svg",
   },
   {
-    code: "es", name: "Spain", capital: "Madrid", population: 47400798, censusYear: 2021,
+    code: "es", name: "Spain", capital: "Madrid", population: 47400798, populationYear: 2021, populationSource: "census",
     language: "Spanish", religion: "Catholicism", currency: "Euro", currencyCode: "EUR",
     hdi: 0.926, hdiYear: 2025, gdpPerCapita: 38689.55, gdpYear: 2025, flag: "assets/flags/es.svg",
   },
   {
-    code: "gh", name: "Ghana", capital: "Accra", population: 30832019, censusYear: 2021,
+    code: "gh", name: "Ghana", capital: "Accra", population: 30832019, populationYear: 2021, populationSource: "census",
     language: "English", religion: "Christianity", currency: "Ghanaian cedi", currencyCode: "GHS",
     hdi: 0.64, hdiYear: 2025, gdpPerCapita: 3257.16, gdpYear: 2025, flag: "assets/flags/gh.svg",
   },
+  // The European countries follow: see specs/europe/spec.md.
 ];
 ```
 
@@ -46,9 +47,10 @@ export const COUNTRIES = [
 | `code` | string | ISO 3166-1 alpha-2 code in lowercase. |
 | `name` | string | English short name. |
 | `capital` | string | English name of the capital. |
-| `population` | integer | Official total from a national census. |
-| `censusYear` | integer | Year of that census. |
-| `language` | string | English name of the official language used nationwide. Regional languages are left out. |
+| `population` | integer | Official total from a national census, or an estimate when there is none. |
+| `populationYear` | integer | Year of that total. |
+| `populationSource` | string | `"census"` or `"estimate"`. |
+| `language` | string | English name of the official language used nationwide, or all of them separated by commas. Regional languages are left out. |
 | `religion` | string | Religion with the most followers. A branch, such as Catholicism, is named only when more than half of the population belongs to it. |
 | `currency` | string | English name of the currency, with a capital first letter. |
 | `currencyCode` | string | ISO 4217 code. |
@@ -58,7 +60,7 @@ export const COUNTRIES = [
 | `gdpYear` | integer | Year of the GDP figure. |
 | `flag` | string | Path to the SVG. |
 
-**Population display:** `new Intl.NumberFormat("en-US").format(population)`, which gives `45,892,285` and matches the story. The year appears below it as `{censusYear} census`, for example `2022 census`.
+**Population display:** `new Intl.NumberFormat("en-US").format(population)`, which gives `45,892,285` and matches the story. The year appears below it as `{populationYear} {populationSource}`, for example `2022 census`.
 
 **Currency display:** `{currency} ({currencyCode})`, for example `Euro (EUR)`.
 
@@ -168,8 +170,8 @@ export const COUNTRIES = [
 | Each country shows its language, main religion and currency | `render()` → `#country-language`, `#country-religion`, `#country-currency` |
 | Each country shows its HDI and GDP per capita with their years | `render()` → `#country-hdi`, `#hdi-year`, `#country-gdp`, `#gdp-year` |
 | Moving to the previous country | `#prev` → `move(-1)` |
-| Next arrow wraps around after the last country | modulo in `move()` (2 → 0) |
-| Previous arrow wraps around before the first country | modulo in `move()` (0 → 2) |
+| Next arrow wraps around after the last country | modulo in `move()` (last → 0) |
+| Previous arrow wraps around before the first country | modulo in `move()` (0 → last) |
 | Keyboard arrows move between countries | `keydown` handler |
 | Going back to the home page | `#home-button` → `showHome()` |
 | Learning continues where I left it | `showLearn()` doesn't change `currentIndex` |

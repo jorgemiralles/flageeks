@@ -4,11 +4,12 @@ Feature: Learn countries
   So that I can see each country's flag, name and key facts, and the year of the facts that change over time
 
   Background:
-    Given the available countries are, in order:
+    Given the first available countries are, in order:
       | name      | capital      | population | census year |
       | Argentina | Buenos Aires | 45,892,285 | 2022        |
       | Spain     | Madrid       | 47,400,798 | 2021        |
       | Ghana     | Accra        | 30,832,019 | 2021        |
+    And the last available country is "Vatican City"
     And their languages, religions and currencies are:
       | name      | language | main religion | currency             |
       | Argentina | Spanish  | Catholicism   | Argentine peso (ARS) |
@@ -76,14 +77,14 @@ Feature: Learn countries
     Then I see the name "Argentina"
 
   Scenario: Next arrow wraps around after the last country
-    Given I am learning "Ghana"
+    Given I am learning "Vatican City"
     When I press the next arrow
     Then I see the name "Argentina"
 
   Scenario: Previous arrow wraps around before the first country
     Given I am learning "Argentina"
     When I press the previous arrow
-    Then I see the name "Ghana"
+    Then I see the name "Vatican City"
 
   Scenario: Keyboard arrows move between countries
     Given I am learning "Argentina"

@@ -98,7 +98,9 @@ test("Moving to the previous country", async ({ page }) => {
 });
 
 test("Next arrow wraps around after the last country", async ({ page }) => {
-  await startLearning(page, "Ghana");
+  await startLearning(page, "Argentina");
+  await page.locator("#prev").click();
+  await expect(page.locator("#country-name")).toHaveText("Vatican City");
   await page.locator("#next").click();
   await expect(page.locator("#country-name")).toHaveText("Argentina");
 });
@@ -106,7 +108,7 @@ test("Next arrow wraps around after the last country", async ({ page }) => {
 test("Previous arrow wraps around before the first country", async ({ page }) => {
   await startLearning(page, "Argentina");
   await page.locator("#prev").click();
-  await expect(page.locator("#country-name")).toHaveText("Ghana");
+  await expect(page.locator("#country-name")).toHaveText("Vatican City");
 });
 
 test("Keyboard arrows move between countries", async ({ page }) => {

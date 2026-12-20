@@ -41,8 +41,9 @@ js/app.js             # entry module: state, rendering, events
 js/countries.js       # module exporting COUNTRIES
 js/theme.js           # theme picker: system, light or dark
 assets/flags/<code>.svg
+assets/flags/license.txt # licence of the flag-icons artwork
 specs/<feature>/      # one folder per feature
-tests/<story>.spec.js # automated tests, one file per .feature file
+tests/<story>.spec.js # automated tests, one file per tested .feature file
 tests/server.js       # static server used by the tests
 playwright.config.js  # browsers and test settings
 .github/workflows/    # runs the tests, then deploys main to Pages
@@ -88,7 +89,7 @@ npm test                  # all tests, in Chromium, Firefox, WebKit and a 320 px
 npx playwright test --ui  # run and debug tests in a window
 ```
 
-- Write **one test per scenario** in the `.feature` file, with the scenario's exact name, steps and values.
+- Write **one test per scenario** in the `.feature` file, with the scenario's exact name, steps and values. Country data is the exception: only the first three countries (Argentina, Spain and Ghana) have tests for their facts, so `specs/europe/europe.feature` has no test file. Don't add tests for each new country.
 - Find elements by their ids. Write expected values out instead of importing them from `js/`, so wrong data makes a test fail.
 - `npm test` starts its own server, which serves the repo under `/flageeks/` like Pages does. Live Server isn't needed.
 - GitHub Actions runs the tests on every push, on any branch. On `main`, a failed test stops the deployment. Pushes that only change `.claude/`, `specs/` or Markdown files start no run. This project doesn't use pull requests.

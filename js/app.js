@@ -22,6 +22,14 @@ const gdpFormat = new Intl.NumberFormat("en-US", { style: "currency", currency: 
 
 let currentIndex = 0;
 
+/** Shows a figure with its year, or "No data" when the figure is null. */
+function renderFigure(figure, yearLabel, format, value, year) {
+  const hasData = value !== null;
+  figure.textContent = hasData ? format.format(value) : "No data";
+  yearLabel.textContent = hasData ? year : "";
+  yearLabel.hidden = !hasData;
+}
+
 function render() {
   const country = COUNTRIES[currentIndex];
   flag.src = country.flag;
@@ -29,14 +37,12 @@ function render() {
   countryName.textContent = country.name;
   countryCapital.textContent = country.capital;
   countryPopulation.textContent = populationFormat.format(country.population);
-  populationYear.textContent = `${country.censusYear} census`;
+  populationYear.textContent = `${country.populationYear} ${country.populationSource}`;
   countryLanguage.textContent = country.language;
   countryReligion.textContent = country.religion;
   countryCurrency.textContent = `${country.currency} (${country.currencyCode})`;
-  countryHdi.textContent = hdiFormat.format(country.hdi);
-  hdiYear.textContent = country.hdiYear;
-  countryGdp.textContent = gdpFormat.format(country.gdpPerCapita);
-  gdpYear.textContent = country.gdpYear;
+  renderFigure(countryHdi, hdiYear, hdiFormat, country.hdi, country.hdiYear);
+  renderFigure(countryGdp, gdpYear, gdpFormat, country.gdpPerCapita, country.gdpYear);
 }
 
 function showLearn() {

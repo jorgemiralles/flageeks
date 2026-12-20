@@ -186,7 +186,7 @@ select:focus-visible {
 }
 
 /* A label that wraps doesn't push the year away from its figure. */
-.card dt:has(+ dd + .year) {
+.card dt:has(+ dd + .year:not([hidden])) {
   grid-row: span 2;
 }
 
