@@ -1,6 +1,7 @@
 import { COUNTRIES } from "./countries.js";
 import { flip, showSide } from "./flip.js";
 import { onSwipe, slide } from "./slide.js";
+import "./pwa.js";
 import "./theme.js";
 
 const home = document.getElementById("home");

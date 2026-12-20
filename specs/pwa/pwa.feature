@@ -1,0 +1,47 @@
+Feature: Install the app and use it offline
+  As a person who wants to learn the flags of the world
+  I want to install Flageeks on my device and open it without a connection
+  So that I can keep learning anywhere, like with any other app
+
+  Scenario: The app can be installed
+    Given my browser can install web apps
+    When I open the home page
+    Then my browser can install the app with the name "Flageeks" and its own icon
+
+  Scenario: The installed app opens in its own window
+    Given I have installed the app
+    When I open it from my device
+    Then I see the home page
+    And I do not see the browser's address bar
+
+  Scenario: The app opens without a connection after one visit
+    Given I have opened the home page once with a connection
+    And the app has finished saving its files
+    When I lose the connection
+    And I open the home page again
+    Then I see the "Learn" button
+    When I press the "Learn" button
+    Then I see the name "Argentina"
+    And I see the flag of "Argentina"
+
+  Scenario: Flags and maps I have never seen are shown without a connection
+    Given I have opened the home page once with a connection
+    And the app has finished saving its files
+    And I have not opened Learn
+    When I lose the connection
+    And I press the "Learn" button
+    And I press the next arrow until I have seen every country
+    Then I have seen the flag and the map of each of the 47 countries
+
+  Scenario: A new version is shown as soon as I open the app with a connection
+    Given I have opened the home page before
+    And a new version of the app has been published since then
+    When I open the home page with a connection
+    Then I see the new version
+
+  Scenario: The app works when its files cannot be saved
+    Given my browser does not allow the app to save files
+    When I open the home page with a connection
+    And I press the "Learn" button
+    Then I see the name "Argentina"
+    And I see the flag of "Argentina"

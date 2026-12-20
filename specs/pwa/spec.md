@@ -1,0 +1,112 @@
+# Technical Specification: Install and Offline Use
+
+**User story:** [`pwa.feature`](./pwa.feature)
+
+**Builds on:** [`specs/start/spec.md`](../start/spec.md) and [`specs/map/spec.md`](../map/spec.md). Only the changes are described here.
+
+## 1. Overview
+
+This feature turns the app into a progressive web app:
+
+- A **web app manifest** and **icons**, so browsers can install it and open it in its own window.
+- A **service worker** that keeps a copy of the app's files, so it opens without a connection.
+- All flags and maps are saved on the first visit, including those not seen yet.
+- With a connection, files always come from the network first, so a new version needs no version number, cache name change or "update" message.
+
+The screens don't change.
+
+### Out of scope
+
+An install button inside the app (each browser has its own), an "offline" message, push notifications, background sync, and a time limit for slow connections: the saved copy is used only when a request fails.
+
+## 2. Files
+
+| File | Purpose |
+|---|---|
+| `manifest.webmanifest` | Name, icons and window mode. |
+| `sw.js` | Service worker. It must be at the root, because a worker only controls pages in its own folder and below. |
+| `js/pwa.js` | Registers the worker and saves the flags and maps. |
+| `assets/icons/icon.svg` | Master artwork and browser tab icon. |
+| `assets/icons/icon-180.png` | Home screen icon on iOS, which doesn't accept SVG. |
+| `assets/icons/icon-192.png`, `assets/icons/icon-512.png` | Icons for the manifest. |
+
+**Artwork:** a white waving flag on a pole, over an accent blue `#2f5bea` background that fills the whole square. The flag stays inside the central circle that is 80% of the width, so systems that crop icons never cut it. The PNG files are exported from the SVG once and committed.
+
+## 3. Manifest (`manifest.webmanifest`)
+
+```json
+{
+  "name": "Flageeks",
+  "short_name": "Flageeks",
+  "description": "Learn the flags of the world.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
+```
+
+- Paths are relative to the manifest, so they work under `/flageeks/` and at the root of Live Server.
+- `background_color` is the splash screen colour. A manifest can't use CSS variables or follow the theme, so it repeats the light `--bg`.
+- There is no `theme_color`: a fixed colour would clash with the other theme.
+
+## 4. HTML structure (`index.html`)
+
+In `<head>`, replacing the empty icon `<link rel="icon" href="data:,">`:
+
+```html
+<link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+```
+
+## 5. Behaviour
+
+### Cache
+
+There is one cache, named `flageeks`. Cache storage is shared by every site on `jorgemiralles.github.io`, so the app only opens this cache and never lists or deletes others.
+
+### `sw.js`
+
+A classic script, not a module, because module workers don't work in older versions of the supported browsers. It is the second exception to the single module entry point.
+
+It starts with `APP_FILES`, the relative paths of everything needed to open the app: `./`, the stylesheet, every module in `js/`, the manifest and the icons. A new stylesheet or module must be added to this list.
+
+| Event | Action |
+|---|---|
+| `install` | Save `APP_FILES` in the cache, then `skipWaiting()`. |
+| `activate` | `clients.claim()`, so the page of the first visit also works if the connection is lost. |
+| `fetch` | For `GET` requests to the app's own scope: ask the network. If the response is OK, save a copy and return it. If the request fails, return the saved copy, or the network error if there is none. Other requests are left to the browser. |
+
+A page request with no saved copy of its exact URL, such as `index.html` or `./?x=1`, falls back to the saved `./`.
+
+### `js/pwa.js`
+
+A new module, imported by `js/app.js` with `import "./pwa.js";`. It exports nothing.
+
+| Function | Responsibility |
+|---|---|
+| `saveImages()` | Add to the cache the `flag` and the `map` of every country in `COUNTRIES` that aren't there yet. |
+
+When the module loads, it registers `sw.js` and calls `saveImages()`. Both run on every visit with a connection, so the images of countries added later are saved without changing `sw.js`. An image whose artwork changes is saved again when it is shown.
+
+If the browser has no service workers, or blocks them or the cache, the error is ignored: the app works as before, only with a connection.
+
+### Scenario mapping
+
+| Scenario in `pwa.feature` | Satisfied by |
+|---|---|
+| The app can be installed | `manifest.webmanifest` (`name`, `icons`), linked from `index.html` |
+| The installed app opens in its own window | `start_url` and `display: "standalone"` |
+| The app opens without a connection after one visit | `install` saves `APP_FILES`; `fetch` falls back to the cache |
+| Flags and maps I have never seen are shown without a connection | `saveImages()`; `clients.claim()` |
+| A new version is shown as soon as I open the app with a connection | `fetch` asks the network first |
+| The app works when its files cannot be saved | errors ignored in `js/pwa.js` |
+
+"As soon as" has one limit that already exists today: GitHub Pages lets browsers reuse a file for 10 minutes.
