@@ -39,6 +39,7 @@ index.html
 css/styles.css
 js/app.js             # entry module: state, rendering, events
 js/countries.js       # module exporting COUNTRIES
+js/slide.js           # slide animation and swipe gesture for the card
 js/theme.js           # theme picker: system, light or dark
 assets/flags/<code>.svg
 assets/flags/license.txt # licence of the flag-icons artwork

@@ -1,8 +1,10 @@
 import { COUNTRIES } from "./countries.js";
+import { onSwipe, slide } from "./slide.js";
 import "./theme.js";
 
 const home = document.getElementById("home");
 const learn = document.getElementById("learn");
+const card = document.querySelector(".card");
 const flag = document.getElementById("flag");
 const countryName = document.getElementById("country-name");
 const countryCapital = document.getElementById("country-capital");
@@ -58,13 +60,14 @@ function showHome() {
 
 function move(step) {
   currentIndex = (currentIndex + step + COUNTRIES.length) % COUNTRIES.length;
-  render();
+  slide(card, step, render);
 }
 
 document.getElementById("learn-button").addEventListener("click", showLearn);
 document.getElementById("home-button").addEventListener("click", showHome);
 document.getElementById("prev").addEventListener("click", () => move(-1));
 document.getElementById("next").addEventListener("click", () => move(1));
+onSwipe(card, move);
 
 document.addEventListener("keydown", (event) => {
   if (learn.hidden) return;

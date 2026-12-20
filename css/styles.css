@@ -29,6 +29,13 @@
   display: none !important;
 }
 
+/* Sliding cards never make the page scroll sideways. The browser takes the value on
+   html for the window, so body needs its own to clip the cards. */
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   display: grid;
   place-items: center;
@@ -123,6 +130,7 @@ select:focus-visible {
 }
 
 #country-browser {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -131,6 +139,9 @@ select:focus-visible {
 
 #prev,
 #next {
+  /* Stay above the sliding cards. */
+  position: relative;
+  z-index: 1;
   flex: none;
   padding: 0.5rem;
   aspect-ratio: 1;
@@ -154,16 +165,25 @@ select:focus-visible {
   border-radius: 1rem;
   background: var(--surface);
   box-shadow: 0 4px 16px var(--shadow);
+  /* Horizontal movement is a swipe; scrolling and zooming stay with the browser. */
+  touch-action: pan-y pinch-zoom;
 }
 
-#flag {
+/* The copy of the card that slides out. It has no ids, so cards are styled without them. */
+.card.ghost {
+  position: absolute;
+  margin: 0;
+  pointer-events: none;
+}
+
+.card img {
   display: block;
   width: 100%;
   aspect-ratio: 3 / 2;
   border: 1px solid var(--border);
 }
 
-#country-name {
+.card h2 {
   margin: 1rem 0 0.5rem;
   font-size: 1.75rem;
   line-height: 1.2;

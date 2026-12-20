@@ -1,0 +1,189 @@
+// One test per scenario in specs/slide/slide.feature, with the same names and values.
+import { expect, test } from "@playwright/test";
+
+let problems = [];
+
+test.beforeEach(async ({ page }) => {
+  problems = [];
+  page.on("pageerror", (error) => problems.push(`Page error: ${error.message}`));
+  page.on("response", (response) => {
+    if (response.status() >= 400) problems.push(`${response.status()} ${response.url()}`);
+  });
+  await page.goto("./");
+});
+
+test.afterEach(() => {
+  expect(problems).toEqual([]);
+});
+
+const name = (page) => page.locator("#country-name");
+const ghost = (page) => page.locator(".ghost");
+
+/** Opens Learn and goes to the given country, with no slide running at the end. */
+async function startLearning(page, country) {
+  await page.locator("#learn-button").click();
+  if (country === "Spain") await page.locator("#next").click();
+  if (country === "Vatican City") await page.locator("#prev").click();
+  await expect(name(page)).toHaveText(country);
+  await expect(ghost(page)).toHaveCount(0);
+}
+
+/** Runs an action in the page, then freezes the slide to read where each card starts and ends. */
+async function captureSlide(page, action) {
+  // Pause every animation as it is created, so that slow machines can't miss it.
+  await page.evaluate(() => {
+    const animate = Element.prototype.animate;
+    Element.prototype.animate = function (...args) {
+      const animation = animate.apply(this, args);
+      animation.pause();
+      return animation;
+    };
+  });
+  await action();
+  await expect(ghost(page)).toHaveCount(1);
+  return page.evaluate(() => {
+    const read = (card) => {
+      const [animation] = card.getAnimations();
+      const xs = animation.effect.getKeyframes().map(({ transform }) => new DOMMatrix(transform).m41);
+      return { name: card.querySelector("h2").textContent, from: xs[0], to: xs.at(-1) };
+    };
+    return {
+      out: read(document.querySelector(".ghost")),
+      in: read(document.querySelector(".card:not(.ghost)")),
+    };
+  });
+}
+
+function expectSlide(slide, { current, out, next, from }) {
+  expect(slide.out.name).toBe(current);
+  expect(Math.sign(slide.out.to - slide.out.from)).toBe(out === "left" ? -1 : 1);
+  expect(slide.in.name).toBe(next);
+  expect(Math.sign(slide.in.from)).toBe(from === "left" ? -1 : 1);
+  expect(slide.in.to).toBe(0);
+}
+
+/** Sends a finger movement to the card, from its centre through each [x, y] offset. */
+async function touch(page, offsets, { lift = true } = {}) {
+  await page.locator("#flag").evaluate((target, { offsets, lift }) => {
+    const box = target.getBoundingClientRect();
+    const send = (type, [x, y]) =>
+      target.dispatchEvent(new PointerEvent(type, {
+        bubbles: true,
+        pointerId: 2,
+        pointerType: "touch",
+        isPrimary: true,
+        clientX: startX + x,
+        clientY: startY + y,
+      }));
+    const startX = box.x + box.width / 2;
+    const startY = box.y + box.height / 2;
+    send("pointerdown", [0, 0]);
+    offsets.forEach((offset) => send("pointermove", offset));
+    if (lift) send("pointerup", offsets.at(-1));
+  }, { offsets, lift });
+}
+
+const swipeLeft = (page) => touch(page, [[-20, 0], [-60, 2], [-100, 4]]);
+const swipeRight = (page) => touch(page, [[20, 0], [60, 2], [100, 4]]);
+
+/** How far the card is from its place, in pixels. */
+const cardOffset = (page) =>
+  page.locator(".card:not(.ghost)").evaluate((card) => new DOMMatrix(getComputedStyle(card).transform).m41);
+
+for (const { current, control, out, from, next, action } of [
+  { current: "Argentina", control: "next arrow", out: "left", from: "right", next: "Spain", action: (page) => page.locator("#next").click() },
+  { current: "Spain", control: "previous arrow", out: "right", from: "left", next: "Argentina", action: (page) => page.locator("#prev").click() },
+  { current: "Argentina", control: "right arrow key", out: "left", from: "right", next: "Spain", action: (page) => page.keyboard.press("ArrowRight") },
+  { current: "Spain", control: "left arrow key", out: "right", from: "left", next: "Argentina", action: (page) => page.keyboard.press("ArrowLeft") },
+]) {
+  test(`The cards slide in the direction I move (${control})`, async ({ page }) => {
+    await startLearning(page, current);
+    const slide = await captureSlide(page, () => action(page));
+    expectSlide(slide, { current, out, next, from });
+  });
+}
+
+test("Swiping left shows the next country", async ({ page }) => {
+  await startLearning(page, "Argentina");
+  const slide = await captureSlide(page, () => swipeLeft(page));
+  expectSlide(slide, { current: "Argentina", out: "left", next: "Spain", from: "right" });
+});
+
+test("Swiping right shows the previous country", async ({ page }) => {
+  await startLearning(page, "Spain");
+  const slide = await captureSlide(page, () => swipeRight(page));
+  expectSlide(slide, { current: "Spain", out: "right", next: "Argentina", from: "left" });
+});
+
+test("Swiping wraps around at both ends", async ({ page }) => {
+  await startLearning(page, "Argentina");
+  await swipeRight(page);
+  await expect(name(page)).toHaveText("Vatican City");
+  await swipeLeft(page);
+  await expect(name(page)).toHaveText("Argentina");
+});
+
+test("The card follows my finger", async ({ page }) => {
+  await startLearning(page, "Argentina");
+  await touch(page, [[-15, 0], [-30, 0]], { lift: false });
+  expect(await cardOffset(page)).toBe(-30);
+  await expect(name(page)).toHaveText("Argentina");
+});
+
+test("A short swipe doesn't change the country", async ({ page }) => {
+  await startLearning(page, "Argentina");
+  await touch(page, [[-15, 0], [-30, 0]]);
+  await expect.poll(() => cardOffset(page)).toBe(0);
+  await expect(name(page)).toHaveText("Argentina");
+});
+
+test("Scrolling up or down doesn't change the country", async ({ page }) => {
+  await startLearning(page, "Argentina");
+  await touch(page, [[-6, -20], [-30, -100], [-60, -200]], { lift: false });
+  expect(await cardOffset(page)).toBe(0);
+  await touch(page, [[-6, -20], [-30, -100], [-60, -200]]);
+  expect(await cardOffset(page)).toBe(0);
+  await expect(name(page)).toHaveText("Argentina");
+});
+
+test("Moving again doesn't wait for the slide to end", async ({ page }) => {
+  await startLearning(page, "Vatican City");
+  await page.locator("#next").evaluate((button) => {
+    button.click();
+    button.click();
+  });
+  await expect(name(page)).toHaveText("Spain");
+  await expect(page.locator(".card")).toHaveCount(1);
+  expect(await cardOffset(page)).toBe(0);
+});
+
+/** Counts the animations started from now on. */
+async function countAnimations(page) {
+  await page.evaluate(() => {
+    window.animationCount = 0;
+    const animate = Element.prototype.animate;
+    Element.prototype.animate = function (...args) {
+      window.animationCount += 1;
+      return animate.apply(this, args);
+    };
+  });
+  return () => page.evaluate(() => window.animationCount);
+}
+
+test("Opening Learn doesn't slide the card", async ({ page }) => {
+  const animations = await countAnimations(page);
+  await page.locator("#learn-button").click();
+  await expect(name(page)).toHaveText("Argentina");
+  expect(await animations()).toBe(0);
+  expect(await cardOffset(page)).toBe(0);
+});
+
+test("The cards don't slide when my device asks for less motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await startLearning(page, "Argentina");
+  const animations = await countAnimations(page);
+  await page.locator("#next").click();
+  await expect(name(page)).toHaveText("Spain");
+  expect(await animations()).toBe(0);
+  expect(await cardOffset(page)).toBe(0);
+});
