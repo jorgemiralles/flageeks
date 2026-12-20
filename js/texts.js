@@ -28,6 +28,9 @@ export const TEXTS = {
     mapOf: (name, neighbours) =>
       `Map of ${name} and the surrounding area${neighbours.length ? `: ${neighbours.join(", ")}` : ""}`,
     photoOf: (name) => `Photo of ${name}`,
+    sportsperson: "Sportsperson",
+    movieStar: "Movie star",
+    famousPerson: "Famous person",
   },
   es: {
     tagline: "Aprende las banderas del mundo.",
@@ -57,5 +60,8 @@ export const TEXTS = {
     mapOf: (name, neighbours) =>
       `Mapa de ${name} y sus alrededores${neighbours.length ? `: ${neighbours.join(", ")}` : ""}`,
     photoOf: (name) => `Foto de ${name}`,
+    sportsperson: "Deportista",
+    movieStar: "Estrella de cine",
+    famousPerson: "Personaje famoso",
   },
 };
