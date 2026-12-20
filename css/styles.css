@@ -273,6 +273,21 @@ select:focus-visible {
   gap: 0.5rem;
 }
 
+/* The title and each person take the whole width, so long titles and names fit on phones. */
+.card dt:has(+ .president),
+.card .president {
+  grid-column: 1 / -1;
+}
+
+/* The place of a photo that isn't in the app. */
+.card .photo-space {
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--bg);
+}
+
 .card .president img {
   width: 64px;
   height: 64px;

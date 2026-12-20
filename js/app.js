@@ -1,6 +1,7 @@
 import { COUNTRIES } from "./countries.js";
 import { flip, showSide } from "./flip.js";
 import { getLanguage, getTexts, translate } from "./language.js";
+import { SPANISH } from "./spanish.js";
 import { onSwipe, slide } from "./slide.js";
 import "./pwa.js";
 import "./theme.js";
@@ -25,10 +26,14 @@ const cardBack = document.getElementById("card-back");
 const mapButton = document.getElementById("map-button");
 const flagButton = document.getElementById("flag-button");
 const mapCountryName = document.getElementById("map-country-name");
-const presidentLabel = document.getElementById("president-label");
-const countryPresident = document.getElementById("country-president");
-const presidentPhoto = document.getElementById("president-photo");
-const presidentName = document.getElementById("president-name");
+const leaderTitle = document.getElementById("president-label");
+// One entry per person that a card can show: the first, and San Marino's second Captain Regent.
+const leaderSlots = ["president", "second-leader"].map((prefix) => ({
+  item: document.getElementById(prefix === "president" ? "country-president" : prefix),
+  photo: document.getElementById(`${prefix}-photo`),
+  space: document.getElementById(`${prefix}-photo-space`),
+  name: document.getElementById(`${prefix}-name`),
+}));
 const countryMap = document.getElementById("country-map");
 const countryMapShape = document.getElementById("country-map-shape");
 const countryMapNames = document.getElementById("country-map-names");
@@ -51,14 +56,22 @@ function renderFigure(figure, yearLabel, format, value, year) {
   yearLabel.hidden = !hasData;
 }
 
-/** Shows the president, or hides the fact for countries without one in the data. */
-function renderPresident({ president }) {
-  presidentLabel.hidden = !president;
-  countryPresident.hidden = !president;
-  presidentName.textContent = president?.name ?? "";
-  presidentPhoto.alt = president ? getTexts().photoOf(president.name) : "";
-  if (president) presidentPhoto.src = president.photo;
-  else presidentPhoto.removeAttribute("src");
+/** Shows who leads the government: the title, and a photo and the name of each person. */
+function renderLeader({ leader }) {
+  const [first] = leader.people;
+  const title = getLanguage() === "es" ? (SPANISH.titleOf[first.name] ?? translate("title", leader.title)) : leader.title;
+  leaderTitle.textContent = title;
+  leaderTitle.hidden = false;
+  leaderSlots.forEach((slot, index) => {
+    const person = leader.people[index];
+    slot.item.hidden = !person;
+    slot.name.textContent = person?.name ?? "";
+    slot.photo.hidden = !person?.photo;
+    slot.space.hidden = Boolean(!person || person.photo);
+    slot.photo.alt = person?.photo ? getTexts().photoOf(person.name) : "";
+    if (person?.photo) slot.photo.src = person.photo;
+    else slot.photo.removeAttribute("src");
+  });
 }
 
 /** Fills the back of the card. */
@@ -72,7 +85,7 @@ function renderMap(country) {
   countryMapShape.setAttribute("href", `${country.map}#map`);
   countryMapNames.setAttribute("href", `${country.map}#names-${language}`);
   countryMap.setAttribute("aria-label", texts.mapOf(name, neighbours));
-  renderPresident(country);
+  renderLeader(country);
 }
 
 function render() {

@@ -148,4 +148,26 @@ export const SPANISH = {
     "Swiss franc": "Franco suizo",
     "Ukrainian hryvnia": "Grivna ucraniana",
   },
+  // The titles of the leaders, in their usual Spanish form.
+  title: {
+    "Captains Regent": "Capitanes regentes",
+    "Chancellor": "Canciller",
+    "Minister of State": "Ministro de Estado",
+    "President": "Presidente",
+    "President of the Confederation": "Presidente de la Confederación",
+    "Prime Minister": "Primer ministro",
+  },
+  // Leaders whose Spanish title isn't the one above: women, and countries that use another title.
+  titleOf: {
+    "Borjana Krišto": "Presidenta del Consejo de Ministros",
+    "Brigitte Haas": "Primera ministra",
+    "Giorgia Meloni": "Presidenta del Consejo de Ministros",
+    "Janez Janša": "Presidente del Gobierno",
+    "Kristrún Frostadóttir": "Primera ministra",
+    "Mette Frederiksen": "Primera ministra",
+    "Mikhail Mishustin": "Presidente del Gobierno",
+    "Pedro Sánchez": "Presidente del Gobierno",
+    "Raffaella Petrini": "Presidenta de la Gobernación",
+    "Xavier Espot Zamora": "Presidente del Gobierno",
+  },
 };
