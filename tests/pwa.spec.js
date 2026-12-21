@@ -5,7 +5,7 @@ import { pressArrow } from "./helpers.js";
 const COUNTRY_COUNT = 47;
 const APP_FILE_COUNT = 17;
 const PHOTO_COUNT = 156;
-const PEOPLES_MAP_COUNT = 1;
+const PEOPLES_MAP_COUNT = 47;
 
 let problems = [];
 
@@ -31,7 +31,7 @@ async function openHomeAndSave(page) {
         return navigator.serviceWorker.controller ? (await cache.keys()).length : 0;
       }),
     )
-    .toBe(APP_FILE_COUNT + 2 * COUNTRY_COUNT + PHOTO_COUNT + PEOPLES_MAP_COUNT); // A flag and a map per country, the photos and the peoples of Spain.
+    .toBe(APP_FILE_COUNT + 2 * COUNTRY_COUNT + PHOTO_COUNT + PEOPLES_MAP_COUNT); // A flag and a map per country, the photos and a map of peoples per country.
 }
 
 /** Cuts the connection of the page and of its service worker. */
