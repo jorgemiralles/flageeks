@@ -44,6 +44,20 @@ export const TEXTS = {
       "Map of the peoples of Spain by language: Basques in the Basque Country and the north of Navarre; " +
       "Catalans, Valencians and Balearics in Catalonia, the Valencian Community and the Balearic Islands; " +
       "Galicians in Galicia; Spanish speakers in the rest of Spain",
+    religionByNation: "Religion by nation",
+    religionByRegion: "Religion by region",
+    christians: "Christian",
+    noReligion: "No religion",
+    otherReligions: "Other religions",
+    nation: "Nation",
+    region: "Region",
+    religionsNote: "Censuses of 2021, and of 2022 in Scotland. The rest didn't answer.",
+    nationsMap:
+      "Map of the largest answer about religion in each nation of the United Kingdom: " +
+      "Christian in England and Northern Ireland; no religion in Scotland and Wales",
+    englishRegionsMap:
+      "Map of the largest answer about religion in each region of England and in the other nations of the United Kingdom: " +
+      "Christian in every region of England and in Northern Ireland; no religion in Scotland and Wales",
   },
   es: {
     tagline: "Aprende las banderas del mundo.",
@@ -89,5 +103,19 @@ export const TEXTS = {
       "Mapa de los pueblos de España por lengua: vascos en el País Vasco y el norte de Navarra; " +
       "catalanes, valencianos y baleares en Cataluña, la Comunidad Valenciana y las Islas Baleares; " +
       "gallegos en Galicia; castellanohablantes en el resto de España",
+    religionByNation: "Religión por nación",
+    religionByRegion: "Religión por región",
+    christians: "Cristianos",
+    noReligion: "Sin religión",
+    otherReligions: "Otras religiones",
+    nation: "Nación",
+    region: "Región",
+    religionsNote: "Censos de 2021, y de 2022 en Escocia. El resto no respondió.",
+    nationsMap:
+      "Mapa de la respuesta más común sobre la religión en cada nación del Reino Unido: " +
+      "cristianos en Inglaterra e Irlanda del Norte; sin religión en Escocia y Gales",
+    englishRegionsMap:
+      "Mapa de la respuesta más común sobre la religión en cada región de Inglaterra y en las otras naciones del Reino Unido: " +
+      "cristianos en todas las regiones de Inglaterra y en Irlanda del Norte; sin religión en Escocia y Gales",
   },
 };
