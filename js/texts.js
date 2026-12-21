@@ -34,6 +34,21 @@ export const TEXTS = {
     sportsperson: "Sportsperson",
     movieStar: "Movie star",
     famousPerson: "Famous person",
+    peoplesByLanguage: "Peoples by language",
+    regionalPeoples: "Regional peoples",
+    basques: "Basques",
+    catalans: "Catalans, Valencians and Balearics",
+    galicians: "Galicians",
+    spanishSpeakers: "Spanish speakers",
+    northNavarre: "Basques in the north of Navarre",
+    languagesMap:
+      "Map of the peoples of Spain by language: Basques in the Basque Country and the north of Navarre; " +
+      "Catalans, Valencians and Balearics in Catalonia, the Valencian Community and the Balearic Islands; " +
+      "Galicians in Galicia; Spanish speakers in the rest of Spain",
+    regionsMap:
+      "Map of the regional peoples of Spain: Andalusians, Aragonese, Asturians, Balearics, Basques, " +
+      "Canary Islanders, Cantabrians, Castilians, Catalans, Extremadurans, Galicians, Leonese, Murcians, " +
+      "Navarrese, Riojans and Valencians",
   },
   es: {
     tagline: "Aprende las banderas del mundo.",
@@ -69,5 +84,20 @@ export const TEXTS = {
     sportsperson: "Deportista",
     movieStar: "Estrella de cine",
     famousPerson: "Personaje famoso",
+    peoplesByLanguage: "Pueblos por lengua",
+    regionalPeoples: "Pueblos de cada región",
+    basques: "Vascos",
+    catalans: "Catalanes, valencianos y baleares",
+    galicians: "Gallegos",
+    spanishSpeakers: "Castellanohablantes",
+    northNavarre: "Vascos en el norte de Navarra",
+    languagesMap:
+      "Mapa de los pueblos de España por lengua: vascos en el País Vasco y el norte de Navarra; " +
+      "catalanes, valencianos y baleares en Cataluña, la Comunidad Valenciana y las Islas Baleares; " +
+      "gallegos en Galicia; castellanohablantes en el resto de España",
+    regionsMap:
+      "Mapa de los pueblos de cada región de España: andaluces, aragoneses, asturianos, baleares, vascos, " +
+      "canarios, cántabros, castellanos, catalanes, extremeños, gallegos, leoneses, murcianos, navarros, " +
+      "riojanos y valencianos",
   },
 };

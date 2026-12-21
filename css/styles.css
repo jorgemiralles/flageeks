@@ -14,6 +14,14 @@
   --map-neighbour: light-dark(#b9c4d9, #4b5670);
   --map-country: light-dark(#2f5bea, #8aa4ff);
   --map-line: light-dark(#7c879d, #10141d);
+  --people-basque: light-dark(#2e8b57, #5fc48c);
+  --people-catalan: light-dark(#b8650a, #e8b84a);
+  --people-galician: light-dark(#3a7bd5, #7aa8f0);
+  --people-spanish: light-dark(#f3e6d6, #3b342d);
+  --region-1: light-dark(#f6d6b4, #5a4530);
+  --region-2: light-dark(#cde4c0, #2f4e37);
+  --region-3: light-dark(#c8d7f3, #30456c);
+  --region-4: light-dark(#ecd0e8, #56384f);
 }
 
 :root[data-theme="light"] {
@@ -267,6 +275,65 @@ select:focus-visible {
   /* The names inherit this size, in map units: the map is 300 units wide. */
   font-size: 10.5px;
   user-select: none;
+}
+
+/* The maps of peoples, only on the Spain card. */
+.card .peoples {
+  margin-top: 0.5rem;
+}
+
+.card .peoples h3 {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.card .map-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: -0.5rem 0 1rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.card .map-key li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.card .swatch {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid var(--map-line);
+}
+
+.card .swatch.basque {
+  background: var(--people-basque);
+}
+
+.card .swatch.catalan {
+  background: var(--people-catalan);
+}
+
+.card .swatch.galician {
+  background: var(--people-galician);
+}
+
+.card .swatch.spanish {
+  background: var(--people-spanish);
+}
+
+.card .swatch.navarre {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--people-basque) 0 3px,
+    var(--people-spanish) 3px 6px
+  );
 }
 
 .card .president {

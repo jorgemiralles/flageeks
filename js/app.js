@@ -50,6 +50,12 @@ const famousSlots = [
 const countryMap = document.getElementById("country-map");
 const countryMapShape = document.getElementById("country-map-shape");
 const countryMapNames = document.getElementById("country-map-names");
+const peoples = document.getElementById("peoples");
+const languagesMap = document.getElementById("languages-map");
+const languagesMapShape = document.getElementById("languages-map-shape");
+const regionsMap = document.getElementById("regions-map");
+const regionsMapShape = document.getElementById("regions-map-shape");
+const regionsMapNames = document.getElementById("regions-map-names");
 
 const createFormats = (locale) => ({
   population: new Intl.NumberFormat(locale),
@@ -121,6 +127,22 @@ function renderFamous({ famous = [] }) {
   });
 }
 
+/** Shows the maps of peoples, which only Spain has. Without them, the file isn't loaded. */
+function renderPeoples(country) {
+  peoples.hidden = !country.peoples;
+  const uses = [
+    [languagesMapShape, "languages"],
+    [regionsMapShape, "regions"],
+    [regionsMapNames, `regions-names-${getLanguage()}`],
+  ];
+  uses.forEach(([use, id]) => {
+    if (country.peoples) use.setAttribute("href", `${country.peoples}#${id}`);
+    else use.removeAttribute("href");
+  });
+  languagesMap.setAttribute("aria-label", country.peoples ? getTexts().languagesMap : "");
+  regionsMap.setAttribute("aria-label", country.peoples ? getTexts().regionsMap : "");
+}
+
 /** Fills the back of the card. */
 function renderMap(country) {
   const language = getLanguage();
@@ -134,6 +156,7 @@ function renderMap(country) {
   countryMap.setAttribute("aria-label", texts.mapOf(name, neighbours));
   renderLeader(country);
   renderFamous(country);
+  renderPeoples(country);
 }
 
 function render() {

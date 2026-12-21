@@ -34,6 +34,7 @@ CACHE = Path(tempfile.gettempdir()) / "flageeks-natural-earth"
 SOURCE = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/"
 COUNTRIES_FILE = "ne_10m_admin_0_countries_ukr.geojson"  # Crimea in Ukraine, Kosovo in Serbia.
 KOSOVO_FILE = "ne_10m_admin_0_countries.geojson"  # Only for the Kosovo line.
+PROVINCES_FILE = "ne_10m_admin_1_states_provinces.geojson"  # Only for the peoples of Spain.
 
 # Names in js/countries.js that are different in Natural Earth.
 NATURAL_EARTH_NAMES = {"Serbia": "Republic of Serbia", "Vatican City": "Vatican"}
@@ -84,8 +85,8 @@ CIRCLE_RADIUS = 12
 FONT = ImageFont.load_default(100)  # Only to estimate how wide the names are.
 
 
-def read_shapes(file_name):
-    """Downloads a file once, and returns its shapes by country name."""
+def download(file_name):
+    """Downloads a file once, and returns its features."""
     path = CACHE / file_name
     if not path.exists():
         print("Downloading", file_name)
@@ -93,8 +94,12 @@ def read_shapes(file_name):
         partial = path.with_suffix(".part")
         urllib.request.urlretrieve(SOURCE + file_name, partial)
         partial.replace(path)
-    features = json.loads(path.read_text(encoding="utf-8"))["features"]
-    return {f["properties"]["ADMIN"]: shape(f["geometry"]).buffer(0) for f in features}
+    return json.loads(path.read_text(encoding="utf-8"))["features"]
+
+
+def read_shapes(file_name):
+    """Returns the shapes of a file by country name."""
+    return {f["properties"]["ADMIN"]: shape(f["geometry"]).buffer(0) for f in download(file_name)}
 
 
 def read_countries():
@@ -254,19 +259,9 @@ def draw_name(name, position, is_country, em, font):
     )
 
 
-def draw_map(name, neighbour_names, world, kosovo_line, spanish_names):
-    settings = SETTINGS.get(name, {})
-    tolerance = settings.get("tol", 0.3)
-    font = settings.get("font", 1)
-    em = NAME_SIZE * font
-    own_key = natural_earth_name(name)
-    neighbour_keys = {natural_earth_name(n): n for n in neighbour_names}
-    for key in [own_key, *neighbour_keys]:
-        if key not in world:
-            sys.exit(f"{key} isn't in Natural Earth. Add its name there to NATURAL_EARTH_NAMES.")
-
-    # Project the country, and choose the frame around its main territory.
-    parts = polygons(world[own_key])
+def make_frame(name, world, settings):
+    """Chooses the projection and the frame around the main territory of a country."""
+    parts = polygons(world[natural_earth_name(name)])
     main = max(parts, key=lambda p: p.area)
     is_russia = name == "Russia"  # It crosses the 180th meridian.
     lon, lat = (95, 62) if is_russia else (main.centroid.x, main.centroid.y)
@@ -284,6 +279,23 @@ def draw_map(name, neighbour_names, world, kosovo_line, spanish_names):
     def to_frame(shapes):
         middle = [FRAME_WIDTH / 2, FRAME_HEIGHT / 2]
         return shapely.transform(project(shapes), lambda c: (c - [centre_x, centre_y]) * scale + middle)
+
+    return lon, lat, project, to_frame, scale, (width, height), (shift_x, shift_y)
+
+
+def draw_map(name, neighbour_names, world, kosovo_line, spanish_names):
+    settings = SETTINGS.get(name, {})
+    tolerance = settings.get("tol", 0.3)
+    font = settings.get("font", 1)
+    em = NAME_SIZE * font
+    own_key = natural_earth_name(name)
+    neighbour_keys = {natural_earth_name(n): n for n in neighbour_names}
+    for key in [own_key, *neighbour_keys]:
+        if key not in world:
+            sys.exit(f"{key} isn't in Natural Earth. Add its name there to NATURAL_EARTH_NAMES.")
+
+    lon, lat, project, to_frame, scale, (width, height), (shift_x, shift_y) = make_frame(name, world, settings)
+    is_russia = name == "Russia"
 
     # Cut, simplify and clean every country that is in the frame.
     if is_russia:
@@ -370,6 +382,205 @@ def draw_map(name, neighbour_names, world, kosovo_line, spanish_names):
     return "\n".join([*svg, "</svg>", ""])
 
 
+# The peoples of Spain: see specs/peoples/spec.md. Communities by their name in Natural Earth.
+LANGUAGES = {
+    "basque": ["País Vasco"],
+    "catalan": ["Cataluña", "Valenciana", "Islas Baleares"],
+    "galician": ["Galicia"],
+    "navarre": ["Foral de Navarra"],
+}
+REGIONAL_PEOPLES = {  # English, Spanish, communities. Provinces of León go to the Leonese.
+    "Andalusians": ("Andaluces", ["Andalucía"]),
+    "Aragonese": ("Aragoneses", ["Aragón"]),
+    "Asturians": ("Asturianos", ["Asturias"]),
+    "Balearics": ("Baleares", ["Islas Baleares"]),
+    "Basques": ("Vascos", ["País Vasco"]),
+    "Canary Islanders": ("Canarios", ["Canary Is."]),
+    "Cantabrians": ("Cántabros", ["Cantabria"]),
+    "Castilians": ("Castellanos", ["Castilla y León", "Madrid", "Castilla-La Mancha"]),
+    "Catalans": ("Catalanes", ["Cataluña"]),
+    "Extremadurans": ("Extremeños", ["Extremadura"]),
+    "Galicians": ("Gallegos", ["Galicia"]),
+    "Leonese": ("Leoneses", []),
+    "Murcians": ("Murcianos", ["Murcia"]),
+    "Navarrese": ("Navarros", ["Foral de Navarra"]),
+    "Riojans": ("Riojanos", ["La Rioja"]),
+    "Valencians": ("Valencianos", ["Valenciana"]),
+    "": ("", ["Ceuta", "Melilla"]),  # Part of Spain, without a name.
+}
+LEONESE_PROVINCES = {"León", "Zamora", "Salamanca"}
+PEOPLES_FONT = 0.8
+PEOPLES_FRAME = {"fill": 0.9, "shift": [4, 0]}  # Spain alone fills more of the frame than on its map.
+PEOPLES_AT = {"Canary Islanders": [53, 159], "Basques": [122, 30]}  # Centre of a name, when the automatic position isn't good. Keys as in REGIONAL_PEOPLES.
+INSET = box(2, 150, 104, 198)  # The box of the Canary Islands.
+STRIPE = 3  # Width of the stripes of Navarre.
+
+
+def read_provinces():
+    """Returns [(province, community, shape)] for Spain."""
+    return [
+        (f["properties"]["name"], f["properties"]["region"], shape(f["geometry"]).buffer(0))
+        for f in download(PROVINCES_FILE)
+        if f["properties"]["admin"] == "Spain"
+    ]
+
+
+def four_colours(areas):
+    """Gives each area a colour from 1 to 4, so that two areas that touch never share one."""
+    names = list(areas)
+    touching = {a: {b for b in names if b != a and areas[a].distance(areas[b]) < 0.5} for a in names}
+    names.sort(key=lambda a: -len(touching[a]))
+    colours = {}
+
+    def assign(index):
+        if index == len(names):
+            return True
+        for colour in range(1, 5):
+            if all(colours.get(other) != colour for other in touching[names[index]]):
+                colours[names[index]] = colour
+                if assign(index + 1):
+                    return True
+        colours.pop(names[index], None)
+        return False
+
+    if not assign(0):
+        sys.exit("The regional peoples can't be drawn with four colours.")
+    return colours
+
+
+def draw_peoples(world):
+    """Draws assets/maps/es-peoples.svg: the peoples of Spain by language and by region."""
+    tolerance = 0.4
+    _, _, _, to_frame, scale, _, _ = make_frame("Spain", world, PEOPLES_FRAME)
+    em = NAME_SIZE * PEOPLES_FONT
+    frame = box(-2, -2, FRAME_WIDTH + 2, FRAME_HEIGHT + 2)
+    provinces = read_provinces()
+    canaries = [s for _, community, s in provinces if community == "Canary Is."]
+
+    # The Canary Islands go in the box, at the same scale, with their own projection.
+    canary_centre = unary_union(canaries).centroid
+    canary_project = projection(canary_centre.x, canary_centre.y)
+
+    # They are scaled down to fit in the box, as most maps of Spain do.
+    left, top, right, bottom = canary_project(unary_union(canaries)).bounds
+    width, height = INSET.bounds[2] - INSET.bounds[0], INSET.bounds[3] - INSET.bounds[1]
+    inset_scale = min(scale, (width - 8) / (right - left), (height - 8) / (bottom - top))
+    centre = [(left + right) / 2, (top + bottom) / 2]
+
+    def to_inset(shapes):
+        middle = [INSET.centroid.x, INSET.centroid.y]
+        return shapely.transform(canary_project(shapes), lambda c: (c - centre) * inset_scale + middle)
+
+    def place(shapes, community):
+        area = to_inset(shapes) if community == "Canary Is." else to_frame(shapes).intersection(frame)
+        return area.buffer(0)
+
+    def clean(areas):
+        """Simplifies areas that share borders, without gaps between them."""
+        keys = list(areas)
+        simple = shapely.coverage_simplify([areas[k] for k in keys], tolerance)
+        result = {}
+        for key, area in zip(keys, simple):
+            kept = [p for p in polygons(area.buffer(0)) if p.area > 0.15] or polygons(areas[key])
+            result[key] = MultiPolygon(kept).buffer(0)
+        return result
+
+    def group(test):
+        """Joins the provinces that pass a test."""
+        return unary_union([place(s, c) for province, c, s in provinces if test(province, c)])
+
+    # Other land: the countries around Spain, without names.
+    region = box(-40, 10, 40, 60)
+    land = []
+    for key, area in world.items():
+        if key == "Spain":
+            continue
+        area = area.intersection(region)
+        if not area.is_empty:
+            area = to_frame(area).buffer(0).intersection(frame).difference(INSET)
+            land += [p for p in polygons(area.simplify(tolerance)) if p.area > 0.15]
+    land_data = path_data(MultiPolygon(land).buffer(0)) if land else ""
+
+    def inset_box():
+        return (
+            f'    <rect x="{INSET.bounds[0]:g}" y="{INSET.bounds[1]:g}" width="{INSET.bounds[2] - INSET.bounds[0]:g}" '
+            f'height="{INSET.bounds[3] - INSET.bounds[1]:g}" fill="var(--map-sea)" stroke="var(--map-line)"/>'
+        )
+
+    style = 'stroke="var(--map-line)" stroke-width=".7" stroke-linejoin="round"'
+    land_path = f'    <path class="land" fill="var(--map-land)" {style} d="{land_data}"/>'
+
+    # Peoples by language.
+    in_group = {c: kind for kind, communities in LANGUAGES.items() for c in communities}
+    languages = clean({
+        kind: group(lambda p, c, kind=kind: in_group.get(c, "spanish") == kind)
+        for kind in [*LANGUAGES, "spanish"]
+    })
+    navarre = languages["navarre"]
+    left, top, right, bottom = navarre.bounds
+    bands = [
+        shapely.Polygon([(x, top - 1), (x + STRIPE, top - 1), (x + STRIPE - (bottom - top + 2), bottom + 1), (x - (bottom - top + 2), bottom + 1)])
+        for x in np.arange(left, right + bottom - top + 4, STRIPE * 2)
+    ]
+    stripes = unary_union(bands).intersection(navarre)
+    svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200">', '  <g id="languages">', land_path, inset_box()]
+    for kind in ["spanish", "basque", "catalan", "galician"]:
+        svg.append(f'    <path class="{kind}" fill="var(--people-{kind})" {style} d="{path_data(languages[kind])}"/>')
+    svg.append(f'    <path class="navarre" fill="var(--people-spanish)" {style} d="{path_data(navarre)}"/>')
+    svg.append(f'    <path class="stripes" fill="var(--people-basque)" d="{path_data(stripes)}"/>')
+    svg.append(f'    <path fill="none" {style} d="{path_data(navarre)}"/>')
+    svg.append("  </g>")
+
+    # Regional peoples.
+    def belongs(people, communities):
+        def test(province, community):
+            if province in LEONESE_PROVINCES:
+                return people == "Leonese"
+            return community in communities
+        return test
+
+    regions = clean({people: group(belongs(people, communities)) for people, (_, communities) in REGIONAL_PEOPLES.items()})
+    colours = four_colours(regions)
+    svg += ['  <g id="regions">', land_path, inset_box()]
+    for colour in range(1, 5):
+        data = "".join(path_data(area) for people, area in regions.items() if colours[people] == colour)
+        svg.append(f'    <path fill="var(--region-{colour})" {style} d="{data}"/>')
+    svg.append("  </g>")
+
+    named = {people: area for people, area in regions.items() if people}
+    everything = unary_union(list(regions.values()))
+    land_shape = MultiPolygon(land).buffer(0)
+    positions = place_names({
+        people: find_positions(
+            people, area, False, False, MultiPolygon(), everything, land_shape, None, em, PEOPLES_AT.get(people),
+        )
+        for people, area in named.items()
+    })
+
+    def draw_names(language):
+        lines, texts = [], []
+        for people, position in positions.items():
+            _, x, y, label, pointer, _ = position
+            name = people if language == "en" else REGIONAL_PEOPLES[people][0]
+            if pointer is not None:
+                (x1, y1), (x2, y2) = pointer.coords
+                lines.append(f'    <path stroke="var(--text)" stroke-width=".8" d="M{x1:.1f} {y1:.1f}L{x2:.1f} {y2:.1f}"/>')
+            # The outline takes the colour of the region under the middle of the name.
+            middle = Point(x, y)
+            under = [p for p, area in regions.items() if area.contains(middle)]
+            behind = f"--region-{colours[under[0]]}" if under else ("--map-land" if land_shape.contains(middle) else "--map-sea")
+            texts.append(
+                f'    <text x="{x:.1f}" y="{y + em * 0.33:.1f}" text-anchor="middle" fill="var(--text)" '
+                f'stroke="var({behind})" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" '
+                f'font-size="{PEOPLES_FONT * 100:g}%">{name}</text>'
+            )
+        return [f'  <g id="regions-names-{language}">', *lines, *texts, "  </g>"]
+
+    svg += draw_names("en")
+    svg += draw_names("es")
+    return "\n".join([*svg, "</svg>", ""])
+
+
 def main():
     countries = read_countries()
     spanish_names = read_spanish_names()
@@ -391,6 +602,10 @@ def main():
         svg = draw_map(name, neighbours, world, kosovo_line, spanish_names)
         (OUTPUT / f"{code}.svg").write_text(svg, encoding="utf-8", newline="\n")
         print(f"assets/maps/{code}.svg  {name}  {len(svg) / 1024:.0f} KB", flush=True)
+        if name == "Spain":
+            svg = draw_peoples(world)
+            (OUTPUT / "es-peoples.svg").write_text(svg, encoding="utf-8", newline="\n")
+            print(f"assets/maps/es-peoples.svg  Peoples of Spain  {len(svg) / 1024:.0f} KB", flush=True)
 
 
 if __name__ == "__main__":

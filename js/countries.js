@@ -17,6 +17,7 @@ export const COUNTRIES = [
     language: "Spanish", religion: "Catholicism", currency: "Euro", currencyCode: "EUR",
     hdi: 0.926, hdiYear: 2025, gdpPerCapita: 38689.55, gdpYear: 2025, flag: "assets/flags/es.svg",
     neighbours: ["Andorra", "France", "Morocco", "Portugal"], map: "assets/maps/es.svg",
+    peoples: "assets/maps/es-peoples.svg",
     leader: { title: "Prime Minister", people: [{ name: "Pedro Sánchez", photo: "assets/leaders/es.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Rafael Nadal", photo: "assets/famous/es-sportsperson.jpg" },
