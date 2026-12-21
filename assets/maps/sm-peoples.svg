@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200">
+  <g id="languages">
+    <path class="land" fill="var(--map-land)" stroke="var(--map-line)" stroke-width=".7" stroke-linejoin="round" d="M-2 -2L-2 202L302 202L302 -2zM136.3 190L93.5 167.8L73.6 125.4L87.9 77.9L124.8 40.5L170.5 17L211.8 10L221.8 28.8L226.4 62L223.5 96.3L211.8 118.7L208.1 122.9L205.9 128L205.1 134.3L206.3 140.3L180.7 183.6z"/>
+    <path fill="var(--lang-0)" stroke="var(--map-line)" stroke-width=".7" stroke-linejoin="round" d="M206.3 140.3L205.1 134.3L205.9 128L208.1 122.9L211.8 118.7L223.5 96.3L226.4 62L221.8 28.8L211.8 10L170.5 17L124.8 40.5L87.9 77.9L73.6 125.4L93.5 167.8L136.3 190L180.7 183.6z"/>
+  </g>
+</svg>

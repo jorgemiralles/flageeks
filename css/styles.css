@@ -14,10 +14,15 @@
   --map-neighbour: light-dark(#b9c4d9, #4b5670);
   --map-country: light-dark(#2f5bea, #8aa4ff);
   --map-line: light-dark(#7c879d, #10141d);
-  --people-basque: light-dark(#2e8b57, #5fc48c);
-  --people-catalan: light-dark(#b8650a, #e8b84a);
-  --people-galician: light-dark(#3a7bd5, #7aa8f0);
-  --people-spanish: light-dark(#f3e6d6, #3b342d);
+  /* The colours of the maps of peoples by language: 0 is the main language. */
+  --lang-0: light-dark(#f3e6d6, #3b342d);
+  --lang-1: light-dark(#2e8b57, #5fc48c);
+  --lang-2: light-dark(#b8650a, #e8b84a);
+  --lang-3: light-dark(#3a7bd5, #7aa8f0);
+  --lang-4: light-dark(#9b3fb5, #c98be0);
+  --lang-5: light-dark(#c0392b, #f08a7e);
+  --lang-6: light-dark(#0f8a8a, #5ccfcf);
+  --lang-7: light-dark(#6b6b2a, #c4c46a);
   --religion-christianity: light-dark(#f0c878, #6e5524);
 }
 
@@ -307,29 +312,20 @@ select:focus-visible {
   width: 1rem;
   height: 1rem;
   border: 1px solid var(--map-line);
+  background: var(--swatch-1);
 }
 
-.card .swatch.basque {
-  background: var(--people-basque);
+/* The colours of a swatch are set by js/app.js: one is solid, two or three are stripes, as on the map. */
+.card .swatch.colours-2 {
+  background: repeating-linear-gradient(-45deg, var(--swatch-1) 0 3px, var(--swatch-2) 3px 6px);
 }
 
-.card .swatch.catalan {
-  background: var(--people-catalan);
-}
-
-.card .swatch.galician {
-  background: var(--people-galician);
-}
-
-.card .swatch.spanish {
-  background: var(--people-spanish);
-}
-
-.card .swatch.navarre {
+.card .swatch.colours-3 {
   background: repeating-linear-gradient(
     -45deg,
-    var(--people-basque) 0 3px,
-    var(--people-spanish) 3px 6px
+    var(--swatch-1) 0 3px,
+    var(--swatch-2) 3px 6px,
+    var(--swatch-3) 6px 9px
   );
 }
 

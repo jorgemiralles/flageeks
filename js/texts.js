@@ -35,20 +35,12 @@ export const TEXTS = {
     movieStar: "Movie star",
     famousPerson: "Famous person",
     peoplesByLanguage: "Peoples by language",
-    basques: "Basques",
-    catalans: "Catalans, Valencians and Balearics",
-    galicians: "Galicians",
-    spanishSpeakers: "Spanish speakers",
-    northNavarre: "Basques in the north of Navarre",
-    languagesMap:
-      "Map of the peoples of Spain by language: Basques in the Basque Country and the north of Navarre; " +
-      "Catalans, Valencians and Balearics in Catalonia, the Valencian Community and the Balearic Islands; " +
-      "Galicians in Galicia; Spanish speakers in the rest of Spain",
     religionByNation: "Main religion by nation",
     religionsNote: "Share of the population of each nation, from the censuses of 2021, and of 2022 in Scotland.",
     nationsMap: (nations) =>
       "Map of the main religion of each nation of the United Kingdom: " +
       nations.map(({ name, religion, share }) => `${name}, ${religion}, ${share}`).join("; "),
+    languagesMapOf: (name, key) => `Map of the official languages of ${name}: ${key.join("; ")}`,
   },
   es: {
     tagline: "Aprende las banderas del mundo.",
@@ -85,19 +77,11 @@ export const TEXTS = {
     movieStar: "Estrella de cine",
     famousPerson: "Personaje famoso",
     peoplesByLanguage: "Pueblos por lengua",
-    basques: "Vascos",
-    catalans: "Catalanes, valencianos y baleares",
-    galicians: "Gallegos",
-    spanishSpeakers: "Castellanohablantes",
-    northNavarre: "Vascos en el norte de Navarra",
-    languagesMap:
-      "Mapa de los pueblos de España por lengua: vascos en el País Vasco y el norte de Navarra; " +
-      "catalanes, valencianos y baleares en Cataluña, la Comunidad Valenciana y las Islas Baleares; " +
-      "gallegos en Galicia; castellanohablantes en el resto de España",
     religionByNation: "Religión principal por nación",
     religionsNote: "Porcentaje de la población de cada nación, según los censos de 2021, y de 2022 en Escocia.",
     nationsMap: (nations) =>
       "Mapa de la religión principal de cada nación del Reino Unido: " +
       nations.map(({ name, religion, share }) => `${name}, ${religion.toLocaleLowerCase("es")}, ${share}`).join("; "),
+    languagesMapOf: (name, key) => `Mapa de las lenguas oficiales de ${name}: ${key.join("; ")}`,
   },
 };

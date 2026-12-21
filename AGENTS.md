@@ -52,7 +52,7 @@ js/theme.js           # theme picker: system, light or dark
 assets/flags/<code>.svg
 assets/flags/license.txt # licence of the flag-icons artwork
 assets/maps/<code>.svg # map of each country, made from Natural Earth (public domain)
-assets/maps/es-peoples.svg # the two maps of the peoples of Spain, made the same way
+assets/maps/<code>-peoples.svg # map of the official languages of each country, made the same way
 assets/leaders/<code>.jpg # photo of the leader of each country
 assets/leaders/license.txt # author, source and licence of each photo
 assets/famous/<code>-<role>.jpg # photo of each famous person of a country
@@ -85,7 +85,7 @@ To add a country:
 3. Run the script with its name. If it says that a name isn't in Natural Earth, add the name used there to `NATURAL_EARTH_NAMES`.
 4. Look at the map in the app, on a desktop and on a phone, in both languages. If a name is badly placed or the country is too small, adjust it in `SETTINGS` and run the script again.
 
-When it draws Spain, the script also draws `assets/maps/es-peoples.svg`, the maps of its peoples, from the Natural Earth provinces. The choices for those maps are in `specs/peoples/spec.md`.
+For each country, the script also draws `assets/maps/<code>-peoples.svg`, the map of its official languages, from the Natural Earth provinces. Its areas are in `LANGUAGE_AREAS`, with the same colour numbers as the key in `js/countries.js`: change both together. The choices for those maps are in `specs/peoples/spec.md`.
 
 Don't edit the map files by hand, because the script overwrites them. The choices about borders are in `specs/map/spec.md`.
 

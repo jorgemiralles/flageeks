@@ -50,7 +50,7 @@ const famousSlots = [
 const countryMap = document.getElementById("country-map");
 const countryMapShape = document.getElementById("country-map-shape");
 const countryMapNames = document.getElementById("country-map-names");
-const peoples = document.getElementById("peoples");
+const languagesKey = document.getElementById("languages-key");
 const languagesMap = document.getElementById("languages-map");
 const languagesMapShape = document.getElementById("languages-map-shape");
 const religions = document.getElementById("religions");
@@ -129,12 +129,23 @@ function renderFamous({ famous = [] }) {
   });
 }
 
-/** Shows the map of peoples, which only Spain has. Without it, the file isn't loaded. */
-function renderPeoples(country) {
-  peoples.hidden = !country.peoples;
-  if (country.peoples) languagesMapShape.setAttribute("href", `${country.peoples}#languages`);
-  else languagesMapShape.removeAttribute("href");
-  languagesMap.setAttribute("aria-label", country.peoples ? getTexts().languagesMap : "");
+/** Shows the map of peoples by language, and its key: a swatch of its colours and a text per line. */
+function renderPeoples({ name, peoples }) {
+  languagesMapShape.setAttribute("href", `${peoples.map}#languages`);
+  const texts = peoples.key.map(({ text }) => translate("languageKey", text));
+  languagesKey.replaceChildren(
+    ...peoples.key.map(({ colours }, index) => {
+      const item = document.createElement("li");
+      const swatch = document.createElement("span");
+      swatch.className = `swatch colours-${colours.length}`;
+      colours.forEach((colour, position) => swatch.style.setProperty(`--swatch-${position + 1}`, `var(--lang-${colour})`));
+      const text = document.createElement("span");
+      text.textContent = texts[index];
+      item.append(swatch, text);
+      return item;
+    }),
+  );
+  languagesMap.setAttribute("aria-label", getTexts().languagesMapOf(translate("name", name), texts));
 }
 
 /** Shows the map of religions, which only the United Kingdom has. Without it, the file isn't loaded. */

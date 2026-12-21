@@ -5,6 +5,14 @@ export const COUNTRIES = [
     language: "Spanish", religion: "Catholicism", currency: "Argentine peso", currencyCode: "ARS",
     hdi: 0.861, hdiYear: 2025, gdpPerCapita: 14944.08, gdpYear: 2025, flag: "assets/flags/ar.svg",
     neighbours: ["Bolivia", "Brazil", "Chile", "Paraguay", "Uruguay"], map: "assets/maps/ar.svg",
+    peoples: {
+      map: "assets/maps/ar-peoples.svg",
+      key: [
+        { colours: [0], text: "Spanish" },
+        { colours: [1], text: "Spanish, Qom, Moqoit and Wichí" },
+        { colours: [2], text: "Spanish and Guaraní" },
+      ],
+    },
     leader: { title: "President", people: [{ name: "Javier Milei", photo: "assets/leaders/ar.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Lionel Messi", photo: "assets/famous/ar-sportsperson.jpg" },
@@ -17,7 +25,16 @@ export const COUNTRIES = [
     language: "Spanish", religion: "Catholicism", currency: "Euro", currencyCode: "EUR",
     hdi: 0.926, hdiYear: 2025, gdpPerCapita: 38689.55, gdpYear: 2025, flag: "assets/flags/es.svg",
     neighbours: ["Andorra", "France", "Morocco", "Portugal"], map: "assets/maps/es.svg",
-    peoples: "assets/maps/es-peoples.svg",
+    peoples: {
+      map: "assets/maps/es-peoples.svg",
+      key: [
+        { colours: [1], text: "Basques" },
+        { colours: [2], text: "Catalans, Valencians and Balearics" },
+        { colours: [3], text: "Galicians" },
+        { colours: [0], text: "Spanish speakers" },
+        { colours: [0, 1], text: "Basques in the north of Navarre" },
+      ],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Pedro Sánchez", photo: "assets/leaders/es.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Rafael Nadal", photo: "assets/famous/es-sportsperson.jpg" },
@@ -30,6 +47,10 @@ export const COUNTRIES = [
     language: "English", religion: "Christianity", currency: "Ghanaian cedi", currencyCode: "GHS",
     hdi: 0.64, hdiYear: 2025, gdpPerCapita: 3257.16, gdpYear: 2025, flag: "assets/flags/gh.svg",
     neighbours: ["Burkina Faso", "Ivory Coast", "Togo"], map: "assets/maps/gh.svg",
+    peoples: {
+      map: "assets/maps/gh-peoples.svg",
+      key: [{ colours: [0], text: "English" }],
+    },
     leader: { title: "President", people: [{ name: "John Mahama", photo: "assets/leaders/gh.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Abedi Pele", photo: "assets/famous/gh-sportsperson.jpg" },
@@ -43,6 +64,10 @@ export const COUNTRIES = [
     language: "Albanian", religion: "Islam", currency: "Albanian lek", currencyCode: "ALL",
     hdi: 0.864, hdiYear: 2025, gdpPerCapita: 12985.73, gdpYear: 2025, flag: "assets/flags/al.svg",
     neighbours: ["Greece", "Montenegro", "North Macedonia", "Serbia"], map: "assets/maps/al.svg",
+    peoples: {
+      map: "assets/maps/al-peoples.svg",
+      key: [{ colours: [0], text: "Albanian" }],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Edi Rama", photo: "assets/leaders/al.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Lorik Cana", photo: "assets/famous/al-sportsperson.jpg" },
@@ -54,6 +79,10 @@ export const COUNTRIES = [
     language: "Catalan", religion: "Catholicism", currency: "Euro", currencyCode: "EUR",
     hdi: 0.923, hdiYear: 2025, gdpPerCapita: 55144.33, gdpYear: 2025, flag: "assets/flags/ad.svg",
     neighbours: ["France", "Spain"], map: "assets/maps/ad.svg",
+    peoples: {
+      map: "assets/maps/ad-peoples.svg",
+      key: [{ colours: [0], text: "Catalan" }],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Xavier Espot Zamora", photo: "assets/leaders/ad.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Joan Verdú", wikipedia: "Joan_Verdú_(alpine_skier)", photo: "assets/famous/ad-sportsperson.jpg" },
@@ -64,6 +93,14 @@ export const COUNTRIES = [
     language: "German", religion: "Catholicism", currency: "Euro", currencyCode: "EUR",
     hdi: 0.926, hdiYear: 2025, gdpPerCapita: 63601.52, gdpYear: 2025, flag: "assets/flags/at.svg",
     neighbours: ["Czechia", "Germany", "Hungary", "Italy", "Liechtenstein", "Slovakia", "Slovenia", "Switzerland"], map: "assets/maps/at.svg",
+    peoples: {
+      map: "assets/maps/at-peoples.svg",
+      key: [
+        { colours: [0], text: "German" },
+        { colours: [0, 1], text: "German, and Slovene in some towns" },
+        { colours: [0, 2], text: "German, and Croatian and Hungarian in some towns" },
+      ],
+    },
     leader: { title: "Chancellor", people: [{ name: "Christian Stocker", photo: "assets/leaders/at.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Marcel Hirscher", photo: "assets/famous/at-sportsperson.jpg" },
@@ -76,6 +113,10 @@ export const COUNTRIES = [
     language: "Belarusian, Russian", religion: "Eastern Orthodoxy", currency: "Belarusian ruble", currencyCode: "BYN",
     hdi: 0.836, hdiYear: 2025, gdpPerCapita: 10282.99, gdpYear: 2025, flag: "assets/flags/by.svg",
     neighbours: ["Latvia", "Lithuania", "Poland", "Russia", "Ukraine"], map: "assets/maps/by.svg",
+    peoples: {
+      map: "assets/maps/by-peoples.svg",
+      key: [{ colours: [0], text: "Belarusian and Russian" }],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Alexander Turchin", photo: "assets/leaders/by.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Aryna Sabalenka", photo: "assets/famous/by-sportsperson.jpg" },
@@ -87,6 +128,15 @@ export const COUNTRIES = [
     language: "Dutch, French, German", religion: "Christianity", currency: "Euro", currencyCode: "EUR",
     hdi: 0.956, hdiYear: 2025, gdpPerCapita: 60864.33, gdpYear: 2025, flag: "assets/flags/be.svg",
     neighbours: ["France", "Germany", "Luxembourg", "Netherlands"], map: "assets/maps/be.svg",
+    peoples: {
+      map: "assets/maps/be-peoples.svg",
+      key: [
+        { colours: [0], text: "Dutch" },
+        { colours: [1], text: "French" },
+        { colours: [0, 1], text: "Dutch and French" },
+        { colours: [1, 2], text: "French and German" },
+      ],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Bart De Wever", photo: "assets/leaders/be.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Eddy Merckx", photo: "assets/famous/be-sportsperson.jpg" },
@@ -99,6 +149,10 @@ export const COUNTRIES = [
     language: "Bosnian, Croatian, Serbian", religion: "Islam", currency: "Convertible mark", currencyCode: "BAM",
     hdi: 0.822, hdiYear: 2025, gdpPerCapita: 10671.64, gdpYear: 2025, flag: "assets/flags/ba.svg",
     neighbours: ["Croatia", "Montenegro", "Serbia"], map: "assets/maps/ba.svg",
+    peoples: {
+      map: "assets/maps/ba-peoples.svg",
+      key: [{ colours: [0], text: "Bosnian, Croatian and Serbian" }],
+    },
     leader: { title: "Chairwoman of the Council of Ministers", people: [{ name: "Borjana Krišto", photo: "assets/leaders/ba.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Edin Džeko", photo: "assets/famous/ba-sportsperson.jpg" },
@@ -110,6 +164,10 @@ export const COUNTRIES = [
     language: "Bulgarian", religion: "Eastern Orthodoxy", currency: "Euro", currencyCode: "EUR",
     hdi: 0.848, hdiYear: 2025, gdpPerCapita: 20430.66, gdpYear: 2025, flag: "assets/flags/bg.svg",
     neighbours: ["Greece", "North Macedonia", "Romania", "Serbia", "Turkey"], map: "assets/maps/bg.svg",
+    peoples: {
+      map: "assets/maps/bg-peoples.svg",
+      key: [{ colours: [0], text: "Bulgarian" }],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Rumen Radev", photo: "assets/leaders/bg.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Hristo Stoichkov", photo: "assets/famous/bg-sportsperson.jpg" },
@@ -122,6 +180,14 @@ export const COUNTRIES = [
     language: "Croatian", religion: "Catholicism", currency: "Euro", currencyCode: "EUR",
     hdi: 0.893, hdiYear: 2025, gdpPerCapita: 27418.87, gdpYear: 2025, flag: "assets/flags/hr.svg",
     neighbours: ["Bosnia and Herzegovina", "Hungary", "Montenegro", "Serbia", "Slovenia"], map: "assets/maps/hr.svg",
+    peoples: {
+      map: "assets/maps/hr-peoples.svg",
+      key: [
+        { colours: [0], text: "Croatian" },
+        { colours: [0, 1], text: "Croatian, and Italian in some towns" },
+        { colours: [0, 2], text: "Croatian, and Hungarian and Serbian in some towns" },
+      ],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Andrej Plenković", photo: "assets/leaders/hr.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Luka Modrić", photo: "assets/famous/hr-sportsperson.jpg" },
@@ -134,6 +200,10 @@ export const COUNTRIES = [
     language: "Greek, Turkish", religion: "Eastern Orthodoxy", currency: "Euro", currencyCode: "EUR",
     hdi: 0.935, hdiYear: 2025, gdpPerCapita: 43879.51, gdpYear: 2025, flag: "assets/flags/cy.svg",
     neighbours: [], map: "assets/maps/cy.svg",
+    peoples: {
+      map: "assets/maps/cy-peoples.svg",
+      key: [{ colours: [0], text: "Greek and Turkish" }],
+    },
     leader: { title: "President", people: [{ name: "Nikos Christodoulides", photo: "assets/leaders/cy.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Marcos Baghdatis", photo: "assets/famous/cy-sportsperson.jpg" },
@@ -145,6 +215,10 @@ export const COUNTRIES = [
     language: "Czech", religion: "Christianity", currency: "Czech koruna", currencyCode: "CZK",
     hdi: 0.91, hdiYear: 2025, gdpPerCapita: 35832.38, gdpYear: 2025, flag: "assets/flags/cz.svg",
     neighbours: ["Austria", "Germany", "Poland", "Slovakia"], map: "assets/maps/cz.svg",
+    peoples: {
+      map: "assets/maps/cz-peoples.svg",
+      key: [{ colours: [0], text: "Czech" }],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Andrej Babiš", photo: "assets/leaders/cz.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Jaromír Jágr", photo: "assets/famous/cz-sportsperson.jpg" },
@@ -156,6 +230,10 @@ export const COUNTRIES = [
     language: "Danish", religion: "Lutheranism", currency: "Danish krone", currencyCode: "DKK",
     hdi: 0.964, hdiYear: 2025, gdpPerCapita: 78371.63, gdpYear: 2025, flag: "assets/flags/dk.svg",
     neighbours: ["Germany"], map: "assets/maps/dk.svg",
+    peoples: {
+      map: "assets/maps/dk-peoples.svg",
+      key: [{ colours: [0], text: "Danish" }],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Mette Frederiksen", photo: "assets/leaders/dk.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Caroline Wozniacki", photo: "assets/famous/dk-sportsperson.jpg" },
@@ -168,6 +246,10 @@ export const COUNTRIES = [
     language: "Estonian", religion: "Christianity", currency: "Euro", currencyCode: "EUR",
     hdi: 0.904, hdiYear: 2025, gdpPerCapita: 34655.66, gdpYear: 2025, flag: "assets/flags/ee.svg",
     neighbours: ["Latvia", "Russia"], map: "assets/maps/ee.svg",
+    peoples: {
+      map: "assets/maps/ee-peoples.svg",
+      key: [{ colours: [0], text: "Estonian" }],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Kristen Michal", photo: "assets/leaders/ee.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Ott Tänak", photo: "assets/famous/ee-sportsperson.jpg" },
@@ -179,6 +261,15 @@ export const COUNTRIES = [
     language: "Finnish, Swedish", religion: "Lutheranism", currency: "Euro", currencyCode: "EUR",
     hdi: 0.95, hdiYear: 2025, gdpPerCapita: 56411.41, gdpYear: 2025, flag: "assets/flags/fi.svg",
     neighbours: ["Norway", "Russia", "Sweden"], map: "assets/maps/fi.svg",
+    peoples: {
+      map: "assets/maps/fi-peoples.svg",
+      key: [
+        { colours: [0], text: "Finnish" },
+        { colours: [1], text: "Swedish" },
+        { colours: [0, 1], text: "Finnish and Swedish" },
+        { colours: [0, 2], text: "Finnish, and Sámi in some towns" },
+      ],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Petteri Orpo", photo: "assets/leaders/fi.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Kimi Räikkönen", photo: "assets/famous/fi-sportsperson.jpg" },
@@ -190,6 +281,10 @@ export const COUNTRIES = [
     language: "French", religion: "Christianity", currency: "Euro", currencyCode: "EUR",
     hdi: 0.924, hdiYear: 2025, gdpPerCapita: 48985.03, gdpYear: 2025, flag: "assets/flags/fr.svg",
     neighbours: ["Andorra", "Belgium", "Germany", "Italy", "Luxembourg", "Monaco", "Spain", "Switzerland"], map: "assets/maps/fr.svg",
+    peoples: {
+      map: "assets/maps/fr-peoples.svg",
+      key: [{ colours: [0], text: "French" }],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Sébastien Lecornu", photo: "assets/leaders/fr.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Kylian Mbappé", photo: "assets/famous/fr-sportsperson.jpg" },
@@ -202,6 +297,14 @@ export const COUNTRIES = [
     language: "German", religion: "Christianity", currency: "Euro", currencyCode: "EUR",
     hdi: 0.963, hdiYear: 2025, gdpPerCapita: 61283.11, gdpYear: 2025, flag: "assets/flags/de.svg",
     neighbours: ["Austria", "Belgium", "Czechia", "Denmark", "France", "Luxembourg", "Netherlands", "Poland", "Switzerland"], map: "assets/maps/de.svg",
+    peoples: {
+      map: "assets/maps/de-peoples.svg",
+      key: [
+        { colours: [0], text: "German" },
+        { colours: [0, 1], text: "German, and Sorbian in some towns" },
+        { colours: [0, 2], text: "German, and North Frisian in some towns" },
+      ],
+    },
     leader: { title: "Chancellor", people: [{ name: "Friedrich Merz", photo: "assets/leaders/de.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Michael Schumacher", photo: "assets/famous/de-sportsperson.jpg" },
@@ -214,6 +317,10 @@ export const COUNTRIES = [
     language: "Greek", religion: "Eastern Orthodoxy", currency: "Euro", currencyCode: "EUR",
     hdi: 0.917, hdiYear: 2025, gdpPerCapita: 27063.66, gdpYear: 2025, flag: "assets/flags/gr.svg",
     neighbours: ["Albania", "Bulgaria", "North Macedonia", "Turkey"], map: "assets/maps/gr.svg",
+    peoples: {
+      map: "assets/maps/gr-peoples.svg",
+      key: [{ colours: [0], text: "Greek" }],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Kyriakos Mitsotakis", photo: "assets/leaders/gr.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Giannis Antetokounmpo", photo: "assets/famous/gr-sportsperson.jpg" },
@@ -226,6 +333,10 @@ export const COUNTRIES = [
     language: "Hungarian", religion: "Christianity", currency: "Hungarian forint", currencyCode: "HUF",
     hdi: 0.878, hdiYear: 2025, gdpPerCapita: 25908.25, gdpYear: 2025, flag: "assets/flags/hu.svg",
     neighbours: ["Austria", "Croatia", "Romania", "Serbia", "Slovakia", "Slovenia", "Ukraine"], map: "assets/maps/hu.svg",
+    peoples: {
+      map: "assets/maps/hu-peoples.svg",
+      key: [{ colours: [0], text: "Hungarian" }],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Péter Magyar", photo: "assets/leaders/hu.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Ferenc Puskás", photo: "assets/famous/hu-sportsperson.jpg" },
@@ -238,6 +349,10 @@ export const COUNTRIES = [
     language: "Icelandic", religion: "Lutheranism", currency: "Icelandic króna", currencyCode: "ISK",
     hdi: 0.975, hdiYear: 2025, gdpPerCapita: 98168.13, gdpYear: 2025, flag: "assets/flags/is.svg",
     neighbours: [], map: "assets/maps/is.svg",
+    peoples: {
+      map: "assets/maps/is-peoples.svg",
+      key: [{ colours: [0], text: "Icelandic" }],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Kristrún Frostadóttir", photo: "assets/leaders/is.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Hafþór Júlíus Björnsson", photo: "assets/famous/is-sportsperson.jpg" },
@@ -249,6 +364,10 @@ export const COUNTRIES = [
     language: "Irish, English", religion: "Catholicism", currency: "Euro", currencyCode: "EUR",
     hdi: 0.956, hdiYear: 2025, gdpPerCapita: 124327.97, gdpYear: 2025, flag: "assets/flags/ie.svg",
     neighbours: ["United Kingdom"], map: "assets/maps/ie.svg",
+    peoples: {
+      map: "assets/maps/ie-peoples.svg",
+      key: [{ colours: [0], text: "Irish and English" }],
+    },
     leader: { title: "Taoiseach", people: [{ name: "Micheál Martin", photo: "assets/leaders/ie.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Conor McGregor", photo: "assets/famous/ie-sportsperson.jpg" },
@@ -261,6 +380,15 @@ export const COUNTRIES = [
     language: "Italian", religion: "Catholicism", currency: "Euro", currencyCode: "EUR",
     hdi: 0.921, hdiYear: 2025, gdpPerCapita: 43421.75, gdpYear: 2025, flag: "assets/flags/it.svg",
     neighbours: ["Austria", "France", "San Marino", "Slovenia", "Switzerland", "Vatican City"], map: "assets/maps/it.svg",
+    peoples: {
+      map: "assets/maps/it-peoples.svg",
+      key: [
+        { colours: [0], text: "Italian" },
+        { colours: [1], text: "Italian and French" },
+        { colours: [2, 3], text: "German and Italian, and Ladin in some towns" },
+        { colours: [0, 4], text: "Italian, and Slovene in some towns" },
+      ],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Giorgia Meloni", photo: "assets/leaders/it.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Valentino Rossi", photo: "assets/famous/it-sportsperson.jpg" },
@@ -273,6 +401,10 @@ export const COUNTRIES = [
     language: "Latvian", religion: "Christianity", currency: "Euro", currencyCode: "EUR",
     hdi: 0.887, hdiYear: 2025, gdpPerCapita: 26623.14, gdpYear: 2025, flag: "assets/flags/lv.svg",
     neighbours: ["Belarus", "Estonia", "Lithuania", "Russia"], map: "assets/maps/lv.svg",
+    peoples: {
+      map: "assets/maps/lv-peoples.svg",
+      key: [{ colours: [0], text: "Latvian" }],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Andris Kulbergs", photo: "assets/leaders/lv.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Kristaps Porziņģis", photo: "assets/famous/lv-sportsperson.jpg" },
@@ -284,6 +416,10 @@ export const COUNTRIES = [
     language: "German", religion: "Catholicism", currency: "Swiss franc", currencyCode: "CHF",
     hdi: 0.937, hdiYear: 2025, gdpPerCapita: 220161.78, gdpYear: 2024, flag: "assets/flags/li.svg",
     neighbours: ["Austria", "Switzerland"], map: "assets/maps/li.svg",
+    peoples: {
+      map: "assets/maps/li-peoples.svg",
+      key: [{ colours: [0], text: "German" }],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Brigitte Haas", photo: "assets/leaders/li.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Tina Weirather", photo: "assets/famous/li-sportsperson.jpg" },
@@ -294,6 +430,10 @@ export const COUNTRIES = [
     language: "Lithuanian", religion: "Catholicism", currency: "Euro", currencyCode: "EUR",
     hdi: 0.895, hdiYear: 2025, gdpPerCapita: 33288.71, gdpYear: 2025, flag: "assets/flags/lt.svg",
     neighbours: ["Belarus", "Latvia", "Poland", "Russia"], map: "assets/maps/lt.svg",
+    peoples: {
+      map: "assets/maps/lt-peoples.svg",
+      key: [{ colours: [0], text: "Lithuanian" }],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Mindaugas Sinkevičius", photo: "assets/leaders/lt.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Arvydas Sabonis", photo: "assets/famous/lt-sportsperson.jpg" },
@@ -305,6 +445,10 @@ export const COUNTRIES = [
     language: "Luxembourgish, French, German", religion: "Christianity", currency: "Euro", currencyCode: "EUR",
     hdi: 0.938, hdiYear: 2025, gdpPerCapita: 147360.29, gdpYear: 2025, flag: "assets/flags/lu.svg",
     neighbours: ["Belgium", "France", "Germany"], map: "assets/maps/lu.svg",
+    peoples: {
+      map: "assets/maps/lu-peoples.svg",
+      key: [{ colours: [0], text: "Luxembourgish, French and German" }],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Luc Frieden", photo: "assets/leaders/lu.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Andy Schleck", photo: "assets/famous/lu-sportsperson.jpg" },
@@ -317,6 +461,10 @@ export const COUNTRIES = [
     language: "Maltese, English", religion: "Catholicism", currency: "Euro", currencyCode: "EUR",
     hdi: 0.936, hdiYear: 2025, gdpPerCapita: 47997.86, gdpYear: 2025, flag: "assets/flags/mt.svg",
     neighbours: [], map: "assets/maps/mt.svg",
+    peoples: {
+      map: "assets/maps/mt-peoples.svg",
+      key: [{ colours: [0], text: "Maltese and English" }],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Robert Abela", photo: "assets/leaders/mt.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Tony Drago", photo: "assets/famous/mt-sportsperson.jpg" },
@@ -328,6 +476,14 @@ export const COUNTRIES = [
     language: "Romanian", religion: "Eastern Orthodoxy", currency: "Moldovan leu", currencyCode: "MDL",
     hdi: 0.81, hdiYear: 2025, gdpPerCapita: 8561.58, gdpYear: 2025, flag: "assets/flags/md.svg",
     neighbours: ["Romania", "Ukraine"], map: "assets/maps/md.svg",
+    peoples: {
+      map: "assets/maps/md-peoples.svg",
+      key: [
+        { colours: [0], text: "Romanian" },
+        { colours: [1], text: "Gagauz, Romanian and Russian" },
+        { colours: [0, 2], text: "Russian and Ukrainian in Transnistria, not under Moldovan law" },
+      ],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Vasile Tofan", photo: "assets/leaders/md.jpg" }] },
     famous: [
       { role: "famousPerson", name: "Dan Balan", photo: "assets/famous/md-famous-person.jpg" },
@@ -338,6 +494,10 @@ export const COUNTRIES = [
     language: "French", religion: "Catholicism", currency: "Euro", currencyCode: "EUR",
     hdi: null, hdiYear: null, gdpPerCapita: 312316.95, gdpYear: 2025, flag: "assets/flags/mc.svg",
     neighbours: ["France"], map: "assets/maps/mc.svg",
+    peoples: {
+      map: "assets/maps/mc-peoples.svg",
+      key: [{ colours: [0], text: "French" }],
+    },
     leader: { title: "Minister of State", people: [{ name: "Christophe Mirmand", photo: "assets/leaders/mc.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Charles Leclerc", photo: "assets/famous/mc-sportsperson.jpg" },
@@ -348,6 +508,13 @@ export const COUNTRIES = [
     language: "Montenegrin", religion: "Eastern Orthodoxy", currency: "Euro", currencyCode: "EUR",
     hdi: 0.872, hdiYear: 2025, gdpPerCapita: 14995.46, gdpYear: 2025, flag: "assets/flags/me.svg",
     neighbours: ["Albania", "Bosnia and Herzegovina", "Croatia", "Serbia"], map: "assets/maps/me.svg",
+    peoples: {
+      map: "assets/maps/me-peoples.svg",
+      key: [
+        { colours: [0], text: "Montenegrin, Serbian, Bosnian and Croatian" },
+        { colours: [0, 1], text: "Also Albanian in some towns" },
+      ],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Milojko Spajić", photo: "assets/leaders/me.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Predrag Mijatović", photo: "assets/famous/me-sportsperson.jpg" },
@@ -358,6 +525,13 @@ export const COUNTRIES = [
     language: "Dutch", religion: "Christianity", currency: "Euro", currencyCode: "EUR",
     hdi: 0.96, hdiYear: 2025, gdpPerCapita: 73131.3, gdpYear: 2025, flag: "assets/flags/nl.svg",
     neighbours: ["Belgium", "Germany"], map: "assets/maps/nl.svg",
+    peoples: {
+      map: "assets/maps/nl-peoples.svg",
+      key: [
+        { colours: [0], text: "Dutch" },
+        { colours: [1], text: "Dutch and West Frisian" },
+      ],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Rob Jetten", photo: "assets/leaders/nl.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Max Verstappen", photo: "assets/famous/nl-sportsperson.jpg" },
@@ -370,6 +544,13 @@ export const COUNTRIES = [
     language: "Macedonian, Albanian", religion: "Christianity", currency: "Macedonian denar", currencyCode: "MKD",
     hdi: 0.826, hdiYear: 2025, gdpPerCapita: 11107.95, gdpYear: 2025, flag: "assets/flags/mk.svg",
     neighbours: ["Albania", "Bulgaria", "Greece", "Serbia"], map: "assets/maps/mk.svg",
+    peoples: {
+      map: "assets/maps/mk-peoples.svg",
+      key: [
+        { colours: [0], text: "Macedonian and Albanian" },
+        { colours: [0, 1], text: "Also Turkish or Romani in some towns" },
+      ],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Hristijan Mickoski", photo: "assets/leaders/mk.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Goran Pandev", photo: "assets/famous/mk-sportsperson.jpg" },
@@ -381,6 +562,13 @@ export const COUNTRIES = [
     language: "Norwegian", religion: "Lutheranism", currency: "Norwegian krone", currencyCode: "NOK",
     hdi: 0.973, hdiYear: 2025, gdpPerCapita: 94594.19, gdpYear: 2025, flag: "assets/flags/no.svg",
     neighbours: ["Finland", "Russia", "Sweden"], map: "assets/maps/no.svg",
+    peoples: {
+      map: "assets/maps/no-peoples.svg",
+      key: [
+        { colours: [0], text: "Norwegian" },
+        { colours: [0, 1], text: "Norwegian, and Sámi in some towns" },
+      ],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Jonas Gahr Støre", photo: "assets/leaders/no.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Erling Haaland", photo: "assets/famous/no-sportsperson.jpg" },
@@ -393,6 +581,15 @@ export const COUNTRIES = [
     language: "Polish", religion: "Catholicism", currency: "Polish złoty", currencyCode: "PLN",
     hdi: 0.918, hdiYear: 2025, gdpPerCapita: 28591.91, gdpYear: 2025, flag: "assets/flags/pl.svg",
     neighbours: ["Belarus", "Czechia", "Germany", "Lithuania", "Russia", "Slovakia", "Ukraine"], map: "assets/maps/pl.svg",
+    peoples: {
+      map: "assets/maps/pl-peoples.svg",
+      key: [
+        { colours: [0], text: "Polish" },
+        { colours: [0, 1], text: "Polish, and German in some towns" },
+        { colours: [0, 2], text: "Polish, and Kashubian in some towns" },
+        { colours: [0, 3], text: "Polish, and Lithuanian and Belarusian in some towns" },
+      ],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Donald Tusk", photo: "assets/leaders/pl.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Robert Lewandowski", photo: "assets/famous/pl-sportsperson.jpg" },
@@ -405,6 +602,10 @@ export const COUNTRIES = [
     language: "Portuguese", religion: "Catholicism", currency: "Euro", currencyCode: "EUR",
     hdi: 0.892, hdiYear: 2025, gdpPerCapita: 30567.63, gdpYear: 2025, flag: "assets/flags/pt.svg",
     neighbours: ["Spain"], map: "assets/maps/pt.svg",
+    peoples: {
+      map: "assets/maps/pt-peoples.svg",
+      key: [{ colours: [0], text: "Portuguese" }],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Luís Montenegro", photo: "assets/leaders/pt.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Cristiano Ronaldo", photo: "assets/famous/pt-sportsperson.jpg" },
@@ -417,6 +618,10 @@ export const COUNTRIES = [
     language: "Romanian", religion: "Eastern Orthodoxy", currency: "Romanian leu", currencyCode: "RON",
     hdi: 0.847, hdiYear: 2025, gdpPerCapita: 22670.66, gdpYear: 2025, flag: "assets/flags/ro.svg",
     neighbours: ["Bulgaria", "Hungary", "Moldova", "Serbia", "Ukraine"], map: "assets/maps/ro.svg",
+    peoples: {
+      map: "assets/maps/ro-peoples.svg",
+      key: [{ colours: [0], text: "Romanian" }],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Luca Niculescu", photo: "assets/leaders/ro.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Nadia Comăneci", photo: "assets/famous/ro-sportsperson.jpg" },
@@ -429,6 +634,19 @@ export const COUNTRIES = [
     language: "Russian", religion: "Eastern Orthodoxy", currency: "Russian ruble", currencyCode: "RUB",
     hdi: 0.853, hdiYear: 2025, gdpPerCapita: 17546.61, gdpYear: 2025, flag: "assets/flags/ru.svg",
     neighbours: ["Azerbaijan", "Belarus", "China", "Estonia", "Finland", "Georgia", "Kazakhstan", "Latvia", "Lithuania", "Mongolia", "North Korea", "Norway", "Poland", "Ukraine"], map: "assets/maps/ru.svg",
+    peoples: {
+      map: "assets/maps/ru-peoples.svg",
+      key: [
+        { colours: [0], text: "Russian" },
+        { colours: [1], text: "Tatar" },
+        { colours: [2], text: "Bashkir" },
+        { colours: [3], text: "Chechen" },
+        { colours: [4], text: "Chuvash" },
+        { colours: [5], text: "Yakut" },
+        { colours: [6], text: "Languages of Dagestan" },
+        { colours: [7], text: "Languages of the other republics" },
+      ],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Mikhail Mishustin", photo: "assets/leaders/ru.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Maria Sharapova", photo: "assets/famous/ru-sportsperson.jpg" },
@@ -440,6 +658,10 @@ export const COUNTRIES = [
     language: "Italian", religion: "Catholicism", currency: "Euro", currencyCode: "EUR",
     hdi: 0.893, hdiYear: 2025, gdpPerCapita: 59871.33, gdpYear: 2023, flag: "assets/flags/sm.svg",
     neighbours: ["Italy"], map: "assets/maps/sm.svg",
+    peoples: {
+      map: "assets/maps/sm-peoples.svg",
+      key: [{ colours: [0], text: "Italian" }],
+    },
     leader: { title: "Captains Regent", people: [{ name: "Gerardo Giovagnoli" }, { name: "William Casali" }] },
     famous: [
       { role: "sportsperson", name: "Massimo Bonini", photo: "assets/famous/sm-sportsperson.jpg" },
@@ -450,6 +672,15 @@ export const COUNTRIES = [
     language: "Serbian", religion: "Eastern Orthodoxy", currency: "Serbian dinar", currencyCode: "RSD",
     hdi: 0.842, hdiYear: 2025, gdpPerCapita: 15503.66, gdpYear: 2025, flag: "assets/flags/rs.svg",
     neighbours: ["Albania", "Bosnia and Herzegovina", "Bulgaria", "Croatia", "Hungary", "Montenegro", "North Macedonia", "Romania"], map: "assets/maps/rs.svg",
+    peoples: {
+      map: "assets/maps/rs-peoples.svg",
+      key: [
+        { colours: [0], text: "Serbian" },
+        { colours: [0, 1], text: "Serbian, and Hungarian, Slovak, Romanian, Croatian and Rusyn in some towns" },
+        { colours: [0, 2], text: "Serbian, and Albanian, Bosnian or Bulgarian in some towns" },
+        { colours: [0, 3], text: "Albanian and Serbian in Kosovo" },
+      ],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Đuro Macut", photo: "assets/leaders/rs.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Novak Djokovic", photo: "assets/famous/rs-sportsperson.jpg" },
@@ -461,6 +692,10 @@ export const COUNTRIES = [
     language: "Slovak", religion: "Catholicism", currency: "Euro", currencyCode: "EUR",
     hdi: 0.889, hdiYear: 2025, gdpPerCapita: 28540.42, gdpYear: 2025, flag: "assets/flags/sk.svg",
     neighbours: ["Austria", "Czechia", "Hungary", "Poland", "Ukraine"], map: "assets/maps/sk.svg",
+    peoples: {
+      map: "assets/maps/sk-peoples.svg",
+      key: [{ colours: [0], text: "Slovak" }],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Robert Fico", photo: "assets/leaders/sk.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Peter Sagan", photo: "assets/famous/sk-sportsperson.jpg" },
@@ -472,6 +707,14 @@ export const COUNTRIES = [
     language: "Slovene", religion: "Catholicism", currency: "Euro", currencyCode: "EUR",
     hdi: 0.936, hdiYear: 2025, gdpPerCapita: 37703.92, gdpYear: 2025, flag: "assets/flags/si.svg",
     neighbours: ["Austria", "Croatia", "Hungary", "Italy"], map: "assets/maps/si.svg",
+    peoples: {
+      map: "assets/maps/si-peoples.svg",
+      key: [
+        { colours: [0], text: "Slovene" },
+        { colours: [0, 1], text: "Slovene and Italian" },
+        { colours: [0, 2], text: "Slovene and Hungarian" },
+      ],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Janez Janša", photo: "assets/leaders/si.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Luka Dončić", photo: "assets/famous/si-sportsperson.jpg" },
@@ -483,6 +726,10 @@ export const COUNTRIES = [
     language: "Swedish", religion: "Lutheranism", currency: "Swedish krona", currencyCode: "SEK",
     hdi: 0.962, hdiYear: 2025, gdpPerCapita: 63844.93, gdpYear: 2025, flag: "assets/flags/se.svg",
     neighbours: ["Finland", "Norway"], map: "assets/maps/se.svg",
+    peoples: {
+      map: "assets/maps/se-peoples.svg",
+      key: [{ colours: [0], text: "Swedish" }],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Ulf Kristersson", photo: "assets/leaders/se.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Zlatan Ibrahimović", photo: "assets/famous/se-sportsperson.jpg" },
@@ -495,6 +742,16 @@ export const COUNTRIES = [
     language: "German, French, Italian, Romansh", religion: "Christianity", currency: "Swiss franc", currencyCode: "CHF",
     hdi: 0.971, hdiYear: 2025, gdpPerCapita: 114829.34, gdpYear: 2025, flag: "assets/flags/ch.svg",
     neighbours: ["Austria", "France", "Germany", "Italy", "Liechtenstein"], map: "assets/maps/ch.svg",
+    peoples: {
+      map: "assets/maps/ch-peoples.svg",
+      key: [
+        { colours: [0], text: "German" },
+        { colours: [1], text: "French" },
+        { colours: [2], text: "Italian" },
+        { colours: [0, 1], text: "German and French" },
+        { colours: [0, 3, 2], text: "German, Romansh and Italian" },
+      ],
+    },
     leader: { title: "President of the Confederation", people: [{ name: "Ignazio Cassis", photo: "assets/leaders/ch.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Roger Federer", photo: "assets/famous/ch-sportsperson.jpg" },
@@ -507,6 +764,13 @@ export const COUNTRIES = [
     language: "Ukrainian", religion: "Eastern Orthodoxy", currency: "Ukrainian hryvnia", currencyCode: "UAH",
     hdi: 0.807, hdiYear: 2025, gdpPerCapita: 5865.88, gdpYear: 2025, flag: "assets/flags/ua.svg",
     neighbours: ["Belarus", "Hungary", "Moldova", "Poland", "Romania", "Russia", "Slovakia"], map: "assets/maps/ua.svg",
+    peoples: {
+      map: "assets/maps/ua-peoples.svg",
+      key: [
+        { colours: [0], text: "Ukrainian" },
+        { colours: [0, 1], text: "Ukrainian, Russian and Crimean Tatar" },
+      ],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Serhii Koretskyi", photo: "assets/leaders/ua.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Andriy Shevchenko", photo: "assets/famous/ua-sportsperson.jpg" },
@@ -519,6 +783,15 @@ export const COUNTRIES = [
     language: "English", religion: "Christianity", currency: "Pound sterling", currencyCode: "GBP",
     hdi: 0.948, hdiYear: 2025, gdpPerCapita: 57679.2, gdpYear: 2025, flag: "assets/flags/gb.svg",
     neighbours: ["Ireland"], map: "assets/maps/gb.svg",
+    peoples: {
+      map: "assets/maps/gb-peoples.svg",
+      key: [
+        { colours: [0], text: "English" },
+        { colours: [1], text: "Welsh and English" },
+        { colours: [2], text: "Scottish Gaelic, Scots and English" },
+        { colours: [3], text: "Irish and English" },
+      ],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Andy Burnham", photo: "assets/leaders/gb.jpg" }] },
     famous: [
       { role: "sportsperson", name: "David Beckham", photo: "assets/famous/gb-sportsperson.jpg" },
@@ -540,6 +813,10 @@ export const COUNTRIES = [
     language: "Italian", religion: "Catholicism", currency: "Euro", currencyCode: "EUR",
     hdi: null, hdiYear: null, gdpPerCapita: null, gdpYear: null, flag: "assets/flags/va.svg",
     neighbours: ["Italy"], map: "assets/maps/va.svg",
+    peoples: {
+      map: "assets/maps/va-peoples.svg",
+      key: [{ colours: [0], text: "Italian and Latin" }],
+    },
     leader: { title: "President of the Governorate", people: [{ name: "Raffaella Petrini", photo: "assets/leaders/va.jpg" }] },
   },
 ];

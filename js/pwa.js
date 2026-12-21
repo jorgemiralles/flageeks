@@ -9,7 +9,7 @@ async function saveImages() {
     COUNTRIES.flatMap(({ flag, map, peoples, religions, leader, famous = [] }) => [
       flag,
       map,
-      ...(peoples ? [peoples] : []),
+      peoples.map,
       ...(religions ? [religions.map] : []),
       ...leader.people.flatMap(({ photo }) => photo ?? []),
       ...famous.map(({ photo }) => photo),
