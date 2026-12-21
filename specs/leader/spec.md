@@ -186,10 +186,10 @@ Every title was checked against the live English and Spanish Wikipedia (the `w/a
 
 ### HTML structure (`index.html`)
 
-In each `<dd class="president">`, the name `<span>` becomes a link inside it, keeping its id so the contract of ids stays:
+No change: the name `<span>`s keep their ids, so the contract of ids stays. `setNameLink()` in `js/app.js` empties each one and writes the link inside it, and leaves it empty when there is no person:
 
 ```html
-<span id="president-name"><a target="_blank" rel="noopener"></a></span>
+<span id="president-name"><a href="…" target="_blank" rel="noopener" aria-label="…">Javier Milei</a></span>
 ```
 
 The same for `#second-leader-name`. The link has the name as its text, and an `aria-label` with the name followed by the `newTab` text, so screen readers say that it opens in a new tab.
@@ -202,7 +202,7 @@ The same for `#second-leader-name`. The link has the name as its text, and an `a
 
 ### Behaviour
 
-- `renderLeader()` sets the link's `href` with `wikipediaUrl()`, its text to the name and its `aria-label`. The language picker already re-renders the card, so the links change language with it.
+- `renderLeader()` calls `setNameLink()`, which sets the link's `href` with `wikipediaUrl()`, its text to the name and its `aria-label`. `turnCard()` ignores clicks on links, so opening one doesn't turn the card. The language picker already re-renders the card, so the links change language with it.
 - Links need a connection: the articles are not saved for offline use, and a link opened offline shows the browser's own offline page. The app itself keeps working.
 - The links open in a new tab with `rel="noopener"`, so the installed app is never replaced by Wikipedia.
 
