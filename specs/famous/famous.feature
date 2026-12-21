@@ -39,3 +39,15 @@ Feature: Meet famous people from a country
     When I look at the back of the "Argentina" card
     Then I see each label, photo and name inside the card
     And the page doesn't scroll sideways
+
+  Scenario Outline: The names of the famous people link to Wikipedia
+    Given <language>
+    And I am learning "Argentina"
+    When I tap the card
+    Then the name "<person>" is a link to "<article>"
+
+    Examples:
+      | language                  | person          | article                                           |
+      | the app is in English     | Lionel Messi    | https://en.wikipedia.org/wiki/Lionel_Messi        |
+      | the app is in English     | Pope Francis    | https://en.wikipedia.org/wiki/Pope_Francis        |
+      | the app is in Spanish     | Papa Francisco  | https://es.wikipedia.org/wiki/Francisco_(papa)    |

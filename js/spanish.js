@@ -170,6 +170,13 @@ export const SPANISH = {
     "Raffaella Petrini": "Presidenta de la Gobernación",
     "Xavier Espot Zamora": "Presidente del Gobierno",
   },
+  // The titles of the Spanish Wikipedia articles that are different from the English ones.
+  wikipedia: {
+    "Alexander Turchin": "Aleksandr_Turchin",
+    "Pope Francis": "Francisco_(papa)",
+  },
+  // People with no article in the Spanish Wikipedia: their link goes to the English one.
+  noSpanishArticle: ["Gerardo Giovagnoli", "William Casali"],
   // The names of famous people that are different in Spanish.
   famousName: {
     "Pope Francis": "Papa Francisco",
