@@ -7,9 +7,13 @@ export async function pressArrow(page, id) {
   else await arrow.click();
 }
 
-/** Turns the card over the way people do: a tap on a phone, a click on a computer. */
+/**
+ * Turns the card over the way people do: a tap on a phone, a click on a computer.
+ * It presses near the top corner, because the names further down are links, which open instead.
+ */
 export async function tapCard(page) {
   const side = page.locator("#card-front:not([inert]), #card-back:not([inert])");
-  if (test.info().project.use.isMobile) await side.tap();
-  else await side.click();
+  const position = { x: 16, y: 16 };
+  if (test.info().project.use.isMobile) await side.tap({ position });
+  else await side.click({ position });
 }

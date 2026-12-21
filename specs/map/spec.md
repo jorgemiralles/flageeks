@@ -10,7 +10,7 @@ This feature gives every card a back:
 
 - The **front** keeps the flag and the facts.
 - The **back** has the country's name and a **map**. The neighbours, the countries that share a land border, are named on the map and in its description for screen readers, but not listed below it.
-- A **tap or click anywhere on the card** turns it over, with a **flip animation**. There is no visible button: a **hint** below the card says to tap or click it. Keyboard and screen reader users get a **Back** button on the front and a **Front** button on the back, which are shown only when the keyboard focuses them.
+- A **tap or click anywhere on the card**, except on a link, turns it over, with a **flip animation**. There is no visible button: a **hint** below the card says to tap or click it. Keyboard and screen reader users get a **Back** button on the front and a **Front** button on the back, which are shown only when the keyboard focuses them.
 
 On the map, the country is highlighted, its neighbours have a second colour, and other land and the sea are around them. The country and its neighbours have their **names** on it. Every country opens on its front.
 
