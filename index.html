@@ -129,6 +129,49 @@
                 <use id="regions-map-names"></use>
               </svg>
             </section>
+            <section id="religions" class="peoples" hidden>
+              <h3 id="religions-title" data-text="religionByNation">Religion by nation</h3>
+              <svg id="religions-map" class="map" viewBox="0 0 300 200" role="img" aria-label="">
+                <use id="religions-map-shape"></use>
+                <use id="religions-map-names"></use>
+              </svg>
+              <ul id="religions-key" class="map-key" aria-hidden="true">
+                <li><span class="swatch christian"></span><span data-text="christians">Christian</span></li>
+                <li><span class="swatch no-religion"></span><span data-text="noReligion">No religion</span></li>
+              </ul>
+              <table id="religions-table" class="religions-table">
+                <thead>
+                  <tr>
+                    <th scope="col" data-text="nation">Nation</th>
+                    <th scope="col" data-text="christians">Christian</th>
+                    <th scope="col" data-text="noReligion">No religion</th>
+                    <th scope="col" data-text="otherReligions">Other religions</th>
+                  </tr>
+                </thead>
+                <tbody id="religions-rows"></tbody>
+              </table>
+              <h3 id="religions-regions-title" data-text="religionByRegion">Religion by region</h3>
+              <svg id="religions-regions-map" class="map" viewBox="0 0 300 200" role="img" aria-label="">
+                <use id="religions-regions-map-shape"></use>
+                <use id="religions-regions-map-names"></use>
+              </svg>
+              <ul id="religions-regions-key" class="map-key" aria-hidden="true">
+                <li><span class="swatch christian"></span><span data-text="christians">Christian</span></li>
+                <li><span class="swatch no-religion"></span><span data-text="noReligion">No religion</span></li>
+              </ul>
+              <table id="religions-regions-table" class="religions-table">
+                <thead>
+                  <tr>
+                    <th scope="col" data-text="region">Region</th>
+                    <th scope="col" data-text="christians">Christian</th>
+                    <th scope="col" data-text="noReligion">No religion</th>
+                    <th scope="col" data-text="otherReligions">Other religions</th>
+                  </tr>
+                </thead>
+                <tbody id="religions-regions-rows"></tbody>
+              </table>
+              <p id="religions-note" class="note" data-text="religionsNote">Censuses of 2021, and of 2022 in Scotland. The rest didn't answer.</p>
+            </section>
             <button id="flag-button" class="flip-button" type="button" data-text="seeFlag">Front</button>
           </div>
         </article>

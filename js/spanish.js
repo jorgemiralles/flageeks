@@ -197,4 +197,20 @@ export const SPANISH = {
     "Maria Sharapova": "María Sharápova",
     "Taras Shevchenko": "Tarás Shevchenko",
   },
+  // The nations and regions on the maps of religions. tools/maps.py reads them from here.
+  area: {
+    "England": "Inglaterra",
+    "Northern Ireland": "Irlanda del Norte",
+    "Scotland": "Escocia",
+    "Wales": "Gales",
+    "North East": "Nordeste",
+    "North West": "Noroeste",
+    "Yorkshire and The Humber": "Yorkshire y Humber",
+    "East Midlands": "Midlands del Este",
+    "West Midlands": "Midlands del Oeste",
+    "East of England": "Este de Inglaterra",
+    "London": "Londres",
+    "South East": "Sudeste",
+    "South West": "Sudoeste",
+  },
 };

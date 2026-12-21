@@ -56,11 +56,24 @@ const languagesMapShape = document.getElementById("languages-map-shape");
 const regionsMap = document.getElementById("regions-map");
 const regionsMapShape = document.getElementById("regions-map-shape");
 const regionsMapNames = document.getElementById("regions-map-names");
+const religions = document.getElementById("religions");
+const religionsMaps = [
+  ["religions", "nations", "nationsMap"],
+  ["religions-regions", "regions", "englishRegionsMap"],
+].map(([id, group, label]) => ({
+  group,
+  label,
+  map: document.getElementById(`${id}-map`),
+  shape: document.getElementById(`${id}-map-shape`),
+  names: document.getElementById(`${id}-map-names`),
+  rows: document.getElementById(`${id}-rows`),
+}));
 
 const createFormats = (locale) => ({
   population: new Intl.NumberFormat(locale),
   hdi: new Intl.NumberFormat(locale, { minimumFractionDigits: 3, maximumFractionDigits: 3 }),
   gdp: new Intl.NumberFormat(locale, { style: "currency", currency: "USD", maximumFractionDigits: 0 }),
+  share: new Intl.NumberFormat(locale, { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 }),
 });
 
 const FORMATS = { en: createFormats("en-US"), es: createFormats("es-ES") };
@@ -143,6 +156,42 @@ function renderPeoples(country) {
   regionsMap.setAttribute("aria-label", country.peoples ? getTexts().regionsMap : "");
 }
 
+/** Makes a row of a table of religions: the area, and the shares of each answer. */
+function createReligionRow({ name, population, christian, none, other }) {
+  const row = document.createElement("tr");
+  const header = document.createElement("th");
+  header.scope = "row";
+  header.textContent = translate("area", name);
+  row.append(header);
+  for (const count of [christian, none, other]) {
+    const cell = document.createElement("td");
+    cell.textContent = FORMATS[getLanguage()].share.format(count / population);
+    row.append(cell);
+  }
+  return row;
+}
+
+/** Shows the maps of religions, which only the United Kingdom has. Without them, the file isn't loaded. */
+function renderReligions(country) {
+  const data = country.religions;
+  religions.hidden = !data;
+  const areas = data && {
+    nations: data.nations,
+    regions: [...data.regions, ...data.nations.filter(({ name }) => name !== "England")],
+  };
+  for (const { group, label, map, shape, names, rows } of religionsMaps) {
+    if (data) {
+      shape.setAttribute("href", `${data.map}#${group}`);
+      names.setAttribute("href", `${data.map}#${group}-names-${getLanguage()}`);
+    } else {
+      shape.removeAttribute("href");
+      names.removeAttribute("href");
+    }
+    map.setAttribute("aria-label", data ? getTexts()[label] : "");
+    rows.replaceChildren(...(data ? areas[group].map(createReligionRow) : []));
+  }
+}
+
 /** Fills the back of the card. */
 function renderMap(country) {
   const language = getLanguage();
@@ -157,6 +206,7 @@ function renderMap(country) {
   renderLeader(country);
   renderFamous(country);
   renderPeoples(country);
+  renderReligions(country);
 }
 
 function render() {
