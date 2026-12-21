@@ -47,19 +47,20 @@ test("The back of the Spain card shows the peoples by language", async ({ page }
   expect(svg).toMatch(/<g id="languages">[\s\S]*<rect /);
 });
 
-test("Other countries don't show the maps of peoples", async ({ page }) => {
+test("Other countries don't show the map of peoples", async ({ page }) => {
   await learn(page, "Argentina", 0);
   await tapCard(page);
+  // While the card turns, its back is edge on and looks hidden: wait until the map shows.
+  await expect(page.locator("#country-map")).toBeVisible();
   await expect(page.locator("#languages-title")).toBeHidden();
-  await expect(page.locator("#regions-title")).toBeHidden();
   await pressArrow(page, "#next");
   await expect(page.locator("#country-name")).toHaveText("Spain");
   await tapCard(page);
-  await expect(page.locator("#languages-title")).toBeVisible();
-  await expect(page.locator("#regions-title")).toHaveText("Regional peoples");
+  await expect(page.locator("#languages-title")).toHaveText("Peoples by language");
   await pressArrow(page, "#next");
   await expect(page.locator("#country-name")).toHaveText("Ghana");
   await tapCard(page);
+  // While the card turns, its back is edge on and looks hidden: wait until the map shows.
+  await expect(page.locator("#country-map")).toBeVisible();
   await expect(page.locator("#languages-title")).toBeHidden();
-  await expect(page.locator("#regions-title")).toBeHidden();
 });

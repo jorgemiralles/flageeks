@@ -18,10 +18,6 @@
   --people-catalan: light-dark(#b8650a, #e8b84a);
   --people-galician: light-dark(#3a7bd5, #7aa8f0);
   --people-spanish: light-dark(#f3e6d6, #3b342d);
-  --region-1: light-dark(#f6d6b4, #5a4530);
-  --region-2: light-dark(#cde4c0, #2f4e37);
-  --region-3: light-dark(#c8d7f3, #30456c);
-  --region-4: light-dark(#ecd0e8, #56384f);
 }
 
 :root[data-theme="light"] {
