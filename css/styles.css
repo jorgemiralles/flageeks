@@ -18,8 +18,7 @@
   --people-catalan: light-dark(#b8650a, #e8b84a);
   --people-galician: light-dark(#3a7bd5, #7aa8f0);
   --people-spanish: light-dark(#f3e6d6, #3b342d);
-  --religion-christian: light-dark(#f0c878, #6e5524);
-  --religion-none: light-dark(#9fcbe6, #2a5f78);
+  --religion-christianity: light-dark(#f0c878, #6e5524);
 }
 
 :root[data-theme="light"] {
@@ -334,48 +333,7 @@ select:focus-visible {
   );
 }
 
-.card .swatch.christian {
-  background: var(--religion-christian);
-}
-
-.card .swatch.no-religion {
-  background: var(--religion-none);
-}
-
-/* The tables of religions, only on the United Kingdom card. */
-.card .religions-table {
-  width: 100%;
-  margin: 0 0 1rem;
-  border-collapse: collapse;
-  font-size: 0.875rem;
-}
-
-.card .religions-table th,
-.card .religions-table td {
-  padding: 0.25rem 0 0.25rem 0.5rem;
-  border-bottom: 1px solid var(--border);
-  vertical-align: bottom;
-}
-
-.card .religions-table th:first-child {
-  padding-left: 0;
-}
-
-.card .religions-table th {
-  font-weight: 400;
-  text-align: left;
-}
-
-.card .religions-table thead th {
-  color: var(--muted);
-}
-
-.card .religions-table thead th:not(:first-child),
-.card .religions-table td {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-
+/* The note below the map of religions, only on the United Kingdom card. */
 .card .note {
   margin: -0.5rem 0 1rem;
   color: var(--muted);
