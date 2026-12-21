@@ -174,11 +174,27 @@ export const SPANISH = {
   wikipedia: {
     "Alexander Turchin": "Aleksandr_Turchin",
     "Pope Francis": "Francisco_(papa)",
+    "Abedi Pele": "Abédi_Pelé",
+    "Zeno of Citium": "Zenón_de_Citio",
+    Napoleon: "Napoleón_Bonaparte",
+    Aristotle: "Aristóteles",
+    "Dan Balan": "Dan_Bălan",
+    "Mother Teresa": "Teresa_de_Calcuta",
+    "Maria Sharapova": "María_Sharápova",
+    "Taras Shevchenko": "Tarás_Shevchenko",
   },
   // People with no article in the Spanish Wikipedia: their link goes to the English one.
-  noSpanishArticle: ["Gerardo Giovagnoli", "William Casali"],
+  noSpanishArticle: ["Gerardo Giovagnoli", "William Casali", "Joan Verdú", "Jaromír Jágr", "Donatas Banionis"],
   // The names of famous people that are different in Spanish.
   famousName: {
     "Pope Francis": "Papa Francisco",
+    "Abedi Pele": "Abédi Pelé",
+    "Zeno of Citium": "Zenón de Citio",
+    Napoleon: "Napoleón Bonaparte",
+    Aristotle: "Aristóteles",
+    "Dan Balan": "Dan Bălan",
+    "Mother Teresa": "Teresa de Calcuta",
+    "Maria Sharapova": "María Sharápova",
+    "Taras Shevchenko": "Tarás Shevchenko",
   },
 };

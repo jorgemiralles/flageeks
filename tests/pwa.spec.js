@@ -4,7 +4,7 @@ import { pressArrow } from "./helpers.js";
 
 const COUNTRY_COUNT = 47;
 const APP_FILE_COUNT = 17;
-const PHOTO_COUNT = 49;
+const PHOTO_COUNT = 156;
 
 let problems = [];
 

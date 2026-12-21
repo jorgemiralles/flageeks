@@ -16,3 +16,538 @@ Author: Korea.net / Korean Culture and Information Service (Jeon Han).
 Source: https://commons.wikimedia.org/wiki/File:Pope_Francis_Korea_Haemi_Castle_19_(4x5_cropped).jpg
 Original: https://www.flickr.com/photos/koreanet/14758513027/
 Licence: CC BY-SA 2.0.
+
+es-sportsperson.jpg: Rafael Nadal.
+Author: Barcex.
+Source: https://commons.wikimedia.org/wiki/File:Rafael_Nadal_en_2024_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+es-movie-star.jpg: Penélope Cruz.
+Author: Pedro J Pacheco.
+Source: https://commons.wikimedia.org/wiki/File:Goyas_2024_-_Pen%C3%A9lope_Cruz-2_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+es-famous-person.jpg: Pablo Picasso.
+Author: Revista Vea y Lea, Argentina.
+Source: https://commons.wikimedia.org/wiki/File:Pablo_picasso_1.jpg
+Licence: Public domain.
+
+gh-sportsperson.jpg: Abedi Pele.
+Author: Christophe95.
+Source: https://commons.wikimedia.org/wiki/File:Abedi_Pele_2007.jpg
+Licence: CC BY-SA 3.0.
+
+gh-movie-star.jpg: Majid Michel.
+Author: Ameyaw Debrah.
+Source: https://commons.wikimedia.org/wiki/File:Majid_Michael.jpg
+Licence: CC BY 3.0.
+
+gh-famous-person.jpg: Kofi Annan.
+Author: US Mission in Geneva.
+Source: https://commons.wikimedia.org/wiki/File:Kofi_Annan_2012_(cropped).jpg
+Licence: Public domain.
+
+al-sportsperson.jpg: Lorik Cana.
+Author: Clément Bucco-Lechat.
+Source: https://commons.wikimedia.org/wiki/File:FBBP01_-_FCN_-_20151028_-_Coupe_de_la_Ligue_-_Lorik_Cana.jpg
+Licence: CC BY-SA 3.0.
+
+al-famous-person.jpg: Skanderbeg.
+Author: Antonio Maria Crespi Castoldi.
+Source: https://commons.wikimedia.org/wiki/File:Skanderbeg_by_Antonio_Maria_Crespi.jpg
+Licence: Public domain.
+
+ad-sportsperson.jpg: Joan Verdú.
+Author: Krzysztof Golik.
+Source: https://commons.wikimedia.org/wiki/File:Joan_Verdu_Sanchez_Grandvalira_2023_GS_2nd_run_(5).jpg
+Licence: CC BY-SA 4.0.
+
+at-sportsperson.jpg: Marcel Hirscher.
+Author: Andreas Tröster.
+Source: https://commons.wikimedia.org/wiki/File:Hirscher-001.jpg
+Licence: CC BY-SA 3.0 de.
+
+at-movie-star.jpg: Christoph Waltz.
+Author: LucaFazPhoto.
+Source: https://commons.wikimedia.org/wiki/File:Christoph_Waltz_at_82nd_Venice_International_Film_Festival-1_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+at-famous-person.jpg: Wolfgang Amadeus Mozart.
+Author: Barbara Krafft.
+Source: https://commons.wikimedia.org/wiki/File:Wolfgang-amadeus-mozart_1.jpg
+Licence: Public domain.
+
+by-sportsperson.jpg: Aryna Sabalenka.
+Author: Ocoudis; derivative work by Kacir.
+Source: https://commons.wikimedia.org/wiki/File:Aryna_Sabalenka_Trophy_US_Open_2024_(cropped).jpg
+Licence: CC0.
+
+by-famous-person.jpg: Marc Chagall.
+Author: Pierre Choumoff.
+Source: https://commons.wikimedia.org/wiki/File:Shagal_Choumoff.jpg
+Licence: Public domain.
+
+be-sportsperson.jpg: Eddy Merckx.
+Author: Nationaal Archief.
+Source: https://commons.wikimedia.org/wiki/File:Eddy_Merckx_Molteni_1973.jpg
+Licence: no known copyright restrictions, as the source says.
+
+be-movie-star.jpg: Jean-Claude Van Damme.
+Author: U.S. Ambassador to Belgium Bill White.
+Source: https://commons.wikimedia.org/wiki/File:Ambassador_Bill_White_with_Jean-Claude_Van_Damme_(cropped).jpg
+Licence: Public domain.
+
+be-famous-person.jpg: Hergé.
+Author: Unknown, published in the Italian magazine Linus in 1965.
+Source: https://commons.wikimedia.org/wiki/File:Herge-Italie-1965-Linus.png
+Licence: Public domain.
+
+ba-sportsperson.jpg: Edin Džeko.
+Author: Ailura.
+Source: https://commons.wikimedia.org/wiki/File:20150331_2026_AUT_BIH_2177_Edin_D%C5%BEeko_(cropped).jpg
+Licence: CC BY-SA 3.0 at.
+
+ba-famous-person.jpg: Ivo Andrić.
+Author: Stevan Kragujević.
+Source: https://commons.wikimedia.org/wiki/File:S._Kragujevic,_Ivo_Andric,_1961.jpg
+Licence: CC BY-SA 3.0 rs.
+
+bg-sportsperson.jpg: Hristo Stoichkov.
+Author: Biso.
+Source: https://commons.wikimedia.org/wiki/File:Hristo_stoichkov-2010.jpg
+Licence: CC BY 3.0.
+
+bg-movie-star.jpg: Nina Dobrev.
+Author: JoshPopov.
+Source: https://commons.wikimedia.org/wiki/File:NinaDobrev-TIFF2025-01.png
+Licence: CC BY 4.0.
+
+bg-famous-person.jpg: Vasil Levski.
+Author: Unknown; retouched by Iliev.
+Source: https://commons.wikimedia.org/wiki/File:BASA-600K-1-1865-15-Vasil_Levski-retouched.jpeg
+Licence: Public domain.
+
+hr-sportsperson.jpg: Luka Modrić.
+Author: Bryan Berlin.
+Source: https://commons.wikimedia.org/wiki/File:Luka_Modric_Croatia_v_Portugal_2_July_2026-055.jpg
+Licence: CC BY-SA 4.0.
+
+hr-movie-star.jpg: Goran Višnjić.
+Author: Andrea.
+Source: https://commons.wikimedia.org/wiki/File:Goran_Visnjic_(15065848898)_(cropped).jpg
+Licence: CC BY 2.0.
+
+hr-famous-person.jpg: Nikola Tesla.
+Author: Napoleon Sarony.
+Source: https://commons.wikimedia.org/wiki/File:Tesla_circa_1890.jpeg
+Licence: Public domain.
+
+cy-sportsperson.jpg: Marcos Baghdatis.
+Author: Carine06.
+Source: https://commons.wikimedia.org/wiki/File:Marcos_Baghdatis_Olympics_2012.jpg
+Licence: CC BY-SA 2.0.
+
+cy-famous-person.jpg: Zeno of Citium.
+Author: Paolo Monti.
+Source: https://commons.wikimedia.org/wiki/File:Paolo_Monti_-_Servizio_fotografico_(Napoli,_1969)_-_BEIC_6353768.jpg
+Licence: CC BY-SA 4.0.
+
+cz-sportsperson.jpg: Jaromír Jágr.
+Author: s.yume.
+Source: https://commons.wikimedia.org/wiki/File:Jagr_Czech1.png
+Licence: CC BY 2.0.
+
+cz-famous-person.jpg: Václav Havel.
+Author: Ondřej Sláma.
+Source: https://commons.wikimedia.org/wiki/File:V%C3%A1clav_Havel_cut_out.jpg
+Licence: CC BY-SA 3.0.
+
+dk-sportsperson.jpg: Caroline Wozniacki.
+Author: Keith Allison from Hanover, MD, USA.
+Source: https://commons.wikimedia.org/wiki/File:2016_Citi_Open_Caroline_Wozniacki_(28300404642).jpg
+Licence: CC BY-SA 2.0.
+
+dk-movie-star.jpg: Mads Mikkelsen.
+Author: Georges Biard.
+Source: https://commons.wikimedia.org/wiki/File:Mads_Mikkelsen_Cannes_2013_2.jpg
+Licence: CC BY-SA 3.0.
+
+dk-famous-person.jpg: Hans Christian Andersen.
+Author: Thora Hallager.
+Source: https://commons.wikimedia.org/wiki/File:Hans_Christian_Andersen_by_Thora_Hallager_1869.jpg
+Licence: Public domain.
+
+ee-sportsperson.jpg: Ott Tänak.
+Author: Iain Cameron.
+Source: https://commons.wikimedia.org/wiki/File:Rajd_Monte_Carlo_2019_-_Ott_T%C3%A4nak_(cropped).jpg
+Licence: CC BY 2.0.
+
+ee-famous-person.jpg: Arvo Pärt.
+Author: Woesinger.
+Source: https://commons.wikimedia.org/wiki/File:Arvo_P%C3%A4rt.jpg
+Licence: CC BY-SA 2.0.
+
+fi-sportsperson.jpg: Kimi Räikkönen.
+Author: XaviYuahanda.
+Source: https://commons.wikimedia.org/wiki/File:F12019_Schloss_Gabelhofen_(22)_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+fi-famous-person.jpg: Jean Sibelius.
+Author: Paul Heckscher.
+Source: https://commons.wikimedia.org/wiki/File:Jean_Sibelius_in_1890_(cropped).jpg
+Licence: Public domain.
+
+fr-sportsperson.jpg: Kylian Mbappé.
+Author: Bryan Berlin.
+Source: https://commons.wikimedia.org/wiki/File:Kylian_Mbappe_France_v_Senegal_16_June_2026-391_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+fr-movie-star.jpg: Marion Cotillard.
+Author: Harald Krichel.
+Source: https://commons.wikimedia.org/wiki/File:Marion_Cotillard-1061_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+fr-famous-person.jpg: Napoleon.
+Author: Jacques-Louis David.
+Source: https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg
+Licence: Public domain.
+
+de-sportsperson.jpg: Michael Schumacher.
+Author: Wellington Pedro / Imprensa MG; derivative work by F1fans and FMSky.
+Source: https://commons.wikimedia.org/wiki/File:Michael_Schumacher,_September_2005.jpg
+Licence: CC BY 2.0.
+
+de-movie-star.jpg: Diane Kruger.
+Author: Martin Kraft.
+Source: https://commons.wikimedia.org/wiki/File:MKr378435_Diane_Kruger_(Amrum,_Cannes_2025).jpg
+Licence: CC BY-SA 4.0.
+
+de-famous-person.jpg: Albert Einstein.
+Author: Ferdinand Schmutzer; restored by Adam Cuerden.
+Source: https://commons.wikimedia.org/wiki/File:Einstein_1921_by_F_Schmutzer_-_restoration.jpg
+Licence: Public domain.
+
+gr-sportsperson.jpg: Giannis Antetokounmpo.
+Author: Keith Allison from Hanover, MD, USA.
+Source: https://commons.wikimedia.org/wiki/File:Giannis_Antetokounmpo_(24845003687)_(cropped).jpg
+Licence: CC BY-SA 2.0.
+
+gr-movie-star.jpg: Melina Mercouri.
+Author: Björn Roos.
+Source: https://commons.wikimedia.org/wiki/File:Melina_Mercouri.JPG
+Licence: CC BY-SA 3.0.
+
+gr-famous-person.jpg: Aristotle.
+Author: After Lysippos.
+Source: https://commons.wikimedia.org/wiki/File:Aristotle_Altemps_Inv8575.jpg
+Licence: Public domain.
+
+hu-sportsperson.jpg: Ferenc Puskás.
+Author: Unknown.
+Source: https://commons.wikimedia.org/wiki/File:Puskas_(1971).tif
+Licence: Public domain.
+
+hu-movie-star.jpg: Zsa Zsa Gabor.
+Author: Studio publicity still.
+Source: https://commons.wikimedia.org/wiki/File:Gabor,_Zsa_Zsa.jpg
+Licence: Public domain.
+
+hu-famous-person.jpg: Ernő Rubik.
+Author: Babak Mansouri.
+Source: https://commons.wikimedia.org/wiki/File:Erno_Rubik_Genius_Gala_2014.jpg
+Licence: Public domain.
+
+is-sportsperson.jpg: Hafþór Júlíus Björnsson.
+Author: Paula R. Lively from Zanesville.
+Source: https://commons.wikimedia.org/wiki/File:Bj%C3%B6rnsson_Arnold_Classic_2017.jpg
+Licence: CC BY 2.0.
+
+is-famous-person.jpg: Björk.
+Author: Bruce McAdam from Reykjavik, Iceland.
+Source: https://commons.wikimedia.org/wiki/File:Bj%C3%B6rk_by_Hello,_I_am_Bruce_at_Nature_Awareness_Nattura_concert_Reykjavik_2008.jpg
+Licence: CC BY-SA 2.0.
+
+ie-sportsperson.jpg: Conor McGregor.
+Author: Andrius Petrucenia; cropped by UCinternational.
+Source: https://commons.wikimedia.org/wiki/File:Conor_McGregor,_UFC_189_World_Tour_London_(2).jpg
+Licence: CC BY-SA 2.0.
+
+ie-movie-star.jpg: Cillian Murphy.
+Author: JoshPopov.
+Source: https://commons.wikimedia.org/wiki/File:CillianMurphy-TIFF2025-01-Cropped_(cropped).png
+Licence: CC BY 4.0.
+
+ie-famous-person.jpg: James Joyce.
+Author: Camille Ruf.
+Source: https://commons.wikimedia.org/wiki/File:Revolutionary_Joyce_Better_Contrast.jpg
+Licence: Public domain.
+
+it-sportsperson.jpg: Valentino Rossi.
+Author: RaúlBlancoRueda.
+Source: https://commons.wikimedia.org/wiki/File:Valentino_Rossi_2017.jpg
+Licence: CC BY-SA 4.0.
+
+it-movie-star.jpg: Sophia Loren.
+Author: Unknown, Mondadori Portfolio.
+Source: https://commons.wikimedia.org/wiki/File:Sophia_Loren_1962.jpg
+Licence: Public domain.
+
+it-famous-person.jpg: Leonardo da Vinci.
+Author: Attributed to Francesco Melzi.
+Source: https://commons.wikimedia.org/wiki/File:Francesco_Melzi_-_Portrait_of_Leonardo.png
+Licence: Public domain.
+
+lv-sportsperson.jpg: Kristaps Porziņģis.
+Author: All-Pro Reels.
+Source: https://commons.wikimedia.org/wiki/File:Kristaps_Porzi%C5%86%C4%A3is_2022.jpg
+Licence: CC BY-SA 2.0.
+
+lv-famous-person.jpg: Mark Rothko.
+Author: Consuelo Kanaga.
+Source: https://commons.wikimedia.org/wiki/File:Consuelo_Kanaga,_Mark_Rothko,_Yorktown_Heights,_ca._1949.jpg
+Licence: no known copyright restrictions, as the source says.
+
+li-sportsperson.jpg: Tina Weirather.
+Author: Stefan Brending (2eight).
+Source: https://commons.wikimedia.org/wiki/File:2017_Audi_FIS_Ski_Weltcup_Garmisch-Partenkirchen_Damen_-_Tina_Weirather_-_by_2eight_-_8SC0818.jpg
+Licence: CC BY-SA 3.0 de.
+
+lt-sportsperson.jpg: Arvydas Sabonis.
+Author: Steve Lipofsky www.Basketballphoto.com.
+Source: https://commons.wikimedia.org/wiki/File:Arvydas_Sabonis.jpg
+Licence: CC BY-SA 3.0.
+
+lt-movie-star.jpg: Donatas Banionis.
+Author: Aviesvaikas.
+Source: https://commons.wikimedia.org/wiki/File:Banionis.jpg
+Licence: CC BY-SA 4.0.
+
+lu-sportsperson.jpg: Andy Schleck.
+Author: Christophe95.
+Source: https://commons.wikimedia.org/wiki/File:Andy_Schleck_2013.JPG
+Licence: CC BY-SA 3.0.
+
+lu-movie-star.jpg: Vicky Krieps.
+Author: PhilipRomanoPhoto.
+Source: https://commons.wikimedia.org/wiki/File:VickyKrieps-byPhilipRomano.jpg
+Licence: CC BY-SA 4.0.
+
+lu-famous-person.jpg: Gabriel Lippmann.
+Author: Nobel Foundation.
+Source: https://commons.wikimedia.org/wiki/File:Gabriel_Lippmann2.jpg
+Licence: Public domain.
+
+mt-sportsperson.jpg: Tony Drago.
+Author: Christian Werner.
+Source: https://commons.wikimedia.org/wiki/File:MC2008_M10_012_-_Tony_Drago.JPG
+Licence: CC BY 3.0.
+
+mt-famous-person.jpg: Edward de Bono.
+Author: Open Media Ltd.
+Source: https://commons.wikimedia.org/wiki/File:Edward_de_Bono_on_Channel_4_%22Opinions%22.jpg
+Licence: CC BY-SA 3.0.
+
+md-famous-person.jpg: Dan Balan.
+Author: Dan Balan.
+Source: https://commons.wikimedia.org/wiki/File:Dan_Balan.jpg
+Licence: CC BY 2.0.
+
+mc-sportsperson.jpg: Charles Leclerc.
+Author: Steffen Prößdorf.
+Source: https://commons.wikimedia.org/wiki/File:2024-08-25_Motorsport,_Formel_1,_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3978_by_Stepro_(cropped2).jpg
+Licence: CC BY-SA 4.0.
+
+me-sportsperson.jpg: Predrag Mijatović.
+Author: Aleksandr Melnikov.
+Source: https://commons.wikimedia.org/wiki/File:Predrag_Mijatovi%C4%87_2007_b.jpg
+Licence: CC BY-SA 3.0.
+
+nl-sportsperson.jpg: Max Verstappen.
+Author: Steffen Prößdorf.
+Source: https://commons.wikimedia.org/wiki/File:2024-08-25_Motorsport,_Formel_1,_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3973_by_Stepro_(portrait_cropped).jpg
+Licence: CC BY-SA 4.0.
+
+nl-movie-star.jpg: Rutger Hauer.
+Author: DWDD.
+Source: https://commons.wikimedia.org/wiki/File:Rutger_Hauer_(2018).jpg
+Licence: CC BY 3.0.
+
+nl-famous-person.jpg: Vincent van Gogh.
+Author: Vincent van Gogh.
+Source: https://commons.wikimedia.org/wiki/File:Self-portrait_-_Vincent_van_Gogh.jpg
+Licence: CC BY-SA 4.0.
+
+mk-sportsperson.jpg: Goran Pandev.
+Author: Yuliya Novikova.
+Source: https://commons.wikimedia.org/wiki/File:Goran_Pandev.JPG
+Licence: CC BY-SA 3.0.
+
+mk-famous-person.jpg: Mother Teresa.
+Author: Túrelio.
+Source: https://commons.wikimedia.org/wiki/File:MotherTeresa_090.jpg
+Licence: CC BY-SA 2.0 de.
+
+no-sportsperson.jpg: Erling Haaland.
+Author: Bryan Berlin.
+Source: https://commons.wikimedia.org/wiki/File:Erling_Haaland_France_v_Norway_26_June_26-008.jpg
+Licence: CC BY-SA 4.0.
+
+no-movie-star.jpg: Liv Ullmann.
+Author: gdcgraphics.
+Source: https://commons.wikimedia.org/wiki/File:Liv_Ullmann_2014.jpg
+Licence: CC BY-SA 2.0.
+
+no-famous-person.jpg: Edvard Munch.
+Author: Anders Beer Wilse.
+Source: https://commons.wikimedia.org/wiki/File:Edvard_Munch_1933-2.jpg
+Licence: Public domain.
+
+pl-sportsperson.jpg: Robert Lewandowski.
+Author: Bryan Berlin.
+Source: https://commons.wikimedia.org/wiki/File:Robert_Lewandowski_NYCFC_v_Chicago_25_July_2026-383.jpg
+Licence: CC BY-SA 4.0.
+
+pl-movie-star.jpg: Pola Negri.
+Author: Bain News Service.
+Source: https://commons.wikimedia.org/wiki/File:PolaNegri(closeup).jpg
+Licence: Public domain.
+
+pl-famous-person.jpg: Marie Curie.
+Author: Unknown.
+Source: https://commons.wikimedia.org/wiki/File:Marie_Curie_(1900)_(cropped).jpg
+Licence: Public domain.
+
+pt-sportsperson.jpg: Cristiano Ronaldo.
+Author: Bryan Berlin.
+Source: https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+pt-movie-star.jpg: Joaquim de Almeida.
+Author: Ricardo Silva.
+Source: https://commons.wikimedia.org/wiki/File:Joaquim_de_Almeida.jpg
+Licence: CC BY 3.0.
+
+pt-famous-person.jpg: Vasco da Gama.
+Author: Sailko.
+Source: https://commons.wikimedia.org/wiki/File:Ignoto_portoghese,_ritratto_di_un_cavaliere_dell'ordine_di_cristo,_1525-50_ca._02.jpg
+Licence: CC BY 3.0.
+
+ro-sportsperson.jpg: Nadia Comăneci.
+Author: Unknown, Romanian Olympic and Sports Committee.
+Source: https://commons.wikimedia.org/wiki/File:Nadia_Com%C4%83neci_Prague1977.jpeg
+Licence: Public domain.
+
+ro-movie-star.jpg: Sebastian Stan.
+Author: Gage Skidmore.
+Source: https://commons.wikimedia.org/wiki/File:Sebastian_Stan_by_Gage_Skidmore_2_(cropped).jpg
+Licence: CC BY-SA 3.0.
+
+ro-famous-person.jpg: Constantin Brâncuși.
+Author: Edward Steichen.
+Source: https://commons.wikimedia.org/wiki/File:Edward_Steichen_-_Brancusi.jpg
+Licence: Public domain.
+
+ru-sportsperson.jpg: Maria Sharapova.
+Author: Tourism Victoria.
+Source: https://commons.wikimedia.org/wiki/File:Sharapova2016.jpg
+Licence: CC BY 2.0.
+
+ru-famous-person.jpg: Yuri Gagarin.
+Author: V. Zhikharenko / TASS; restored by Roman Kubanskiy.
+Source: https://commons.wikimedia.org/wiki/File:Yuri_Gagarin_portrait.png
+Licence: CC BY 4.0.
+
+sm-sportsperson.jpg: Massimo Bonini.
+Author: Christophe95.
+Source: https://commons.wikimedia.org/wiki/File:Massimo_Bonini.jpg
+Licence: CC BY-SA 3.0.
+
+rs-sportsperson.jpg: Novak Djokovic.
+Author: Andymiah.
+Source: https://commons.wikimedia.org/wiki/File:Novak_Djokovic_Paris_2024_Olympic_Games_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+rs-famous-person.jpg: Marina Abramović.
+Author: Francesco Pierantoni from Bologna, Italy.
+Source: https://commons.wikimedia.org/wiki/File:Marina_Abramovi%C4%87_(2018).jpg
+Licence: CC BY 2.0.
+
+sk-sportsperson.jpg: Peter Sagan.
+Author: Clémence LN.
+Source: https://commons.wikimedia.org/wiki/File:Peter_Sagan_TDF2022.jpg
+Licence: CC BY-SA 4.0.
+
+sk-famous-person.jpg: Milan Rastislav Štefánik.
+Author: Unknown.
+Source: https://commons.wikimedia.org/wiki/File:Milan_Rastislav_%C5%A0tef%C3%A1nik.jpg
+Licence: Public domain.
+
+si-sportsperson.jpg: Luka Dončić.
+Author: Erik Drost.
+Source: https://commons.wikimedia.org/wiki/File:Luka_Doncic_(51914951721)_(cropped1).jpg
+Licence: CC BY 2.0.
+
+si-famous-person.jpg: Slavoj Žižek.
+Author: Amrei-Marie.
+Source: https://commons.wikimedia.org/wiki/File:Slavoj_%C5%BDi%C5%BEek_2015_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+se-sportsperson.jpg: Zlatan Ibrahimović.
+Author: Colleen Sturtevant.
+Source: https://commons.wikimedia.org/wiki/File:Zlatan_Ibrahimovi%C4%87_nyc.jpg
+Licence: CC BY-SA 4.0.
+
+se-movie-star.jpg: Ingrid Bergman.
+Author: Arthur Cantor.
+Source: https://commons.wikimedia.org/wiki/File:Ingrid_Bergman_The_Constant_Wife_1975_(cropped).JPG
+Licence: Public domain.
+
+se-famous-person.jpg: Alfred Nobel.
+Author: Unknown.
+Source: https://commons.wikimedia.org/wiki/File:AlfredNobel2.jpg
+Licence: Public domain.
+
+ch-sportsperson.jpg: Roger Federer.
+Author: si.robi.
+Source: https://commons.wikimedia.org/wiki/File:Federer_WM16_(37)_(28136155830).jpg
+Licence: CC BY-SA 2.0.
+
+ch-movie-star.jpg: Ursula Andress.
+Author: John Jason Junior.
+Source: https://commons.wikimedia.org/wiki/File:Ursula_Andress_at_Somerset_House_in_2004.JPG
+Licence: Public domain.
+
+ch-famous-person.jpg: Henry Dunant.
+Author: Time Life Pictures.
+Source: https://commons.wikimedia.org/wiki/File:Jean_Henri_Dunant.jpg
+Licence: Public domain.
+
+ua-sportsperson.jpg: Andriy Shevchenko.
+Author: Ministry of Youth and Sports of Ukraine.
+Source: https://commons.wikimedia.org/wiki/File:%D0%90%D0%BD%D0%B4%D1%80%D1%96%D0%B9_%D0%A8%D0%B5%D0%B2%D1%87%D0%B5%D0%BD%D0%BA%D0%BE_2024_(cropped).png
+Licence: CC BY 4.0.
+
+ua-movie-star.jpg: Mila Kunis.
+Author: Max Surprenant.
+Source: https://commons.wikimedia.org/wiki/File:Mila_Kunis_TIFF_2025_(cropped).jpg
+Licence: CC BY 4.0.
+
+ua-famous-person.jpg: Taras Shevchenko.
+Author: Taras Shevchenko.
+Source: https://commons.wikimedia.org/wiki/File:Taras_Shevchenko_selfportrait_oil_1840.jpg
+Licence: Public domain.
+
+gb-sportsperson.jpg: David Beckham.
+Author: The Democratic Alliance.
+Source: https://commons.wikimedia.org/wiki/File:David_Beckham_2009.jpg
+Licence: CC BY-SA 2.0.
+
+gb-movie-star.jpg: Daniel Craig.
+Author: Max Surprenant.
+Source: https://commons.wikimedia.org/wiki/File:Daniel_Craig_TIFF_2025_Red_Carpet_(cropped).jpg
+Licence: CC BY 4.0.
+
+gb-famous-person.jpg: William Shakespeare.
+Author: Attributed to John Taylor.
+Source: https://commons.wikimedia.org/wiki/File:Shakespeare.jpg
+Licence: Public domain.

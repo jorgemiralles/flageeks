@@ -6,15 +6,15 @@
 
 ## 1. Overview
 
-The back of the Argentina card shows, below its leader, three famous Argentines: a sportsperson, a movie star and a famous person, each with a label, a small photo and a name. Countries without famous people in the data show nothing new.
+The back of each card shows, below its leader, up to three famous people from the country: a sportsperson, a movie star and a famous person, each with a label, a small photo and a name. A role with nobody in the data is not shown, and Vatican City shows none.
 
 ### Out of scope
 
-Famous people for other countries, descriptions of what each person did, and more than one person per category.
+Descriptions of what each person did, more than one person per category, and updating the people automatically.
 
 ## 2. Data model (`js/countries.js`)
 
-A new optional field, only in Argentina for now:
+A new optional field, in every country but Vatican City:
 
 ```js
 famous: [
@@ -26,14 +26,29 @@ famous: [
 
 | Field | Type | Notes |
 |---|---|---|
-| `famous` | array, optional | In the order shown. Left out when the country has none. |
+| `famous` | array, optional | In the order shown, with only the roles the country has. Left out when the country has none. |
 | `famous[].role` | string | `"sportsperson"`, `"movieStar"` or `"famousPerson"`: the key of its label in `js/texts.js`. |
 | `famous[].name` | string | The English name. |
+| `famous[].wikipedia` | string, optional | See section 7. |
 | `famous[].photo` | string | `assets/famous/<code>-<role in kebab case>.jpg`. |
 
 ### Spanish (`js/spanish.js`)
 
-A new `famousName` map gives the Spanish names that differ: `"Pope Francis": "Papa Francisco"`. Messi and Darín are the same in both languages.
+A new `famousName` map gives the Spanish names that differ, taken from the title of the person's Spanish Wikipedia article:
+
+| English | Spanish |
+|---|---|
+| Pope Francis | Papa Francisco |
+| Abedi Pele | Abédi Pelé |
+| Zeno of Citium | Zenón de Citio |
+| Napoleon | Napoleón Bonaparte |
+| Aristotle | Aristóteles |
+| Dan Balan | Dan Bălan |
+| Mother Teresa | Teresa de Calcuta |
+| Maria Sharapova | María Sharápova |
+| Taras Shevchenko | Tarás Shevchenko |
+
+Every other name is the same in both languages.
 
 ### Interface texts (`js/texts.js`)
 
@@ -45,7 +60,13 @@ A new `famousName` map gives the Spanish names that differ: `"Pope Francis": "Pa
 
 The photo's `alt` uses the existing `photoOf(name)`, with the name in the language shown.
 
+### Choosing the people
+
+Each person was born in the country or is a citizen of it, and is widely known outside it. Nobody appears in two countries: Nikola Tesla is in Croatia, where he was born, and Mother Teresa in North Macedonia, born in Skopje. Albania has Skanderbeg instead. People from before photography have a painting or a bust as their photo. A role is left out when no one fits, or when no one who fits has a free photo on Wikimedia Commons; the small countries have the most gaps.
+
 ### Values
+
+Argentina:
 
 | Role | Name | Spanish name | Known for |
 |---|---|---|---|
@@ -53,11 +74,62 @@ The photo's `alt` uses the existing `photoOf(name)`, with the name in the langua
 | Movie star | Ricardo Darín | Ricardo Darín | Actor in *The Secret in Their Eyes* (Oscar 2010) and *Argentina, 1985*. |
 | Famous person | Pope Francis | Papa Francisco | Jorge Mario Bergoglio, born in Buenos Aires, Pope from 2013 to his death in 2025, the first from the Americas. |
 
+The other countries, in the order of `COUNTRIES` (— means the role is left out):
+
+| Country | Sportsperson | Movie star | Famous person |
+|---|---|---|---|
+| Spain | Rafael Nadal | Penélope Cruz | Pablo Picasso |
+| Ghana | Abedi Pele | Majid Michel | Kofi Annan |
+| Albania | Lorik Cana | — | Skanderbeg |
+| Andorra | Joan Verdú | — | — |
+| Austria | Marcel Hirscher | Christoph Waltz | Wolfgang Amadeus Mozart |
+| Belarus | Aryna Sabalenka | — | Marc Chagall |
+| Belgium | Eddy Merckx | Jean-Claude Van Damme | Hergé |
+| Bosnia and Herzegovina | Edin Džeko | — | Ivo Andrić |
+| Bulgaria | Hristo Stoichkov | Nina Dobrev | Vasil Levski |
+| Croatia | Luka Modrić | Goran Višnjić | Nikola Tesla |
+| Cyprus | Marcos Baghdatis | — | Zeno of Citium |
+| Czechia | Jaromír Jágr | — | Václav Havel |
+| Denmark | Caroline Wozniacki | Mads Mikkelsen | Hans Christian Andersen |
+| Estonia | Ott Tänak | — | Arvo Pärt |
+| Finland | Kimi Räikkönen | — | Jean Sibelius |
+| France | Kylian Mbappé | Marion Cotillard | Napoleon |
+| Germany | Michael Schumacher | Diane Kruger | Albert Einstein |
+| Greece | Giannis Antetokounmpo | Melina Mercouri | Aristotle |
+| Hungary | Ferenc Puskás | Zsa Zsa Gabor | Ernő Rubik |
+| Iceland | Hafþór Júlíus Björnsson | — | Björk |
+| Ireland | Conor McGregor | Cillian Murphy | James Joyce |
+| Italy | Valentino Rossi | Sophia Loren | Leonardo da Vinci |
+| Latvia | Kristaps Porziņģis | — | Mark Rothko |
+| Liechtenstein | Tina Weirather | — | — |
+| Lithuania | Arvydas Sabonis | Donatas Banionis | — |
+| Luxembourg | Andy Schleck | Vicky Krieps | Gabriel Lippmann |
+| Malta | Tony Drago | — | Edward de Bono |
+| Moldova | — | — | Dan Balan |
+| Monaco | Charles Leclerc | — | — |
+| Montenegro | Predrag Mijatović | — | — |
+| Netherlands | Max Verstappen | Rutger Hauer | Vincent van Gogh |
+| North Macedonia | Goran Pandev | — | Mother Teresa |
+| Norway | Erling Haaland | Liv Ullmann | Edvard Munch |
+| Poland | Robert Lewandowski | Pola Negri | Marie Curie |
+| Portugal | Cristiano Ronaldo | Joaquim de Almeida | Vasco da Gama |
+| Romania | Nadia Comăneci | Sebastian Stan | Constantin Brâncuși |
+| Russia | Maria Sharapova | — | Yuri Gagarin |
+| San Marino | Massimo Bonini | — | — |
+| Serbia | Novak Djokovic | — | Marina Abramović |
+| Slovakia | Peter Sagan | — | Milan Rastislav Štefánik |
+| Slovenia | Luka Dončić | — | Slavoj Žižek |
+| Sweden | Zlatan Ibrahimović | Ingrid Bergman | Alfred Nobel |
+| Switzerland | Roger Federer | Ursula Andress | Henry Dunant |
+| Ukraine | Andriy Shevchenko | Mila Kunis | Taras Shevchenko |
+| United Kingdom | David Beckham | Daniel Craig | William Shakespeare |
+| Vatican City | — | — | — |
+
 ### Sources
 
 | Data | Source |
 |---|---|
-| People | Their English and Spanish Wikipedia articles. |
+| People | Their English and Spanish Wikipedia articles, and their place of birth, citizenship and image (`P19`, `P27`, `P18`) in Wikidata, checked on 21 December 2026. |
 | Photos | The image (`P18`) of each person in Wikidata, from Wikimedia Commons, with a free licence, as in the leader spec. |
 
 ## 3. Photos
@@ -84,7 +156,7 @@ The ids are `sportsperson`, `movie-star` and `famous-person`, each with `-label`
 
 ### `js/app.js`
 
-`renderFamous(country)`, called from `renderMap()`, goes through the three roles. For each, it finds the person in `country.famous`. If there is one, it shows the label and the `<dd>`, sets the name (translated with `SPANISH.famousName` in Spanish) and the photo's `src` and `alt`. If not, it hides both.
+`renderFamous(country)`, called from `renderMap()`, goes through the three roles; it needs no change for the other countries. For each, it finds the person in `country.famous`. If there is one, it shows the label and the `<dd>`, sets the name (translated with `SPANISH.famousName` in Spanish) and the photo's `src` and `alt`. If not, it hides both.
 
 ### `js/pwa.js`
 
@@ -95,25 +167,31 @@ The ids are `sportsperson`, `movie-star` and `famous-person`, each with `-label`
 | Scenario in `famous.feature` | Satisfied by |
 |---|---|
 | The back of the Argentina card shows three famous people | `famous` in `COUNTRIES`, `renderFamous()` |
-| A country without famous people shows none | `renderFamous()` hides the labels and `<dd>`s |
+| Every other country shows its famous people too | `famous` in `COUNTRIES`, `renderFamous()` |
+| A country shows only the famous people it has | `renderFamous()` hides each role with nobody |
+| A country without famous people shows none | Vatican City has no `famous`; `renderFamous()` hides the labels and `<dd>`s |
 | Famous people are in Spanish | `texts.js` labels, `SPANISH.famousName`, `photoOf()` |
+| Names that are different in Spanish are translated | `SPANISH.famousName` |
 | The photos are shown without a connection | `saveImages()` |
 | Famous people fit on a small phone | `.president` styling, reused as in section 6 |
 | The names of the famous people link to Wikipedia | section 7 |
+| Without a Spanish article, a famous person's link goes to the English one | `SPANISH.noSpanishArticle`, section 7 |
 
 ### Tests
 
-Only the first and third scenarios have tests, in `tests/famous.spec.js`. In `tests/pwa.spec.js`, `PHOTO_COUNT` becomes 49.
+Only three scenarios have tests, in `tests/famous.spec.js`: the Argentina card, every other country, and famous people in Spanish. In `tests/pwa.spec.js`, `PHOTO_COUNT` becomes 156: 47 leaders and 109 famous people. The photos add about 1 MB to what the app saves for offline use.
 
 ## 6. Styling (`css/styles.css`)
 
-No new rules: each person reuses `.president` (photo and name on one row, full width) and each label takes the whole width, like the leader's title. Only the Argentina card grows taller.
+No new rules: each person reuses `.president` (photo and name on one row, full width) and each label takes the whole width, like the leader's title. Cards with famous people grow taller. Long names such as Giannis Antetokounmpo and Hafþór Júlíus Björnsson must wrap or fit at 320 px.
 
 ## 7. Wikipedia links
 
 The names of the famous people are links to their Wikipedia articles, in the same way as the leaders': see section 7 of [`specs/leader/spec.md`](../leader/spec.md) for the data (`wikipedia`, `SPANISH.wikipedia`), the address, the HTML, the `newTab` text and the styling. What changes here:
 
-- `famous[]` entries get the optional `wikipedia` field. Pope Francis uses `Pope_Francis` and, in Spanish, `Francisco_(papa)`. Messi and Darín need no field in English and none in Spanish.
+- `famous[]` entries get the optional `wikipedia` field. Only Joan Verdú needs it, with `Joan_Verdú_(alpine_skier)`, because `Joan_Verdú` is a disambiguation page. Henry Dunant is stored under the name of his English article.
+- `SPANISH.wikipedia` gets the Spanish titles that differ from the English: `Francisco_(papa)`, `Abédi_Pelé`, `Zenón_de_Citio`, `Napoleón_Bonaparte`, `Aristóteles`, `Dan_Bălan`, `Teresa_de_Calcuta`, `María_Sharápova` and `Tarás_Shevchenko`.
+- `SPANISH.noSpanishArticle` gets the people with no Spanish article: Joan Verdú, Jaromír Jágr and Donatas Banionis.
 - The name `<span>` of each famous person (`#sportsperson-name`, `#movie-star-name`, `#famous-person-name`) gets the link inside it.
 - `renderFamous()` sets the link, like `renderLeader()`.
 - There are no automated tests for these scenarios, as for the leaders' links.
