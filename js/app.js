@@ -3,6 +3,7 @@ import { flip, showSide } from "./flip.js";
 import { getLanguage, getTexts, translate } from "./language.js";
 import { SPANISH } from "./spanish.js";
 import { onSwipe, slide } from "./slide.js";
+import { wikipediaUrl } from "./wikipedia.js";
 import "./pwa.js";
 import "./theme.js";
 
@@ -68,6 +69,19 @@ function renderFigure(figure, yearLabel, format, value, year) {
   yearLabel.hidden = !hasData;
 }
 
+/** Writes a person's name as a link to their Wikipedia article, in a new tab. */
+function setNameLink(span, person, name) {
+  span.textContent = "";
+  if (!person) return;
+  const link = document.createElement("a");
+  link.href = wikipediaUrl(person, getLanguage());
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.textContent = name;
+  link.setAttribute("aria-label", `${name} ${getTexts().newTab}`);
+  span.append(link);
+}
+
 /** Shows who leads the government: the title, and a photo and the name of each person. */
 function renderLeader({ leader }) {
   const [first] = leader.people;
@@ -77,7 +91,7 @@ function renderLeader({ leader }) {
   leaderSlots.forEach((slot, index) => {
     const person = leader.people[index];
     slot.item.hidden = !person;
-    slot.name.textContent = person?.name ?? "";
+    setNameLink(slot.name, person, person?.name);
     slot.photo.hidden = !person?.photo;
     slot.space.hidden = Boolean(!person || person.photo);
     slot.photo.alt = person?.photo ? getTexts().photoOf(person.name) : "";
@@ -93,13 +107,13 @@ function renderFamous({ famous = [] }) {
     slot.label.hidden = !person;
     slot.item.hidden = !person;
     if (!person) {
-      slot.name.textContent = "";
+      setNameLink(slot.name);
       slot.photo.alt = "";
       slot.photo.removeAttribute("src");
       return;
     }
     const name = translate("famousName", person.name);
-    slot.name.textContent = name;
+    setNameLink(slot.name, person, name);
     slot.photo.alt = getTexts().photoOf(name);
     slot.photo.src = person.photo;
   });

@@ -99,6 +99,7 @@ The ids are `sportsperson`, `movie-star` and `famous-person`, each with `-label`
 | Famous people are in Spanish | `texts.js` labels, `SPANISH.famousName`, `photoOf()` |
 | The photos are shown without a connection | `saveImages()` |
 | Famous people fit on a small phone | `.president` styling, reused as in section 6 |
+| The names of the famous people link to Wikipedia | section 7 |
 
 ### Tests
 
@@ -107,3 +108,13 @@ Only the first and third scenarios have tests, in `tests/famous.spec.js`. In `te
 ## 6. Styling (`css/styles.css`)
 
 No new rules: each person reuses `.president` (photo and name on one row, full width) and each label takes the whole width, like the leader's title. Only the Argentina card grows taller.
+
+## 7. Wikipedia links
+
+The names of the famous people are links to their Wikipedia articles, in the same way as the leaders': see section 7 of [`specs/leader/spec.md`](../leader/spec.md) for the data (`wikipedia`, `SPANISH.wikipedia`), the address, the HTML, the `newTab` text and the styling. What changes here:
+
+- `famous[]` entries get the optional `wikipedia` field. Pope Francis uses `Pope_Francis` and, in Spanish, `Francisco_(papa)`. Messi and Darín need no field in English and none in Spanish.
+- The name `<span>` of each famous person (`#sportsperson-name`, `#movie-star-name`, `#famous-person-name`) gets the link inside it.
+- `renderFamous()` sets the link, like `renderLeader()`.
+- There are no automated tests for these scenarios, as for the leaders' links.
+

@@ -12,7 +12,7 @@ The head of government is chosen over the head of state, so monarchies show thei
 
 ### Out of scope
 
-Heads of state, deputies, parties, dates in office, and updating the leaders automatically.
+Heads of state, deputies, parties, dates in office, and updating the leaders automatically. Links for the names of the famous people are in [`specs/famous/spec.md`](../famous/spec.md), which reuses what is described in section 7.
 
 ## 2. Data model (`js/countries.js`)
 
@@ -163,3 +163,64 @@ Only the first and third scenarios have tests, in `tests/leader.spec.js`. In `te
 ## 6. Styling (`css/styles.css`)
 
 `.president` is used for both people. The title and each person take the whole width of the card, the title above, so long titles and names fit on a 320 px phone. `.photo-space` comes back: an empty 64 × 64 px square with rounded corners, a 1px border and the background colour of the page.
+
+## 7. Wikipedia links
+
+The name of every person on the back of a card, leaders and famous people, is a link to their Wikipedia article.
+
+### Data model
+
+`people[]` gets an optional field, and the famous people in `js/countries.js` get the same one:
+
+| Field | Type | Notes |
+|---|---|---|
+| `wikipedia` | string, optional | The title of the English article, as in its address (`Javier_Milei`). Left out when it is the `name` with its spaces replaced by `_`. |
+
+`SPANISH.wikipedia` is a new map, by English name, with the title of the Spanish article where it differs from the translated name (`"Pope Francis": "Francisco_(papa)"`). Without an entry, the Spanish article has the same title as the English one. Some redirect to the right article, as `Kyriakos_Mitsotakis` does. `SPANISH.noSpanishArticle` lists the people with no Spanish article, San Marino's two Captains Regent: in Spanish their links go to the English article.
+
+Every title was checked against the live English and Spanish Wikipedia (the `w/api.php` query, with redirects and disambiguation pages) on 20 December 2026: it exists, is the person and is not a disambiguation page. This is the only source of the titles. The Spanish article of Alexander Turchin is `Aleksandr_Turchin`.
+
+### Address
+
+`https://<site>.wikipedia.org/wiki/<title>`, with `<site>` the language shown, `en` or `es`, or `en` for the people with no Spanish article. The title is encoded with `encodeURI`, so accents work. `js/wikipedia.js` is a new module exporting `wikipediaUrl(person, language)`, and it is added to `APP_FILES` in `sw.js` and to `APP_FILE_COUNT` in `tests/pwa.spec.js`.
+
+### HTML structure (`index.html`)
+
+In each `<dd class="president">`, the name `<span>` becomes a link inside it, keeping its id so the contract of ids stays:
+
+```html
+<span id="president-name"><a target="_blank" rel="noopener"></a></span>
+```
+
+The same for `#second-leader-name`. The link has the name as its text, and an `aria-label` with the name followed by the `newTab` text, so screen readers say that it opens in a new tab.
+
+### Interface texts (`js/texts.js`)
+
+| Key | English | Spanish |
+|---|---|---|
+| `newTab` | (opens in a new tab) | (se abre en una pestaña nueva) |
+
+### Behaviour
+
+- `renderLeader()` sets the link's `href` with `wikipediaUrl()`, its text to the name and its `aria-label`. The language picker already re-renders the card, so the links change language with it.
+- Links need a connection: the articles are not saved for offline use, and a link opened offline shows the browser's own offline page. The app itself keeps working.
+- The links open in a new tab with `rel="noopener"`, so the installed app is never replaced by Wikipedia.
+
+### Scenario mapping
+
+| Scenario in `leader.feature` | Satisfied by |
+|---|---|
+| Each leader's name links to their Wikipedia article | `wikipedia` in `COUNTRIES`, `wikipediaUrl()`, `renderLeader()` |
+| Both Captains Regent link to their articles | the same, for `#second-leader-name` |
+| In Spanish, the links go to the Spanish Wikipedia | `SPANISH.wikipedia`, `wikipediaUrl()` |
+| Without a Spanish article, the link goes to the English one | `SPANISH.noSpanishArticle`, `wikipediaUrl()` |
+| A link tells screen reader users that it opens in a new tab | the `newTab` text |
+
+### Tests
+
+This feature has no automated tests: its scenarios are checked by hand.
+
+### Styling
+
+Links use the accent colour with an underline, `:focus-visible` outline as the buttons, and the tap target is at least 44 px high, as `AGENTS.md` says.
+

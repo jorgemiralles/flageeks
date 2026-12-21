@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import { pressArrow } from "./helpers.js";
 
 const COUNTRY_COUNT = 47;
-const APP_FILE_COUNT = 16;
+const APP_FILE_COUNT = 17;
 const PHOTO_COUNT = 49;
 
 let problems = [];

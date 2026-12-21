@@ -28,6 +28,7 @@ export const TEXTS = {
     mapOf: (name, neighbours) =>
       `Map of ${name} and the surrounding area${neighbours.length ? `: ${neighbours.join(", ")}` : ""}`,
     photoOf: (name) => `Photo of ${name}`,
+    newTab: "(opens in a new tab)",
     sportsperson: "Sportsperson",
     movieStar: "Movie star",
     famousPerson: "Famous person",
@@ -60,6 +61,7 @@ export const TEXTS = {
     mapOf: (name, neighbours) =>
       `Mapa de ${name} y sus alrededores${neighbours.length ? `: ${neighbours.join(", ")}` : ""}`,
     photoOf: (name) => `Foto de ${name}`,
+    newTab: "(se abre en una pestaña nueva)",
     sportsperson: "Deportista",
     movieStar: "Estrella de cine",
     famousPerson: "Personaje famoso",
