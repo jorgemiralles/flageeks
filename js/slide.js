@@ -34,10 +34,12 @@ function createGhost(card) {
   ghost.setAttribute("aria-hidden", "true");
   ghost.removeAttribute("aria-live");
   ghost.querySelectorAll("[id]").forEach((element) => element.removeAttribute("id"));
-  ghost.style.left = `${card.offsetLeft}px`;
-  ghost.style.top = `${card.offsetTop}px`;
-  ghost.style.width = `${card.offsetWidth}px`;
-  ghost.style.height = `${card.offsetHeight}px`;
+  // It is fixed to the window, so it stays where it was on the screen when the update scrolls the page.
+  const { left, top, width, height } = card.getBoundingClientRect();
+  ghost.style.left = `${left}px`;
+  ghost.style.top = `${top}px`;
+  ghost.style.width = `${width}px`;
+  ghost.style.height = `${height}px`;
   return ghost;
 }
 

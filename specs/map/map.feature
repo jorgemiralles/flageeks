@@ -76,10 +76,19 @@ Feature: See each country on a map
     Then the card goes back to its place
     And I see the flag of "Argentina" and not its map
 
-  Scenario: The next country starts with its flag
+  Scenario: The next country shows the same side of the card
     Given I am looking at the map of "Spain"
     When I move to the next country
-    Then I see the flag of "Ghana" and not its map
+    Then I see the map of "Ghana" and not its flag
+    When I tap the card
+    And I move to the previous country
+    Then I see the flag of "Spain" and not its map
+
+  Scenario: Learn always opens with a flag
+    Given I am looking at the map of "Spain"
+    When I go back to the home page
+    And I press the "Learn" button
+    Then I see the flag of "Spain" and not its map
 
   Scenario: The card doesn't turn when my device asks for less motion
     Given my device is set to reduce motion

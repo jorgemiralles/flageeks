@@ -24,10 +24,9 @@ async function moveTo(page, name) {
   await expect(page.locator("#country-name")).toHaveText(name);
 }
 
-/** Checks the map on the back of a card, and its file: the areas are "name, religion share". */
+/** With the back showing, checks the map of a country, and its file: the areas are "name, religion share". */
 async function expectReligions(page, code, name, areas) {
   await moveTo(page, name);
-  await tapCard(page);
   await expect(page.locator("#religions-title")).toHaveText("Main religion");
   await expect(page.locator("#religions-map")).toBeVisible();
   const file = `assets/maps/${code}-religions.svg`;
@@ -52,6 +51,7 @@ async function expectReligions(page, code, name, areas) {
 test("The back of every card shows a map of the main religion", async ({ page }) => {
   await page.goto("./");
   await page.locator("#learn-button").click();
+  await tapCard(page); // Once: the next cards stay on their back.
   // In the order of the cards, to go through them only once.
   for (const [code, name, religion, share] of [
     ["dk", "Denmark", "Lutheranism", "69.8%"],
@@ -66,6 +66,7 @@ test("The back of every card shows a map of the main religion", async ({ page })
 test("A country is split where its main religion changes", async ({ page }) => {
   await page.goto("./");
   await page.locator("#learn-button").click();
+  await tapCard(page); // Once: the next cards stay on their back.
   for (const [code, name, areas] of [
     ["gh", "Ghana", [
       ["Northern, Savannah and North East", "Islam", "65.1%"],

@@ -220,9 +220,6 @@ function render() {
   renderFigure(countryHdi, hdiYear, formats.hdi, country.hdi, country.hdiYear);
   renderFigure(countryGdp, gdpYear, formats.gdp, country.gdpPerCapita, country.gdpYear);
   renderMap(country);
-  const focusWasOnBack = cardBack.contains(document.activeElement);
-  showSide(cardFront, cardBack);
-  if (focusWasOnBack) mapButton.focus({ preventScroll: true });
 }
 
 function showMap() {
@@ -250,6 +247,7 @@ function showLearn() {
   home.hidden = true;
   version.hidden = true;
   learn.hidden = false;
+  showSide(cardFront, cardBack);
   render();
 }
 
@@ -267,9 +265,33 @@ function showHome() {
   version.hidden = false;
 }
 
+/**
+ * Runs an update of the back, and keeps the section in the middle of the window at the same height on the screen.
+ * At the end of the page, it keeps the last section.
+ */
+function keepPlace(update) {
+  const top = (section) => section.getBoundingClientRect().top;
+  const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
+  const limit = atEnd ? innerHeight : innerHeight / 2;
+  const section = [...cardBack.children].findLast((child) => top(child) < limit);
+  if (scrollY === 0 || !section) {
+    update();
+    return;
+  }
+  const before = top(section);
+  update();
+  scrollBy({ top: top(section) - before, behavior: "instant" });
+}
+
 function move(step) {
   currentIndex = (currentIndex + step + COUNTRIES.length) % COUNTRIES.length;
-  slide(card, step, render);
+  slide(card, step, () => {
+    const onFront = cardBack.inert;
+    // Stay on the same side, and end a turn that is still running: it would change the measures.
+    showSide(onFront ? cardFront : cardBack, onFront ? cardBack : cardFront);
+    if (onFront) render();
+    else keepPlace(render);
+  });
 }
 
 document.getElementById("learn-button").addEventListener("click", showLearn);
