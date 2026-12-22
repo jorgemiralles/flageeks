@@ -68,6 +68,11 @@ body {
   line-height: 1.5;
 }
 
+/* The learn screen starts at the top, so the card doesn't move when its height changes. */
+body:has(#learn:not([hidden])) {
+  align-items: start;
+}
+
 /* The home and menu screens fill the visible window, measured by its edges: on some phones
    100dvh is taller than what is visible, and the footer was below it. On a window that is
    too short, they scroll inside. */
@@ -249,7 +254,7 @@ select:focus-visible {
 }
 
 .card {
-  display: grid;
+  position: relative;
   width: min(360px, 70vw);
   /* Horizontal movement is a swipe; scrolling and zooming stay with the browser. */
   touch-action: pan-y pinch-zoom;
@@ -257,20 +262,23 @@ select:focus-visible {
   cursor: pointer;
 }
 
-/* The front and the back share one grid cell, so the card keeps its size when it turns over. */
 .card .side {
   position: relative;
   display: flex;
   flex-direction: column;
-  grid-area: 1 / 1;
-  min-width: 0;
   padding: 1.5rem;
   border-radius: 1rem;
   background: var(--surface);
   box-shadow: 0 4px 16px var(--shadow);
 }
 
+/* The card is as tall as the side shown: the other one is out of the layout, and cut so that
+   it doesn't make the page longer. js/flip.js shows it whole while it turns. */
 .card .side[inert] {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0;
+  overflow: clip;
   visibility: hidden;
 }
 
@@ -505,22 +513,10 @@ select:focus-visible {
 /* Small screens: arrows side by side below the card */
 
 @media (max-width: 479px) {
-  /* On the learn screen the card fills the phone, below a small home button. */
+  /* On the learn screen the card is as wide as the phone, below a small home button. */
   body:has(#learn:not([hidden])) {
-    place-items: stretch;
-    min-height: 100dvh;
+    justify-items: stretch;
     padding: 0.5rem;
-  }
-
-  main:has(#learn:not([hidden])),
-  #learn:not([hidden]) {
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-  }
-
-  #learn:not([hidden]) {
-    flex: 1;
   }
 
   /* A text link: no background or shadow. The button keeps its 44 px tap target. */
@@ -539,13 +535,10 @@ select:focus-visible {
     color: var(--accent-hover);
   }
 
-  /* The card takes every row of height left. The arrows go in a row below it, which
-     has no height when they are hidden. */
+  /* The arrows go in a row below the card, which has no height when they are hidden. */
   #country-browser {
-    flex: 1;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr auto;
     gap: 0.5rem;
   }
 
@@ -587,5 +580,23 @@ select:focus-visible {
   #next:not(:focus-visible) {
     position: absolute;
     clip-path: inset(50%);
+  }
+}
+
+/* A focused arrow appears over the bottom of the card. In a row of its own it would change the
+   length of the page: the next tap hides it, and the page would move under the finger. */
+@media (hover: none) and (pointer: coarse) and (max-width: 479px) {
+  #prev,
+  #next {
+    position: absolute;
+    bottom: 0.5rem;
+  }
+
+  #prev {
+    grid-column: 1;
+  }
+
+  #next {
+    grid-column: 2;
   }
 }

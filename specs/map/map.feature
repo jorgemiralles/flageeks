@@ -30,6 +30,15 @@ Feature: See each country on a map
     Then the card turns back
     And I see the flag of "Spain" and not its map
 
+  Scenario: Each side of the card is as tall as its contents
+    Given I am learning "Spain"
+    Then the front of the card ends just below the GDP per capita
+    And the page ends just below the card
+    When I tap the card
+    Then the card grows to show the whole back
+    When I tap the card again
+    Then the front of the card ends just below the GDP per capita
+
   Scenario Outline: Tapping or clicking any part of the card turns it over
     Given I am learning "Argentina"
     When I <action> the <part> on the front

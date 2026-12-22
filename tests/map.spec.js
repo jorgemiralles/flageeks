@@ -90,3 +90,28 @@ test("The card turns over to the map and back to the flag", async ({ page }) => 
   await expect.poll(() => countTurns(page)).toBe(0);
   await expectFlag(page, "Spain");
 });
+
+test("Each side of the card is as tall as its contents", async ({ page }) => {
+  /** Space in px from the last contents of a side to the bottom of the card, and from there to the end of the page. */
+  const spaceBelow = (last) =>
+    page.locator(last).evaluate((element) => {
+      const bottom = document.querySelector(".card").getBoundingClientRect().bottom;
+      return {
+        card: bottom - element.getBoundingClientRect().bottom,
+        page: document.documentElement.scrollHeight - Math.max(bottom + scrollY, innerHeight),
+      };
+    });
+  const expectFits = async (last) => {
+    await expect.poll(() => countTurns(page)).toBe(0);
+    const space = await spaceBelow(last);
+    expect(space.card).toBeGreaterThan(0);
+    expect(space.card).toBeLessThan(60);
+    expect(space.page).toBeLessThan(120);
+  };
+  await learn(page, "Spain");
+  await expectFits("#gdp-year");
+  await tapCard(page);
+  await expectFits("#religions-map");
+  await tapCard(page);
+  await expectFits("#gdp-year");
+});
