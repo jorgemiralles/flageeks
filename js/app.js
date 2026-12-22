@@ -32,14 +32,24 @@ const cardBack = document.getElementById("card-back");
 const mapButton = document.getElementById("map-button");
 const flagButton = document.getElementById("flag-button");
 const mapCountryName = document.getElementById("map-country-name");
-const leaderTitle = document.getElementById("president-label");
-// One entry per person that a card can show: the first, and San Marino's second Captain Regent.
-const leaderSlots = ["president", "second-leader"].map((prefix) => ({
-  item: document.getElementById(prefix === "president" ? "country-president" : prefix),
-  photo: document.getElementById(`${prefix}-photo`),
-  space: document.getElementById(`${prefix}-photo-space`),
-  name: document.getElementById(`${prefix}-name`),
-}));
+/** The elements that show one person: the prefix is the same in all their ids. */
+function personSlot(prefix, item = prefix) {
+  return {
+    item: document.getElementById(item),
+    photo: document.getElementById(`${prefix}-photo`),
+    space: document.getElementById(`${prefix}-photo-space`), // Only for the heads of government.
+    name: document.getElementById(`${prefix}-name`),
+  };
+}
+// The second person of each office is only for Andorra's co-princes and San Marino's Captains Regent.
+const headOfStateOffice = {
+  label: document.getElementById("head-of-state-label"),
+  slots: [personSlot("head-of-state"), personSlot("second-head-of-state")],
+};
+const leaderOffice = {
+  label: document.getElementById("president-label"),
+  slots: [personSlot("president", "country-president"), personSlot("second-leader")],
+};
 // One entry per kind of famous person, in the order shown.
 const famousSlots = [
   ["sportsperson", "sportsperson"],
@@ -97,22 +107,33 @@ function setNameLink(span, person, name) {
   span.append(link);
 }
 
-/** Shows who leads the government: the title, and a photo and the name of each person. */
-function renderLeader({ leader }) {
-  const [first] = leader.people;
-  const title = getLanguage() === "es" ? (SPANISH.titleOf[first.name] ?? translate("title", leader.title)) : leader.title;
-  leaderTitle.textContent = title;
-  leaderTitle.hidden = false;
-  leaderSlots.forEach((slot, index) => {
-    const person = leader.people[index];
+/** Shows the people who share an office: their title, and a photo and the name of each one. Without an office, nothing. */
+function renderOffice({ label, slots }, office) {
+  const [first] = office?.people ?? [];
+  const spanishTitle = getLanguage() === "es" && SPANISH.titleOf[first?.name];
+  label.hidden = !office;
+  label.textContent = office ? spanishTitle || translate("title", office.title) : "";
+  slots.forEach((slot, index) => {
+    const person = office?.people[index];
+    const name = person && translate("leaderName", person.name);
     slot.item.hidden = !person;
-    setNameLink(slot.name, person, person?.name);
+    setNameLink(slot.name, person, name);
     slot.photo.hidden = !person?.photo;
-    slot.space.hidden = Boolean(!person || person.photo);
-    slot.photo.alt = person?.photo ? getTexts().photoOf(person.name) : "";
+    if (slot.space) slot.space.hidden = Boolean(!person || person.photo);
+    slot.photo.alt = person?.photo ? getTexts().photoOf(name) : "";
     if (person?.photo) slot.photo.src = person.photo;
     else slot.photo.removeAttribute("src");
   });
+}
+
+/** Shows the head of state, or Andorra's two, unless the head of government is also the head of state. */
+function renderHeadOfState({ headOfState }) {
+  renderOffice(headOfStateOffice, headOfState);
+}
+
+/** Shows who leads the government. */
+function renderLeader({ leader }) {
+  renderOffice(leaderOffice, leader);
 }
 
 /** Shows the famous people of the country, if it has any: a label, a photo and a name each. */
@@ -183,6 +204,7 @@ function renderMap(country) {
   countryMapShape.setAttribute("href", `${country.map}#map`);
   countryMapNames.setAttribute("href", `${country.map}#names-${language}`);
   countryMap.setAttribute("aria-label", texts.mapOf(name, neighbours));
+  renderHeadOfState(country);
   renderLeader(country);
   renderFamous(country);
   renderPeoples(country);

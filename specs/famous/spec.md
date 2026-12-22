@@ -139,7 +139,7 @@ The other countries, in the order of `COUNTRIES` (— means the role is left out
 
 ## 4. HTML structure (`index.html`)
 
-In the `<dl>` of `#card-back`, after `#second-leader`, three pairs, hidden until filled:
+In a `<dl>` of their own in `#card-back`, after `#government`, three pairs, hidden until filled:
 
 ```html
 <dt id="sportsperson-label" class="famous-label" data-text="sportsperson" hidden>Sportsperson</dt>

@@ -27,29 +27,37 @@ async function lookAtBack(page, name) {
   await tapCard(page);
 }
 
-async function expectLeader(page, title, leader, alt) {
-  await expect(page.locator("#president-label")).toBeVisible();
-  await expect(page.locator("#president-label")).toHaveText(title);
-  await expect(page.locator("#president-name")).toHaveText(leader);
-  const photo = page.locator("#president-photo");
+/** Checks one person in the Government section: the ids of the label and the person, and what they show. */
+async function expectPerson(page, { label, prefix, title, name, alt }) {
+  await expect(page.locator(label)).toBeVisible();
+  await expect(page.locator(label)).toHaveText(title);
+  await expect(page.locator(`#${prefix}-name`)).toHaveText(name);
+  const photo = page.locator(`#${prefix}-photo`);
   await expect(photo).toBeVisible();
   await expect(photo).toHaveAttribute("alt", alt);
   await photo.evaluate((img) => img.decode()); // Fails if the image cannot be loaded.
+}
+
+async function expectLeader(page, title, leader, alt) {
+  await expectPerson(page, { label: "#president-label", prefix: "president", title, name: leader, alt });
   await expect(page.locator("#second-leader")).toBeHidden();
 }
 
-test("The back of each card shows who leads the government", async ({ page }) => {
-  for (const { name, title, leader } of [
-    { name: "Argentina", title: "President", leader: "Javier Milei" },
-    { name: "Spain", title: "Prime Minister", leader: "Pedro Sánchez" },
-    { name: "Ghana", title: "President", leader: "John Mahama" },
-    { name: "Germany", title: "Chancellor", leader: "Friedrich Merz" },
-    { name: "Ireland", title: "Taoiseach", leader: "Micheál Martin" },
+test("A country with a president and a prime minister shows both", async ({ page }) => {
+  for (const { name, firstTitle, president, secondTitle, leader } of [
+    { name: "France", firstTitle: "President", president: "Emmanuel Macron", secondTitle: "Prime Minister", leader: "Sébastien Lecornu" },
+    { name: "Germany", firstTitle: "President", president: "Frank-Walter Steinmeier", secondTitle: "Chancellor", leader: "Friedrich Merz" },
+    { name: "Ireland", firstTitle: "President", president: "Catherine Connolly", secondTitle: "Taoiseach", leader: "Micheál Martin" },
   ]) {
     await test.step(name, async () => {
       await page.goto("./");
       await lookAtBack(page, name);
-      await expectLeader(page, title, leader, `Photo of ${leader}`);
+      await expect(page.locator("#government-title")).toHaveText("Government");
+      await expectPerson(page, {
+        label: "#head-of-state-label", prefix: "head-of-state", title: firstTitle, name: president, alt: `Photo of ${president}`,
+      });
+      await expect(page.locator("#second-head-of-state")).toBeHidden();
+      await expectLeader(page, secondTitle, leader, `Photo of ${leader}`);
       await expect(page.locator("#country-map")).toBeVisible();
       await expect(page.locator("#map-country-name")).toHaveText(name);
     });

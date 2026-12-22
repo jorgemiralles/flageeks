@@ -6,13 +6,14 @@
 
 ## 1. Overview
 
-The back of every card shows, below the map, who leads the country's **government**: their title, a small photo and their name. Where two people share the office, both are shown.
+The back of every card shows, below the map, a **Government** section with the people who govern the country: their title, a small photo and their name.
 
-The head of government is chosen over the head of state, so monarchies show their prime minister, not their king. In countries where the president leads the government, such as Argentina, Ghana and Cyprus, it is the president.
+- **Head of government:** in every country. Where two people share the office, both are shown.
+- **Head of state:** a president in 30 countries and a monarch in 12, above the head of government. Andorra has two, its co-princes, and the Vatican's is the Pope. In Argentina, Ghana and Cyprus the president leads the government too, so there is only one person, and San Marino and Switzerland show the people who hold both offices.
 
 ### Out of scope
 
-Heads of state, deputies, parties, dates in office, and updating the leaders automatically. Links for the names of the famous people are in [`specs/famous/spec.md`](../famous/spec.md), which reuses what is described in section 7.
+Regents, the representatives of the co-princes of Andorra, deputies, parties, dates in office, and updating the leaders automatically. Links for the names of the famous people are in [`specs/famous/spec.md`](../famous/spec.md), which reuses what is described in section 7.
 
 ## 2. Data model (`js/countries.js`)
 
@@ -22,24 +23,92 @@ A new field in every country, replacing `president`:
 leader: { title: "Prime Minister", people: [{ name: "Pedro Sánchez", photo: "assets/leaders/es.jpg" }] },
 ```
 
+Countries whose head of state isn't their `leader` have a second field, before it, with the same shape:
+
+```js
+headOfState: { title: "President", people: [{ name: "Emmanuel Macron", photo: "assets/leaders/fr-head-of-state.jpg" }] },
+```
+
 | Field | Type | Notes |
 |---|---|---|
+| `headOfState` | object, optional | Left out where the `leader` is the head of state too. |
+| `headOfState.title` | string | The title in English, as on Wikipedia's list. |
+| `headOfState.people` | array | One person, or two for Andorra. |
+| `headOfState.people[].photo` | string | `assets/leaders/<code>-head-of-state.jpg`. All of them have one. Andorra's Emmanuel Macron uses the file of France. |
 | `leader.title` | string | The title in English, as on Wikipedia's list. |
 | `leader.people` | array | One person, or two for San Marino. |
-| `people[].name` | string | The same in both languages. |
+| `people[].name` | string | The same in both languages, except for monarchs. |
 | `people[].photo` | string, optional | `assets/leaders/<code>.jpg`. Left out when there is no free photo: an empty square takes its place. |
 
 Leaders change after elections and, in San Marino, every 1 April and 1 October. Edit the data and the photo by hand. Someone who is offline keeps the old photo until it has been shown once with a connection.
 
 ### Spanish (`js/spanish.js`)
 
-`SPANISH.title` gives the usual Spanish for each English title, in its masculine form. `SPANISH.titleOf` gives, by name, the title of each leader who differs from it: women, because Spanish titles change for them, and countries where the prime minister is called "Presidente del Gobierno". The title is written like the other labels, with only its first letter in capitals.
+`SPANISH.title` gives the usual Spanish for each English title, in its masculine form. `SPANISH.titleOf` gives, by name, the title of each leader who differs from it: women, because Spanish titles change for them, and countries where the prime minister is called "Presidente del Gobierno". Both maps are used for heads of state too, with the titles below. `SPANISH.leaderName` is a new map with the Spanish names of the monarchs, by English name. The title is written like the other labels, with only its first letter in capitals.
 
 ### Interface texts (`js/texts.js`)
 
-`president` is removed, because each title comes from the data. `photoOf(name)` stays: `Photo of {name}`, `Foto de {name}`.
+`president` is removed, because each title comes from the data. `government` is the heading of the section: `Government`, `Gobierno`. `photoOf(name)` stays: `Photo of {name}`, `Foto de {name}`.
 
 ### Values
+
+#### Heads of state: presidents
+
+As on 22 December 2026. The English title is "President" and the Spanish one "Presidente", or "Presidenta" for women, unless the table says otherwise.
+
+| Country | Name | Spanish title |
+|---|---|---|
+| Albania | Bajram Begaj | Presidente |
+| Austria | Alexander Van der Bellen | Presidente |
+| Belarus | Alexander Lukashenko | Presidente |
+| Bosnia and Herzegovina (Chairwoman of the Presidency) | Željka Cvijanović | Presidenta de la Presidencia |
+| Bulgaria | Iliana Iotova | Presidenta |
+| Croatia | Zoran Milanović | Presidente |
+| Czechia | Petr Pavel | Presidente |
+| Estonia | Ülle Madise | Presidenta |
+| Finland | Alexander Stubb | Presidente |
+| France | Emmanuel Macron | Presidente |
+| Germany | Frank-Walter Steinmeier | Presidente |
+| Greece | Konstantinos Tasoulas | Presidente |
+| Hungary | András Baka | Presidente |
+| Iceland | Halla Tómasdóttir | Presidenta |
+| Ireland | Catherine Connolly | Presidenta |
+| Italy | Sergio Mattarella | Presidente |
+| Latvia | Edgars Rinkēvičs | Presidente |
+| Lithuania | Gitanas Nausėda | Presidente |
+| Malta | Myriam Spiteri Debono | Presidenta |
+| Moldova | Maia Sandu | Presidenta |
+| Montenegro | Jakov Milatović | Presidente |
+| North Macedonia | Gordana Siljanovska-Davkova | Presidenta |
+| Poland | Karol Nawrocki | Presidente |
+| Portugal | António José Seguro | Presidente |
+| Romania | Nicușor Dan | Presidente |
+| Russia | Vladimir Putin | Presidente |
+| Serbia (Acting President) | Aleksandar Čupić | Presidente interino |
+| Slovakia | Peter Pellegrini | Presidente |
+| Slovenia | Nataša Pirc Musar | Presidenta |
+| Ukraine | Volodymyr Zelenskyy | Presidente |
+
+#### Heads of state: monarchs
+
+As on 22 December 2026.
+
+| Country | Title | Spanish title | Name | Spanish name |
+|---|---|---|---|---|
+| Andorra | Co-Princes | Copríncipes | Josep-Lluís Serrano Pentinat and Emmanuel Macron | the same |
+| Belgium | King | Rey | Philippe | Felipe |
+| Denmark | King | Rey | Frederik X | Federico X |
+| Liechtenstein | Prince | Príncipe | Hans-Adam II | Juan Adán II |
+| Luxembourg | Grand Duke | Gran duque | Guillaume V | Guillermo V |
+| Monaco | Sovereign Prince | Príncipe soberano | Albert II | Alberto II |
+| Netherlands | King | Rey | Willem-Alexander | Guillermo Alejandro |
+| Norway | King | Rey | Haakon VIII | the same |
+| Spain | King | Rey | Felipe VI | the same |
+| Sweden | King | Rey | Carl XVI Gustaf | Carlos XVI Gustavo |
+| United Kingdom | King | Rey | Charles III | Carlos III |
+| Vatican City | Pope | Papa | Leo XIV | León XIV |
+
+#### Heads of government
 
 As on 20 December 2026.
 
@@ -97,10 +166,13 @@ As on 20 December 2026.
 
 | Country | Choice |
 |---|---|
+| Liechtenstein | Hans-Adam II is the head of state. His son Alois has been regent since 2004 and isn't shown. |
+| Bosnia and Herzegovina | The Presidency has three members, who take turns to chair it every eight months. Only the current chairwoman is shown. |
+| Serbia | The president of the National Assembly is acting president since 19 November 2026, and is shown with that title. |
 | Spain, Belgium | Caretaker prime ministers, shown like the others. |
 | San Marino | The government, the Congress of State, is collective. Its two Captains Regent preside over it and are shown, in office until 1 April 2027. There are no free photos of them. |
-| Switzerland | The Federal Council is collective. Its president is shown: Ignazio Cassis takes office on 1 January 2027, so for the last days of 2026 the app is ahead of reality. |
-| Vatican City | The President of the Governorate runs the state. The Pope, its sovereign, is a head of state and isn't shown. |
+| Switzerland | The Federal Council is collective. It is both head of state and government, so its president is shown once: Ignazio Cassis takes office on 1 January 2027, so for the last days of 2026 the app is ahead of reality. |
+| Vatican City | The President of the Governorate runs the state. The Pope, its sovereign, is shown above, as the head of state. |
 | Belarus | "Turchin", as on Wikipedia's list. |
 
 ### Sources
@@ -108,6 +180,8 @@ As on 20 December 2026.
 | Data | Source |
 |---|---|
 | Leaders and titles | [List of current heads of state and government](https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government), compared with the head of government (`P6`) of each country in [Wikidata](https://www.wikidata.org/). Where they differ, Wikipedia's list is used: Wikidata was out of date for Ghana. |
+| Heads of state | The same list, compared with the head of state (`P35`) of each country in Wikidata. The Spanish names of the monarchs are their Spanish labels in Wikidata, without the country. |
+| Serbia, Bosnia and Herzegovina | [Aleksandar Čupić](https://en.wikipedia.org/wiki/Aleksandar_Čupić), [Presidency of Bosnia and Herzegovina](https://en.wikipedia.org/wiki/Presidency_of_Bosnia_and_Herzegovina) |
 | Switzerland | [Swiss Federal Department of Foreign Affairs: Presidency 2027](https://www.eda.admin.ch/en/presidency-2027) |
 | Spanish titles | The Spanish labels of each office in Wikidata, in the feminine for women. |
 | Photos | The image (`P18`) of each person in Wikidata, from Wikimedia Commons, with a free licence. |
@@ -115,25 +189,41 @@ As on 20 December 2026.
 ## 3. Photos
 
 - `assets/leaders/<code>.jpg`: a square crop of the head and shoulders, 192 × 192 px, under 30 KB. `assets/presidents/ar.jpg` moves here.
+- `assets/leaders/<code>-head-of-state.jpg`: the same, for the 30 presidents and 12 of the 13 monarchs, because Emmanuel Macron's is France's.
 - `assets/leaders/license.txt`: for each photo, the person, author, source, licence and changes. Only free licences are used: public domain, CC0, CC BY, CC BY-SA, the UK Open Government Licence, and the attribution-only terms of the EU institutions and governments.
 - Photos are chosen from Wikidata (`P18`), or the photo in the person's Wikipedia article. San Marino's Captains Regent have none on Wikimedia Commons.
 
 ## 4. HTML structure (`index.html`)
 
-The ids of the first version stay. The label now shows the title, and a second person has their own `<dd>`:
+The ids of the first version stay: `#president-label`, `#country-president` and `#second-leader` are still the head of government, in spite of their names. The head of state gets new ids, `head-of-state…`, and `second-head-of-state…` for Andorra. The section has its own `<dl>`, and the famous people keep theirs, below it:
 
 ```html
-<dt id="president-label" hidden></dt>
-<dd id="country-president" class="president" hidden>
-  <img id="president-photo" alt="">
-  <span id="president-photo-space" class="photo-space" hidden></span>
-  <span id="president-name"></span>
-</dd>
-<dd id="second-leader" class="president" hidden>
-  <img id="second-leader-photo" alt="">
-  <span id="second-leader-photo-space" class="photo-space" hidden></span>
-  <span id="second-leader-name"></span>
-</dd>
+<section id="government" class="government">
+  <h3 id="government-title" data-text="government">Government</h3>
+  <dl>
+    <dt id="head-of-state-label" hidden></dt>
+    <dd id="head-of-state" class="president" hidden>
+      <img id="head-of-state-photo" alt="">
+      <span id="head-of-state-name"></span>
+    </dd>
+    <dd id="second-head-of-state" class="president" hidden>
+      <img id="second-head-of-state-photo" alt="">
+      <span id="second-head-of-state-name"></span>
+    </dd>
+    <dt id="president-label" hidden></dt>
+    <dd id="country-president" class="president" hidden>
+      <img id="president-photo" alt="">
+      <span id="president-photo-space" class="photo-space" hidden></span>
+      <span id="president-name"></span>
+    </dd>
+    <dd id="second-leader" class="president" hidden>
+      <img id="second-leader-photo" alt="">
+      <span id="second-leader-photo-space" class="photo-space" hidden></span>
+      <span id="second-leader-name"></span>
+    </dd>
+  </dl>
+</section>
+<dl><!-- The famous people, in specs/famous/spec.md. --></dl>
 ```
 
 ## 5. Behaviour
@@ -142,27 +232,38 @@ The ids of the first version stay. The label now shows the title, and a second p
 
 `renderPresident()` becomes `renderLeader(country)`. It sets `#president-label` to the title, translated as in section 2, and fills one `<dd>` per person: the name, and the photo's `src` and `alt` (`photoOf(name)`). A person without a photo gets the empty square instead. `#second-leader` is hidden when there is one person.
 
+`renderHeadOfState(country)` does the same for `headOfState` in the `head-of-state…` elements, and hides them, with no photo loaded, when the country has none. Both functions share the code that fills the people and the one that gives the title in the language shown. Names go through `SPANISH.leaderName` in Spanish, for the text, the link's `aria-label` and the photo's `alt`.
+
 ### `js/pwa.js`
 
-`saveImages()` saves the photo of every person in `leader.people` who has one.
+`saveImages()` saves the photo of every person in `leader.people` who has one, and in `headOfState.people`, where there is one.
 
 ### Scenario mapping
 
 | Scenario in `leader.feature` | Satisfied by |
 |---|---|
-| The back of each card shows who leads the government | `leader` in `COUNTRIES`, `renderLeader()` |
+| A country with a president and a prime minister shows both | `#government`, `headOfState` and `leader` in `COUNTRIES`, `renderHeadOfState()`, `renderLeader()` |
+| A monarchy shows its monarch and its prime minister | the same |
+| Andorra shows its two co-princes | `#second-head-of-state` |
+| A country whose president runs the government shows one person | no `headOfState` in `COUNTRIES`, so `#head-of-state` is hidden |
+| An acting president is shown as such | `headOfState.title` of Serbia |
+| A shared presidency shows the person who chairs it | `headOfState` of Bosnia and Herzegovina |
 | A country led by two people shows both | `#second-leader`, and `.photo-space` for people without a photo |
 | Titles are in Spanish, for women too | `SPANISH.title`, `SPANISH.titleOf` and `photoOf()` |
+| The Government section is in Spanish | the `government` text, `SPANISH.title`, `SPANISH.titleOf` |
+| Monarchs have their Spanish names | `SPANISH.leaderName` |
 | The photos are shown without a connection | `saveImages()` |
 | Long titles fit on a small phone | the title and the people take the whole width, as in section 6 |
 
 ### Tests
 
-Only the first and third scenarios have tests, in `tests/leader.spec.js`. In `tests/pwa.spec.js`, `PHOTO_COUNT` becomes 46.
+Two scenarios have tests, in `tests/leader.spec.js`: a country with a president and a prime minister shows both, and titles are in Spanish, for women too. The first replaces the test of who leads the government. In `tests/pwa.spec.js`, `PHOTO_COUNT` becomes 198: 42 photos more, one for each head of state except the second time that Emmanuel Macron appears.
 
 ## 6. Styling (`css/styles.css`)
 
-`.president` is used for both people. The title and each person take the whole width of the card, the title above, so long titles and names fit on a 320 px phone. `.photo-space` comes back: an empty 64 × 64 px square with rounded corners, a 1px border and the background colour of the page.
+`.government` has a heading in the text colour and in bold, so it stands out from the titles below it, and a line under the section, in `--border`, that separates it from the famous people.
+
+`.president` is used for everyone in the section. The title and each person take the whole width of the card, the title above, so long titles and names fit on a 320 px phone. `.photo-space` comes back: an empty 64 × 64 px square with rounded corners, a 1px border and the background colour of the page.
 
 ## 7. Wikipedia links
 
@@ -180,6 +281,24 @@ The name of every person on the back of a card, leaders and famous people, is a 
 
 Every title was checked against the live English and Spanish Wikipedia (the `w/api.php` query, with redirects and disambiguation pages) on 20 December 2026: it exists, is the person and is not a disambiguation page. This is the only source of the titles. The Spanish article of Alexander Turchin is `Aleksandr_Turchin`.
 
+The titles for the heads of state come from the links to each Wikipedia in their Wikidata item, on 22 December 2026. All of them have a Spanish article. Six presidents have a different title there: `Aleksandr_Lukashenko`, `Iliana_Yotova`, `Konstantínos_Tasoúlas`, `Gordana_Silianovska-Davkova`, `Vladímir_Putin` and `Volodímir_Zelenski`.
+
+The monarchs need the title of the article in both languages, in `wikipedia` and `SPANISH.wikipedia`, except where the English one is their name:
+
+| Name | English article | Spanish article |
+|---|---|---|
+| Philippe | `Philippe_of_Belgium` | `Felipe_de_Bélgica` |
+| Frederik X | `Frederik_X` | `Federico_X_de_Dinamarca` |
+| Hans-Adam II | `Hans-Adam_II_of_Liechtenstein` | `Juan_Adán_II_de_Liechtenstein` |
+| Guillaume V | `Guillaume_V_of_Luxembourg` | `Guillermo_V_de_Luxemburgo` |
+| Albert II | `Albert_II_of_Monaco` | `Alberto_II_de_Mónaco` |
+| Willem-Alexander | `Willem-Alexander_of_the_Netherlands` | `Guillermo_Alejandro_de_los_Países_Bajos` |
+| Haakon VIII | `Haakon_VIII` | `Haakon_VIII_de_Noruega` |
+| Felipe VI | `Felipe_VI` | `Felipe_VI_de_España` |
+| Carl XVI Gustaf | `Carl_XVI_Gustaf` | `Carlos_XVI_Gustavo_de_Suecia` |
+| Charles III | `Charles_III` | `Carlos_III_del_Reino_Unido` |
+| Leo XIV | `Pope_Leo_XIV` | `León_XIV` |
+
 ### Address
 
 `https://<site>.wikipedia.org/wiki/<title>`, with `<site>` the language shown, `en` or `es`, or `en` for the people with no Spanish article. The title is encoded with `encodeURI`, so accents work. `js/wikipedia.js` is a new module exporting `wikipediaUrl(person, language)`, and it is added to `APP_FILES` in `sw.js` and to `APP_FILE_COUNT` in `tests/pwa.spec.js`.
@@ -192,7 +311,7 @@ No change: the name `<span>`s keep their ids, so the contract of ids stays. `set
 <span id="president-name"><a href="…" target="_blank" rel="noopener" aria-label="…">Javier Milei</a></span>
 ```
 
-The same for `#second-leader-name`. The link has the name as its text, and an `aria-label` with the name followed by the `newTab` text, so screen readers say that it opens in a new tab.
+The same for `#second-leader-name`, `#head-of-state-name` and `#second-head-of-state-name`. The link has the name as its text, and an `aria-label` with the name followed by the `newTab` text, so screen readers say that it opens in a new tab.
 
 ### Interface texts (`js/texts.js`)
 
@@ -202,7 +321,7 @@ The same for `#second-leader-name`. The link has the name as its text, and an `a
 
 ### Behaviour
 
-- `renderLeader()` calls `setNameLink()`, which sets the link's `href` with `wikipediaUrl()`, its text to the name and its `aria-label`. `turnCard()` ignores clicks on links, so opening one doesn't turn the card. The language picker already re-renders the card, so the links change language with it.
+- `renderLeader()` and `renderHeadOfState()` call `setNameLink()`, which sets the link's `href` with `wikipediaUrl()`, its text to the name and its `aria-label`. `turnCard()` ignores clicks on links, so opening one doesn't turn the card. The language picker already re-renders the card, so the links change language with it.
 - Links need a connection: the articles are not saved for offline use, and a link opened offline shows the browser's own offline page. The app itself keeps working.
 - The links open in a new tab with `rel="noopener"`, so the installed app is never replaced by Wikipedia.
 

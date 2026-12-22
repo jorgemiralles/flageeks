@@ -6,11 +6,12 @@ const CACHE = "flageeks"; // The same cache as in sw.js.
 async function saveImages() {
   const cache = await caches.open(CACHE);
   await Promise.all(
-    COUNTRIES.flatMap(({ flag, map, peoples, religions, leader, famous = [] }) => [
+    COUNTRIES.flatMap(({ flag, map, peoples, religions, headOfState, leader, famous = [] }) => [
       flag,
       map,
       peoples.map,
       ...(religions ? [religions.map] : []),
+      ...(headOfState?.people ?? []).map(({ photo }) => photo),
       ...leader.people.flatMap(({ photo }) => photo ?? []),
       ...famous.map(({ photo }) => photo),
     ]).map(
