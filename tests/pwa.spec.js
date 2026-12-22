@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import { pressArrow } from "./helpers.js";
 
 const COUNTRY_COUNT = 47;
-const APP_FILE_COUNT = 17;
+const APP_FILE_COUNT = 18;
 const PHOTO_COUNT = 156;
 const EXTRA_MAP_COUNT = 48; // A map of peoples per country, and the religions of the United Kingdom.
 

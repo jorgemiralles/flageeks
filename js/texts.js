@@ -3,6 +3,7 @@ export const TEXTS = {
   en: {
     tagline: "Learn the flags of the world.",
     learn: "Learn",
+    version: (version, date) => `Version ${version} · Updated ${date}`,
     home: "Home",
     languagePicker: "Language",
     theme: "Theme",
@@ -45,6 +46,7 @@ export const TEXTS = {
   es: {
     tagline: "Aprende las banderas del mundo.",
     learn: "Aprender",
+    version: (version, date) => `Versión ${version} · Actualizada el ${date}`,
     home: "Inicio",
     languagePicker: "Idioma",
     theme: "Tema",

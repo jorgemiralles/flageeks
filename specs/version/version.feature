@@ -1,0 +1,49 @@
+Feature: Version of the app
+  As a person who uses Flageeks
+  I want to see the version of the app and the date it was updated
+  So that I know whether I have the latest one
+
+  Scenario Outline: The home page shows the version and its date
+    Given the app is in <language>
+    When I open the home page
+    Then I see "<text>" at the bottom of the window
+
+    Examples:
+      | language | text                                                 |
+      | English  | Version 0.2 · Updated December 22, 2026              |
+      | Spanish  | Versión 0.2 · Actualizada el 22 de diciembre de 2026 |
+
+  Scenario: The version changes language at once
+    Given I am on the home page in English
+    When I choose the language "Español"
+    Then I see "Versión 0.2 · Actualizada el 22 de diciembre de 2026" at the bottom of the window
+
+  Scenario Outline: The date is the same everywhere
+    Given the app is in English
+    And my device is in the time zone of <place>
+    When I open the home page
+    Then I see "Version 0.2 · Updated December 22, 2026"
+
+    Examples:
+      | place       |
+      | Los Angeles |
+      | Auckland    |
+
+  Scenario: The version is only on the home page
+    Given I am on the home page
+    When I press the "Learn" button
+    Then I do not see the version
+    When I press the "Home" button
+    Then I see the version
+
+  Scenario: The version is shown without a connection
+    Given I have opened the app once with a connection
+    And I have no connection
+    When I open the app again
+    Then I see "Version 0.2 · Updated December 22, 2026"
+
+  Scenario: The version fits on a small phone
+    Given the app is in Spanish on a phone 320 pixels wide
+    When I open the home page
+    Then I see the whole text of the version, below the "Aprender" button
+    And the page doesn't scroll sideways

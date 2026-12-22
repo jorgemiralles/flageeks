@@ -49,6 +49,7 @@ js/slide.js           # slide animation and swipe gesture for the card
 js/spanish.js         # module exporting SPANISH: the Spanish for the values in countries.js
 js/texts.js           # module exporting TEXTS: the interface texts in English and Spanish
 js/theme.js           # theme picker: system, light or dark
+js/version.js         # version of the app and its date, shown at the bottom of the home screen
 assets/flags/<code>.svg
 assets/flags/license.txt # licence of the flag-icons artwork
 assets/maps/<code>.svg # map of each country, made from Natural Earth (public domain)
@@ -166,6 +167,13 @@ git switch <branch>
 If the push is rejected, another session merged first: repeat all the steps from `git fetch`. Never force the push. If the merge has conflicts, keep the changes of both sides, and ask the user when they contradict each other. Then the user updates the main checkout with `git pull --ff-only`.
 
 **Clean up**, after the merge: remove only your own worktree, with the `ExitWorktree` tool, or with `git worktree remove <path>` and `git branch -d <branch>` from the main checkout. Don't use `--force`: if git refuses, there is work that isn't saved. Don't run `git worktree prune`: on Windows, git can't find the worktrees that were made in a Linux sandbox, and would forget them.
+
+## Versions
+
+The home screen shows the version of the app and the date it was published. Both are written by hand, and change only when the user asks for a new version:
+
+1. Change `VERSION` and `UPDATED` in `js/version.js`, and the values in `specs/version/version.feature` and `tests/version.spec.js`.
+2. After the merge is pushed to `main`, tag that commit with a `v` before the number, and push the tag: `git tag -a v0.2 -m "Version 0.2"`, then `git push origin v0.2`.
 
 ## Commits
 
