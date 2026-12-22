@@ -10,6 +10,11 @@ Feature: Learn countries
       | Spain     | Madrid       | 47,400,798 | 2021        |
       | Ghana     | Accra        | 30,832,019 | 2021        |
     And the last available country is "Vatican City"
+    And their continents are:
+      | name      | continent     |
+      | Argentina | South America |
+      | Spain     | Europe        |
+      | Ghana     | Africa        |
     And their languages, religions and currencies are:
       | name      | language | main religion | currency             |
       | Argentina | Spanish  | Catholicism   | Argentine peso (ARS) |
@@ -31,6 +36,7 @@ Feature: Learn countries
     Then I see the flag of "Argentina"
     And I see the name "Argentina"
     And I see the capital "Buenos Aires"
+    And I see the continent "South America"
     And I see the population "45,892,285"
     And I see the population source "2022 census"
     And I see the language "Spanish"
@@ -44,6 +50,7 @@ Feature: Learn countries
     When I press the "Learn" button
     And I press the next arrow until I see the name "<name>"
     Then I see the capital "<capital>"
+    And I see the continent "<continent>"
     And I see the population "<population>"
     And I see the population source "<source>"
     And I see the language "<language>"
@@ -53,9 +60,9 @@ Feature: Learn countries
     And I see the GDP per capita "<gdp>" with the year "<gdp year>"
 
     Examples:
-      | name  | capital | population | source      | language | religion     | currency            | hdi   | hdi year | gdp     | gdp year |
-      | Spain | Madrid  | 47,400,798 | 2021 census | Spanish  | Catholicism  | Euro (EUR)          | 0.926 | 2025     | $38,690 | 2025     |
-      | Ghana | Accra   | 30,832,019 | 2021 census | English  | Christianity | Ghanaian cedi (GHS) | 0.640 | 2025     | $3,257  | 2025     |
+      | name  | continent | capital | population | source      | language | religion     | currency            | hdi   | hdi year | gdp     | gdp year |
+      | Spain | Europe    | Madrid  | 47,400,798 | 2021 census | Spanish  | Catholicism  | Euro (EUR)          | 0.926 | 2025     | $38,690 | 2025     |
+      | Ghana | Africa    | Accra   | 30,832,019 | 2021 census | English  | Christianity | Ghanaian cedi (GHS) | 0.640 | 2025     | $3,257  | 2025     |
 
   Scenario: The arrows wrap around at both ends
     Given I am learning "Argentina"

@@ -55,6 +55,7 @@ Feature: Use the app in Spanish
     Given the app is in Spanish
     When I am learning "<name>"
     Then I see the "Capital" "<capital>"
+    And I see the "Continente" "<continent>"
     And I see the "Población" "<population>" with the source "<source>"
     And I see the "Idioma" "<language>"
     And I see the "Religión principal" "<religion>"
@@ -65,10 +66,10 @@ Feature: Use the app in Spanish
     And a screen reader finds the "Reverso" button on the card
 
     Examples:
-      | name      | capital      | population | source        | language | religion     | currency             | hdi   | gdp        |
-      | Argentina | Buenos Aires | 45.892.285 | censo de 2022 | Español  | Catolicismo  | Peso argentino (ARS) | 0,861 | 14.944 US$ |
-      | España    | Madrid       | 47.400.798 | censo de 2021 | Español  | Catolicismo  | Euro (EUR)           | 0,926 | 38.690 US$ |
-      | Ghana     | Acra         | 30.832.019 | censo de 2021 | Inglés   | Cristianismo | Cedi ghanés (GHS)    | 0,640 | 3257 US$   |
+      | name      | continent       | capital      | population | source        | language | religion     | currency             | hdi   | gdp        |
+      | Argentina | América del Sur | Buenos Aires | 45.892.285 | censo de 2022 | Español  | Catolicismo  | Peso argentino (ARS) | 0,861 | 14.944 US$ |
+      | España    | Europa          | Madrid       | 47.400.798 | censo de 2021 | Español  | Catolicismo  | Euro (EUR)           | 0,926 | 38.690 US$ |
+      | Ghana     | África          | Acra         | 30.832.019 | censo de 2021 | Inglés   | Cristianismo | Cedi ghanés (GHS)    | 0,640 | 3257 US$   |
 
   Scenario: Estimates and missing figures are in Spanish
     Given the app is in Spanish

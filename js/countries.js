@@ -1,7 +1,7 @@
 // The order of this array is the display order.
 export const COUNTRIES = [
   {
-    code: "ar", name: "Argentina", capital: "Buenos Aires", population: 45892285, populationYear: 2022, populationSource: "census",
+    code: "ar", name: "Argentina", continent: "South America", capital: "Buenos Aires", population: 45892285, populationYear: 2022, populationSource: "census",
     language: "Spanish", religion: "Catholicism", currency: "Argentine peso", currencyCode: "ARS",
     hdi: 0.861, hdiYear: 2025, gdpPerCapita: 14944.08, gdpYear: 2025, flag: "assets/flags/ar.svg",
     neighbours: ["Bolivia", "Brazil", "Chile", "Paraguay", "Uruguay"], map: "assets/maps/ar.svg",
@@ -25,7 +25,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "es", name: "Spain", capital: "Madrid", population: 47400798, populationYear: 2021, populationSource: "census",
+    code: "es", name: "Spain", continent: "Europe", capital: "Madrid", population: 47400798, populationYear: 2021, populationSource: "census",
     language: "Spanish", religion: "Catholicism", currency: "Euro", currencyCode: "EUR",
     hdi: 0.926, hdiYear: 2025, gdpPerCapita: 38689.55, gdpYear: 2025, flag: "assets/flags/es.svg",
     neighbours: ["Andorra", "France", "Morocco", "Portugal"], map: "assets/maps/es.svg",
@@ -52,7 +52,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "gh", name: "Ghana", capital: "Accra", population: 30832019, populationYear: 2021, populationSource: "census",
+    code: "gh", name: "Ghana", continent: "Africa", capital: "Accra", population: 30832019, populationYear: 2021, populationSource: "census",
     language: "English", religion: "Christianity", currency: "Ghanaian cedi", currencyCode: "GHS",
     hdi: 0.64, hdiYear: 2025, gdpPerCapita: 3257.16, gdpYear: 2025, flag: "assets/flags/gh.svg",
     neighbours: ["Burkina Faso", "Ivory Coast", "Togo"], map: "assets/maps/gh.svg",
@@ -76,7 +76,7 @@ export const COUNTRIES = [
   },
   // The other European countries, in alphabetical order.
   {
-    code: "al", name: "Albania", capital: "Tirana", population: 2402113, populationYear: 2023, populationSource: "census",
+    code: "al", name: "Albania", continent: "Europe", capital: "Tirana", population: 2402113, populationYear: 2023, populationSource: "census",
     language: "Albanian", religion: "Islam", currency: "Albanian lek", currencyCode: "ALL",
     hdi: 0.864, hdiYear: 2025, gdpPerCapita: 12985.73, gdpYear: 2025, flag: "assets/flags/al.svg",
     neighbours: ["Greece", "Montenegro", "North Macedonia", "Serbia"], map: "assets/maps/al.svg",
@@ -99,7 +99,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "ad", name: "Andorra", capital: "Andorra la Vella", population: 90021, populationYear: 2026, populationSource: "estimate",
+    code: "ad", name: "Andorra", continent: "Europe", capital: "Andorra la Vella", population: 90021, populationYear: 2026, populationSource: "estimate",
     language: "Catalan", religion: "Catholicism", currency: "Euro", currencyCode: "EUR",
     hdi: 0.923, hdiYear: 2025, gdpPerCapita: 55144.33, gdpYear: 2025, flag: "assets/flags/ad.svg",
     neighbours: ["France", "Spain"], map: "assets/maps/ad.svg",
@@ -124,7 +124,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "at", name: "Austria", capital: "Vienna", population: 8969068, populationYear: 2021, populationSource: "census",
+    code: "at", name: "Austria", continent: "Europe", capital: "Vienna", population: 8969068, populationYear: 2021, populationSource: "census",
     language: "German", religion: "Catholicism", currency: "Euro", currencyCode: "EUR",
     hdi: 0.926, hdiYear: 2025, gdpPerCapita: 63601.52, gdpYear: 2025, flag: "assets/flags/at.svg",
     neighbours: ["Czechia", "Germany", "Hungary", "Italy", "Liechtenstein", "Slovakia", "Slovenia", "Switzerland"], map: "assets/maps/at.svg",
@@ -149,7 +149,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "by", name: "Belarus", capital: "Minsk", population: 9413446, populationYear: 2019, populationSource: "census",
+    code: "by", name: "Belarus", continent: "Europe", capital: "Minsk", population: 9413446, populationYear: 2019, populationSource: "census",
     language: "Belarusian, Russian", religion: "Eastern Orthodoxy", currency: "Belarusian ruble", currencyCode: "BYN",
     hdi: 0.836, hdiYear: 2025, gdpPerCapita: 10282.99, gdpYear: 2025, flag: "assets/flags/by.svg",
     neighbours: ["Latvia", "Lithuania", "Poland", "Russia", "Ukraine"], map: "assets/maps/by.svg",
@@ -169,7 +169,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "be", name: "Belgium", capital: "Brussels", population: 11521238, populationYear: 2021, populationSource: "census",
+    code: "be", name: "Belgium", continent: "Europe", capital: "Brussels", population: 11521238, populationYear: 2021, populationSource: "census",
     language: "Dutch, French, German", religion: "Christianity", currency: "Euro", currencyCode: "EUR",
     hdi: 0.956, hdiYear: 2025, gdpPerCapita: 60864.33, gdpYear: 2025, flag: "assets/flags/be.svg",
     neighbours: ["France", "Germany", "Luxembourg", "Netherlands"], map: "assets/maps/be.svg",
@@ -195,7 +195,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "ba", name: "Bosnia and Herzegovina", capital: "Sarajevo", population: 3531159, populationYear: 2013, populationSource: "census",
+    code: "ba", name: "Bosnia and Herzegovina", continent: "Europe", capital: "Sarajevo", population: 3531159, populationYear: 2013, populationSource: "census",
     language: "Bosnian, Croatian, Serbian", religion: "Islam", currency: "Convertible mark", currencyCode: "BAM",
     hdi: 0.822, hdiYear: 2025, gdpPerCapita: 10671.64, gdpYear: 2025, flag: "assets/flags/ba.svg",
     neighbours: ["Croatia", "Montenegro", "Serbia"], map: "assets/maps/ba.svg",
@@ -219,7 +219,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "bg", name: "Bulgaria", capital: "Sofia", population: 6519789, populationYear: 2021, populationSource: "census",
+    code: "bg", name: "Bulgaria", continent: "Europe", capital: "Sofia", population: 6519789, populationYear: 2021, populationSource: "census",
     language: "Bulgarian", religion: "Eastern Orthodoxy", currency: "Euro", currencyCode: "EUR",
     hdi: 0.848, hdiYear: 2025, gdpPerCapita: 20430.66, gdpYear: 2025, flag: "assets/flags/bg.svg",
     neighbours: ["Greece", "North Macedonia", "Romania", "Serbia", "Turkey"], map: "assets/maps/bg.svg",
@@ -243,7 +243,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "hr", name: "Croatia", capital: "Zagreb", population: 3871833, populationYear: 2021, populationSource: "census",
+    code: "hr", name: "Croatia", continent: "Europe", capital: "Zagreb", population: 3871833, populationYear: 2021, populationSource: "census",
     language: "Croatian", religion: "Catholicism", currency: "Euro", currencyCode: "EUR",
     hdi: 0.893, hdiYear: 2025, gdpPerCapita: 27418.87, gdpYear: 2025, flag: "assets/flags/hr.svg",
     neighbours: ["Bosnia and Herzegovina", "Hungary", "Montenegro", "Serbia", "Slovenia"], map: "assets/maps/hr.svg",
@@ -268,7 +268,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "cy", name: "Cyprus", capital: "Nicosia", population: 923381, populationYear: 2021, populationSource: "census",
+    code: "cy", name: "Cyprus", continent: "Europe", capital: "Nicosia", population: 923381, populationYear: 2021, populationSource: "census",
     language: "Greek, Turkish", religion: "Eastern Orthodoxy", currency: "Euro", currencyCode: "EUR",
     hdi: 0.935, hdiYear: 2025, gdpPerCapita: 43879.51, gdpYear: 2025, flag: "assets/flags/cy.svg",
     neighbours: [], map: "assets/maps/cy.svg",
@@ -287,7 +287,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "cz", name: "Czechia", capital: "Prague", population: 10524167, populationYear: 2021, populationSource: "census",
+    code: "cz", name: "Czechia", continent: "Europe", capital: "Prague", population: 10524167, populationYear: 2021, populationSource: "census",
     language: "Czech", religion: "Christianity", currency: "Czech koruna", currencyCode: "CZK",
     hdi: 0.91, hdiYear: 2025, gdpPerCapita: 35832.38, gdpYear: 2025, flag: "assets/flags/cz.svg",
     neighbours: ["Austria", "Germany", "Poland", "Slovakia"], map: "assets/maps/cz.svg",
@@ -307,7 +307,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "dk", name: "Denmark", capital: "Copenhagen", population: 5840045, populationYear: 2021, populationSource: "census",
+    code: "dk", name: "Denmark", continent: "Europe", capital: "Copenhagen", population: 5840045, populationYear: 2021, populationSource: "census",
     language: "Danish", religion: "Lutheranism", currency: "Danish krone", currencyCode: "DKK",
     hdi: 0.964, hdiYear: 2025, gdpPerCapita: 78371.63, gdpYear: 2025, flag: "assets/flags/dk.svg",
     neighbours: ["Germany"], map: "assets/maps/dk.svg",
@@ -328,7 +328,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "ee", name: "Estonia", capital: "Tallinn", population: 1331824, populationYear: 2021, populationSource: "census",
+    code: "ee", name: "Estonia", continent: "Europe", capital: "Tallinn", population: 1331824, populationYear: 2021, populationSource: "census",
     language: "Estonian", religion: "Christianity", currency: "Euro", currencyCode: "EUR",
     hdi: 0.904, hdiYear: 2025, gdpPerCapita: 34655.66, gdpYear: 2025, flag: "assets/flags/ee.svg",
     neighbours: ["Latvia", "Russia"], map: "assets/maps/ee.svg",
@@ -348,7 +348,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "fi", name: "Finland", capital: "Helsinki", population: 5533793, populationYear: 2020, populationSource: "census",
+    code: "fi", name: "Finland", continent: "Europe", capital: "Helsinki", population: 5533793, populationYear: 2020, populationSource: "census",
     language: "Finnish, Swedish", religion: "Lutheranism", currency: "Euro", currencyCode: "EUR",
     hdi: 0.95, hdiYear: 2025, gdpPerCapita: 56411.41, gdpYear: 2025, flag: "assets/flags/fi.svg",
     neighbours: ["Norway", "Russia", "Sweden"], map: "assets/maps/fi.svg",
@@ -373,7 +373,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "fr", name: "France", capital: "Paris", population: 68094000, populationYear: 2023, populationSource: "census",
+    code: "fr", name: "France", continent: "Europe", capital: "Paris", population: 68094000, populationYear: 2023, populationSource: "census",
     language: "French", religion: "Christianity", currency: "Euro", currencyCode: "EUR",
     hdi: 0.924, hdiYear: 2025, gdpPerCapita: 48985.03, gdpYear: 2025, flag: "assets/flags/fr.svg",
     neighbours: ["Andorra", "Belgium", "Germany", "Italy", "Luxembourg", "Monaco", "Spain", "Switzerland"], map: "assets/maps/fr.svg",
@@ -394,7 +394,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "de", name: "Germany", capital: "Berlin", population: 82719540, populationYear: 2022, populationSource: "census",
+    code: "de", name: "Germany", continent: "Europe", capital: "Berlin", population: 82719540, populationYear: 2022, populationSource: "census",
     language: "German", religion: "Christianity", currency: "Euro", currencyCode: "EUR",
     hdi: 0.963, hdiYear: 2025, gdpPerCapita: 61283.11, gdpYear: 2025, flag: "assets/flags/de.svg",
     neighbours: ["Austria", "Belgium", "Czechia", "Denmark", "France", "Luxembourg", "Netherlands", "Poland", "Switzerland"], map: "assets/maps/de.svg",
@@ -419,7 +419,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "gr", name: "Greece", capital: "Athens", population: 10482487, populationYear: 2021, populationSource: "census",
+    code: "gr", name: "Greece", continent: "Europe", capital: "Athens", population: 10482487, populationYear: 2021, populationSource: "census",
     language: "Greek", religion: "Eastern Orthodoxy", currency: "Euro", currencyCode: "EUR",
     hdi: 0.917, hdiYear: 2025, gdpPerCapita: 27063.66, gdpYear: 2025, flag: "assets/flags/gr.svg",
     neighbours: ["Albania", "Bulgaria", "North Macedonia", "Turkey"], map: "assets/maps/gr.svg",
@@ -440,7 +440,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "hu", name: "Hungary", capital: "Budapest", population: 9603634, populationYear: 2022, populationSource: "census",
+    code: "hu", name: "Hungary", continent: "Europe", capital: "Budapest", population: 9603634, populationYear: 2022, populationSource: "census",
     language: "Hungarian", religion: "Christianity", currency: "Hungarian forint", currencyCode: "HUF",
     hdi: 0.878, hdiYear: 2025, gdpPerCapita: 25908.25, gdpYear: 2025, flag: "assets/flags/hu.svg",
     neighbours: ["Austria", "Croatia", "Romania", "Serbia", "Slovakia", "Slovenia", "Ukraine"], map: "assets/maps/hu.svg",
@@ -461,7 +461,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "is", name: "Iceland", capital: "Reykjavík", population: 359122, populationYear: 2021, populationSource: "census",
+    code: "is", name: "Iceland", continent: "Europe", capital: "Reykjavík", population: 359122, populationYear: 2021, populationSource: "census",
     language: "Icelandic", religion: "Lutheranism", currency: "Icelandic króna", currencyCode: "ISK",
     hdi: 0.975, hdiYear: 2025, gdpPerCapita: 98168.13, gdpYear: 2025, flag: "assets/flags/is.svg",
     neighbours: [], map: "assets/maps/is.svg",
@@ -481,7 +481,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "ie", name: "Ireland", capital: "Dublin", population: 5149139, populationYear: 2022, populationSource: "census",
+    code: "ie", name: "Ireland", continent: "Europe", capital: "Dublin", population: 5149139, populationYear: 2022, populationSource: "census",
     language: "Irish, English", religion: "Catholicism", currency: "Euro", currencyCode: "EUR",
     hdi: 0.956, hdiYear: 2025, gdpPerCapita: 124327.97, gdpYear: 2025, flag: "assets/flags/ie.svg",
     neighbours: ["United Kingdom"], map: "assets/maps/ie.svg",
@@ -502,7 +502,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "it", name: "Italy", capital: "Rome", population: 59030133, populationYear: 2021, populationSource: "census",
+    code: "it", name: "Italy", continent: "Europe", capital: "Rome", population: 59030133, populationYear: 2021, populationSource: "census",
     language: "Italian", religion: "Catholicism", currency: "Euro", currencyCode: "EUR",
     hdi: 0.921, hdiYear: 2025, gdpPerCapita: 43421.75, gdpYear: 2025, flag: "assets/flags/it.svg",
     neighbours: ["Austria", "France", "San Marino", "Slovenia", "Switzerland", "Vatican City"], map: "assets/maps/it.svg",
@@ -528,7 +528,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "lv", name: "Latvia", capital: "Riga", population: 1893223, populationYear: 2021, populationSource: "census",
+    code: "lv", name: "Latvia", continent: "Europe", capital: "Riga", population: 1893223, populationYear: 2021, populationSource: "census",
     language: "Latvian", religion: "Christianity", currency: "Euro", currencyCode: "EUR",
     hdi: 0.887, hdiYear: 2025, gdpPerCapita: 26623.14, gdpYear: 2025, flag: "assets/flags/lv.svg",
     neighbours: ["Belarus", "Estonia", "Lithuania", "Russia"], map: "assets/maps/lv.svg",
@@ -548,7 +548,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "li", name: "Liechtenstein", capital: "Vaduz", population: 39055, populationYear: 2020, populationSource: "census",
+    code: "li", name: "Liechtenstein", continent: "Europe", capital: "Vaduz", population: 39055, populationYear: 2020, populationSource: "census",
     language: "German", religion: "Catholicism", currency: "Swiss franc", currencyCode: "CHF",
     hdi: 0.937, hdiYear: 2025, gdpPerCapita: 220161.78, gdpYear: 2024, flag: "assets/flags/li.svg",
     neighbours: ["Austria", "Switzerland"], map: "assets/maps/li.svg",
@@ -567,7 +567,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "lt", name: "Lithuania", capital: "Vilnius", population: 2810761, populationYear: 2021, populationSource: "census",
+    code: "lt", name: "Lithuania", continent: "Europe", capital: "Vilnius", population: 2810761, populationYear: 2021, populationSource: "census",
     language: "Lithuanian", religion: "Catholicism", currency: "Euro", currencyCode: "EUR",
     hdi: 0.895, hdiYear: 2025, gdpPerCapita: 33288.71, gdpYear: 2025, flag: "assets/flags/lt.svg",
     neighbours: ["Belarus", "Latvia", "Poland", "Russia"], map: "assets/maps/lt.svg",
@@ -587,7 +587,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "lu", name: "Luxembourg", capital: "Luxembourg City", population: 643941, populationYear: 2021, populationSource: "census",
+    code: "lu", name: "Luxembourg", continent: "Europe", capital: "Luxembourg City", population: 643941, populationYear: 2021, populationSource: "census",
     language: "Luxembourgish, French, German", religion: "Christianity", currency: "Euro", currencyCode: "EUR",
     hdi: 0.938, hdiYear: 2025, gdpPerCapita: 147360.29, gdpYear: 2025, flag: "assets/flags/lu.svg",
     neighbours: ["Belgium", "France", "Germany"], map: "assets/maps/lu.svg",
@@ -608,7 +608,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "mt", name: "Malta", capital: "Valletta", population: 588254, populationYear: 2025, populationSource: "census",
+    code: "mt", name: "Malta", continent: "Europe", capital: "Valletta", population: 588254, populationYear: 2025, populationSource: "census",
     language: "Maltese, English", religion: "Catholicism", currency: "Euro", currencyCode: "EUR",
     hdi: 0.936, hdiYear: 2025, gdpPerCapita: 47997.86, gdpYear: 2025, flag: "assets/flags/mt.svg",
     neighbours: [], map: "assets/maps/mt.svg",
@@ -628,7 +628,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "md", name: "Moldova", capital: "Chișinău", population: 2409207, populationYear: 2024, populationSource: "census",
+    code: "md", name: "Moldova", continent: "Europe", capital: "Chișinău", population: 2409207, populationYear: 2024, populationSource: "census",
     language: "Romanian", religion: "Eastern Orthodoxy", currency: "Moldovan leu", currencyCode: "MDL",
     hdi: 0.81, hdiYear: 2025, gdpPerCapita: 8561.58, gdpYear: 2025, flag: "assets/flags/md.svg",
     neighbours: ["Romania", "Ukraine"], map: "assets/maps/md.svg",
@@ -651,7 +651,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "mc", name: "Monaco", capital: "Monaco", population: 38857, populationYear: 2025, populationSource: "census",
+    code: "mc", name: "Monaco", continent: "Europe", capital: "Monaco", population: 38857, populationYear: 2025, populationSource: "census",
     language: "French", religion: "Catholicism", currency: "Euro", currencyCode: "EUR",
     hdi: null, hdiYear: null, gdpPerCapita: 312316.95, gdpYear: 2025, flag: "assets/flags/mc.svg",
     neighbours: ["France"], map: "assets/maps/mc.svg",
@@ -670,7 +670,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "me", name: "Montenegro", capital: "Podgorica", population: 623633, populationYear: 2023, populationSource: "census",
+    code: "me", name: "Montenegro", continent: "Europe", capital: "Podgorica", population: 623633, populationYear: 2023, populationSource: "census",
     language: "Montenegrin", religion: "Eastern Orthodoxy", currency: "Euro", currencyCode: "EUR",
     hdi: 0.872, hdiYear: 2025, gdpPerCapita: 14995.46, gdpYear: 2025, flag: "assets/flags/me.svg",
     neighbours: ["Albania", "Bosnia and Herzegovina", "Croatia", "Serbia"], map: "assets/maps/me.svg",
@@ -695,7 +695,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "nl", name: "Netherlands", capital: "Amsterdam", population: 17475415, populationYear: 2021, populationSource: "census",
+    code: "nl", name: "Netherlands", continent: "Europe", capital: "Amsterdam", population: 17475415, populationYear: 2021, populationSource: "census",
     language: "Dutch", religion: "Christianity", currency: "Euro", currencyCode: "EUR",
     hdi: 0.96, hdiYear: 2025, gdpPerCapita: 73131.3, gdpYear: 2025, flag: "assets/flags/nl.svg",
     neighbours: ["Belgium", "Germany"], map: "assets/maps/nl.svg",
@@ -719,7 +719,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "mk", name: "North Macedonia", capital: "Skopje", population: 1836713, populationYear: 2021, populationSource: "census",
+    code: "mk", name: "North Macedonia", continent: "Europe", capital: "Skopje", population: 1836713, populationYear: 2021, populationSource: "census",
     language: "Macedonian, Albanian", religion: "Christianity", currency: "Macedonian denar", currencyCode: "MKD",
     hdi: 0.826, hdiYear: 2025, gdpPerCapita: 11107.95, gdpYear: 2025, flag: "assets/flags/mk.svg",
     neighbours: ["Albania", "Bulgaria", "Greece", "Serbia"], map: "assets/maps/mk.svg",
@@ -745,7 +745,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "no", name: "Norway", capital: "Oslo", population: 5391369, populationYear: 2021, populationSource: "census",
+    code: "no", name: "Norway", continent: "Europe", capital: "Oslo", population: 5391369, populationYear: 2021, populationSource: "census",
     language: "Norwegian", religion: "Lutheranism", currency: "Norwegian krone", currencyCode: "NOK",
     hdi: 0.973, hdiYear: 2025, gdpPerCapita: 94594.19, gdpYear: 2025, flag: "assets/flags/no.svg",
     neighbours: ["Finland", "Russia", "Sweden"], map: "assets/maps/no.svg",
@@ -769,7 +769,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "pl", name: "Poland", capital: "Warsaw", population: 38036118, populationYear: 2021, populationSource: "census",
+    code: "pl", name: "Poland", continent: "Europe", capital: "Warsaw", population: 38036118, populationYear: 2021, populationSource: "census",
     language: "Polish", religion: "Catholicism", currency: "Polish złoty", currencyCode: "PLN",
     hdi: 0.918, hdiYear: 2025, gdpPerCapita: 28591.91, gdpYear: 2025, flag: "assets/flags/pl.svg",
     neighbours: ["Belarus", "Czechia", "Germany", "Lithuania", "Russia", "Slovakia", "Ukraine"], map: "assets/maps/pl.svg",
@@ -795,7 +795,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "pt", name: "Portugal", capital: "Lisbon", population: 10343066, populationYear: 2021, populationSource: "census",
+    code: "pt", name: "Portugal", continent: "Europe", capital: "Lisbon", population: 10343066, populationYear: 2021, populationSource: "census",
     language: "Portuguese", religion: "Catholicism", currency: "Euro", currencyCode: "EUR",
     hdi: 0.892, hdiYear: 2025, gdpPerCapita: 30567.63, gdpYear: 2025, flag: "assets/flags/pt.svg",
     neighbours: ["Spain"], map: "assets/maps/pt.svg",
@@ -816,7 +816,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "ro", name: "Romania", capital: "Bucharest", population: 19053815, populationYear: 2021, populationSource: "census",
+    code: "ro", name: "Romania", continent: "Europe", capital: "Bucharest", population: 19053815, populationYear: 2021, populationSource: "census",
     language: "Romanian", religion: "Eastern Orthodoxy", currency: "Romanian leu", currencyCode: "RON",
     hdi: 0.847, hdiYear: 2025, gdpPerCapita: 22670.66, gdpYear: 2025, flag: "assets/flags/ro.svg",
     neighbours: ["Bulgaria", "Hungary", "Moldova", "Serbia", "Ukraine"], map: "assets/maps/ro.svg",
@@ -840,7 +840,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "ru", name: "Russia", capital: "Moscow", population: 144699673, populationYear: 2021, populationSource: "census",
+    code: "ru", name: "Russia", continent: "Europe", capital: "Moscow", population: 144699673, populationYear: 2021, populationSource: "census",
     language: "Russian", religion: "Eastern Orthodoxy", currency: "Russian ruble", currencyCode: "RUB",
     hdi: 0.853, hdiYear: 2025, gdpPerCapita: 17546.61, gdpYear: 2025, flag: "assets/flags/ru.svg",
     neighbours: ["Azerbaijan", "Belarus", "China", "Estonia", "Finland", "Georgia", "Kazakhstan", "Latvia", "Lithuania", "Mongolia", "North Korea", "Norway", "Poland", "Ukraine"], map: "assets/maps/ru.svg",
@@ -869,7 +869,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "sm", name: "San Marino", capital: "City of San Marino", population: 33605, populationYear: 2026, populationSource: "estimate",
+    code: "sm", name: "San Marino", continent: "Europe", capital: "City of San Marino", population: 33605, populationYear: 2026, populationSource: "estimate",
     language: "Italian", religion: "Catholicism", currency: "Euro", currencyCode: "EUR",
     hdi: 0.893, hdiYear: 2025, gdpPerCapita: 59871.33, gdpYear: 2023, flag: "assets/flags/sm.svg",
     neighbours: ["Italy"], map: "assets/maps/sm.svg",
@@ -887,7 +887,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "rs", name: "Serbia", capital: "Belgrade", population: 6647003, populationYear: 2022, populationSource: "census",
+    code: "rs", name: "Serbia", continent: "Europe", capital: "Belgrade", population: 6647003, populationYear: 2022, populationSource: "census",
     language: "Serbian", religion: "Eastern Orthodoxy", currency: "Serbian dinar", currencyCode: "RSD",
     hdi: 0.842, hdiYear: 2025, gdpPerCapita: 15503.66, gdpYear: 2025, flag: "assets/flags/rs.svg",
     neighbours: ["Albania", "Bosnia and Herzegovina", "Bulgaria", "Croatia", "Hungary", "Montenegro", "North Macedonia", "Romania"], map: "assets/maps/rs.svg",
@@ -916,7 +916,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "sk", name: "Slovakia", capital: "Bratislava", population: 5449270, populationYear: 2021, populationSource: "census",
+    code: "sk", name: "Slovakia", continent: "Europe", capital: "Bratislava", population: 5449270, populationYear: 2021, populationSource: "census",
     language: "Slovak", religion: "Catholicism", currency: "Euro", currencyCode: "EUR",
     hdi: 0.889, hdiYear: 2025, gdpPerCapita: 28540.42, gdpYear: 2025, flag: "assets/flags/sk.svg",
     neighbours: ["Austria", "Czechia", "Hungary", "Poland", "Ukraine"], map: "assets/maps/sk.svg",
@@ -936,7 +936,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "si", name: "Slovenia", capital: "Ljubljana", population: 2108977, populationYear: 2021, populationSource: "census",
+    code: "si", name: "Slovenia", continent: "Europe", capital: "Ljubljana", population: 2108977, populationYear: 2021, populationSource: "census",
     language: "Slovene", religion: "Catholicism", currency: "Euro", currencyCode: "EUR",
     hdi: 0.936, hdiYear: 2025, gdpPerCapita: 37703.92, gdpYear: 2025, flag: "assets/flags/si.svg",
     neighbours: ["Austria", "Croatia", "Hungary", "Italy"], map: "assets/maps/si.svg",
@@ -960,7 +960,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "se", name: "Sweden", capital: "Stockholm", population: 10452326, populationYear: 2021, populationSource: "census",
+    code: "se", name: "Sweden", continent: "Europe", capital: "Stockholm", population: 10452326, populationYear: 2021, populationSource: "census",
     language: "Swedish", religion: "Lutheranism", currency: "Swedish krona", currencyCode: "SEK",
     hdi: 0.962, hdiYear: 2025, gdpPerCapita: 63844.93, gdpYear: 2025, flag: "assets/flags/se.svg",
     neighbours: ["Finland", "Norway"], map: "assets/maps/se.svg",
@@ -981,7 +981,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "ch", name: "Switzerland", capital: "Bern", population: 8670300, populationYear: 2020, populationSource: "census",
+    code: "ch", name: "Switzerland", continent: "Europe", capital: "Bern", population: 8670300, populationYear: 2020, populationSource: "census",
     language: "German, French, Italian, Romansh", religion: "Christianity", currency: "Swiss franc", currencyCode: "CHF",
     hdi: 0.971, hdiYear: 2025, gdpPerCapita: 114829.34, gdpYear: 2025, flag: "assets/flags/ch.svg",
     neighbours: ["Austria", "France", "Germany", "Italy", "Liechtenstein"], map: "assets/maps/ch.svg",
@@ -1007,7 +1007,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "ua", name: "Ukraine", capital: "Kyiv", population: 48457102, populationYear: 2001, populationSource: "census",
+    code: "ua", name: "Ukraine", continent: "Europe", capital: "Kyiv", population: 48457102, populationYear: 2001, populationSource: "census",
     language: "Ukrainian", religion: "Eastern Orthodoxy", currency: "Ukrainian hryvnia", currencyCode: "UAH",
     hdi: 0.807, hdiYear: 2025, gdpPerCapita: 5865.88, gdpYear: 2025, flag: "assets/flags/ua.svg",
     neighbours: ["Belarus", "Hungary", "Moldova", "Poland", "Romania", "Russia", "Slovakia"], map: "assets/maps/ua.svg",
@@ -1031,7 +1031,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "gb", name: "United Kingdom", capital: "London", population: 66912637, populationYear: 2021, populationSource: "census",
+    code: "gb", name: "United Kingdom", continent: "Europe", capital: "London", population: 66912637, populationYear: 2021, populationSource: "census",
     language: "English", religion: "Christianity", currency: "Pound sterling", currencyCode: "GBP",
     hdi: 0.948, hdiYear: 2025, gdpPerCapita: 57679.2, gdpYear: 2025, flag: "assets/flags/gb.svg",
     neighbours: ["Ireland"], map: "assets/maps/gb.svg",
@@ -1062,7 +1062,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "va", name: "Vatican City", capital: "Vatican City", population: 882, populationYear: 2024, populationSource: "estimate",
+    code: "va", name: "Vatican City", continent: "Europe", capital: "Vatican City", population: 882, populationYear: 2024, populationSource: "estimate",
     language: "Italian", religion: "Catholicism", currency: "Euro", currencyCode: "EUR",
     hdi: null, hdiYear: null, gdpPerCapita: null, gdpYear: null, flag: "assets/flags/va.svg",
     neighbours: ["Italy"], map: "assets/maps/va.svg",

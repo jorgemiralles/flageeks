@@ -22,6 +22,7 @@ const menuHomeButton = document.getElementById("menu-home-button");
 const card = document.querySelector(".card");
 const flag = document.getElementById("flag");
 const countryName = document.getElementById("country-name");
+const countryContinent = document.getElementById("country-continent");
 const countryCapital = document.getElementById("country-capital");
 const countryPopulation = document.getElementById("country-population");
 const populationYear = document.getElementById("population-year");
@@ -220,6 +221,7 @@ function render() {
   flag.alt = texts.flagOf(name);
   countryName.textContent = name;
   countryCapital.textContent = translate("capital", country.capital);
+  countryContinent.textContent = translate("continent", country.continent);
   countryPopulation.textContent = formats.population.format(country.population);
   populationYear.textContent = texts[country.populationSource](country.populationYear);
   countryLanguage.textContent = translate("language", country.language);
