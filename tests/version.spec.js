@@ -5,8 +5,8 @@ import { openMenu } from "./helpers.js";
 
 test("The home page shows the version and its date", async ({ page }) => {
   for (const { language, text } of [
-    { language: "en", text: "Version 0.4.0 · Updated December 22, 2026" },
-    { language: "es", text: "Versión 0.4.0 · Actualizada el 22 de diciembre de 2026" },
+    { language: "en", text: "Version 0.4.1 · Updated December 22, 2026" },
+    { language: "es", text: "Versión 0.4.1 · Actualizada el 22 de diciembre de 2026" },
   ]) {
     await test.step(language, async () => {
       await page.goto("./");
@@ -15,6 +15,7 @@ test("The home page shows the version and its date", async ({ page }) => {
       await page.reload();
       await expect(page.locator("#version")).toHaveText(text);
       await expect(page.locator("#version")).toBeInViewport({ ratio: 1 });
+      expect(await page.evaluate(() => document.body.scrollHeight - document.body.clientHeight)).toBe(0); // Nothing to scroll.
     });
   }
 });

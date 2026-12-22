@@ -68,6 +68,16 @@ body {
   line-height: 1.5;
 }
 
+/* The home and menu screens fill the visible window, measured by its edges: on some phones
+   100dvh is taller than what is visible, and the footer was below it. On a window that is
+   too short, they scroll inside. */
+body:not(:has(#learn:not([hidden]))) {
+  position: fixed;
+  inset: 0;
+  min-height: 0;
+  overflow-y: auto;
+}
+
 button {
   min-width: 44px;
   min-height: 44px;
