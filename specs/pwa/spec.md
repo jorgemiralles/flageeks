@@ -80,9 +80,9 @@ It starts with `APP_FILES`, the relative paths of everything needed to open the 
 
 | Event | Action |
 |---|---|
-| `install` | Save `APP_FILES` in the cache, then `skipWaiting()`. |
+| `install` | Save `APP_FILES` in the cache, asking for them with `cache: "no-cache"`, then `skipWaiting()`. |
 | `activate` | `clients.claim()`, so the page of the first visit also works if the connection is lost. |
-| `fetch` | For `GET` requests to the app's own scope: ask the network. If the response is OK, save a copy and return it. If the request fails, return the saved copy, or the network error if there is none. Other requests are left to the browser. |
+| `fetch` | For `GET` requests to the app's own scope: ask the network, with `cache: "no-cache"` except for `assets/`. If the response is OK, save a copy and return it. If the request fails, return the saved copy, or the network error if there is none. Other requests are left to the browser. |
 
 A page request with no saved copy of its exact URL, such as `index.html` or `./?x=1`, falls back to the saved `./`.
 
@@ -107,6 +107,7 @@ If the browser has no service workers, or blocks them or the cache, the error is
 | The app opens without a connection after one visit | `install` saves `APP_FILES`; `fetch` falls back to the cache |
 | Flags and maps I have never seen are shown without a connection | `saveImages()`; `clients.claim()` |
 | A new version is shown as soon as I open the app with a connection | `fetch` asks the network first |
+| The files of two versions are never mixed | `cache: "no-cache"` in `askNetwork()` and `install` |
 | The app works when its files cannot be saved | errors ignored in `js/pwa.js` |
 
-"As soon as" has one limit that already exists today: GitHub Pages lets browsers reuse a file for 10 minutes.
+GitHub Pages lets browsers reuse a file for 10 minutes. With `no-cache`, the browser asks each time whether the file has changed, and downloads it only if it has. Without the worker, on the first visit or when it is blocked, that limit still applies. It also applies to the files in `assets/`, which hardly ever change and would make the cards slower.
