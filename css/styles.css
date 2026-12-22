@@ -83,28 +83,60 @@ select:focus-visible {
   visibility: hidden;
 }
 
-/* Language and theme pickers */
+/* Settings: the cog button, and its menu with the language and theme pickers */
 
-#pickers {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem 1.5rem;
-  margin-bottom: 1.5rem;
+#settings-button {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 2px 6px var(--shadow);
+}
+
+#settings-button svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Its anchor is the cog, because the cog opens it. */
+#settings-menu {
+  inset: auto;
+  position-area: bottom span-left;
+  position-try-fallbacks: flip-block;
+  max-width: calc(100vw - 2rem);
+  margin: 0.5rem 0;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 4px 16px var(--shadow);
+}
+
+#theme-picker {
+  margin-top: 0.75rem;
 }
 
 #language-picker,
 #theme-picker {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
-#pickers label {
+#settings-menu label {
   color: var(--muted);
 }
 
-#pickers select {
+#settings-menu select {
   min-height: 44px;
   padding: 0 0.75rem;
   border: 1px solid var(--border);
@@ -151,6 +183,21 @@ select:focus-visible {
   text-align: center;
 }
 
+/* On wider windows, the cog is next to the Learn button, which stays centred. */
+@media (min-width: 480px) {
+  #home-buttons {
+    position: relative;
+    width: fit-content;
+    margin: 0 auto;
+  }
+
+  #settings-button {
+    top: calc(50% - 22px);
+    right: auto;
+    left: calc(100% + 1rem);
+  }
+}
+
 /* Learn screen */
 
 #home-button {
@@ -187,6 +234,7 @@ select:focus-visible {
   line-height: 1;
 }
 
+#settings-button:hover,
 #home-button:hover,
 #prev:hover,
 #next:hover {

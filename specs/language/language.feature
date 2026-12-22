@@ -5,13 +5,14 @@ Feature: Use the app in Spanish
 
   Scenario: The language picker offers English and Spanish
     Given I am on the home page in English
+    When I open the settings
     Then I see a "Language" picker with the options "English" and "Español"
 
   Scenario Outline: The first language follows the device
     Given my device prefers these languages, in order: <languages>
     And I have never chosen a language
     When I open the home page
-    Then the language picker shows "<shown>"
+    Then the language picker in the settings shows "<shown>"
     And I see the "<button>" button
 
     Examples:
@@ -23,6 +24,7 @@ Feature: Use the app in Spanish
 
   Scenario: The home page changes language at once
     Given I am on the home page in English
+    And I have opened the settings
     When I choose the language "Español"
     Then I see the text "Aprende las banderas del mundo."
     And I see the "Aprender" button
@@ -38,7 +40,7 @@ Feature: Use the app in Spanish
     And I am on the home page
     When I choose the language "<choice>"
     And I open the home page again
-    Then the language picker shows "<choice>"
+    Then the language picker in the settings shows "<choice>"
     And I see the "<button>" button
 
     Examples:
@@ -99,7 +101,7 @@ Feature: Use the app in Spanish
   Scenario: Changing the language keeps my country
     Given the app is in English
     And I am learning "Spain"
-    Then I do not see the language picker
+    Then I do not see the settings
     When I go back to the home page
     And I choose the language "Español"
     And I press the "Aprender" button

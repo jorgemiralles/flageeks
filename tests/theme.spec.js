@@ -1,6 +1,7 @@
 // The most important scenarios in specs/theme/theme.feature, with the same names and values.
 // The colours are written out on purpose: reading them from the CSS would hide wrong ones.
 import { expect, test } from "@playwright/test";
+import { openSettings } from "./helpers.js";
 
 const BACKGROUND = { light: "rgb(244, 246, 251)", dark: "rgb(18, 22, 31)" };
 const TEXT = { light: "rgb(29, 36, 51)", dark: "rgb(232, 236, 245)" };
@@ -25,6 +26,7 @@ async function openHome(page, deviceTheme) {
 }
 
 async function chooseTheme(page, label) {
+  await openSettings(page);
   await page.locator("#theme-select").selectOption({ label });
 }
 

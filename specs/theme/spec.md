@@ -9,7 +9,7 @@
 This feature adds:
 
 - A **dark theme** next to the existing light one, whose colours don't change.
-- A **theme picker** at the top of the home screen only, with three options: **System**, **Light** and **Dark**.
+- A **theme picker** in the [settings menu](../settings/spec.md) of the home screen, with three options: **System**, **Light** and **Dark**.
 - **System** is the default and follows the device, also when the device changes while the app is open.
 - The choice is remembered in that browser.
 
@@ -44,7 +44,7 @@ In `<head>`, before the stylesheet:
 
 Modules are deferred, so `js/app.js` can run after the first paint. This script is therefore the one exception to the single module entry point. It declares no variables.
 
-First element in `#home`, before the `<h1>`, so it is hidden together with the home screen:
+In `#settings-menu`, which [`specs/settings/spec.md`](../settings/spec.md) describes. It is inside `#home`, so it is hidden together with the home screen:
 
 ```html
 <div id="theme-picker">
@@ -87,7 +87,7 @@ Device theme changes need no JavaScript: the CSS follows them.
 | The system theme follows the device | no `data-theme` → `color-scheme: light dark` |
 | A chosen theme wins over the device theme and is remembered | `applyTheme()` → `data-theme` sets a single `color-scheme`; `localStorage`, read by the script in `<head>`, then `renderPicker()` |
 | Going back to the system theme | `applyTheme("system")` removes `data-theme` and the saved choice |
-| The theme picker is only on the home page, and my choice stays while learning | the picker is inside `#home`, which `showLearn()` hides; `data-theme` is on `<html>`, not on a screen |
+| The theme can only be changed on the home page, and my choice stays while learning | the picker is inside `#home`, which `showLearn()` hides; `data-theme` is on `<html>`, not on a screen |
 | The theme can be changed when choices cannot be saved | `try`/`catch` around `localStorage` |
 
 ## 5. Styling (`css/styles.css`)
@@ -112,7 +112,7 @@ Device theme changes need no JavaScript: the CSS follows them.
 | `--border` | `#d7dce6` | `#3a445a` |
 | `--shadow` | `rgba(0, 0, 0, 0.12)` | `rgba(0, 0, 0, 0.5)` |
 
-- **Layout:** `#theme-picker` is a centred Flexbox row with `1.5rem` below it. `main` is the only item in the body grid.
+- **Layout:** `main` is the only item in the body grid.
 - **Theme picker:** a native `<select>` at least 44px high, with the `--surface`, `--text` and `--border` colours, a muted label, and the same `:focus-visible` outline as the buttons.
 - **Flags:** their colours are the same in both themes.
 

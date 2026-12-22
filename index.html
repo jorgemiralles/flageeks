@@ -26,26 +26,33 @@
 <body>
   <main>
     <section id="home">
-      <div id="pickers">
-        <div id="language-picker">
-          <label for="language-select" data-text="languagePicker">Language</label>
-          <select id="language-select" autocomplete="off">
-            <option value="en" lang="en">English</option>
-            <option value="es" lang="es">Español</option>
-          </select>
-        </div>
-        <div id="theme-picker">
-          <label for="theme-select" data-text="theme">Theme</label>
-          <select id="theme-select" autocomplete="off">
-            <option value="system" data-text="system">System</option>
-            <option value="light" data-text="light">Light</option>
-            <option value="dark" data-text="dark">Dark</option>
-          </select>
-        </div>
-      </div>
       <h1>Flageeks</h1>
       <p data-text="tagline">Learn the flags of the world.</p>
-      <button id="learn-button" type="button" data-text="learn">Learn</button>
+      <div id="home-buttons">
+        <button id="learn-button" type="button" data-text="learn">Learn</button>
+        <button id="settings-button" type="button" popovertarget="settings-menu" aria-label="Settings" data-label="settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" fill-rule="evenodd" d="M10.2 4.6L10.4 1.6L13.6 1.6L13.8 4.6L15.9 5.5L18.2 3.5L20.5 5.8L18.5 8.1L19.4 10.2L22.4 10.4L22.4 13.6L19.4 13.8L18.5 15.9L20.5 18.2L18.2 20.5L15.9 18.5L13.8 19.4L13.6 22.4L10.4 22.4L10.2 19.4L8.1 18.5L5.8 20.5L3.5 18.2L5.5 15.9L4.6 13.8L1.6 13.6L1.6 10.4L4.6 10.2L5.5 8.1L3.5 5.8L5.8 3.5L8.1 5.5ZM12 8.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7Z"/>
+          </svg>
+        </button>
+        <div id="settings-menu" popover role="group" aria-label="Settings" data-label="settings">
+          <div id="language-picker">
+            <label for="language-select" data-text="languagePicker">Language</label>
+            <select id="language-select" autocomplete="off">
+              <option value="en" lang="en">English</option>
+              <option value="es" lang="es">Español</option>
+            </select>
+          </div>
+          <div id="theme-picker">
+            <label for="theme-select" data-text="theme">Theme</label>
+            <select id="theme-select" autocomplete="off">
+              <option value="system" data-text="system">System</option>
+              <option value="light" data-text="light">Light</option>
+              <option value="dark" data-text="dark">Dark</option>
+            </select>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section id="learn" hidden>

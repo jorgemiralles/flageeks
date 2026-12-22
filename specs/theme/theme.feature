@@ -5,13 +5,14 @@ Feature: System, light and dark theme
 
   Scenario: The theme picker offers three themes
     Given I am on the home page
+    When I open the settings
     Then I see a "Theme" picker with the options "System", "Light" and "Dark"
 
   Scenario Outline: The system theme follows the device
     Given my device uses the <device> theme
     And I have never chosen a theme
     When I open the home page
-    Then the "Theme" picker shows "System"
+    Then the "Theme" picker in the settings shows "System"
     And I see the <device> theme
     When my device changes to the <other> theme
     Then I see the <other> theme
@@ -28,7 +29,7 @@ Feature: System, light and dark theme
     When I choose the "<choice>" theme
     Then I see the <shown> theme
     When I open the home page again
-    Then the "Theme" picker shows "<choice>"
+    Then the "Theme" picker in the settings shows "<choice>"
     And I see the <shown> theme
 
     Examples:
@@ -42,12 +43,13 @@ Feature: System, light and dark theme
     When I choose the "System" theme
     Then I see the light theme
     When I open the home page again
-    Then the "Theme" picker shows "System"
+    Then the "Theme" picker in the settings shows "System"
     And I see the light theme
 
-  Scenario: The theme picker is only on the home page, and my choice stays while learning
+  Scenario: The theme can only be changed on the home page, and my choice stays while learning
     Given my device uses the light theme
     And I am on the home page
+    And I have opened the settings
     Then I see the "Theme" picker
     When I choose the "Dark" theme
     And I press the "Learn" button

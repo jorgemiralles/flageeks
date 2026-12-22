@@ -9,7 +9,7 @@
 This feature adds:
 
 - The whole app in **Spanish**: the interface, the country data, the number formats, the names on the maps and the texts for screen readers.
-- A **language picker** at the top of the home screen only, with **English** and **Español**, each written in its own language.
+- A **language picker** in the [settings menu](../settings/spec.md) of the home screen, with **English** and **Español**, each written in its own language.
 - The first time, the language follows the device: the first of its preferred languages that is English or Spanish, in any regional variant, or English if there is none. A choice in the picker wins, and is remembered in that browser.
 
 Countries keep the same order in both languages, so the arrows and the current country don't depend on the language.
@@ -55,10 +55,10 @@ The texts in the HTML stay in English. Those that change have an attribute with 
 | `data-label` | `aria-label` | `<button id="prev" … data-label="previous">←</button>` |
 | `data-title` | `title` | `<abbr data-text="hdi" data-title="hdiTitle" …>HDI</abbr>` |
 
-The two pickers share a new container, the first element in `#home`:
+The two pickers share a container, `#settings-menu`, which [`specs/settings/spec.md`](../settings/spec.md) describes:
 
 ```html
-<div id="pickers">
+<div id="settings-menu" popover>
   <div id="language-picker">
     <label for="language-select" data-text="languagePicker">Language</label>
     <select id="language-select" autocomplete="off">
@@ -278,11 +278,11 @@ Changing the language doesn't need to update the card: the picker is only on the
 | Screen readers get Spanish too | `lang` on `<html>`, `flagOf()`, `mapOf()`, `data-label` and `data-title` |
 | Changing the language keeps my country | the picker is inside `#home`; `currentIndex` doesn't change |
 | The language can be changed when choices cannot be saved | `try`/`catch` around `localStorage` |
-| Spanish fits on a small phone | `#pickers` wraps, and long values wrap in their column |
+| Spanish fits on a small phone | long values wrap in their column |
 
 ## 7. Styling (`css/styles.css`)
 
-- **Pickers:** `#pickers` is a centred Flexbox row that wraps, with the `1.5rem` below it that `#theme-picker` had. Both pickers share the styles of the theme picker.
+- **Pickers:** both share the styles of the theme picker. Their layout is in [`specs/settings/spec.md`](../settings/spec.md).
 - **Country name:** `min(1.75rem, 7vw)`, so it is smaller under 400px and long names such as Liechtenstein fit in the card with any system font.
 - **Before translation:** `:root:not([lang="en"], [data-translated]) body { visibility: hidden; }`
 
