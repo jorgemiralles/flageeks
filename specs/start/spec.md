@@ -149,6 +149,17 @@ export const COUNTRIES = [
 | `move(step)` | `currentIndex = (currentIndex + step + n) % n`, then `render()`. This handles the wrap-around both ways. |
 | `render()` | Set the flag's `src`, its `alt` (`Flag of {name}`), the name, and every fact and year formatted as in section 2. |
 
+### Loading the images (`js/images.js`)
+
+When the `src` of an `<img>` changes, browsers keep the old picture until the new one has loaded. So the flags of Learn and the quiz, and the photos on the back of the card, never set `src` directly.
+
+| Function | Responsibility |
+|---|---|
+| `showImage(img, src)` | Set the `src`, and give the image the class `loading` until it has loaded or failed. An image that is already in memory loses the class before the next frame is drawn, so its frame is never seen empty. |
+| `preload(sources)` | Load images that will be needed soon, and keep them in memory. `render()` calls it with the flags of the next and the previous country. |
+
+`.loading` moves the old picture out of its frame with `object-position`, so the frame keeps its place and size, and screen readers still find the image. If the image fails, its alternative text is shown.
+
 ### Events
 
 | Trigger | Action |
@@ -168,6 +179,8 @@ export const COUNTRIES = [
 | Opening Learn shows the first country | `showLearn()` → index 0 → `render()` |
 | Each country shows its facts | `#next` → `move(1)` → `render()` sets every fact and year |
 | The arrows wrap around at both ends | `#prev` and `#next` → modulo in `move()` (0 → last, last → 0) |
+| The flag of another country is never shown | `showImage()` and the class `loading` |
+| The next flag is ready before I move | `render()` → `preload()` |
 | Keyboard arrows move between countries | `keydown` handler |
 | The Home and Search buttons are icons with a name | `aria-label` and `data-label` on both buttons, and section 6 |
 | Going home and coming back to the same country | `#home-button` → `showHome()`; `showLearn()` doesn't change `currentIndex` |

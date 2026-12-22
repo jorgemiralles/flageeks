@@ -377,6 +377,12 @@ select:focus-visible {
   margin-top: 0;
 }
 
+/* While a new flag or photo loads, the browser still has the old one: move it out of its frame. */
+img.loading {
+  object-position: -100vw 0;
+  background: var(--bg);
+}
+
 /* The flag starts at the same height as the map on the back. */
 .card .side > img {
   margin: 0.5rem 0 1rem;

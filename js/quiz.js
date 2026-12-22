@@ -1,4 +1,5 @@
 import { COUNTRIES } from "./countries.js";
+import { showImage } from "./images.js";
 import { getTexts, translate } from "./language.js";
 
 const question = document.getElementById("quiz-question");
@@ -25,7 +26,7 @@ export function newQuestion() {
   [answer] = shuffle(COUNTRIES.filter((country) => country !== answer));
   const others = shuffle(COUNTRIES.filter((country) => country !== answer));
   options = shuffle([answer, ...others.slice(0, buttons.length - 1)]);
-  flag.src = answer.flag;
+  showImage(flag, answer.flag);
   flag.alt = getTexts().quizFlag; // It never names the country.
   buttons.forEach((button, index) => {
     button.textContent = translate("name", options[index].name);

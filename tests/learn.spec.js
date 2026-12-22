@@ -39,3 +39,25 @@ test("Opening Learn shows the first country", async ({ page }) => {
   await expect(page.locator("#gdp-year")).toHaveText("2025");
   await expect(page.locator("#home")).toBeHidden();
 });
+
+test("The flag of another country is never shown", async ({ page, context }) => {
+  let sendFlag;
+  const wait = new Promise((resolve) => (sendFlag = resolve));
+  await context.route("**/assets/flags/es.svg", async (route) => {
+    await wait;
+    await route.continue();
+  });
+  await page.reload();
+  await page.locator("#learn-button").click();
+  const flag = page.locator("#flag");
+  await expect(flag).not.toHaveClass("loading");
+
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator("#country-name")).toHaveText("Spain");
+  await expect(flag).toHaveClass("loading");
+  await expect(flag).toHaveCSS("object-position", /^-\d+px 0px$/); // The old picture is out of the frame.
+
+  sendFlag();
+  await expect(flag).not.toHaveClass("loading");
+  await expect.poll(() => flag.evaluate((img) => img.complete && img.currentSrc)).toMatch(/\/es\.svg$/);
+});

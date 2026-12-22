@@ -64,6 +64,21 @@ Feature: Learn countries
     When I press the next arrow
     Then I see the name "Argentina"
 
+  Scenario: The flag of another country is never shown
+    Given I am learning "Argentina" on a slow connection
+    When I press the next arrow
+    And the flag of "Spain" hasn't loaded yet
+    Then I see the name "Spain"
+    And I see an empty frame instead of the flag of "Argentina"
+    When the flag of "Spain" has loaded
+    Then I see the flag of "Spain"
+
+  Scenario: The next flag is ready before I move
+    Given I am learning "Argentina"
+    And the app has had time to load the flags of "Spain" and "Vatican City"
+    When I press the next arrow
+    Then I see the flag of "Spain" at once
+
   Scenario: Keyboard arrows move between countries
     Given I am learning "Argentina"
     When I press the right arrow key
