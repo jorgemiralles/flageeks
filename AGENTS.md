@@ -55,6 +55,7 @@ assets/flags/license.txt # licence of the flag-icons artwork
 assets/maps/<code>.svg # map of each country, made from Natural Earth (public domain)
 assets/maps/<code>-peoples.svg # map of the official languages of each country, made the same way
 assets/leaders/<code>.jpg # photo of the leader of each country
+assets/leaders/<code>-head-of-state.jpg # photo of the president or monarch, where it is someone else
 assets/leaders/license.txt # author, source and licence of each photo
 assets/famous/<code>-<role>.jpg # photo of each famous person of a country
 assets/famous/license.txt # author, source and licence of each photo
@@ -170,10 +171,31 @@ If the push is rejected, another session merged first: repeat all the steps from
 
 ## Versions
 
-The home screen shows the version of the app and the date it was published. Both are written by hand, and change only when the user asks for a new version:
+The home screen shows the version of the app and the date it was published. The version, the date and the git tag always go together: a tag is never made without updating the home screen first. They change only when the user asks for a new version.
 
-1. Change `VERSION` and `UPDATED` in `js/version.js`, and the values in `specs/version/version.feature` and `tests/version.spec.js`.
-2. After the merge is pushed to `main`, tag that commit with a `v` before the number, and push the tag: `git tag -a v0.2 -m "Version 0.2"`, then `git push origin v0.2`.
+**Number:** [Semantic Versioning](https://semver.org/), `MAJOR.MINOR.PATCH`, with a `v` before it in the tag only (`0.3.0` in the app, tag `v0.3.0`). Look at the commits since the last tag, `git log --no-merges $(git describe --tags --abbrev=0)..HEAD`, and raise the highest that applies, setting the ones after it to 0:
+
+- **MAJOR:** `1.0.0` when the user decides that the app is complete, and later for a change that breaks how people already use it.
+- **MINOR:** there is at least one `feat`.
+- **PATCH:** only fixes, corrected data or style changes.
+
+`v0.2` was made before this rule, and stays as it is.
+
+**Publish:**
+
+1. On the branch, set `VERSION` and `UPDATED` in `js/version.js`: the new number, and the day it is published, as `YYYY-MM-DD`. Put the same values in `specs/version/version.feature` and `tests/version.spec.js`. If the merge is on a later day, change the date first.
+2. Commit it on its own: `chore(release): version 0.3.0`.
+3. Merge as in "Merge", with all the tests passing, and push `main`.
+4. Wait until GitHub Actions has tested and deployed that commit, and check that the site shows the new version and date.
+5. Tag the merge commit on `main`, not the one on the branch, and push only that tag. The message says what is new for the people who use the app:
+
+```
+git fetch origin --tags
+git tag -a v0.3.0 -m "Version 0.3.0" -m "- Government section with the head of state and the head of government" origin/main
+git push origin v0.3.0
+```
+
+**Tags:** always annotated (`-a`), and only on commits of `main` that are published. Before tagging, check that `origin/main` is still your merge: if another session merged after it, use the hash of your merge instead. Never move, reuse or delete a tag that is pushed: if a version is wrong, fix it and publish the next PATCH.
 
 ## Commits
 
