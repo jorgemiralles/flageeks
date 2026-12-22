@@ -110,8 +110,8 @@ export const COUNTRIES = [
       <div id="country-browser">
         <button id="prev" type="button" aria-label="Previous country">←</button>
         <article class="card" aria-live="polite">
-          <img id="flag" src="" alt="">
           <h2 id="country-name"></h2>
+          <img id="flag" src="" alt="">
           <dl>
             <dt>Capital</dt>    <dd id="country-capital"></dd>
             <dt>Population</dt> <dd id="country-population"></dd>
@@ -174,7 +174,7 @@ export const COUNTRIES = [
 ## 6. Styling (`css/styles.css`)
 
 - **Layout:** the body is centred with CSS Grid (`place-items: center`). On the Learn screen, the **Home** button is centred above `#country-browser`, a Flexbox row: arrow, card, arrow.
-- **Card:** `width: min(360px, 70vw)`, rounded corners and a soft shadow. The flag image is full width with a 1px border, so white stripes stay visible.
+- **Card:** `width: min(360px, 70vw)`, rounded corners and a soft shadow. The country's name is at the top, above the flag. The flag image is full width with a 1px border, so white stripes stay visible.
 - **Years:** the `.year` class gives smaller, muted text directly under the figure.
 - **Facts:** labels and values are two columns. Long values wrap inside their column, so the card never scrolls sideways at 320px.
 - **Buttons:** the primary **Learn** button is a pill, the **Home** button is a smaller pill in the surface colour, and the arrows are round. Buttons size to their content, never to fixed widths.

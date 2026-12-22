@@ -321,6 +321,11 @@ select:focus-visible {
   margin-top: 0;
 }
 
+/* The flag starts at the same height as the map on the back. */
+.card .side > img {
+  margin: 0.5rem 0 1rem;
+}
+
 /* The map reaches the edges of the card. */
 .card .map {
   flex: none;
