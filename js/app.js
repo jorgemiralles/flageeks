@@ -1,5 +1,6 @@
 import { COUNTRIES } from "./countries.js";
 import { flip, showSide } from "./flip.js";
+import { preload, showImage } from "./images.js";
 import { getLanguage, getTexts, translate } from "./language.js";
 import { newQuestion } from "./quiz.js";
 import { isSearchOpen, onChoose, openSearch } from "./search.js";
@@ -124,7 +125,7 @@ function renderOffice({ label, slots }, office) {
     slot.photo.hidden = !person?.photo;
     if (slot.space) slot.space.hidden = Boolean(!person || person.photo);
     slot.photo.alt = person?.photo ? getTexts().photoOf(name) : "";
-    if (person?.photo) slot.photo.src = person.photo;
+    if (person?.photo) showImage(slot.photo, person.photo);
     else slot.photo.removeAttribute("src");
   });
 }
@@ -154,7 +155,7 @@ function renderFamous({ famous = [] }) {
     const name = translate("famousName", person.name);
     setNameLink(slot.name, person, name);
     slot.photo.alt = getTexts().photoOf(name);
-    slot.photo.src = person.photo;
+    showImage(slot.photo, person.photo);
   });
 }
 
@@ -207,12 +208,15 @@ function renderMap(country) {
   renderReligions(country);
 }
 
+/** The index of the country that is some steps away. After the last country comes the first one. */
+const indexAfter = (step) => (currentIndex + step + COUNTRIES.length) % COUNTRIES.length;
+
 function render() {
   const country = COUNTRIES[currentIndex];
   const texts = getTexts();
   const formats = FORMATS[getLanguage()];
   const name = translate("name", country.name);
-  flag.src = country.flag;
+  showImage(flag, country.flag);
   flag.alt = texts.flagOf(name);
   countryName.textContent = name;
   countryCapital.textContent = translate("capital", country.capital);
@@ -224,6 +228,7 @@ function render() {
   renderFigure(countryHdi, hdiYear, formats.hdi, country.hdi, country.hdiYear);
   renderFigure(countryGdp, gdpYear, formats.gdp, country.gdpPerCapita, country.gdpYear);
   renderMap(country);
+  preload([1, -1].map((step) => COUNTRIES[indexAfter(step)].flag));
 }
 
 function showMap() {
@@ -296,7 +301,7 @@ function keepPlace(update) {
 }
 
 function move(step) {
-  currentIndex = (currentIndex + step + COUNTRIES.length) % COUNTRIES.length;
+  currentIndex = indexAfter(step);
   slide(card, step, () => {
     const onFront = cardBack.inert;
     // Stay on the same side, and end a turn that is still running: it would change the measures.

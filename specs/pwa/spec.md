@@ -92,7 +92,7 @@ A new module, imported by `js/app.js` with `import "./pwa.js";`. It exports noth
 
 | Function | Responsibility |
 |---|---|
-| `saveImages()` | Add to the cache the `flag` and the `map` of every country in `COUNTRIES` that aren't there yet. |
+| `saveImages()` | Add to the cache the `flag` and the `map` of every country in `COUNTRIES` that aren't there yet. The flags go first, and the rest starts when they are done, so that nothing slows down the first cards. |
 
 When the module loads, it registers `sw.js` and calls `saveImages()`. Both run on every visit with a connection, so the images of countries added later are saved without changing `sw.js`. An image whose artwork changes is saved again when it is shown.
 
