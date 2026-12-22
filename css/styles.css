@@ -7,6 +7,8 @@
   --accent: light-dark(#2f5bea, #8aa4ff);
   --accent-hover: light-dark(#2449c4, #a5b9ff);
   --on-accent: light-dark(#ffffff, #12161f);
+  --quiz: light-dark(#7a3fc4, #c3a1ff);
+  --quiz-hover: light-dark(#652fa8, #d3baff);
   --border: light-dark(#d7dce6, #3a445a);
   --right: light-dark(#1b7a43, #5fc48c);
   --on-right: light-dark(#ffffff, #12161f);
@@ -221,13 +223,17 @@ select:focus-visible {
 
 #quiz-button {
   margin-top: 1rem;
-  background: var(--surface);
-  color: var(--text);
+  background: var(--quiz);
+  color: var(--on-accent);
   box-shadow: 0 2px 6px var(--shadow);
 }
 
 #learn-button:hover {
   background: var(--accent-hover);
+}
+
+#quiz-button:hover {
+  background: var(--quiz-hover);
 }
 
 #version {
@@ -287,7 +293,6 @@ select:focus-visible {
 }
 
 #menu-button:hover,
-#quiz-button:hover,
 .home-button:hover,
 #prev:hover,
 #next:hover {
