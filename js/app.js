@@ -1,6 +1,7 @@
 import { COUNTRIES } from "./countries.js";
 import { flip, showSide } from "./flip.js";
 import { getLanguage, getTexts, translate } from "./language.js";
+import { newQuestion } from "./quiz.js";
 import { SPANISH } from "./spanish.js";
 import { onSwipe, slide } from "./slide.js";
 import { wikipediaUrl } from "./wikipedia.js";
@@ -10,6 +11,8 @@ import "./version.js";
 
 const home = document.getElementById("home");
 const learn = document.getElementById("learn");
+const quiz = document.getElementById("quiz");
+const quizButton = document.getElementById("quiz-button");
 const version = document.getElementById("version");
 const menu = document.getElementById("menu");
 const menuButton = document.getElementById("menu-button");
@@ -251,6 +254,13 @@ function showLearn() {
   render();
 }
 
+function showQuiz() {
+  home.hidden = true;
+  version.hidden = true;
+  quiz.hidden = false;
+  newQuestion();
+}
+
 function showMenu() {
   home.hidden = true;
   version.hidden = true;
@@ -261,6 +271,7 @@ function showMenu() {
 function showHome() {
   learn.hidden = true;
   menu.hidden = true;
+  quiz.hidden = true;
   home.hidden = false;
   version.hidden = false;
 }
@@ -296,6 +307,11 @@ function move(step) {
 
 document.getElementById("learn-button").addEventListener("click", showLearn);
 document.getElementById("home-button").addEventListener("click", showHome);
+quizButton.addEventListener("click", showQuiz);
+document.getElementById("quiz-home-button").addEventListener("click", () => {
+  showHome();
+  quizButton.focus();
+});
 menuButton.addEventListener("click", showMenu);
 menuHomeButton.addEventListener("click", () => {
   showHome();

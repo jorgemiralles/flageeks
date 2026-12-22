@@ -1,6 +1,6 @@
 import { getLanguage, getTexts } from "./language.js";
 
-const VERSION = "0.5.0";
+const VERSION = "0.6.0";
 const UPDATED = "2026-12-22"; // The day this version was published.
 
 // The date has no time, so it is midnight UTC: another time zone could show the day before.
