@@ -13,6 +13,10 @@ export const COUNTRIES = [
         { colours: [2], text: "Spanish and Guaraní" },
       ],
     },
+    religions: {
+      map: "assets/maps/ar-religions.svg",
+      areas: [{ name: "Argentina", religion: "Catholicism", share: 62.9 }],
+    },
     leader: { title: "President", people: [{ name: "Javier Milei", photo: "assets/leaders/ar.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Lionel Messi", photo: "assets/famous/ar-sportsperson.jpg" },
@@ -35,6 +39,10 @@ export const COUNTRIES = [
         { colours: [0, 1], text: "Basques in the north of Navarre" },
       ],
     },
+    religions: {
+      map: "assets/maps/es-religions.svg",
+      areas: [{ name: "Spain", religion: "Catholicism", share: 54.4 }],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Pedro Sánchez", photo: "assets/leaders/es.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Rafael Nadal", photo: "assets/famous/es-sportsperson.jpg" },
@@ -50,6 +58,13 @@ export const COUNTRIES = [
     peoples: {
       map: "assets/maps/gh-peoples.svg",
       key: [{ colours: [0], text: "English" }],
+    },
+    religions: {
+      map: "assets/maps/gh-religions.svg",
+      areas: [
+        { name: "Northern, Savannah and North East", religion: "Islam", share: 65.1 },
+        { name: "Rest of Ghana", religion: "Christianity", share: 77.9 },
+      ],
     },
     leader: { title: "President", people: [{ name: "John Mahama", photo: "assets/leaders/gh.jpg" }] },
     famous: [
@@ -68,6 +83,13 @@ export const COUNTRIES = [
       map: "assets/maps/al-peoples.svg",
       key: [{ colours: [0], text: "Albanian" }],
     },
+    religions: {
+      map: "assets/maps/al-religions.svg",
+      areas: [
+        { name: "Lezhë", religion: "Catholicism", share: 74.4 },
+        { name: "Rest of Albania", religion: "Islam", share: 52.1 },
+      ],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Edi Rama", photo: "assets/leaders/al.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Lorik Cana", photo: "assets/famous/al-sportsperson.jpg" },
@@ -82,6 +104,10 @@ export const COUNTRIES = [
     peoples: {
       map: "assets/maps/ad-peoples.svg",
       key: [{ colours: [0], text: "Catalan" }],
+    },
+    religions: {
+      map: "assets/maps/ad-religions.svg",
+      areas: [{ name: "Andorra", religion: "Catholicism", share: 64 }],
     },
     leader: { title: "Prime Minister", people: [{ name: "Xavier Espot Zamora", photo: "assets/leaders/ad.jpg" }] },
     famous: [
@@ -101,6 +127,10 @@ export const COUNTRIES = [
         { colours: [0, 2], text: "German, and Croatian and Hungarian in some towns" },
       ],
     },
+    religions: {
+      map: "assets/maps/at-religions.svg",
+      areas: [{ name: "Austria", religion: "Catholicism", share: 55.2 }],
+    },
     leader: { title: "Chancellor", people: [{ name: "Christian Stocker", photo: "assets/leaders/at.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Marcel Hirscher", photo: "assets/famous/at-sportsperson.jpg" },
@@ -116,6 +146,10 @@ export const COUNTRIES = [
     peoples: {
       map: "assets/maps/by-peoples.svg",
       key: [{ colours: [0], text: "Belarusian and Russian" }],
+    },
+    religions: {
+      map: "assets/maps/by-religions.svg",
+      areas: [{ name: "Belarus", religion: "Eastern Orthodoxy", share: 53 }],
     },
     leader: { title: "Prime Minister", people: [{ name: "Alexander Turchin", photo: "assets/leaders/by.jpg" }] },
     famous: [
@@ -137,6 +171,10 @@ export const COUNTRIES = [
         { colours: [1, 2], text: "French and German" },
       ],
     },
+    religions: {
+      map: "assets/maps/be-religions.svg",
+      areas: [{ name: "Belgium", religion: "Christianity", share: 34 }],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Bart De Wever", photo: "assets/leaders/be.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Eddy Merckx", photo: "assets/famous/be-sportsperson.jpg" },
@@ -153,6 +191,14 @@ export const COUNTRIES = [
       map: "assets/maps/ba-peoples.svg",
       key: [{ colours: [0], text: "Bosnian, Croatian and Serbian" }],
     },
+    religions: {
+      map: "assets/maps/ba-religions.svg",
+      areas: [
+        { name: "Federation of B&H", religion: "Islam", share: 71.3 },
+        { name: "Republika Srpska", religion: "Eastern Orthodoxy", share: 81.4 },
+        { name: "Brčko District", religion: "Islam", share: 42.9 },
+      ],
+    },
     leader: { title: "Chairwoman of the Council of Ministers", people: [{ name: "Borjana Krišto", photo: "assets/leaders/ba.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Edin Džeko", photo: "assets/famous/ba-sportsperson.jpg" },
@@ -167,6 +213,13 @@ export const COUNTRIES = [
     peoples: {
       map: "assets/maps/bg-peoples.svg",
       key: [{ colours: [0], text: "Bulgarian" }],
+    },
+    religions: {
+      map: "assets/maps/bg-religions.svg",
+      areas: [
+        { name: "Kardzhali, Razgrad and Smolyan", religion: "Islam", share: 53.1 },
+        { name: "Rest of Bulgaria", religion: "Eastern Orthodoxy", share: 65 },
+      ],
     },
     leader: { title: "Prime Minister", people: [{ name: "Rumen Radev", photo: "assets/leaders/bg.jpg" }] },
     famous: [
@@ -188,6 +241,10 @@ export const COUNTRIES = [
         { colours: [0, 2], text: "Croatian, and Hungarian and Serbian in some towns" },
       ],
     },
+    religions: {
+      map: "assets/maps/hr-religions.svg",
+      areas: [{ name: "Croatia", religion: "Catholicism", share: 83 }],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Andrej Plenković", photo: "assets/leaders/hr.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Luka Modrić", photo: "assets/famous/hr-sportsperson.jpg" },
@@ -204,6 +261,10 @@ export const COUNTRIES = [
       map: "assets/maps/cy-peoples.svg",
       key: [{ colours: [0], text: "Greek and Turkish" }],
     },
+    religions: {
+      map: "assets/maps/cy-religions.svg",
+      areas: [{ name: "Cyprus", religion: "Eastern Orthodoxy", share: 74.5 }],
+    },
     leader: { title: "President", people: [{ name: "Nikos Christodoulides", photo: "assets/leaders/cy.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Marcos Baghdatis", photo: "assets/famous/cy-sportsperson.jpg" },
@@ -218,6 +279,10 @@ export const COUNTRIES = [
     peoples: {
       map: "assets/maps/cz-peoples.svg",
       key: [{ colours: [0], text: "Czech" }],
+    },
+    religions: {
+      map: "assets/maps/cz-religions.svg",
+      areas: [{ name: "Czechia", religion: "Christianity", share: 11.7 }],
     },
     leader: { title: "Prime Minister", people: [{ name: "Andrej Babiš", photo: "assets/leaders/cz.jpg" }] },
     famous: [
@@ -234,6 +299,10 @@ export const COUNTRIES = [
       map: "assets/maps/dk-peoples.svg",
       key: [{ colours: [0], text: "Danish" }],
     },
+    religions: {
+      map: "assets/maps/dk-religions.svg",
+      areas: [{ name: "Denmark", religion: "Lutheranism", share: 69.8 }],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Mette Frederiksen", photo: "assets/leaders/dk.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Caroline Wozniacki", photo: "assets/famous/dk-sportsperson.jpg" },
@@ -249,6 +318,10 @@ export const COUNTRIES = [
     peoples: {
       map: "assets/maps/ee-peoples.svg",
       key: [{ colours: [0], text: "Estonian" }],
+    },
+    religions: {
+      map: "assets/maps/ee-religions.svg",
+      areas: [{ name: "Estonia", religion: "Christianity", share: 26.7 }],
     },
     leader: { title: "Prime Minister", people: [{ name: "Kristen Michal", photo: "assets/leaders/ee.jpg" }] },
     famous: [
@@ -270,6 +343,10 @@ export const COUNTRIES = [
         { colours: [0, 2], text: "Finnish, and Sámi in some towns" },
       ],
     },
+    religions: {
+      map: "assets/maps/fi-religions.svg",
+      areas: [{ name: "Finland", religion: "Lutheranism", share: 62.2 }],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Petteri Orpo", photo: "assets/leaders/fi.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Kimi Räikkönen", photo: "assets/famous/fi-sportsperson.jpg" },
@@ -284,6 +361,10 @@ export const COUNTRIES = [
     peoples: {
       map: "assets/maps/fr-peoples.svg",
       key: [{ colours: [0], text: "French" }],
+    },
+    religions: {
+      map: "assets/maps/fr-religions.svg",
+      areas: [{ name: "France", religion: "Christianity", share: 38 }],
     },
     leader: { title: "Prime Minister", people: [{ name: "Sébastien Lecornu", photo: "assets/leaders/fr.jpg" }] },
     famous: [
@@ -305,6 +386,10 @@ export const COUNTRIES = [
         { colours: [0, 2], text: "German, and North Frisian in some towns" },
       ],
     },
+    religions: {
+      map: "assets/maps/de-religions.svg",
+      areas: [{ name: "Germany", religion: "Christianity", share: 46.3 }],
+    },
     leader: { title: "Chancellor", people: [{ name: "Friedrich Merz", photo: "assets/leaders/de.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Michael Schumacher", photo: "assets/famous/de-sportsperson.jpg" },
@@ -320,6 +405,10 @@ export const COUNTRIES = [
     peoples: {
       map: "assets/maps/gr-peoples.svg",
       key: [{ colours: [0], text: "Greek" }],
+    },
+    religions: {
+      map: "assets/maps/gr-religions.svg",
+      areas: [{ name: "Greece", religion: "Eastern Orthodoxy", share: 81.4 }],
     },
     leader: { title: "Prime Minister", people: [{ name: "Kyriakos Mitsotakis", photo: "assets/leaders/gr.jpg" }] },
     famous: [
@@ -337,6 +426,10 @@ export const COUNTRIES = [
       map: "assets/maps/hu-peoples.svg",
       key: [{ colours: [0], text: "Hungarian" }],
     },
+    religions: {
+      map: "assets/maps/hu-religions.svg",
+      areas: [{ name: "Hungary", religion: "Christianity", share: 42.5 }],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Péter Magyar", photo: "assets/leaders/hu.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Ferenc Puskás", photo: "assets/famous/hu-sportsperson.jpg" },
@@ -353,6 +446,10 @@ export const COUNTRIES = [
       map: "assets/maps/is-peoples.svg",
       key: [{ colours: [0], text: "Icelandic" }],
     },
+    religions: {
+      map: "assets/maps/is-religions.svg",
+      areas: [{ name: "Iceland", religion: "Lutheranism", share: 61.6 }],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Kristrún Frostadóttir", photo: "assets/leaders/is.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Hafþór Júlíus Björnsson", photo: "assets/famous/is-sportsperson.jpg" },
@@ -367,6 +464,10 @@ export const COUNTRIES = [
     peoples: {
       map: "assets/maps/ie-peoples.svg",
       key: [{ colours: [0], text: "Irish and English" }],
+    },
+    religions: {
+      map: "assets/maps/ie-religions.svg",
+      areas: [{ name: "Ireland", religion: "Catholicism", share: 69.1 }],
     },
     leader: { title: "Taoiseach", people: [{ name: "Micheál Martin", photo: "assets/leaders/ie.jpg" }] },
     famous: [
@@ -389,6 +490,10 @@ export const COUNTRIES = [
         { colours: [0, 4], text: "Italian, and Slovene in some towns" },
       ],
     },
+    religions: {
+      map: "assets/maps/it-religions.svg",
+      areas: [{ name: "Italy", religion: "Catholicism", share: 79.2 }],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Giorgia Meloni", photo: "assets/leaders/it.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Valentino Rossi", photo: "assets/famous/it-sportsperson.jpg" },
@@ -405,6 +510,10 @@ export const COUNTRIES = [
       map: "assets/maps/lv-peoples.svg",
       key: [{ colours: [0], text: "Latvian" }],
     },
+    religions: {
+      map: "assets/maps/lv-religions.svg",
+      areas: [{ name: "Latvia", religion: "Christianity", share: 68.8 }],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Andris Kulbergs", photo: "assets/leaders/lv.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Kristaps Porziņģis", photo: "assets/famous/lv-sportsperson.jpg" },
@@ -420,6 +529,10 @@ export const COUNTRIES = [
       map: "assets/maps/li-peoples.svg",
       key: [{ colours: [0], text: "German" }],
     },
+    religions: {
+      map: "assets/maps/li-religions.svg",
+      areas: [{ name: "Liechtenstein", religion: "Catholicism", share: 69.6 }],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Brigitte Haas", photo: "assets/leaders/li.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Tina Weirather", photo: "assets/famous/li-sportsperson.jpg" },
@@ -433,6 +546,10 @@ export const COUNTRIES = [
     peoples: {
       map: "assets/maps/lt-peoples.svg",
       key: [{ colours: [0], text: "Lithuanian" }],
+    },
+    religions: {
+      map: "assets/maps/lt-religions.svg",
+      areas: [{ name: "Lithuania", religion: "Catholicism", share: 74.2 }],
     },
     leader: { title: "Prime Minister", people: [{ name: "Mindaugas Sinkevičius", photo: "assets/leaders/lt.jpg" }] },
     famous: [
@@ -449,6 +566,10 @@ export const COUNTRIES = [
       map: "assets/maps/lu-peoples.svg",
       key: [{ colours: [0], text: "Luxembourgish, French and German" }],
     },
+    religions: {
+      map: "assets/maps/lu-religions.svg",
+      areas: [{ name: "Luxembourg", religion: "Christianity", share: 53 }],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Luc Frieden", photo: "assets/leaders/lu.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Andy Schleck", photo: "assets/famous/lu-sportsperson.jpg" },
@@ -464,6 +585,10 @@ export const COUNTRIES = [
     peoples: {
       map: "assets/maps/mt-peoples.svg",
       key: [{ colours: [0], text: "Maltese and English" }],
+    },
+    religions: {
+      map: "assets/maps/mt-religions.svg",
+      areas: [{ name: "Malta", religion: "Catholicism", share: 82.6 }],
     },
     leader: { title: "Prime Minister", people: [{ name: "Robert Abela", photo: "assets/leaders/mt.jpg" }] },
     famous: [
@@ -484,6 +609,10 @@ export const COUNTRIES = [
         { colours: [0, 2], text: "Russian and Ukrainian in Transnistria, not under Moldovan law" },
       ],
     },
+    religions: {
+      map: "assets/maps/md-religions.svg",
+      areas: [{ name: "Moldova", religion: "Eastern Orthodoxy", share: 94.3 }],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Vasile Tofan", photo: "assets/leaders/md.jpg" }] },
     famous: [
       { role: "famousPerson", name: "Dan Balan", photo: "assets/famous/md-famous-person.jpg" },
@@ -497,6 +626,10 @@ export const COUNTRIES = [
     peoples: {
       map: "assets/maps/mc-peoples.svg",
       key: [{ colours: [0], text: "French" }],
+    },
+    religions: {
+      map: "assets/maps/mc-religions.svg",
+      areas: [{ name: "Monaco", religion: "Catholicism", share: 82.3 }],
     },
     leader: { title: "Minister of State", people: [{ name: "Christophe Mirmand", photo: "assets/leaders/mc.jpg" }] },
     famous: [
@@ -515,6 +648,13 @@ export const COUNTRIES = [
         { colours: [0, 1], text: "Also Albanian in some towns" },
       ],
     },
+    religions: {
+      map: "assets/maps/me-religions.svg",
+      areas: [
+        { name: "Gusinje, Plav, Rožaje and Ulcinj", religion: "Islam", share: 86.4 },
+        { name: "Rest of Montenegro", religion: "Eastern Orthodoxy", share: 77.3 },
+      ],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Milojko Spajić", photo: "assets/leaders/me.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Predrag Mijatović", photo: "assets/famous/me-sportsperson.jpg" },
@@ -531,6 +671,10 @@ export const COUNTRIES = [
         { colours: [0], text: "Dutch" },
         { colours: [1], text: "Dutch and West Frisian" },
       ],
+    },
+    religions: {
+      map: "assets/maps/nl-religions.svg",
+      areas: [{ name: "Netherlands", religion: "Christianity", share: 28 }],
     },
     leader: { title: "Prime Minister", people: [{ name: "Rob Jetten", photo: "assets/leaders/nl.jpg" }] },
     famous: [
@@ -551,6 +695,13 @@ export const COUNTRIES = [
         { colours: [0, 1], text: "Also Turkish or Romani in some towns" },
       ],
     },
+    religions: {
+      map: "assets/maps/mk-religions.svg",
+      areas: [
+        { name: "21 municipalities", religion: "Islam", share: 78.3 },
+        { name: "Rest of North Macedonia", religion: "Christianity", share: 79.6 },
+      ],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Hristijan Mickoski", photo: "assets/leaders/mk.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Goran Pandev", photo: "assets/famous/mk-sportsperson.jpg" },
@@ -568,6 +719,10 @@ export const COUNTRIES = [
         { colours: [0], text: "Norwegian" },
         { colours: [0, 1], text: "Norwegian, and Sámi in some towns" },
       ],
+    },
+    religions: {
+      map: "assets/maps/no-religions.svg",
+      areas: [{ name: "Norway", religion: "Lutheranism", share: 61.7 }],
     },
     leader: { title: "Prime Minister", people: [{ name: "Jonas Gahr Støre", photo: "assets/leaders/no.jpg" }] },
     famous: [
@@ -590,6 +745,10 @@ export const COUNTRIES = [
         { colours: [0, 3], text: "Polish, and Lithuanian and Belarusian in some towns" },
       ],
     },
+    religions: {
+      map: "assets/maps/pl-religions.svg",
+      areas: [{ name: "Poland", religion: "Catholicism", share: 71.4 }],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Donald Tusk", photo: "assets/leaders/pl.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Robert Lewandowski", photo: "assets/famous/pl-sportsperson.jpg" },
@@ -606,6 +765,10 @@ export const COUNTRIES = [
       map: "assets/maps/pt-peoples.svg",
       key: [{ colours: [0], text: "Portuguese" }],
     },
+    religions: {
+      map: "assets/maps/pt-religions.svg",
+      areas: [{ name: "Portugal", religion: "Catholicism", share: 80.2 }],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Luís Montenegro", photo: "assets/leaders/pt.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Cristiano Ronaldo", photo: "assets/famous/pt-sportsperson.jpg" },
@@ -621,6 +784,13 @@ export const COUNTRIES = [
     peoples: {
       map: "assets/maps/ro-peoples.svg",
       key: [{ colours: [0], text: "Romanian" }],
+    },
+    religions: {
+      map: "assets/maps/ro-religions.svg",
+      areas: [
+        { name: "Covasna and Harghita", religion: "Catholicism", share: 49.2 },
+        { name: "Rest of Romania", religion: "Eastern Orthodoxy", share: 75.2 },
+      ],
     },
     leader: { title: "Prime Minister", people: [{ name: "Luca Niculescu", photo: "assets/leaders/ro.jpg" }] },
     famous: [
@@ -647,6 +817,10 @@ export const COUNTRIES = [
         { colours: [7], text: "Languages of the other republics" },
       ],
     },
+    religions: {
+      map: "assets/maps/ru-religions.svg",
+      areas: [{ name: "Russia", religion: "Eastern Orthodoxy", share: 67 }],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Mikhail Mishustin", photo: "assets/leaders/ru.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Maria Sharapova", photo: "assets/famous/ru-sportsperson.jpg" },
@@ -661,6 +835,10 @@ export const COUNTRIES = [
     peoples: {
       map: "assets/maps/sm-peoples.svg",
       key: [{ colours: [0], text: "Italian" }],
+    },
+    religions: {
+      map: "assets/maps/sm-religions.svg",
+      areas: [{ name: "San Marino", religion: "Catholicism", share: 85.5 }],
     },
     leader: { title: "Captains Regent", people: [{ name: "Gerardo Giovagnoli" }, { name: "William Casali" }] },
     famous: [
@@ -681,6 +859,14 @@ export const COUNTRIES = [
         { colours: [0, 3], text: "Albanian and Serbian in Kosovo" },
       ],
     },
+    religions: {
+      map: "assets/maps/rs-religions.svg",
+      areas: [
+        { name: "North Bačka", religion: "Catholicism", share: 46.8 },
+        { name: "Kosovo", religion: "Islam", share: 93.5 },
+        { name: "Rest of Serbia", religion: "Eastern Orthodoxy", share: 82.3 },
+      ],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Đuro Macut", photo: "assets/leaders/rs.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Novak Djokovic", photo: "assets/famous/rs-sportsperson.jpg" },
@@ -695,6 +881,10 @@ export const COUNTRIES = [
     peoples: {
       map: "assets/maps/sk-peoples.svg",
       key: [{ colours: [0], text: "Slovak" }],
+    },
+    religions: {
+      map: "assets/maps/sk-religions.svg",
+      areas: [{ name: "Slovakia", religion: "Catholicism", share: 59.8 }],
     },
     leader: { title: "Prime Minister", people: [{ name: "Robert Fico", photo: "assets/leaders/sk.jpg" }] },
     famous: [
@@ -715,6 +905,10 @@ export const COUNTRIES = [
         { colours: [0, 2], text: "Slovene and Hungarian" },
       ],
     },
+    religions: {
+      map: "assets/maps/si-religions.svg",
+      areas: [{ name: "Slovenia", religion: "Catholicism", share: 53.8 }],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Janez Janša", photo: "assets/leaders/si.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Luka Dončić", photo: "assets/famous/si-sportsperson.jpg" },
@@ -729,6 +923,10 @@ export const COUNTRIES = [
     peoples: {
       map: "assets/maps/se-peoples.svg",
       key: [{ colours: [0], text: "Swedish" }],
+    },
+    religions: {
+      map: "assets/maps/se-religions.svg",
+      areas: [{ name: "Sweden", religion: "Lutheranism", share: 50.7 }],
     },
     leader: { title: "Prime Minister", people: [{ name: "Ulf Kristersson", photo: "assets/leaders/se.jpg" }] },
     famous: [
@@ -752,6 +950,10 @@ export const COUNTRIES = [
         { colours: [0, 3, 2], text: "German, Romansh and Italian" },
       ],
     },
+    religions: {
+      map: "assets/maps/ch-religions.svg",
+      areas: [{ name: "Switzerland", religion: "Christianity", share: 54.7 }],
+    },
     leader: { title: "President of the Confederation", people: [{ name: "Ignazio Cassis", photo: "assets/leaders/ch.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Roger Federer", photo: "assets/famous/ch-sportsperson.jpg" },
@@ -770,6 +972,10 @@ export const COUNTRIES = [
         { colours: [0], text: "Ukrainian" },
         { colours: [0, 1], text: "Ukrainian, Russian and Crimean Tatar" },
       ],
+    },
+    religions: {
+      map: "assets/maps/ua-religions.svg",
+      areas: [{ name: "Ukraine", religion: "Eastern Orthodoxy", share: 72 }],
     },
     leader: { title: "Prime Minister", people: [{ name: "Serhii Koretskyi", photo: "assets/leaders/ua.jpg" }] },
     famous: [
@@ -792,21 +998,21 @@ export const COUNTRIES = [
         { colours: [3], text: "Irish and English" },
       ],
     },
+    religions: {
+      map: "assets/maps/gb-religions.svg",
+      areas: [
+        { name: "England", religion: "Christianity", share: 46.3 },
+        { name: "Northern Ireland", religion: "Christianity", share: 79.7 },
+        { name: "Scotland", religion: "Christianity", share: 38.8 },
+        { name: "Wales", religion: "Christianity", share: 43.6 },
+      ],
+    },
     leader: { title: "Prime Minister", people: [{ name: "Andy Burnham", photo: "assets/leaders/gb.jpg" }] },
     famous: [
       { role: "sportsperson", name: "David Beckham", photo: "assets/famous/gb-sportsperson.jpg" },
       { role: "movieStar", name: "Daniel Craig", photo: "assets/famous/gb-movie-star.jpg" },
       { role: "famousPerson", name: "William Shakespeare", photo: "assets/famous/gb-famous-person.jpg" },
     ],
-    religions: {
-      map: "assets/maps/gb-religions.svg",
-      nations: [
-        { name: "England", religion: "Christianity", population: 56490048, followers: 26167899 },
-        { name: "Northern Ireland", religion: "Christianity", population: 1903188, followers: 1516152 },
-        { name: "Scotland", religion: "Christianity", population: 5439842, followers: 2110405 },
-        { name: "Wales", religion: "Christianity", population: 3107494, followers: 1354773 },
-      ],
-    },
   },
   {
     code: "va", name: "Vatican City", capital: "Vatican City", population: 882, populationYear: 2024, populationSource: "estimate",
@@ -816,6 +1022,10 @@ export const COUNTRIES = [
     peoples: {
       map: "assets/maps/va-peoples.svg",
       key: [{ colours: [0], text: "Italian and Latin" }],
+    },
+    religions: {
+      map: "assets/maps/va-religions.svg",
+      areas: [{ name: "Vatican City", religion: "Catholicism" }],
     },
     leader: { title: "President of the Governorate", people: [{ name: "Raffaella Petrini", photo: "assets/leaders/va.jpg" }] },
   },

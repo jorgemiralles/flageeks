@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200">
+  <g id="religions">
+    <path class="land" fill="var(--map-land)" stroke="var(--map-line)" stroke-width=".7" stroke-linejoin="round" d="M142.8 -2L-2 -2L-2 202L270.7 202L302 202L302 -2zM135.7 10L141 17.8L150.8 26.9L146.9 38.8L149.4 46.3L155 53.8L159.9 65.7L159.4 71.8L153.6 84.6L153.6 92.1L171 102.3L184.8 121.7L190.7 143.5L186.7 165.7L170.6 186.2L158.7 190L123.1 184L109.9 180.1L109.3 172.2L116.1 163L125 153.8L130.5 142.4L130.2 124.1L125.4 110.4L119.1 98.1L114.6 84L116 55.2L126.1 26.3L142.8 -2z"/>
+    <path class="catholicism" fill="var(--religion-catholicism)" stroke="var(--map-line)" stroke-width=".7" stroke-linejoin="round" d="M116 55.2L114.6 84L119.1 98.1L125.4 110.4L130.2 124.1L130.5 142.4L125 153.8L116.1 163L109.3 172.2L109.9 180.1L123.1 184L158.7 190L170.6 186.2L186.7 165.7L190.7 143.5L184.8 121.7L171 102.3L153.6 92.1L153.6 84.6L159.4 71.8L159.9 65.7L155 53.8L149.4 46.3L146.9 38.8L150.8 26.9L141 17.8L135.7 10L126.1 26.3z"/>
+  </g>
+  <g id="religions-names-en">
+    <text x="145.3" y="164.4" text-anchor="middle" fill="var(--text)" stroke="var(--religion-catholicism)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" font-size="80%">Liechtenstein <tspan x="145.3" dy="1em">Catholicism 69.6%</tspan></text>
+  </g>
+  <g id="religions-names-es">
+    <text x="148.0" y="164.4" text-anchor="middle" fill="var(--text)" stroke="var(--religion-catholicism)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" font-size="80%">Liechtenstein <tspan x="148.0" dy="1em">Catolicismo 69,6 %</tspan></text>
+  </g>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200">
+  <g id="religions">
+    <path class="land" fill="var(--map-land)" stroke="var(--map-line)" stroke-width=".7" stroke-linejoin="round" d="M-2 -2L-2 202L302 202L302 -2zM122.6 190L73.9 149.1L80 83.7L110.4 10L220.1 18.2L226.1 190z"/>
+    <path class="catholicism" fill="var(--religion-catholicism)" stroke="var(--map-line)" stroke-width=".7" stroke-linejoin="round" d="M220.1 18.2L110.4 10L80 83.7L73.9 149.1L122.6 190L226.1 190z"/>
+  </g>
+  <g id="religions-names-en">
+    <text x="153.6" y="100.4" text-anchor="middle" fill="var(--text)" stroke="var(--religion-catholicism)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" font-size="80%">Vatican City <tspan x="153.6" dy="1em">Catholicism</tspan></text>
+  </g>
+  <g id="religions-names-es">
+    <text x="154.4" y="100.4" text-anchor="middle" fill="var(--text)" stroke="var(--religion-catholicism)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" font-size="80%">Ciudad del Vaticano <tspan x="154.4" dy="1em">Catolicismo</tspan></text>
+  </g>
+</svg>

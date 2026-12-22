@@ -16,35 +16,89 @@ test.afterEach(() => {
   expect(problems).toEqual([]);
 });
 
-/** Opens Learn and moves back from the first country to the United Kingdom, the last but one. */
-async function learnUnitedKingdom(page) {
-  await page.goto("./");
-  await page.locator("#learn-button").click();
-  for (let i = 0; i < 2; i++) await pressArrow(page, "#prev");
-  await expect(page.locator("#country-name")).toHaveText("United Kingdom");
+/** Presses the next arrow until the card of a country. */
+async function moveTo(page, name) {
+  for (let i = 0; i < 47 && (await page.locator("#country-name").textContent()) !== name; i++) {
+    await pressArrow(page, "#next");
+  }
+  await expect(page.locator("#country-name")).toHaveText(name);
 }
 
-test("The back of the United Kingdom card shows the main religion of each nation", async ({ page }) => {
-  await learnUnitedKingdom(page);
+/** Checks the map on the back of a card, and its file: the areas are "name, religion share". */
+async function expectReligions(page, code, name, areas) {
+  await moveTo(page, name);
   await tapCard(page);
-  await expect(page.locator("#religions-title")).toBeVisible();
-  await expect(page.locator("#religions-title")).toHaveText("Main religion by nation");
+  await expect(page.locator("#religions-title")).toHaveText("Main religion");
   await expect(page.locator("#religions-map")).toBeVisible();
-  await expect(page.locator("#religions-map-shape")).toHaveAttribute("href", "assets/maps/gb-religions.svg#nations");
-  await expect(page.locator("#religions-map-names")).toHaveAttribute("href", "assets/maps/gb-religions.svg#nations-names-en");
+  const file = `assets/maps/${code}-religions.svg`;
+  await expect(page.locator("#religions-map-shape")).toHaveAttribute("href", `${file}#religions`);
+  await expect(page.locator("#religions-map-names")).toHaveAttribute("href", `${file}#religions-names-en`);
   await expect(page.locator("#religions-map")).toHaveAttribute(
     "aria-label",
-    "Map of the main religion of each nation of the United Kingdom: England, Christianity, 46.3%; " +
-      "Northern Ireland, Christianity, 79.7%; Scotland, Christianity, 38.8%; Wales, Christianity, 43.6%",
+    `Map of the main religion of ${name}: ${areas.map((area) => area.join(", ")).join("; ")}`,
   );
-  await expect(page.locator("#religions-note")).toHaveText(
-    "Share of the population of each nation, from the censuses of 2021, and of 2022 in Scotland.",
-  );
-  // The map file colours the nations by their religion, and names each one with its religion and share.
-  const svg = await (await page.request.get("assets/maps/gb-religions.svg")).text();
-  expect(svg.match(/<g id="nations">[\s\S]*?<\/g>/)[0]).toContain('fill="var(--religion-christianity)"');
-  const names = svg.match(/<g id="nations-names-en">[\s\S]*?<\/g>/)[0].replace(/<[^>]+>/g, "");
-  for (const [nation, share] of [["England", "46.3%"], ["Northern Ireland", "79.7%"], ["Scotland", "38.8%"], ["Wales", "43.6%"]]) {
-    expect(names).toContain(`${nation} Christianity ${share}`);
+  // There is no text below the map.
+  await expect(page.locator("#religions > *")).toHaveCount(2);
+
+  const svg = await (await page.request.get(file)).text();
+  const shapes = svg.match(/<g id="religions">[\s\S]*?<\/g>/)[0];
+  const names = svg.match(/<g id="religions-names-en">[\s\S]*?<\/g>/)[0].replace(/<[^>]+>/g, "").replaceAll("&amp;", "&");
+  for (const [area, religion, share] of areas) {
+    expect(shapes).toContain(`fill="var(--religion-${religion.toLowerCase().replace(" ", "-")})"`);
+    expect(names).toContain(`${area} ${religion} ${share}`);
+  }
+}
+
+test("The back of every card shows a map of the main religion", async ({ page }) => {
+  await page.goto("./");
+  await page.locator("#learn-button").click();
+  // In the order of the cards, to go through them only once.
+  for (const [code, name, religion, share] of [
+    ["dk", "Denmark", "Lutheranism", "69.8%"],
+    ["de", "Germany", "Christianity", "46.3%"],
+    ["ie", "Ireland", "Catholicism", "69.1%"],
+    ["md", "Moldova", "Eastern Orthodoxy", "94.3%"],
+  ]) {
+    await test.step(name, () => expectReligions(page, code, name, [[name, religion, share]]));
+  }
+});
+
+test("A country is split where its main religion changes", async ({ page }) => {
+  await page.goto("./");
+  await page.locator("#learn-button").click();
+  for (const [code, name, areas] of [
+    ["gh", "Ghana", [
+      ["Northern, Savannah and North East", "Islam", "65.1%"],
+      ["Rest of Ghana", "Christianity", "77.9%"],
+    ]],
+    ["al", "Albania", [["Lezhë", "Catholicism", "74.4%"], ["Rest of Albania", "Islam", "52.1%"]]],
+    ["ba", "Bosnia and Herzegovina", [
+      ["Federation of B&H", "Islam", "71.3%"],
+      ["Republika Srpska", "Eastern Orthodoxy", "81.4%"],
+      ["Brčko District", "Islam", "42.9%"],
+    ]],
+    ["bg", "Bulgaria", [
+      ["Kardzhali, Razgrad and Smolyan", "Islam", "53.1%"],
+      ["Rest of Bulgaria", "Eastern Orthodoxy", "65%"],
+    ]],
+    ["me", "Montenegro", [
+      ["Gusinje, Plav, Rožaje and Ulcinj", "Islam", "86.4%"],
+      ["Rest of Montenegro", "Eastern Orthodoxy", "77.3%"],
+    ]],
+    ["mk", "North Macedonia", [
+      ["21 municipalities", "Islam", "78.3%"],
+      ["Rest of North Macedonia", "Christianity", "79.6%"],
+    ]],
+    ["ro", "Romania", [
+      ["Covasna and Harghita", "Catholicism", "49.2%"],
+      ["Rest of Romania", "Eastern Orthodoxy", "75.2%"],
+    ]],
+    ["rs", "Serbia", [
+      ["North Bačka", "Catholicism", "46.8%"],
+      ["Kosovo", "Islam", "93.5%"],
+      ["Rest of Serbia", "Eastern Orthodoxy", "82.3%"],
+    ]],
+  ]) {
+    await test.step(name, () => expectReligions(page, code, name, areas));
   }
 });

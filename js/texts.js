@@ -38,11 +38,9 @@ export const TEXTS = {
     movieStar: "Movie star",
     famousPerson: "Famous person",
     peoplesByLanguage: "Peoples by language",
-    religionByNation: "Main religion by nation",
-    religionsNote: "Share of the population of each nation, from the censuses of 2021, and of 2022 in Scotland.",
-    nationsMap: (nations) =>
-      "Map of the main religion of each nation of the United Kingdom: " +
-      nations.map(({ name, religion, share }) => `${name}, ${religion}, ${share}`).join("; "),
+    religionsMapOf: (name, areas) =>
+      `Map of the main religion of ${name}: ` +
+      areas.map(({ name, religion, share }) => [name, religion, share].filter(Boolean).join(", ")).join("; "),
     languagesMapOf: (name, key) => `Map of the official languages of ${name}: ${key.join("; ")}`,
   },
   es: {
@@ -83,11 +81,11 @@ export const TEXTS = {
     movieStar: "Estrella de cine",
     famousPerson: "Personaje famoso",
     peoplesByLanguage: "Pueblos por lengua",
-    religionByNation: "Religión principal por nación",
-    religionsNote: "Porcentaje de la población de cada nación, según los censos de 2021, y de 2022 en Escocia.",
-    nationsMap: (nations) =>
-      "Mapa de la religión principal de cada nación del Reino Unido: " +
-      nations.map(({ name, religion, share }) => `${name}, ${religion.toLocaleLowerCase("es")}, ${share}`).join("; "),
+    religionsMapOf: (name, areas) =>
+      `Mapa de la religión principal de ${name}: ` +
+      areas
+        .map(({ name, religion, share }) => [name, religion.toLocaleLowerCase("es"), share].filter(Boolean).join(", "))
+        .join("; "),
     languagesMapOf: (name, key) => `Mapa de las lenguas oficiales de ${name}: ${key.join("; ")}`,
   },
 };

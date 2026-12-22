@@ -10,7 +10,7 @@ async function saveImages() {
       flag,
       map,
       peoples.map,
-      ...(religions ? [religions.map] : []),
+      religions.map,
       ...leader.people.flatMap(({ photo }) => photo ?? []),
       ...famous.map(({ photo }) => photo),
     ]).map(

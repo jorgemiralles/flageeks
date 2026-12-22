@@ -24,6 +24,10 @@
   --lang-6: light-dark(#0f8a8a, #5ccfcf);
   --lang-7: light-dark(#6b6b2a, #c4c46a);
   --religion-christianity: light-dark(#f0c878, #6e5524);
+  --religion-catholicism: light-dark(#f2b8a0, #7a4632);
+  --religion-eastern-orthodoxy: light-dark(#b9c4f0, #414f8c);
+  --religion-lutheranism: light-dark(#d9c2ea, #5e4478);
+  --religion-islam: light-dark(#a5d8b0, #2f6440);
 }
 
 :root[data-theme="light"] {
@@ -380,13 +384,6 @@ select:focus-visible {
     var(--swatch-2) 3px 6px,
     var(--swatch-3) 6px 9px
   );
-}
-
-/* The note below the map of religions, only on the United Kingdom card. */
-.card .note {
-  margin: -0.5rem 0 1rem;
-  color: var(--muted);
-  font-size: 0.875rem;
 }
 
 .card .president {
