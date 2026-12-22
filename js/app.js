@@ -9,6 +9,7 @@ import "./theme.js";
 
 const home = document.getElementById("home");
 const learn = document.getElementById("learn");
+const settingsMenu = document.getElementById("settings-menu");
 const card = document.querySelector(".card");
 const flag = document.getElementById("flag");
 const countryName = document.getElementById("country-name");
@@ -228,6 +229,8 @@ function turnCard(event) {
 }
 
 function showLearn() {
+  // Otherwise a menu left open would be open again on going back to the home screen.
+  settingsMenu.hidePopover();
   home.hidden = true;
   learn.hidden = false;
   render();
