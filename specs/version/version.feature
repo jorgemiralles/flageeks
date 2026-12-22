@@ -10,20 +10,20 @@ Feature: Version of the app
 
     Examples:
       | language | text                                                 |
-      | English  | Version 0.4.1 · Updated December 22, 2026              |
-      | Spanish  | Versión 0.4.1 · Actualizada el 22 de diciembre de 2026 |
+      | English  | Version 0.4.2 · Updated December 22, 2026              |
+      | Spanish  | Versión 0.4.2 · Actualizada el 22 de diciembre de 2026 |
 
   Scenario: The version changes language at once
     Given I am on the home page in English
     When I choose the language "Español" in the menu
     And I go back to the home page
-    Then I see "Versión 0.4.1 · Actualizada el 22 de diciembre de 2026" at the bottom of the window
+    Then I see "Versión 0.4.2 · Actualizada el 22 de diciembre de 2026" at the bottom of the window
 
   Scenario Outline: The date is the same everywhere
     Given the app is in English
     And my device is in the time zone of <place>
     When I open the home page
-    Then I see "Version 0.4.1 · Updated December 22, 2026"
+    Then I see "Version 0.4.2 · Updated December 22, 2026"
 
     Examples:
       | place       |
@@ -43,7 +43,7 @@ Feature: Version of the app
     Given I have opened the app once with a connection
     And I have no connection
     When I open the app again
-    Then I see "Version 0.4.1 · Updated December 22, 2026"
+    Then I see "Version 0.4.2 · Updated December 22, 2026"
 
   Scenario: The version is visible on a phone without scrolling
     Given I am on a phone, in the browser with its address bar or in the installed app
