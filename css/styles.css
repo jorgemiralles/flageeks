@@ -53,8 +53,9 @@ body {
 
 body {
   display: grid;
+  grid-template-rows: 1fr auto;
   place-items: center;
-  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   padding: 1rem;
   background: var(--bg);
@@ -142,6 +143,12 @@ select:focus-visible {
 
 #learn-button:hover {
   background: var(--accent-hover);
+}
+
+#version {
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-align: center;
 }
 
 /* Learn screen */

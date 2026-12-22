@@ -6,9 +6,11 @@ import { onSwipe, slide } from "./slide.js";
 import { wikipediaUrl } from "./wikipedia.js";
 import "./pwa.js";
 import "./theme.js";
+import "./version.js";
 
 const home = document.getElementById("home");
 const learn = document.getElementById("learn");
+const version = document.getElementById("version");
 const card = document.querySelector(".card");
 const flag = document.getElementById("flag");
 const countryName = document.getElementById("country-name");
@@ -229,6 +231,7 @@ function turnCard(event) {
 
 function showLearn() {
   home.hidden = true;
+  version.hidden = true;
   learn.hidden = false;
   render();
 }
@@ -236,6 +239,7 @@ function showLearn() {
 function showHome() {
   learn.hidden = true;
   home.hidden = false;
+  version.hidden = false;
 }
 
 function move(step) {

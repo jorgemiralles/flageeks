@@ -17,6 +17,7 @@ const APP_FILES = [
   "js/spanish.js",
   "js/texts.js",
   "js/theme.js",
+  "js/version.js",
   "js/wikipedia.js",
   "manifest.webmanifest",
   "assets/icons/icon.svg",
