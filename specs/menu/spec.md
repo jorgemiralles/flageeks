@@ -31,7 +31,7 @@ The menu screen is a new section of `<main>`, between `#home` and `#learn`:
 
 ```html
 <section id="menu" hidden>
-  <button id="menu-home-button" class="home-button" type="button" data-text="home">Home</button>
+  <button id="menu-home-button" class="home-button" type="button" aria-label="Home" data-label="home"><!-- house icon --></button>
   <h1 data-text="menu">Menu</h1>
   <section id="settings" aria-labelledby="settings-title">
     <h2 id="settings-title" data-text="settings">Settings</h2>

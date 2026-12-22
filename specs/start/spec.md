@@ -106,7 +106,7 @@ export const COUNTRIES = [
     </section>
 
     <section id="learn" hidden>
-      <button id="home-button" type="button">Home</button>
+      <button id="home-button" class="home-button" type="button" aria-label="Home"><!-- house icon --></button>
       <div id="country-browser">
         <button id="prev" type="button" aria-label="Previous country">←</button>
         <article class="card" aria-live="polite">
@@ -169,6 +169,7 @@ export const COUNTRIES = [
 | Each country shows its facts | `#next` → `move(1)` → `render()` sets every fact and year |
 | The arrows wrap around at both ends | `#prev` and `#next` → modulo in `move()` (0 → last, last → 0) |
 | Keyboard arrows move between countries | `keydown` handler |
+| The Home and Search buttons are icons with a name | `aria-label` and `data-label` on both buttons, and section 6 |
 | Going home and coming back to the same country | `#home-button` → `showHome()`; `showLearn()` doesn't change `currentIndex` |
 
 ## 6. Styling (`css/styles.css`)
@@ -177,7 +178,7 @@ export const COUNTRIES = [
 - **Card:** `width: min(360px, 70vw)`, rounded corners and a soft shadow. The country's name is at the top, above the flag. The flag image is full width with a 1px border, so white stripes stay visible.
 - **Years:** the `.year` class gives smaller, muted text directly under the figure.
 - **Facts:** labels and values are two columns. Long values wrap inside their column, so the card never scrolls sideways at 320px.
-- **Buttons:** the primary **Learn** button is a pill, the **Home** button is a smaller pill in the surface colour, and the arrows are round. Buttons size to their content, never to fixed widths.
+- **Buttons:** the primary **Learn** button is a pill, and the arrows are round. The **Home** button is a house icon: an inline SVG drawn with `currentColor`, like the one of the menu button. It is 44×44px, round and in the surface colour. Under 480px it has no background or shadow, and the icon is in the accent colour. Buttons with text size to their content, never to fixed widths.
 - **Responsive:** under 480px, the arrows move below the card, side by side.
 - **Font:** the system font stack.
 

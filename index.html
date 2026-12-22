@@ -38,7 +38,11 @@
     </section>
 
     <section id="menu" hidden>
-      <button id="menu-home-button" class="home-button" type="button" data-text="home">Home</button>
+      <button id="menu-home-button" class="home-button" type="button" aria-label="Home" data-label="home">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-6h4v6"/>
+        </svg>
+      </button>
       <h1 data-text="menu">Menu</h1>
       <section id="settings" aria-labelledby="settings-title">
         <h2 id="settings-title" data-text="settings">Settings</h2>
@@ -62,8 +66,16 @@
 
     <section id="learn" hidden>
       <div id="learn-buttons">
-        <button id="home-button" class="home-button" type="button" data-text="home">Home</button>
-        <button id="search-button" class="home-button" type="button" data-text="search">Search</button>
+        <button id="home-button" class="home-button" type="button" aria-label="Home" data-label="home">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-6h4v6"/>
+          </svg>
+        </button>
+        <button id="search-button" class="home-button" type="button" aria-label="Search" data-label="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M16 16l5 5M18 10.5a7.5 7.5 0 1 1-15 0a7.5 7.5 0 0 1 15 0"/>
+          </svg>
+        </button>
       </div>
       <div id="country-browser">
         <button id="prev" type="button" aria-label="Previous country" data-label="previous">←</button>
@@ -166,7 +178,11 @@
     </section>
 
     <section id="quiz" aria-labelledby="quiz-question" hidden>
-      <button id="quiz-home-button" class="home-button" type="button" data-text="home">Home</button>
+      <button id="quiz-home-button" class="home-button" type="button" aria-label="Home" data-label="home">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-6h4v6"/>
+        </svg>
+      </button>
       <div id="quiz-card">
         <h2 id="quiz-question" tabindex="-1" data-text="quizQuestion">Which country has this flag?</h2>
         <img id="quiz-flag" alt="">
