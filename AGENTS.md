@@ -79,19 +79,22 @@ playwright.config.js  # browsers and test settings
 
 ```
 uv run tools/maps.py Japan "South Korea"  # only these countries
-uv run tools/maps.py                      # all of them, in about 2 minutes
+uv run tools/maps.py                      # all of them, in several minutes
 ```
+
+After a change to one country, draw only that one. After a change to the script itself, draw all of them, and check with `git diff --stat` that only the maps you meant to change are different.
 
 To add a country:
 
 1. Add it to `js/countries.js`, with its `neighbours`, its `map` path and its `religions`. The script reads them from there.
 2. Add its values to `js/spanish.js`, and the names of new neighbours, unless they are the same in Spanish. The script reads the Spanish names from there.
 3. Run the script with its name. If it says that a name isn't in Natural Earth, add the name used there to `NATURAL_EARTH_NAMES`.
-4. Look at the map in the app, on a desktop and on a phone, in both languages. If a name is badly placed or the country is too small, adjust it in `SETTINGS` and run the script again.
+4. Look at the map in the app, on a desktop and on a phone, in both languages. If a name is badly placed or the country is too small, adjust it in `SETTINGS`, or in `RELIGIONS_AT` for the map of religions, and run the script again.
+5. Update `COUNTRY_COUNT` and `EXTRA_MAP_COUNT` (two more per country) in `tests/pwa.spec.js`.
 
 For each country, the script also draws `assets/maps/<code>-peoples.svg`, the map of its official languages, from the Natural Earth provinces. Its areas are in `LANGUAGE_AREAS`, with the same colour numbers as the key in `js/countries.js`: change both together. The choices for those maps are in `specs/peoples/spec.md`.
 
-It also draws `assets/maps/<code>-religions.svg`, the map of the main religion. The areas of the countries that are split are in `RELIGION_AREAS`, with the same names as in `religions.areas` in `js/countries.js`: change both together. The choices and the sources are in `specs/religions/spec.md`.
+It also draws `assets/maps/<code>-religions.svg`, the map of the main religion. The areas of the countries that are split are in `RELIGION_AREAS`, with the same names as in `religions.areas` in `js/countries.js`: change both together. Split a country only when an official census shows that the main religion changes between its parts. Elsewhere, use the census, or else a survey, a register or an estimate. The app shows no sources, so write the source of every figure in `specs/religions/spec.md`, with the choices, and leave `share` out where no figure is published.
 
 Don't edit the map files by hand, because the script overwrites them. The choices about borders are in `specs/map/spec.md`.
 
@@ -121,6 +124,8 @@ Each feature has its own folder, `specs/<feature>/`, containing:
 1. `<feature>.feature`: the user story, in Gherkin. Write this first.
 2. `spec.md`: the technical specification. It maps every scenario to the code that satisfies it. It doesn't repeat what's in this file, and has no status, plans, open questions or test checklists. A spec that builds on another one links to it and describes only what changes.
 
+When the user asks to see an example first, make it in a temporary folder outside the repo, with real data, and show a picture of it. Write the story and the spec after the user agrees.
+
 `specs/start/` is the first feature, and the base the others build on.
 
 ## Testing
@@ -136,7 +141,8 @@ npx playwright test --ui         # run and debug tests in a window
 
 - Test **only the most important scenarios**: one per `.feature` file, its main path, or two when a second one protects something that breaks easily. Name each test after its scenario, with the same steps and values. A Scenario Outline is one test, with a `test.step()` per example. The other scenarios are checked by hand, as in the new feature workflow. `specs/europe/europe.feature` has no test file: don't add tests for each new country.
 - Find elements by their ids. Write expected values out instead of importing them from `js/`, so wrong data makes a test fail.
-- `npm test` starts its own server, which serves the repo under `/flageeks/` like Pages does. Live Server isn't needed. The port depends on the folder (`tests/port.js`), so several worktrees can run their tests at the same time. In one folder, run them once at a time.
+- A test that looks at several countries opens Learn once and visits them in the order of the cards. Going back to the first card for each one makes it time out.
+- `npm test` starts its own server, which serves the repo under `/flageeks/` like Pages does. Live Server isn't needed. The port depends on the folder (`tests/port.js`), so several worktrees can run their tests at the same time. In one folder, run them once at a time, or give each run its own port and results folder, for example to split them in three: `PORT=24101 npm test -- --shard=1/3 --workers=1 --output=test-results/1`.
 - GitHub Actions runs the tests on every push, on any branch. On `main`, a failed test stops the deployment. Pushes that only change `.claude/`, `specs/` or Markdown files start no run. This project doesn't use pull requests.
 
 ## Working in several sessions
@@ -154,6 +160,7 @@ Several Claude Code sessions can work on this repo at the same time. Each one th
 - Run git only in your own worktree. Never touch the worktree or the branch of another session.
 - Don't use `git stash`: all worktrees share one stash. Make a temporary commit on your branch instead.
 - Don't run `npm ci` in a worktree: it uses the `node_modules/` of the main checkout. Only when the branch changes `package-lock.json`, run it in the worktree, so that the other sessions keep their packages.
+- In a Linux sandbox, `npm test` can say `playwright: not found`, because `node_modules/` has no command links there. From a worktree, run `node ../../../node_modules/@playwright/test/cli.js test` instead, with the same options.
 - When several sessions test at the same time, a test can time out only because the computer is busy. Run `npm test -- --workers=2` then, and repeat a test that timed out before looking for a bug.
 - `node tests/server.js` serves the worktree and prints its address. With Live Server open on the main checkout, a worktree is at `http://127.0.0.1:5500/.claude/worktrees/<name>/`.
 
@@ -168,9 +175,9 @@ git push origin HEAD:main
 git switch <branch>
 ```
 
-If the push is rejected, another session merged first: repeat all the steps from `git fetch`. Never force the push. If the merge has conflicts, keep the changes of both sides, and ask the user when they contradict each other. Then the user updates the main checkout with `git pull --ff-only`.
+If the push is rejected, another session merged first: repeat all the steps from `git fetch`. Never force the push. If the merge has conflicts, keep the changes of both sides, and ask the user when they contradict each other. After a conflict, check that the data of both sides is still in `js/countries.js`, and work out the counts in `tests/pwa.spec.js` again. After the push, wait until GitHub Actions has deployed the commit, and check the live site. Then the user updates the main checkout with `git pull --ff-only`.
 
-**Clean up**, after the merge: remove only your own worktree, with the `ExitWorktree` tool, or with `git worktree remove <path>` and `git branch -d <branch>` from the main checkout. Don't use `--force`: if git refuses, there is work that isn't saved. Don't run `git worktree prune`: on Windows, git can't find the worktrees that were made in a Linux sandbox, and would forget them.
+**Clean up**, after the merge: remove only your own worktree, with the `ExitWorktree` tool, or with `git worktree remove <path>` and `git branch -d <branch>` from the main checkout. Don't use `--force`: if git refuses, there is work that isn't saved. The exception is `git branch -d` when only the main checkout is behind: run `git branch -u origin/main <branch>` first, so that git compares the branch with the published `main`. Don't run `git worktree prune`: on Windows, git can't find the worktrees that were made in a Linux sandbox, and would forget them.
 
 ## Versions
 
@@ -186,7 +193,7 @@ The home screen shows the version of the app and the date it was published. The 
 
 **Publish:**
 
-1. On the branch, set `VERSION` and `UPDATED` in `js/version.js`: the new number, and the day it is published, as `YYYY-MM-DD`. Put the same values in `specs/version/version.feature` and `tests/version.spec.js`. If the merge is on a later day, change the date first.
+1. On the branch, set `VERSION` and `UPDATED` in `js/version.js`: the new number, and the day it is published, as `YYYY-MM-DD`. Put the same values in `specs/version/version.feature`, `specs/version/spec.md` and `tests/version.spec.js`. If the merge is on a later day, change the date first.
 2. Commit it on its own: `chore(release): version 0.3.0`.
 3. Merge as in "Merge", with all the tests passing, and push `main`.
 4. Wait until GitHub Actions has tested and deployed that commit, and check that the site shows the new version and date.
