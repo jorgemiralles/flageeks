@@ -9,7 +9,7 @@
 This feature adds:
 
 - A **footer** at the bottom of the home screen only, with the version of the app and the date it was updated, in the current language.
-- A **git tag** with the same number after a `v`, `v0.2`, on the commit of `main` that publishes it.
+- A **git tag** with the same number after a `v`, `v0.3.0`, on the commit of `main` that publishes it.
 
 There is no build step, so the version and the date are written by hand in one place, `js/version.js`, and change only with a new version. A push to `main` that isn't a new version leaves them as they are.
 
@@ -32,7 +32,7 @@ It is empty until `js/version.js` fills it, so the version isn't repeated in the
 ### Version (`js/version.js`)
 
 ```js
-const VERSION = "0.2";
+const VERSION = "0.3.0";
 const UPDATED = "2026-12-22"; // The day this version was published.
 ```
 
@@ -40,7 +40,7 @@ const UPDATED = "2026-12-22"; // The day this version was published.
 
 | Key | English | Spanish |
 |---|---|---|
-| `version(version, date)` | Version 0.2 · Updated December 22, 2026 | Versión 0.2 · Actualizada el 22 de diciembre de 2026 |
+| `version(version, date)` | Version 0.3.0 · Updated December 22, 2026 | Versión 0.3.0 · Actualizada el 22 de diciembre de 2026 |
 
 The date is formatted with `Intl.DateTimeFormat`, with `dateStyle: "long"`, in `en-US` and `es-ES` like the figures. An ISO date without a time is midnight UTC, so the format uses `timeZone: "UTC"`: otherwise it would show the day before in America.
 
@@ -82,10 +82,7 @@ In `sw.js`, `APP_FILES` includes `js/version.js`, and `APP_FILE_COUNT` in `tests
 
 ## 6. Publishing a version
 
-This goes in `AGENTS.md`, as a new "Versions" section:
-
-1. Change `VERSION` and `UPDATED` in `js/version.js`, and the values in `specs/version/version.feature` and `tests/version.spec.js`.
-2. After the merge is pushed to `main`, tag that commit and push the tag: `git tag -a v0.2 -m "Version 0.2"`, then `git push origin v0.2`.
+The number follows Semantic Versioning. How to choose it, publish it and tag it is in "Versions" in `AGENTS.md`.
 
 Pushing a tag starts no test run and no deployment, because the workflow only follows branches.
 
