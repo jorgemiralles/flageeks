@@ -173,7 +173,7 @@ export const COUNTRIES = [
 
 ## 6. Styling (`css/styles.css`)
 
-- **Layout:** the body is centred with CSS Grid (`place-items: center`). On the Learn screen, the **Home** button is centred above `#country-browser`, a Flexbox row: arrow, card, arrow.
+- **Layout:** the body is centred with CSS Grid (`place-items: center`). The Learn screen starts at the top of the window instead (`specs/map/spec.md`). There, the **Home** button is centred above `#country-browser`, a Flexbox row: arrow, card, arrow.
 - **Card:** `width: min(360px, 70vw)`, rounded corners and a soft shadow. The country's name is at the top, above the flag. The flag image is full width with a 1px border, so white stripes stay visible.
 - **Years:** the `.year` class gives smaller, muted text directly under the figure.
 - **Facts:** labels and values are two columns. Long values wrap inside their column, so the card never scrolls sideways at 320px.

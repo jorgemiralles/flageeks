@@ -194,6 +194,7 @@ The slide and the swipe work on both sides. `js/slide.js` doesn't change: its gh
 |---|---|
 | The back of each card shows the map with the names of the neighbours | `neighbours` and `map` in `COUNTRIES`, `renderMap()` → `#country-map` and its `aria-label` |
 | The card turns over to the map and back to the flag | `turnCard()` → `flip()`, and `.flip-button` hidden from view |
+| Each side of the card is as tall as its contents | `.card .side[inert]` in section 6, and `WHOLE` in `js/flip.js` |
 | Tapping or clicking any part of the card turns it over | the click listener on `.card`, and `cursor: pointer` |
 | Swiping changes the country without turning the card | the 10 px check in `turnCard()` |
 | A hint below the card says how to turn it over | `#flip-hint`, `hintTap` and `hintClick` in `js/texts.js`, and the `pointer` media query in section 6 |
@@ -217,10 +218,10 @@ The slide and the swipe work on both sides. `js/slide.js` doesn't change: its gh
 | `--map-country` | `#2f5bea` | `#8aa4ff` | the country and the circle |
 | `--map-line` | `#7c879d` | `#10141d` | borders and coasts |
 
-- **Sides:** `.card` is a grid and both sides share its one cell, so the card keeps its size when it turns. The padding, background, corners and shadow move from `.card` to `.side`. A side with `inert` has `visibility: hidden`.
+- **Sides:** the card is as tall as the side shown, so the front ends at its own contents. The padding, background, corners and shadow move from `.card` to `.side`. A side with `inert` has `visibility: hidden`, and is `position: absolute` with no height and `overflow: clip`, so it makes neither the card nor the page longer. `flip()` shows it whole while it turns. The Learn screen is aligned to the top of the window, so the card doesn't move when its height changes.
 - **Card:** `.card` has `cursor: pointer`.
 - **Hint:** `.hint` is centred, 0.875rem, in `--muted`. `.hint-click` is shown only with `@media (pointer: fine)`, and `.hint-tap` only without it.
-- **Buttons:** `.flip-button` is a pill in the accent colour. It is always `position: absolute`, so it takes no space and the card keeps its size. It is hidden from view with `clip-path: inset(50%)`, as the arrows on phones, except on `:focus-visible`: then it appears centred over the bottom of its side (`.side` is `position: relative`). Screen readers find it either way.
+- **Buttons:** `.flip-button` is a pill in the accent colour. It is always `position: absolute`, so it takes no space. It is hidden from view with `clip-path: inset(50%)`, as the arrows on phones, except on `:focus-visible`: then it appears centred over the bottom of its side (`.side` is `position: relative`). Screen readers find it either way.
 - **Map:** `.map` reaches the edges of the card, with `aspect-ratio: 3 / 2` and a 1px border above and below. It is styled by class, because the ghost has no ids.
 - **Names:** `font-size` on `.map` is in map units, and the names inherit it: 10.5 units, or 13 under 480px. The names are then about 10px high on a 320px phone.
 
