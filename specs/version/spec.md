@@ -59,7 +59,7 @@ A new module, imported by `js/app.js` with `import "./version.js";`. It exports 
 | Module loads | `renderVersion()` |
 | `change` on `#language-select` | `renderVersion()`. It runs after the listener of `js/language.js`, which sets the language, because that module is imported first. |
 
-In `js/app.js`, `showLearn()` hides `#version` and `showHome()` shows it.
+In `js/app.js`, `showLearn()` and `showMenu()` hide `#version`, and `showHome()` shows it.
 
 In `sw.js`, `APP_FILES` includes `js/version.js`, and `APP_FILE_COUNT` in `tests/pwa.spec.js` goes up by one.
 
@@ -70,7 +70,7 @@ In `sw.js`, `APP_FILES` includes `js/version.js`, and `APP_FILE_COUNT` in `tests
 | The home page shows the version and its date | `renderVersion()`; the body grid in section 5 |
 | The version changes language at once | `change` on `#language-select` |
 | The date is the same everywhere | `timeZone: "UTC"` |
-| The version is only on the home page | `showLearn()` and `showHome()` |
+| The version is only on the home page | `showLearn()`, `showMenu()` and `showHome()` |
 | The version is shown without a connection | `js/version.js` in `APP_FILES` |
 | The version fits on a small phone | the text wraps; section 5 |
 

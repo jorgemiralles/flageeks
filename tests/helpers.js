@@ -1,10 +1,9 @@
 import { expect, test } from "@playwright/test";
 
-/** Opens the settings menu of the home screen, if it isn't open yet. */
-export async function openSettings(page) {
-  const menu = page.locator("#settings-menu");
-  if (!(await menu.isVisible())) await page.locator("#settings-button").click();
-  await expect(menu).toBeVisible();
+/** Opens the menu screen from the home screen. */
+export async function openMenu(page) {
+  await page.locator("#menu-button").click();
+  await expect(page.locator("#menu")).toBeVisible();
 }
 
 /** Presses an arrow. Phones hide the arrows from view, so there it uses the keyboard instead of a click. */

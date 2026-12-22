@@ -11,7 +11,9 @@ import "./version.js";
 const home = document.getElementById("home");
 const learn = document.getElementById("learn");
 const version = document.getElementById("version");
-const settingsMenu = document.getElementById("settings-menu");
+const menu = document.getElementById("menu");
+const menuButton = document.getElementById("menu-button");
+const menuHomeButton = document.getElementById("menu-home-button");
 const card = document.querySelector(".card");
 const flag = document.getElementById("flag");
 const countryName = document.getElementById("country-name");
@@ -231,16 +233,22 @@ function turnCard(event) {
 }
 
 function showLearn() {
-  // Otherwise a menu left open would be open again on going back to the home screen.
-  settingsMenu.hidePopover();
   home.hidden = true;
   version.hidden = true;
   learn.hidden = false;
   render();
 }
 
+function showMenu() {
+  home.hidden = true;
+  version.hidden = true;
+  menu.hidden = false;
+  menuHomeButton.focus();
+}
+
 function showHome() {
   learn.hidden = true;
+  menu.hidden = true;
   home.hidden = false;
   version.hidden = false;
 }
@@ -252,6 +260,11 @@ function move(step) {
 
 document.getElementById("learn-button").addEventListener("click", showLearn);
 document.getElementById("home-button").addEventListener("click", showHome);
+menuButton.addEventListener("click", showMenu);
+menuHomeButton.addEventListener("click", () => {
+  showHome();
+  menuButton.focus();
+});
 // Where the last press on the card started, to tell a tap from a swipe, a drag or a text selection.
 let pressStart = null;
 card.addEventListener("pointerdown", (event) => {

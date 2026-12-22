@@ -9,7 +9,7 @@
 This feature adds:
 
 - The whole app in **Spanish**: the interface, the country data, the number formats, the names on the maps and the texts for screen readers.
-- A **language picker** in the [settings menu](../settings/spec.md) of the home screen, with **English** and **Español**, each written in its own language.
+- A **language picker** in the settings of the [menu screen](../menu/spec.md), with **English** and **Español**, each written in its own language.
 - The first time, the language follows the device: the first of its preferred languages that is English or Spanish, in any regional variant, or English if there is none. A choice in the picker wins, and is remembered in that browser.
 
 Countries keep the same order in both languages, so the arrows and the current country don't depend on the language.
@@ -55,10 +55,10 @@ The texts in the HTML stay in English. Those that change have an attribute with 
 | `data-label` | `aria-label` | `<button id="prev" … data-label="previous">←</button>` |
 | `data-title` | `title` | `<abbr data-text="hdi" data-title="hdiTitle" …>HDI</abbr>` |
 
-The two pickers share a container, `#settings-menu`, which [`specs/settings/spec.md`](../settings/spec.md) describes:
+The two pickers share a container, `#settings`, which [`specs/menu/spec.md`](../menu/spec.md) describes:
 
 ```html
-<div id="settings-menu" popover>
+<section id="settings" aria-labelledby="settings-title">
   <div id="language-picker">
     <label for="language-select" data-text="languagePicker">Language</label>
     <select id="language-select" autocomplete="off">
@@ -67,7 +67,7 @@ The two pickers share a container, `#settings-menu`, which [`specs/settings/spec
     </select>
   </div>
   <div id="theme-picker"><!-- unchanged, with data-text in its label and options --></div>
-</div>
+</section>
 ```
 
 In `#country-map`, the names are drawn over the shapes by a second `<use>`:
@@ -258,7 +258,7 @@ When the texts are set, `<html>` gets the attribute `data-translated`. Until the
 
 `render()` takes every text from `getTexts()`, every value from `translate()`, and the number formats of the current language. `renderMap()` also sets the `href` of `#country-map-names` to `{map}#names-{language}`, and sorts the translated neighbours in its label with `localeCompare()` in the current language.
 
-Changing the language doesn't need to update the card: the picker is only on the home screen, and `showLearn()` calls `render()`.
+Changing the language doesn't need to update the card: the picker is only on the menu screen, and `showLearn()` calls `render()`.
 
 ### `sw.js`
 
@@ -270,19 +270,19 @@ Changing the language doesn't need to update the card: the picker is only on the
 |---|---|
 | The language picker offers English and Spanish | `#language-select` and its label |
 | The first language follows the device | `navigator.languages`, read by the script in `<head>` |
-| The home page changes language at once | `change` on `#language-select` → `data-text` |
+| The app changes language at once | `change` on `#language-select` → `data-text` |
 | A chosen language wins over the device language and is remembered | `localStorage`, read by the script in `<head>` |
 | Each country shows its facts in Spanish | `render()` → `getTexts()`, `translate()` and the `es-ES` formats |
 | Estimates and missing figures are in Spanish | `estimate()` and `noData` in `TEXTS` |
 | The map is in Spanish | `#country-map-names` → `#names-es`; `renderMap()` translates and sorts the neighbours in the label |
 | Screen readers get Spanish too | `lang` on `<html>`, `flagOf()`, `mapOf()`, `data-label` and `data-title` |
-| Changing the language keeps my country | the picker is inside `#home`; `currentIndex` doesn't change |
+| Changing the language keeps my country | the picker is inside `#menu`; `currentIndex` doesn't change |
 | The language can be changed when choices cannot be saved | `try`/`catch` around `localStorage` |
 | Spanish fits on a small phone | long values wrap in their column |
 
 ## 7. Styling (`css/styles.css`)
 
-- **Pickers:** both share the styles of the theme picker. Their layout is in [`specs/settings/spec.md`](../settings/spec.md).
+- **Pickers:** both share the styles of the theme picker. Their layout is in [`specs/menu/spec.md`](../menu/spec.md).
 - **Country name:** `min(1.75rem, 7vw)`, so it is smaller under 400px and long names such as Liechtenstein fit in the card with any system font.
 - **Before translation:** `:root:not([lang="en"], [data-translated]) body { visibility: hidden; }`
 

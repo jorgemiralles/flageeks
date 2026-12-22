@@ -9,7 +9,7 @@
 This feature adds:
 
 - A **dark theme** next to the existing light one, whose colours don't change.
-- A **theme picker** in the [settings menu](../settings/spec.md) of the home screen, with three options: **System**, **Light** and **Dark**.
+- A **theme picker** in the settings of the [menu screen](../menu/spec.md), with three options: **System**, **Light** and **Dark**.
 - **System** is the default and follows the device, also when the device changes while the app is open.
 - The choice is remembered in that browser.
 
@@ -44,7 +44,7 @@ In `<head>`, before the stylesheet:
 
 Modules are deferred, so `js/app.js` can run after the first paint. This script is therefore the one exception to the single module entry point. It declares no variables.
 
-In `#settings-menu`, which [`specs/settings/spec.md`](../settings/spec.md) describes. It is inside `#home`, so it is hidden together with the home screen:
+In `#settings`, on the menu screen, which [`specs/menu/spec.md`](../menu/spec.md) describes:
 
 ```html
 <div id="theme-picker">
@@ -77,7 +77,7 @@ A new module, imported by `js/app.js` with `import "./theme.js";`. It exports no
 
 Device theme changes need no JavaScript: the CSS follows them.
 
-`showLearn()` in `js/app.js` hides `#home`, and the picker with it. The theme stays, because it is set on `<html>`.
+The picker is only on the menu screen. The theme stays on the others, because it is set on `<html>`.
 
 ### Scenario mapping
 
@@ -87,7 +87,7 @@ Device theme changes need no JavaScript: the CSS follows them.
 | The system theme follows the device | no `data-theme` → `color-scheme: light dark` |
 | A chosen theme wins over the device theme and is remembered | `applyTheme()` → `data-theme` sets a single `color-scheme`; `localStorage`, read by the script in `<head>`, then `renderPicker()` |
 | Going back to the system theme | `applyTheme("system")` removes `data-theme` and the saved choice |
-| The theme can only be changed on the home page, and my choice stays while learning | the picker is inside `#home`, which `showLearn()` hides; `data-theme` is on `<html>`, not on a screen |
+| The theme can only be changed in the menu, and my choice stays while learning | the picker is inside `#menu`; `data-theme` is on `<html>`, not on a screen |
 | The theme can be changed when choices cannot be saved | `try`/`catch` around `localStorage` |
 
 ## 5. Styling (`css/styles.css`)

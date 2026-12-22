@@ -1,7 +1,7 @@
 // The most important scenarios in specs/language/language.feature, with the same names and values.
 // The texts are written out on purpose: importing them from js/ would hide wrong ones.
 import { expect, test } from "@playwright/test";
-import { openSettings, tapCard } from "./helpers.js";
+import { openMenu, tapCard } from "./helpers.js";
 
 let problems = [];
 
@@ -18,13 +18,14 @@ test.afterEach(() => {
 });
 
 async function chooseLanguage(page, label) {
-  await openSettings(page);
+  await openMenu(page);
   await page.locator("#language-select").selectOption({ label });
 }
 
 async function openInSpanish(page) {
   await page.goto("./");
   await chooseLanguage(page, "Español");
+  await page.locator("#menu-home-button").click();
 }
 
 /** Opens Learn and moves to the country with this name. */
