@@ -86,6 +86,13 @@ Feature: Learn countries
     When I press the left arrow key
     Then I see the name "Argentina"
 
+  Scenario: The Home and Search buttons are icons with a name
+    Given I am learning "Argentina"
+    Then I see a house and a magnifying glass above the card, without text
+    And a screen reader calls them "Home" and "Search"
+    When I use the app in Spanish
+    Then a screen reader calls them "Inicio" and "Buscar"
+
   Scenario: Going home and coming back to the same country
     Given I am learning "Spain"
     When I press the "Home" button

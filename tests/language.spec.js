@@ -77,7 +77,7 @@ test("Each country shows its facts in Spanish", async ({ page }) => {
       await expect(page.locator("#hdi-year")).toHaveText("2025");
       await expectFact(page, "#country-gdp", "PIB per cápita", gdp);
       await expect(page.locator("#gdp-year")).toHaveText("2025");
-      await expect(page.locator("#home-button")).toHaveText("Inicio");
+      await expect(page.locator("#home-button")).toHaveAccessibleName("Inicio");
       await expect(page.locator("#map-button")).toHaveAccessibleName("Reverso");
     });
   }

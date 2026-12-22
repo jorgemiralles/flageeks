@@ -130,7 +130,8 @@ select:focus-visible {
   box-shadow: 0 2px 6px var(--shadow);
 }
 
-#menu-button svg {
+#menu-button svg,
+.home-button svg {
   width: 24px;
   height: 24px;
 }
@@ -238,10 +239,13 @@ select:focus-visible {
 /* Learn screen */
 
 .home-button {
-  display: block;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
   margin: 0 auto 1rem;
-  padding: 0.5rem 1.5rem;
-  border-radius: 999px;
+  padding: 0;
+  border-radius: 50%;
   background: var(--surface);
   color: var(--text);
   box-shadow: 0 2px 6px var(--shadow);
@@ -802,15 +806,12 @@ html:has(#search[open]) {
     border-radius: 0;
   }
 
-  /* A text link: no background or shadow. The button keeps its 44 px tap target. */
+  /* Only the icon: no background or shadow. The button keeps its 44 px tap target. */
   .home-button {
     margin: 0 auto;
-    padding: 0 0.5rem;
     background: none;
     box-shadow: none;
     color: var(--accent);
-    font-size: 0.875rem;
-    text-decoration: underline;
   }
 
   .home-button:hover {
