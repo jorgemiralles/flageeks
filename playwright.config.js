@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
+import { PORT } from "./tests/port.js";
 
-const PORT = 4173;
 const BASE_URL = `http://127.0.0.1:${PORT}/flageeks/`;
 
 export default defineConfig({

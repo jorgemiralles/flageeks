@@ -61,6 +61,7 @@ assets/icons/         # app icons: icon.svg and the PNG files exported from it
 specs/<feature>/      # one folder per feature
 tests/<story>.spec.js # automated tests, one file per tested .feature file
 tests/server.js       # static server used by the tests
+tests/port.js         # port of that server, different in each worktree
 tests/helpers.js      # functions shared by the tests
 tools/maps.py         # draws the files in assets/maps/
 playwright.config.js  # browsers and test settings
@@ -130,8 +131,41 @@ npx playwright test --ui         # run and debug tests in a window
 
 - Test **only the most important scenarios**: one per `.feature` file, its main path, or two when a second one protects something that breaks easily. Name each test after its scenario, with the same steps and values. A Scenario Outline is one test, with a `test.step()` per example. The other scenarios are checked by hand, as in the new feature workflow. `specs/europe/europe.feature` has no test file: don't add tests for each new country.
 - Find elements by their ids. Write expected values out instead of importing them from `js/`, so wrong data makes a test fail.
-- `npm test` starts its own server, which serves the repo under `/flageeks/` like Pages does. Live Server isn't needed.
+- `npm test` starts its own server, which serves the repo under `/flageeks/` like Pages does. Live Server isn't needed. The port depends on the folder (`tests/port.js`), so several worktrees can run their tests at the same time. In one folder, run them once at a time.
 - GitHub Actions runs the tests on every push, on any branch. On `main`, a failed test stops the deployment. Pushes that only change `.claude/`, `specs/` or Markdown files start no run. This project doesn't use pull requests.
+
+## Working in several sessions
+
+Several Claude Code sessions can work on this repo at the same time. Each one that changes files works in its own git worktree, in `.claude/worktrees/<name>/`, on its own branch. The main checkout (the repository root) stays on `main`, and no session edits files, switches branches or commits there. Sessions that only read don't need a worktree.
+
+**Start**
+
+1. Create the worktree with the `EnterWorktree` tool, or start the session with `claude --worktree <name>`. If the session is already in a worktree, use that one.
+2. Bring it up to date: `git fetch origin`, then `git merge --ff-only origin/main`.
+3. Name the branch after the work: `git branch -m <type>/<name>`, for example `feat/quiz`.
+
+**Work**
+
+- Run git only in your own worktree. Never touch the worktree or the branch of another session.
+- Don't use `git stash`: all worktrees share one stash. Make a temporary commit on your branch instead.
+- Don't run `npm ci` in a worktree: it uses the `node_modules/` of the main checkout. Only when the branch changes `package-lock.json`, run it in the worktree, so that the other sessions keep their packages.
+- When several sessions test at the same time, a test can time out only because the computer is busy. Run `npm test -- --workers=2` then, and repeat a test that timed out before looking for a bug.
+- `node tests/server.js` serves the worktree and prints its address. With Live Server open on the main checkout, a worktree is at `http://127.0.0.1:5500/.claude/worktrees/<name>/`.
+
+**Merge**, only when the user asks, because every push to `main` publishes the site. Do it from the worktree, with everything committed:
+
+```
+git fetch origin
+git switch --detach origin/main
+git merge --no-ff -m "Merge branch '<branch>'" <branch>
+npm test                        # tests the result of the merge, not only the branch
+git push origin HEAD:main
+git switch <branch>
+```
+
+If the push is rejected, another session merged first: repeat all the steps from `git fetch`. Never force the push. If the merge has conflicts, keep the changes of both sides, and ask the user when they contradict each other. Then the user updates the main checkout with `git pull --ff-only`.
+
+**Clean up**, after the merge: remove only your own worktree, with the `ExitWorktree` tool, or with `git worktree remove <path>` and `git branch -d <branch>` from the main checkout. Don't use `--force`: if git refuses, there is work that isn't saved. Don't run `git worktree prune`: on Windows, git can't find the worktrees that were made in a Linux sandbox, and would forget them.
 
 ## Commits
 

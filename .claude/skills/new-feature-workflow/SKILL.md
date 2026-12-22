@@ -12,13 +12,12 @@ If that line is empty, take the feature from the conversation. If it still isn't
 
 Do the steps in order and don't skip any. `AGENTS.md` has the project's rules for code, specs, accessibility and commits: follow them in every step. Commit, push or merge only when the user asks.
 
-## 1. Create a branch
+## 1. Create a worktree and a branch
 
-1. Run `git status`. If there are uncommitted changes, ask the user what to do with them first.
-2. Update `main`: `git switch main`, then `git pull --ff-only`. If GitHub can't be reached, say so and continue from local `main`.
-3. Run `git switch -c feat/<feature-name>`, with a short kebab-case name.
+1. Run `git status`. If there are uncommitted changes, ask the user what to do with them first: a new worktree doesn't include them.
+2. Follow "Start" in "Working in several sessions" in `AGENTS.md`: enter a worktree, update it from `origin/main`, and name its branch `feat/<feature-name>`, with a short kebab-case name. If GitHub can't be reached, say so and continue from local `main`.
 
-Never build on `main`: every push to it publishes the live site.
+Never build on `main`, and never switch branches in the main checkout: other sessions use it, and every push to `main` publishes the live site.
 
 ## 2. Review the existing user stories
 
@@ -46,7 +45,7 @@ Every scenario must appear in the scenario mapping table.
 
 ## 5. Ask the user to review
 
-**Stop here.** Give the paths of the story and the spec, a short summary, and any decision you made that the user didn't ask for. Ask them to approve or request changes, then end your turn.
+**Stop here.** Give the paths of the story and the spec, inside the worktree so the user can open them, a short summary, and any decision you made that the user didn't ask for. Ask them to approve or request changes, then end your turn.
 
 - Don't write any app code until the user clearly approves.
 - If they ask for changes, update the story and the spec together, then ask for review again.
@@ -57,20 +56,22 @@ Implement what the approved spec says, and nothing more. If the spec turns out t
 
 ## 7. Run
 
-Serve the app over HTTP and go through it in a real browser:
+Serve the app from the worktree with `node tests/server.js`, and go through it in a real browser at the address it prints. Stop the server before running the tests, because they use the same port. In the browser:
 
 - Walk through every scenario in the story, and the existing stories the change could affect.
 - Check a phone width (320 px) and a desktop width.
 - Check that the console has no errors and that no file returns 404.
 
-Fix what fails and run it again. If no browser is available, say so. Don't claim that it works. Ask the user to try it with Live Server, as described in `AGENTS.md`.
+Fix what fails and run it again. If no browser is available, say so. Don't claim that it works. Ask the user to try it with Live Server, at the worktree's address given in "Working in several sessions" in `AGENTS.md`.
 
 ## 8. Create tests from the user story
 
 1. Write a test only for the most important scenarios, as "Testing" in `AGENTS.md` says. Name each one after its scenario, with the same steps and values. Find elements by the ids in the spec.
 2. Use the project's existing test setup. If there is none, propose one and ask before adding it, because `AGENTS.md` doesn't allow dependencies. Once it's agreed, update the "Testing" section of `AGENTS.md`.
-3. Run the whole suite, and check that each new test can fail: break the behaviour briefly, see the test fail, then restore it.
+3. Run the whole suite in the worktree, and check that each new test can fail: break the behaviour briefly, see the test fail, then restore it.
 
 ## Finish
 
-Report what was built, the test results, anything not checked, and the files changed. Suggest a commit message, and ask whether to commit.
+Report what was built, the test results, anything not checked, the files changed, and the branch and worktree they are in. Suggest a commit message, and ask whether to commit.
+
+When the user asks to merge, follow "Merge" in "Working in several sessions" in `AGENTS.md`, then "Clean up". Keep the worktree until the work is merged.
