@@ -1,0 +1,154 @@
+# Technical Specification: Search for a Country
+
+**User story:** [`search.feature`](./search.feature)
+
+**Builds on:** [`specs/start/spec.md`](../start/spec.md), [`specs/slide/spec.md`](../slide/spec.md), [`specs/map/spec.md`](../map/spec.md), [`specs/language/spec.md`](../language/spec.md) and [`specs/pwa/spec.md`](../pwa/spec.md). Only the changes are described here.
+
+## 1. Overview
+
+This feature adds:
+
+- A **Search** button on the Learn screen, next to **Home**.
+- A **search dialog** with a box and the list of all the countries: flag, name and capital. Typing filters the list, and choosing a country opens the front of its card.
+
+The order of the cards doesn't change: from the chosen country, the arrows and the swipe continue in the order of `COUNTRIES`.
+
+### Out of scope
+
+Searching in other facts (language, currency, people), other names of a country ("Holland", "UK"), spelling mistakes, moving through the list with the up and down keys, filtering the cards, and searching from the home screen.
+
+## 2. HTML structure (`index.html`)
+
+On the Learn screen, a new container holds the two buttons. `#home-button` doesn't change:
+
+```html
+<div id="learn-buttons">
+  <button id="home-button" class="home-button" type="button" data-text="home">Home</button>
+  <button id="search-button" class="home-button" type="button" data-text="search">Search</button>
+</div>
+```
+
+The dialog goes after `<main>`:
+
+```html
+<dialog id="search" aria-labelledby="search-title">
+  <div id="search-panel">
+    <form id="search-form">
+      <h2 id="search-title" data-text="search">Search</h2>
+      <button id="search-close" type="button" data-text="close">Close</button>
+      <input id="search-box" type="search" autocomplete="off" autocapitalize="none" spellcheck="false"
+        enterkeyhint="go" autofocus data-label="searchBox" data-placeholder="searchBox">
+    </form>
+    <p id="search-count" role="status"></p>
+    <ul id="search-results"></ul>
+  </div>
+</dialog>
+```
+
+`#search-panel` covers the whole dialog, so a click on the dialog itself is a click on the backdrop.
+
+Each result is made in JavaScript, and `data-code` is the country's `code`:
+
+```html
+<li>
+  <button type="button" data-code="es" aria-label="Spain, Madrid">
+    <img src="assets/flags/es.svg" alt="Flag of Spain">
+    <span class="result-name">Spain</span>
+    <span class="result-capital">Madrid</span>
+  </button>
+</li>
+```
+
+## 3. Texts (`js/texts.js`)
+
+| Key | English | Spanish |
+|---|---|---|
+| `search` | Search | Buscar |
+| `close` | Close | Cerrar |
+| `searchBox` | Country or capital | País o capital |
+| `countryCount(count)` | 47 countries / 1 country / No countries found | 47 países / 1 país / No se ha encontrado ningún país |
+
+`renderTexts()` in `js/language.js` also sets the `placeholder` of the elements with `data-placeholder`.
+
+## 4. Behaviour
+
+### Matching
+
+The text and the values are compared without accents (`normalize("NFD")`, without the `\p{M}` marks), in lowercase, and without extra spaces.
+
+- A country matches when a word of its name or of its capital, in English or in Spanish, starts with the text. The text can go on into the next words: "north mac" finds North Macedonia.
+- The countries whose name in the current language matches go first, and then the others. Each group is in the alphabetical order of the current language (`localeCompare`).
+- An empty text matches every country.
+
+The start of a word is used, and not any part of it, because short texts would find too much: "ma" would also give Germany and Romania.
+
+### `js/search.js`
+
+A new module. It is added to `APP_FILES` in `sw.js`, and `APP_FILE_COUNT` in `tests/pwa.spec.js` goes up by one. The flags are already saved by `js/pwa.js`.
+
+| Function | Responsibility |
+|---|---|
+| `findCountries(text)` | Returns the matching countries, sorted as above. |
+| `renderResults()` | Fills `#search-results` and `#search-count`, and scrolls the list to its top. |
+| `openSearch()` | Exported. Empties the box, calls `showModal()` and then `renderResults()`. |
+| `isSearchOpen()` | Exported. Says whether the dialog is open. |
+| `onChoose(callback)` | Exported. Sets the function that receives the `code` of the chosen country. |
+
+| Trigger | Action |
+|---|---|
+| `input` on `#search-box` | `renderResults()` |
+| `submit` on `#search-form` (Enter) | Prevent the default. If the box has text and there are results, choose the first one. |
+| Click on a result | Close the dialog, then call the callback |
+| Click `#search-close`, or on the backdrop | Close the dialog |
+| Escape, or the back gesture on Android | Close the dialog, which the browser does by itself. In some browsers, Escape first empties a box with text. |
+| `touchmove` on `#search-results` | Take the focus off the box, which hides the on-screen keyboard. Otherwise, it covers the last countries. |
+
+### `js/app.js`
+
+| Change | Detail |
+|---|---|
+| `showCountry(code)` | New, passed to `onChoose()`. Sets `currentIndex`, shows the front with `showSide()`, calls `render()` and scrolls the page to its top. It doesn't slide, because the country isn't the next or the previous one. |
+| Click `#search-button` | `openSearch()` |
+| `keydown` on `document` | Also ignored while `isSearchOpen()`: the arrow keys belong to the box. |
+
+### Scenario mapping
+
+| Scenario in `search.feature` | Satisfied by |
+|---|---|
+| Searching for a country opens its card | `findCountries()` → `renderResults()`; click → `showCountry()`; `move()` continues from `currentIndex` |
+| The search starts with every country in alphabetical order | `openSearch()`, `autofocus`, and the empty text matches all |
+| Names and capitals are found in both languages, with or without accents | "Matching" |
+| Only the start of a word counts | "Matching" |
+| Nothing is found | `countryCount(0)`; `submit` does nothing without results |
+| Enter opens the first country found | `submit` on `#search-form` |
+| Enter does nothing before I type | `submit` does nothing with an empty box |
+| Closing the search keeps the country | closing the dialog changes nothing in the card |
+| A new search starts empty | `openSearch()` empties the box |
+| The arrow keys don't change the country while I search | `isSearchOpen()` in the `keydown` handler |
+| A country chosen from the back of another card shows its front | `showSide()` and the scroll in `showCountry()` |
+| The search is in Spanish | section 3, `translate()`, and `localeCompare` with the current language |
+| The search is only on the Learn screen | `#search-button` is inside `#learn` |
+| The search fits on a small phone | section 5 |
+| Scrolling the list on a phone hides the keyboard | `touchmove` on `#search-results` |
+| The search works with a screen reader | section 6 |
+| The search works without a connection | `js/search.js` in `APP_FILES`, and the flags saved by `js/pwa.js` |
+
+### Tests
+
+In `tests/search.spec.js`: "Searching for a country opens its card", and "The arrow keys don't change the country while I search", because the two features share those keys.
+
+## 5. Styling (`css/styles.css`)
+
+- **Buttons:** `#learn-buttons` is a centred row. **Search** looks like **Home** at every width: a small pill, or a text link under 480px. The card stays at the same height as before.
+- **Dialog:** a centred panel, `min(420px, 100vw - 2rem)` wide and `min(640px, 100dvh - 2rem)` high, in the `--surface` colour with the rounded corners and shadow of the card. Its height doesn't change with the number of results. Under 480px it fills the window.
+- **Backdrop:** a new variable, `--backdrop`, half-transparent black in both themes.
+- **List:** only the list scrolls, with `overscroll-behavior: contain`, so the title and the box stay in view. The page behind doesn't scroll while the dialog is open. On the Learn screen, `scrollbar-gutter: stable` keeps the place of its scrollbar, so nothing moves sideways.
+- **Results:** full-width rows of at least 44px, with a 48×32px flag with a 1px border, the name, and the capital below it in smaller, muted text. Long names wrap.
+- **Box:** 44px high, with the font size of the page (16px), so that Safari on iPhone doesn't zoom in. It has the same `:focus-visible` outline as the buttons.
+
+## 6. Accessibility
+
+- `showModal()` keeps the focus inside the dialog, and closing returns it to `#search-button`.
+- The placeholder isn't a label, so the box also has an `aria-label`.
+- The `aria-label` of each result gives only the name and the capital, so the flag's `alt` doesn't repeat the name.
+- `#search-count` is a status, so the number of countries is announced after typing.

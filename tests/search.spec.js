@@ -1,0 +1,54 @@
+// The most important scenarios in specs/search/search.feature, with the same names and values.
+import { expect, test } from "@playwright/test";
+import { pressArrow } from "./helpers.js";
+
+let problems = [];
+
+test.beforeEach(async ({ page }) => {
+  problems = [];
+  page.on("pageerror", (error) => problems.push(`Page error: ${error.message}`));
+  page.on("response", (response) => {
+    if (response.status() >= 400) problems.push(`${response.status()} ${response.url()}`);
+  });
+  await page.goto("./");
+  await page.locator("#learn-button").click();
+  await expect(page.locator("#country-name")).toHaveText("Argentina");
+  await page.locator("#search-button").click();
+});
+
+test.afterEach(() => {
+  expect(problems).toEqual([]);
+});
+
+test("Searching for a country opens its card", async ({ page }) => {
+  await page.keyboard.type("ma");
+  await expect(page.locator("#search-count")).toHaveText("4 countries");
+  await expect(page.locator("#search-results .result-name")).toHaveText([
+    "Malta",
+    "North Macedonia",
+    "San Marino",
+    "Spain",
+  ]);
+  await expect(page.locator("#search-results .result-capital")).toHaveText([
+    "Valletta",
+    "Skopje",
+    "City of San Marino",
+    "Madrid",
+  ]);
+  const spain = page.locator('#search-results [data-code="es"]');
+  await expect(spain.locator("img")).toHaveAttribute("src", "assets/flags/es.svg");
+  await spain.click();
+  await expect(page.locator("#search")).toBeHidden();
+  await expect(page.locator("#card-front")).not.toHaveAttribute("inert");
+  await expect(page.locator("#country-name")).toHaveText("Spain");
+  await pressArrow(page, "#next");
+  await expect(page.locator("#country-name")).toHaveText("Ghana");
+});
+
+test("The arrow keys don't change the country while I search", async ({ page }) => {
+  await page.keyboard.type("ma");
+  await page.keyboard.press("ArrowLeft");
+  await page.locator("#search-close").click();
+  await expect(page.locator("#search")).toBeHidden();
+  await expect(page.locator("#country-name")).toHaveText("Argentina");
+});
