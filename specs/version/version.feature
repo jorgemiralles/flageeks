@@ -45,6 +45,12 @@ Feature: Version of the app
     When I open the app again
     Then I see "Version 0.3.0 · Updated December 22, 2026"
 
+  Scenario: The version is visible on a phone without scrolling
+    Given I am on a phone, in the browser with its address bar or in the installed app
+    When I open the home page
+    Then I see the whole text of the version at the bottom of the window
+    And the page doesn't scroll
+
   Scenario: The version fits on a small phone
     Given the app is in Spanish on a phone 320 pixels wide
     When I open the home page

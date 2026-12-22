@@ -72,13 +72,14 @@ In `sw.js`, `APP_FILES` includes `js/version.js`, and `APP_FILE_COUNT` in `tests
 | The date is the same everywhere | `timeZone: "UTC"` |
 | The version is only on the home page | `showLearn()`, `showMenu()` and `showHome()` |
 | The version is shown without a connection | `js/version.js` in `APP_FILES` |
+| The version is visible on a phone without scrolling | the fixed body in section 5 |
 | The version fits on a small phone | the text wraps; section 5 |
 
 ## 5. Styling (`css/styles.css`)
 
 - **Page:** the body grid has two rows, `1fr auto`: `main` stays centred in the first, and the footer is at the bottom. On the Learn screen the footer is hidden, and the second row takes no space.
-- **Window height:** the body's `min-height` changes from `100vh` to `100dvh`, so on a phone the footer isn't under the browser's address bar.
-- **Footer:** centred, `0.875rem`, in the `--muted` colour. It is part of the page and not fixed to the window, so it never covers anything on a short one.
+- **Window height:** on the home and menu screens the body is `position: fixed` with `inset: 0`, so it is as tall as the visible window. Heights such as `100vh` and `100dvh` can be taller than that on a phone, because of the browser's bars, and the footer was below the visible part. If the window is too short for the content, the body scrolls. The Learn screen keeps `min-height: 100dvh`.
+- **Footer:** centred, `0.875rem`, in the `--muted` colour. It is part of the body's grid and not fixed over it, so it never covers anything on a short one.
 
 ## 6. Publishing a version
 
