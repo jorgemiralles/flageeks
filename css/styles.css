@@ -281,7 +281,7 @@ select:focus-visible {
 
 /* The copy of the card that slides out. It has no ids, so cards are styled without them. */
 .card.ghost {
-  position: absolute;
+  position: fixed;
   margin: 0;
   pointer-events: none;
 }

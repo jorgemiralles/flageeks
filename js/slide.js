@@ -34,10 +34,12 @@ function createGhost(card) {
   ghost.setAttribute("aria-hidden", "true");
   ghost.removeAttribute("aria-live");
   ghost.querySelectorAll("[id]").forEach((element) => element.removeAttribute("id"));
-  ghost.style.left = `${card.offsetLeft}px`;
-  ghost.style.top = `${card.offsetTop}px`;
-  ghost.style.width = `${card.offsetWidth}px`;
-  ghost.style.height = `${card.offsetHeight}px`;
+  // It is fixed to the window, so it stays where it was on the screen when the update scrolls the page.
+  const { left, top, width, height } = card.getBoundingClientRect();
+  ghost.style.left = `${left}px`;
+  ghost.style.top = `${top}px`;
+  ghost.style.width = `${width}px`;
+  ghost.style.height = `${height}px`;
   return ghost;
 }
 
@@ -52,10 +54,7 @@ export function slide(card, step, update) {
   const distance = step * card.offsetWidth;
   const ghost = createGhost(card);
   card.after(ghost);
-  const { top } = ghost.getBoundingClientRect();
   update();
-  // The update can scroll the page or move the card: the ghost stays where it was on the screen.
-  ghost.style.top = `${ghost.offsetTop + top - ghost.getBoundingClientRect().top}px`;
   play(
     [
       card.animate([at(offset + distance, 0), at(0)], TIMING),

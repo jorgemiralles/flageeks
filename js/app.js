@@ -265,10 +265,15 @@ function showHome() {
   version.hidden = false;
 }
 
-/** Runs an update of the back, and keeps the section in the middle of the window at the same height on the screen. */
+/**
+ * Runs an update of the back, and keeps the section in the middle of the window at the same height on the screen.
+ * At the end of the page, it keeps the last section.
+ */
 function keepPlace(update) {
   const top = (section) => section.getBoundingClientRect().top;
-  const section = [...cardBack.children].findLast((child) => top(child) < innerHeight / 2);
+  const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
+  const limit = atEnd ? innerHeight : innerHeight / 2;
+  const section = [...cardBack.children].findLast((child) => top(child) < limit);
   if (scrollY === 0 || !section) {
     update();
     return;

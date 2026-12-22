@@ -40,7 +40,7 @@ A new module, imported by `js/app.js`. It knows nothing about countries.
 
 - Uses the Web Animations API (`element.animate()`) on `transform` and `opacity`, for 250 ms with `ease-out`.
 - The ghost starts where the finger left the card, or at 0 for the arrows and keys, and fades out one card width away from the card's place. The real card starts one card width behind the ghost, fades in and ends at 0.
-- After `update()`, the ghost is moved up or down by as much as the page has scrolled or the card has moved, so that it leaves at the height where it was on the screen.
+- The ghost is fixed to the window, at the place the card had on the screen. So it leaves at the same height when `update()` scrolls the page, and never makes the page longer.
 - `update()` runs at the start, so the new country is in the page at once and never waits for the animation.
 - Reduced motion is read on every move with `matchMedia("(prefers-reduced-motion: reduce)")`.
 
@@ -65,7 +65,7 @@ A new module, imported by `js/app.js`. It knows nothing about countries.
 
 The backs have the same blocks, but not the same height: the government, the famous people and the key of the languages can take more or fewer lines. So the page doesn't keep its scroll distance, but the block that is being looked at:
 
-1. Before `update()`, take the children of `#card-back` and choose the last one that starts above the middle of the window: the name, the map, the government, the famous people, the languages or the religion.
+1. Before `update()`, take the children of `#card-back` and choose the last one that starts above the middle of the window: the name, the map, the government, the famous people, the languages or the religion. At the end of the page, choose the last one in the window instead: on a tall screen, the religion starts below the middle.
 2. After `update()`, scroll the page at once, without animation, by the difference between the old and the new top of that block.
 
 At the top of the page nothing scrolls, so the name and the map stay in view. The browser stops at the end of a shorter card. On the front, the page doesn't scroll, as before.
@@ -97,7 +97,7 @@ In `tests/slide.spec.js`, a second test: "The back of the next card stays at the
 - **Page:** `overflow-anchor: none`, so the browser doesn't also correct the scroll when the card changes.
 - **Card:** `touch-action: pan-y pinch-zoom`, so the browser keeps vertical scrolling and zooming, and leaves horizontal movement to the app.
 - **Card contents:** the flag and the name are styled with `.card img` and `.card h2` instead of their ids, because the ghost has no ids.
-- **Ghost:** `position: absolute` over the card's place, with the card's size and `pointer-events: none`, so it doesn't affect the layout. `#country-browser` is `position: relative`.
+- **Ghost:** `position: fixed` over the card's place, with the card's size and `pointer-events: none`, so it doesn't affect the layout. `#country-browser` is `position: relative`.
 - **Arrows:** stay above the moving cards. On phones, `#prev` and `#next` are visually hidden (`position: absolute` and `clip-path: inset(50%)`), except while they have `:focus-visible`.
 - **Phones:** a device counts as a phone when touch is its main input and its short side is under 480px. This covers both orientations, and leaves out tablets and small desktop windows:
 
