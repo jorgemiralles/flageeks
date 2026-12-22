@@ -29,7 +29,7 @@ const APP_FILES = [
 
 async function saveAppFiles() {
   const cache = await caches.open(CACHE);
-  await cache.addAll(APP_FILES);
+  await cache.addAll(APP_FILES.map((file) => new Request(file, { cache: "no-cache" })));
   await self.skipWaiting();
 }
 
@@ -47,10 +47,19 @@ async function findCopy(request) {
   return copy ?? (request.mode === "navigate" ? cache.match("./") : undefined);
 }
 
+/**
+ * Asks the network. GitHub Pages lets browsers reuse a file for 10 minutes, which would mix the files of two
+ * versions, so "no-cache" asks each time whether it has changed. Flags, maps and photos can be reused.
+ */
+function askNetwork(request) {
+  if (request.url.startsWith(`${self.registration.scope}assets/`)) return fetch(request);
+  return fetch(request, { cache: "no-cache" });
+}
+
 async function respond(event) {
   const { request } = event;
   try {
-    const response = await fetch(request);
+    const response = await askNetwork(request);
     if (response.ok) event.waitUntil(saveCopy(request, response.clone()));
     return response;
   } catch (error) {
