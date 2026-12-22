@@ -1,6 +1,7 @@
 import { COUNTRIES } from "./countries.js";
 import { flip, showSide } from "./flip.js";
 import { getLanguage, getTexts, translate } from "./language.js";
+import { isSearchOpen, onChoose, openSearch } from "./search.js";
 import { SPANISH } from "./spanish.js";
 import { onSwipe, slide } from "./slide.js";
 import { wikipediaUrl } from "./wikipedia.js";
@@ -294,8 +295,18 @@ function move(step) {
   });
 }
 
+/** Shows the front of a country's card, from the top of the page. */
+function showCountry(code) {
+  currentIndex = COUNTRIES.findIndex((country) => country.code === code);
+  showSide(cardFront, cardBack);
+  render();
+  scrollTo({ top: 0, behavior: "instant" });
+}
+
 document.getElementById("learn-button").addEventListener("click", showLearn);
 document.getElementById("home-button").addEventListener("click", showHome);
+document.getElementById("search-button").addEventListener("click", openSearch);
+onChoose(showCountry);
 menuButton.addEventListener("click", showMenu);
 menuHomeButton.addEventListener("click", () => {
   showHome();
@@ -314,7 +325,7 @@ document.getElementById("next").addEventListener("click", () => move(1));
 onSwipe(card, move);
 
 document.addEventListener("keydown", (event) => {
-  if (learn.hidden) return;
+  if (learn.hidden || isSearchOpen()) return;
   // Leave browser shortcuts such as Alt+Left (back) alone.
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   if (event.key === "ArrowLeft") move(-1);

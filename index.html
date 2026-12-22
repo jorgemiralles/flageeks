@@ -60,7 +60,10 @@
     </section>
 
     <section id="learn" hidden>
-      <button id="home-button" class="home-button" type="button" data-text="home">Home</button>
+      <div id="learn-buttons">
+        <button id="home-button" class="home-button" type="button" data-text="home">Home</button>
+        <button id="search-button" class="home-button" type="button" data-text="search">Search</button>
+      </div>
       <div id="country-browser">
         <button id="prev" type="button" aria-label="Previous country" data-label="previous">←</button>
         <article class="card" aria-live="polite">
@@ -161,6 +164,18 @@
       </p>
     </section>
   </main>
+
+  <dialog id="search" aria-labelledby="search-title">
+    <div id="search-panel">
+      <form id="search-form">
+        <h2 id="search-title" data-text="search">Search</h2>
+        <button id="search-close" type="button" data-text="close">Close</button>
+        <input id="search-box" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" autofocus aria-label="Country or capital" placeholder="Country or capital" data-label="searchBox" data-placeholder="searchBox">
+      </form>
+      <p id="search-count" role="status"></p>
+      <ul id="search-results"></ul>
+    </div>
+  </dialog>
 
   <footer id="version"></footer>
 

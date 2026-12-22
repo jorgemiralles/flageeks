@@ -25,6 +25,9 @@ function renderTexts() {
   for (const element of document.querySelectorAll("[data-label]")) {
     element.setAttribute("aria-label", texts[element.dataset.label]);
   }
+  for (const element of document.querySelectorAll("[data-placeholder]")) {
+    element.placeholder = texts[element.dataset.placeholder];
+  }
   for (const element of document.querySelectorAll("[data-title]")) {
     element.title = texts[element.dataset.title];
   }
