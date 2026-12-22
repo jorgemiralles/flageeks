@@ -19,12 +19,12 @@ Searching in other facts (language, currency, people), other names of a country 
 
 ## 2. HTML structure (`index.html`)
 
-On the Learn screen, a new container holds the two buttons. `#home-button` doesn't change:
+On the Learn screen, a new container holds the two buttons. The icon is an inline SVG, like the one of **Home**:
 
 ```html
 <div id="learn-buttons">
-  <button id="home-button" class="home-button" type="button" data-text="home">Home</button>
-  <button id="search-button" class="home-button" type="button" data-text="search">Search</button>
+  <button id="home-button" class="home-button" type="button" aria-label="Home" data-label="home"><!-- house icon --></button>
+  <button id="search-button" class="home-button" type="button" aria-label="Search" data-label="search"><!-- magnifying glass icon --></button>
 </div>
 ```
 
@@ -139,7 +139,7 @@ In `tests/search.spec.js`: "Searching for a country opens its card", and "The ar
 
 ## 5. Styling (`css/styles.css`)
 
-- **Buttons:** `#learn-buttons` is a centred row. **Search** looks like **Home** at every width: a small pill, or a text link under 480px. The card stays at the same height as before.
+- **Buttons:** `#learn-buttons` is a centred row. **Search** looks like **Home** at every width: a round button with an icon, or only the icon under 480px. The card stays at the same height as before.
 - **Dialog:** a centred panel, `min(420px, 100vw - 2rem)` wide and `min(640px, 100dvh - 2rem)` high, in the `--surface` colour with the rounded corners and shadow of the card. Its height doesn't change with the number of results. Under 480px it fills the window.
 - **Backdrop:** a new variable, `--backdrop`, half-transparent black in both themes.
 - **List:** only the list scrolls, with `overscroll-behavior: contain`, so the title and the box stay in view. The page behind doesn't scroll while the dialog is open. On the Learn screen, `scrollbar-gutter: stable` keeps the place of its scrollbar, so nothing moves sideways.

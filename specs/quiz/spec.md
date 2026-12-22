@@ -29,7 +29,7 @@ A new section of `<main>`, after `#learn`:
 
 ```html
 <section id="quiz" aria-labelledby="quiz-question" hidden>
-  <button id="quiz-home-button" class="home-button" type="button" data-text="home">Home</button>
+  <button id="quiz-home-button" class="home-button" type="button" aria-label="Home" data-label="home"><!-- house icon --></button>
   <div id="quiz-card">
     <h2 id="quiz-question" tabindex="-1" data-text="quizQuestion">Which country has this flag?</h2>
     <img id="quiz-flag" alt="">
