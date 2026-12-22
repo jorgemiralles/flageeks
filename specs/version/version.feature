@@ -15,7 +15,8 @@ Feature: Version of the app
 
   Scenario: The version changes language at once
     Given I am on the home page in English
-    When I choose the language "Español"
+    When I choose the language "Español" in the menu
+    And I go back to the home page
     Then I see "Versión 0.2 · Actualizada el 22 de diciembre de 2026" at the bottom of the window
 
   Scenario Outline: The date is the same everywhere
@@ -35,6 +36,8 @@ Feature: Version of the app
     Then I do not see the version
     When I press the "Home" button
     Then I see the version
+    When I open the menu
+    Then I do not see the version
 
   Scenario: The version is shown without a connection
     Given I have opened the app once with a connection

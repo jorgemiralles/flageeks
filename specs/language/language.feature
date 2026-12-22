@@ -5,14 +5,14 @@ Feature: Use the app in Spanish
 
   Scenario: The language picker offers English and Spanish
     Given I am on the home page in English
-    When I open the settings
+    When I open the menu
     Then I see a "Language" picker with the options "English" and "Español"
 
   Scenario Outline: The first language follows the device
     Given my device prefers these languages, in order: <languages>
     And I have never chosen a language
     When I open the home page
-    Then the language picker in the settings shows "<shown>"
+    Then the language picker in the menu shows "<shown>"
     And I see the "<button>" button
 
     Examples:
@@ -22,25 +22,28 @@ Feature: Use the app in Spanish
       | English (United Kingdom) | English | Learn    |
       | French                   | English | Learn    |
 
-  Scenario: The home page changes language at once
+  Scenario: The app changes language at once
     Given I am on the home page in English
-    And I have opened the settings
-    When I choose the language "Español"
+    When I open the menu
+    And I choose the language "Español"
+    Then I see an "Idioma" picker with the options "English" and "Español"
+    And I see a "Tema" picker with the options "Sistema", "Claro" and "Oscuro"
+    When I press the "Inicio" button
     Then I see the text "Aprende las banderas del mundo."
     And I see the "Aprender" button
-    And I see an "Idioma" picker with the options "English" and "Español"
-    And I see a "Tema" picker with the options "Sistema", "Claro" and "Oscuro"
-    When I choose the language "English"
+    When I open the menu
+    And I choose the language "English"
+    And I press the "Home" button
     Then I see the text "Learn the flags of the world."
     And I see the "Learn" button
 
   Scenario Outline: A chosen language wins over the device language and is remembered
     Given my device is in <device>
     And I have never chosen a language
-    And I am on the home page
+    And I am on the menu screen
     When I choose the language "<choice>"
     And I open the home page again
-    Then the language picker in the settings shows "<choice>"
+    Then the language picker in the menu shows "<choice>"
     And I see the "<button>" button
 
     Examples:
@@ -101,16 +104,18 @@ Feature: Use the app in Spanish
   Scenario: Changing the language keeps my country
     Given the app is in English
     And I am learning "Spain"
-    Then I do not see the settings
+    Then I do not see the language picker
     When I go back to the home page
-    And I choose the language "Español"
+    And I choose the language "Español" in the menu
+    And I go back to the home page
     And I press the "Aprender" button
     Then I see the name "España"
 
   Scenario: The language can be changed when choices cannot be saved
     Given my browser does not allow the app to save data
-    And I am on the home page in English
+    And I am on the menu screen in English
     When I choose the language "Español"
+    And I press the "Inicio" button
     Then I see the "Aprender" button
 
   Scenario: Spanish fits on a small phone

@@ -83,9 +83,9 @@ select:focus-visible {
   visibility: hidden;
 }
 
-/* Settings: the cog button, and its menu with the language and theme pickers */
+/* Menu button */
 
-#settings-button {
+#menu-button {
   position: absolute;
   top: 1rem;
   right: 1rem;
@@ -100,24 +100,32 @@ select:focus-visible {
   box-shadow: 0 2px 6px var(--shadow);
 }
 
-#settings-button svg {
+#menu-button svg {
   width: 24px;
   height: 24px;
 }
 
-/* Its anchor is the cog, because the cog opens it. */
-#settings-menu {
-  inset: auto;
-  position-area: bottom span-left;
-  position-try-fallbacks: flip-block;
-  max-width: calc(100vw - 2rem);
-  margin: 0.5rem 0;
-  padding: 1rem;
-  border: 1px solid var(--border);
+/* Menu screen */
+
+#menu h1 {
+  margin: 0 0 1rem;
+  font-size: 2rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+#settings {
+  width: min(360px, 100vw - 2rem);
+  padding: 1.5rem;
   border-radius: 1rem;
   background: var(--surface);
-  color: var(--text);
   box-shadow: 0 4px 16px var(--shadow);
+}
+
+#settings h2 {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+  line-height: 1.2;
 }
 
 #theme-picker {
@@ -132,11 +140,11 @@ select:focus-visible {
   gap: 1rem;
 }
 
-#settings-menu label {
+#settings label {
   color: var(--muted);
 }
 
-#settings-menu select {
+#settings select {
   min-height: 44px;
   padding: 0 0.75rem;
   border: 1px solid var(--border);
@@ -183,24 +191,9 @@ select:focus-visible {
   text-align: center;
 }
 
-/* On wider windows, the cog is next to the Learn button, which stays centred. */
-@media (min-width: 480px) {
-  #home-buttons {
-    position: relative;
-    width: fit-content;
-    margin: 0 auto;
-  }
-
-  #settings-button {
-    top: calc(50% - 22px);
-    right: auto;
-    left: calc(100% + 1rem);
-  }
-}
-
 /* Learn screen */
 
-#home-button {
+.home-button {
   display: block;
   margin: 0 auto 1rem;
   padding: 0.5rem 1.5rem;
@@ -234,8 +227,8 @@ select:focus-visible {
   line-height: 1;
 }
 
-#settings-button:hover,
-#home-button:hover,
+#menu-button:hover,
+.home-button:hover,
 #prev:hover,
 #next:hover {
   background: var(--border);
@@ -507,7 +500,7 @@ select:focus-visible {
   }
 
   /* A text link: no background or shadow. The button keeps its 44 px tap target. */
-  #home-button {
+  .home-button {
     margin: 0 auto;
     padding: 0 0.5rem;
     background: none;
@@ -517,7 +510,7 @@ select:focus-visible {
     text-decoration: underline;
   }
 
-  #home-button:hover {
+  .home-button:hover {
     background: none;
     color: var(--accent-hover);
   }
