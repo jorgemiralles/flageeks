@@ -60,7 +60,7 @@ test("The back of each card shows the map with the names of the neighbours", asy
       await learn(page, name);
       await tapCard(page);
       await expectMap(page, name, neighbours);
-      await expect(page.locator("#card-back dl")).not.toContainText(neighbours[0]);
+      await expect(page.locator("#card-back dl").filter({ hasText: neighbours[0] })).toHaveCount(0);
       // The page draws the file through <use>, so the names are read from the file itself.
       await expect
         .poll(() => page.locator("#country-map-shape").evaluate((use) => use.getBBox().width))

@@ -402,6 +402,18 @@ select:focus-visible {
   grid-column: 1 / -1;
 }
 
+/* The heads of state and government, separated from the famous people by a line. */
+.card .government {
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.card .government h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
 /* The place of a photo that isn't in the app. */
 .card .photo-space {
   width: 64px;

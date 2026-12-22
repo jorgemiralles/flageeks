@@ -35,6 +35,7 @@ export const COUNTRIES = [
         { colours: [0, 1], text: "Basques in the north of Navarre" },
       ],
     },
+    headOfState: { title: "King", people: [{ name: "Felipe VI", photo: "assets/leaders/es-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Pedro Sánchez", photo: "assets/leaders/es.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Rafael Nadal", photo: "assets/famous/es-sportsperson.jpg" },
@@ -68,6 +69,7 @@ export const COUNTRIES = [
       map: "assets/maps/al-peoples.svg",
       key: [{ colours: [0], text: "Albanian" }],
     },
+    headOfState: { title: "President", people: [{ name: "Bajram Begaj", photo: "assets/leaders/al-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Edi Rama", photo: "assets/leaders/al.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Lorik Cana", photo: "assets/famous/al-sportsperson.jpg" },
@@ -82,6 +84,13 @@ export const COUNTRIES = [
     peoples: {
       map: "assets/maps/ad-peoples.svg",
       key: [{ colours: [0], text: "Catalan" }],
+    },
+    headOfState: {
+      title: "Co-Princes",
+      people: [
+        { name: "Josep-Lluís Serrano Pentinat", photo: "assets/leaders/ad-head-of-state.jpg" },
+        { name: "Emmanuel Macron", photo: "assets/leaders/fr-head-of-state.jpg" },
+      ],
     },
     leader: { title: "Prime Minister", people: [{ name: "Xavier Espot Zamora", photo: "assets/leaders/ad.jpg" }] },
     famous: [
@@ -101,6 +110,7 @@ export const COUNTRIES = [
         { colours: [0, 2], text: "German, and Croatian and Hungarian in some towns" },
       ],
     },
+    headOfState: { title: "President", people: [{ name: "Alexander Van der Bellen", photo: "assets/leaders/at-head-of-state.jpg" }] },
     leader: { title: "Chancellor", people: [{ name: "Christian Stocker", photo: "assets/leaders/at.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Marcel Hirscher", photo: "assets/famous/at-sportsperson.jpg" },
@@ -117,6 +127,7 @@ export const COUNTRIES = [
       map: "assets/maps/by-peoples.svg",
       key: [{ colours: [0], text: "Belarusian and Russian" }],
     },
+    headOfState: { title: "President", people: [{ name: "Alexander Lukashenko", photo: "assets/leaders/by-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Alexander Turchin", photo: "assets/leaders/by.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Aryna Sabalenka", photo: "assets/famous/by-sportsperson.jpg" },
@@ -137,6 +148,7 @@ export const COUNTRIES = [
         { colours: [1, 2], text: "French and German" },
       ],
     },
+    headOfState: { title: "King", people: [{ name: "Philippe", wikipedia: "Philippe_of_Belgium", photo: "assets/leaders/be-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Bart De Wever", photo: "assets/leaders/be.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Eddy Merckx", photo: "assets/famous/be-sportsperson.jpg" },
@@ -153,6 +165,7 @@ export const COUNTRIES = [
       map: "assets/maps/ba-peoples.svg",
       key: [{ colours: [0], text: "Bosnian, Croatian and Serbian" }],
     },
+    headOfState: { title: "Chairwoman of the Presidency", people: [{ name: "Željka Cvijanović", photo: "assets/leaders/ba-head-of-state.jpg" }] },
     leader: { title: "Chairwoman of the Council of Ministers", people: [{ name: "Borjana Krišto", photo: "assets/leaders/ba.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Edin Džeko", photo: "assets/famous/ba-sportsperson.jpg" },
@@ -168,6 +181,7 @@ export const COUNTRIES = [
       map: "assets/maps/bg-peoples.svg",
       key: [{ colours: [0], text: "Bulgarian" }],
     },
+    headOfState: { title: "President", people: [{ name: "Iliana Iotova", photo: "assets/leaders/bg-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Rumen Radev", photo: "assets/leaders/bg.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Hristo Stoichkov", photo: "assets/famous/bg-sportsperson.jpg" },
@@ -188,6 +202,7 @@ export const COUNTRIES = [
         { colours: [0, 2], text: "Croatian, and Hungarian and Serbian in some towns" },
       ],
     },
+    headOfState: { title: "President", people: [{ name: "Zoran Milanović", photo: "assets/leaders/hr-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Andrej Plenković", photo: "assets/leaders/hr.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Luka Modrić", photo: "assets/famous/hr-sportsperson.jpg" },
@@ -219,6 +234,7 @@ export const COUNTRIES = [
       map: "assets/maps/cz-peoples.svg",
       key: [{ colours: [0], text: "Czech" }],
     },
+    headOfState: { title: "President", people: [{ name: "Petr Pavel", photo: "assets/leaders/cz-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Andrej Babiš", photo: "assets/leaders/cz.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Jaromír Jágr", photo: "assets/famous/cz-sportsperson.jpg" },
@@ -234,6 +250,7 @@ export const COUNTRIES = [
       map: "assets/maps/dk-peoples.svg",
       key: [{ colours: [0], text: "Danish" }],
     },
+    headOfState: { title: "King", people: [{ name: "Frederik X", photo: "assets/leaders/dk-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Mette Frederiksen", photo: "assets/leaders/dk.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Caroline Wozniacki", photo: "assets/famous/dk-sportsperson.jpg" },
@@ -250,6 +267,7 @@ export const COUNTRIES = [
       map: "assets/maps/ee-peoples.svg",
       key: [{ colours: [0], text: "Estonian" }],
     },
+    headOfState: { title: "President", people: [{ name: "Ülle Madise", photo: "assets/leaders/ee-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Kristen Michal", photo: "assets/leaders/ee.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Ott Tänak", photo: "assets/famous/ee-sportsperson.jpg" },
@@ -270,6 +288,7 @@ export const COUNTRIES = [
         { colours: [0, 2], text: "Finnish, and Sámi in some towns" },
       ],
     },
+    headOfState: { title: "President", people: [{ name: "Alexander Stubb", photo: "assets/leaders/fi-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Petteri Orpo", photo: "assets/leaders/fi.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Kimi Räikkönen", photo: "assets/famous/fi-sportsperson.jpg" },
@@ -285,6 +304,7 @@ export const COUNTRIES = [
       map: "assets/maps/fr-peoples.svg",
       key: [{ colours: [0], text: "French" }],
     },
+    headOfState: { title: "President", people: [{ name: "Emmanuel Macron", photo: "assets/leaders/fr-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Sébastien Lecornu", photo: "assets/leaders/fr.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Kylian Mbappé", photo: "assets/famous/fr-sportsperson.jpg" },
@@ -305,6 +325,7 @@ export const COUNTRIES = [
         { colours: [0, 2], text: "German, and North Frisian in some towns" },
       ],
     },
+    headOfState: { title: "President", people: [{ name: "Frank-Walter Steinmeier", photo: "assets/leaders/de-head-of-state.jpg" }] },
     leader: { title: "Chancellor", people: [{ name: "Friedrich Merz", photo: "assets/leaders/de.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Michael Schumacher", photo: "assets/famous/de-sportsperson.jpg" },
@@ -321,6 +342,7 @@ export const COUNTRIES = [
       map: "assets/maps/gr-peoples.svg",
       key: [{ colours: [0], text: "Greek" }],
     },
+    headOfState: { title: "President", people: [{ name: "Konstantinos Tasoulas", photo: "assets/leaders/gr-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Kyriakos Mitsotakis", photo: "assets/leaders/gr.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Giannis Antetokounmpo", photo: "assets/famous/gr-sportsperson.jpg" },
@@ -337,6 +359,7 @@ export const COUNTRIES = [
       map: "assets/maps/hu-peoples.svg",
       key: [{ colours: [0], text: "Hungarian" }],
     },
+    headOfState: { title: "President", people: [{ name: "András Baka", photo: "assets/leaders/hu-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Péter Magyar", photo: "assets/leaders/hu.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Ferenc Puskás", photo: "assets/famous/hu-sportsperson.jpg" },
@@ -353,6 +376,7 @@ export const COUNTRIES = [
       map: "assets/maps/is-peoples.svg",
       key: [{ colours: [0], text: "Icelandic" }],
     },
+    headOfState: { title: "President", people: [{ name: "Halla Tómasdóttir", photo: "assets/leaders/is-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Kristrún Frostadóttir", photo: "assets/leaders/is.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Hafþór Júlíus Björnsson", photo: "assets/famous/is-sportsperson.jpg" },
@@ -368,6 +392,7 @@ export const COUNTRIES = [
       map: "assets/maps/ie-peoples.svg",
       key: [{ colours: [0], text: "Irish and English" }],
     },
+    headOfState: { title: "President", people: [{ name: "Catherine Connolly", photo: "assets/leaders/ie-head-of-state.jpg" }] },
     leader: { title: "Taoiseach", people: [{ name: "Micheál Martin", photo: "assets/leaders/ie.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Conor McGregor", photo: "assets/famous/ie-sportsperson.jpg" },
@@ -389,6 +414,7 @@ export const COUNTRIES = [
         { colours: [0, 4], text: "Italian, and Slovene in some towns" },
       ],
     },
+    headOfState: { title: "President", people: [{ name: "Sergio Mattarella", photo: "assets/leaders/it-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Giorgia Meloni", photo: "assets/leaders/it.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Valentino Rossi", photo: "assets/famous/it-sportsperson.jpg" },
@@ -405,6 +431,7 @@ export const COUNTRIES = [
       map: "assets/maps/lv-peoples.svg",
       key: [{ colours: [0], text: "Latvian" }],
     },
+    headOfState: { title: "President", people: [{ name: "Edgars Rinkēvičs", photo: "assets/leaders/lv-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Andris Kulbergs", photo: "assets/leaders/lv.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Kristaps Porziņģis", photo: "assets/famous/lv-sportsperson.jpg" },
@@ -420,6 +447,7 @@ export const COUNTRIES = [
       map: "assets/maps/li-peoples.svg",
       key: [{ colours: [0], text: "German" }],
     },
+    headOfState: { title: "Prince", people: [{ name: "Hans-Adam II", wikipedia: "Hans-Adam_II_of_Liechtenstein", photo: "assets/leaders/li-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Brigitte Haas", photo: "assets/leaders/li.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Tina Weirather", photo: "assets/famous/li-sportsperson.jpg" },
@@ -434,6 +462,7 @@ export const COUNTRIES = [
       map: "assets/maps/lt-peoples.svg",
       key: [{ colours: [0], text: "Lithuanian" }],
     },
+    headOfState: { title: "President", people: [{ name: "Gitanas Nausėda", photo: "assets/leaders/lt-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Mindaugas Sinkevičius", photo: "assets/leaders/lt.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Arvydas Sabonis", photo: "assets/famous/lt-sportsperson.jpg" },
@@ -449,6 +478,7 @@ export const COUNTRIES = [
       map: "assets/maps/lu-peoples.svg",
       key: [{ colours: [0], text: "Luxembourgish, French and German" }],
     },
+    headOfState: { title: "Grand Duke", people: [{ name: "Guillaume V", wikipedia: "Guillaume_V_of_Luxembourg", photo: "assets/leaders/lu-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Luc Frieden", photo: "assets/leaders/lu.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Andy Schleck", photo: "assets/famous/lu-sportsperson.jpg" },
@@ -465,6 +495,7 @@ export const COUNTRIES = [
       map: "assets/maps/mt-peoples.svg",
       key: [{ colours: [0], text: "Maltese and English" }],
     },
+    headOfState: { title: "President", people: [{ name: "Myriam Spiteri Debono", photo: "assets/leaders/mt-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Robert Abela", photo: "assets/leaders/mt.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Tony Drago", photo: "assets/famous/mt-sportsperson.jpg" },
@@ -484,6 +515,7 @@ export const COUNTRIES = [
         { colours: [0, 2], text: "Russian and Ukrainian in Transnistria, not under Moldovan law" },
       ],
     },
+    headOfState: { title: "President", people: [{ name: "Maia Sandu", photo: "assets/leaders/md-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Vasile Tofan", photo: "assets/leaders/md.jpg" }] },
     famous: [
       { role: "famousPerson", name: "Dan Balan", photo: "assets/famous/md-famous-person.jpg" },
@@ -498,6 +530,7 @@ export const COUNTRIES = [
       map: "assets/maps/mc-peoples.svg",
       key: [{ colours: [0], text: "French" }],
     },
+    headOfState: { title: "Sovereign Prince", people: [{ name: "Albert II", wikipedia: "Albert_II_of_Monaco", photo: "assets/leaders/mc-head-of-state.jpg" }] },
     leader: { title: "Minister of State", people: [{ name: "Christophe Mirmand", photo: "assets/leaders/mc.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Charles Leclerc", photo: "assets/famous/mc-sportsperson.jpg" },
@@ -515,6 +548,7 @@ export const COUNTRIES = [
         { colours: [0, 1], text: "Also Albanian in some towns" },
       ],
     },
+    headOfState: { title: "President", people: [{ name: "Jakov Milatović", photo: "assets/leaders/me-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Milojko Spajić", photo: "assets/leaders/me.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Predrag Mijatović", photo: "assets/famous/me-sportsperson.jpg" },
@@ -532,6 +566,7 @@ export const COUNTRIES = [
         { colours: [1], text: "Dutch and West Frisian" },
       ],
     },
+    headOfState: { title: "King", people: [{ name: "Willem-Alexander", wikipedia: "Willem-Alexander_of_the_Netherlands", photo: "assets/leaders/nl-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Rob Jetten", photo: "assets/leaders/nl.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Max Verstappen", photo: "assets/famous/nl-sportsperson.jpg" },
@@ -551,6 +586,7 @@ export const COUNTRIES = [
         { colours: [0, 1], text: "Also Turkish or Romani in some towns" },
       ],
     },
+    headOfState: { title: "President", people: [{ name: "Gordana Siljanovska-Davkova", photo: "assets/leaders/mk-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Hristijan Mickoski", photo: "assets/leaders/mk.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Goran Pandev", photo: "assets/famous/mk-sportsperson.jpg" },
@@ -569,6 +605,7 @@ export const COUNTRIES = [
         { colours: [0, 1], text: "Norwegian, and Sámi in some towns" },
       ],
     },
+    headOfState: { title: "King", people: [{ name: "Haakon VIII", photo: "assets/leaders/no-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Jonas Gahr Støre", photo: "assets/leaders/no.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Erling Haaland", photo: "assets/famous/no-sportsperson.jpg" },
@@ -590,6 +627,7 @@ export const COUNTRIES = [
         { colours: [0, 3], text: "Polish, and Lithuanian and Belarusian in some towns" },
       ],
     },
+    headOfState: { title: "President", people: [{ name: "Karol Nawrocki", photo: "assets/leaders/pl-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Donald Tusk", photo: "assets/leaders/pl.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Robert Lewandowski", photo: "assets/famous/pl-sportsperson.jpg" },
@@ -606,6 +644,7 @@ export const COUNTRIES = [
       map: "assets/maps/pt-peoples.svg",
       key: [{ colours: [0], text: "Portuguese" }],
     },
+    headOfState: { title: "President", people: [{ name: "António José Seguro", photo: "assets/leaders/pt-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Luís Montenegro", photo: "assets/leaders/pt.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Cristiano Ronaldo", photo: "assets/famous/pt-sportsperson.jpg" },
@@ -622,6 +661,7 @@ export const COUNTRIES = [
       map: "assets/maps/ro-peoples.svg",
       key: [{ colours: [0], text: "Romanian" }],
     },
+    headOfState: { title: "President", people: [{ name: "Nicușor Dan", photo: "assets/leaders/ro-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Luca Niculescu", photo: "assets/leaders/ro.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Nadia Comăneci", photo: "assets/famous/ro-sportsperson.jpg" },
@@ -647,6 +687,7 @@ export const COUNTRIES = [
         { colours: [7], text: "Languages of the other republics" },
       ],
     },
+    headOfState: { title: "President", people: [{ name: "Vladimir Putin", photo: "assets/leaders/ru-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Mikhail Mishustin", photo: "assets/leaders/ru.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Maria Sharapova", photo: "assets/famous/ru-sportsperson.jpg" },
@@ -681,6 +722,7 @@ export const COUNTRIES = [
         { colours: [0, 3], text: "Albanian and Serbian in Kosovo" },
       ],
     },
+    headOfState: { title: "Acting President", people: [{ name: "Aleksandar Čupić", photo: "assets/leaders/rs-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Đuro Macut", photo: "assets/leaders/rs.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Novak Djokovic", photo: "assets/famous/rs-sportsperson.jpg" },
@@ -696,6 +738,7 @@ export const COUNTRIES = [
       map: "assets/maps/sk-peoples.svg",
       key: [{ colours: [0], text: "Slovak" }],
     },
+    headOfState: { title: "President", people: [{ name: "Peter Pellegrini", photo: "assets/leaders/sk-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Robert Fico", photo: "assets/leaders/sk.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Peter Sagan", photo: "assets/famous/sk-sportsperson.jpg" },
@@ -715,6 +758,7 @@ export const COUNTRIES = [
         { colours: [0, 2], text: "Slovene and Hungarian" },
       ],
     },
+    headOfState: { title: "President", people: [{ name: "Nataša Pirc Musar", photo: "assets/leaders/si-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Janez Janša", photo: "assets/leaders/si.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Luka Dončić", photo: "assets/famous/si-sportsperson.jpg" },
@@ -730,6 +774,7 @@ export const COUNTRIES = [
       map: "assets/maps/se-peoples.svg",
       key: [{ colours: [0], text: "Swedish" }],
     },
+    headOfState: { title: "King", people: [{ name: "Carl XVI Gustaf", photo: "assets/leaders/se-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Ulf Kristersson", photo: "assets/leaders/se.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Zlatan Ibrahimović", photo: "assets/famous/se-sportsperson.jpg" },
@@ -771,6 +816,7 @@ export const COUNTRIES = [
         { colours: [0, 1], text: "Ukrainian, Russian and Crimean Tatar" },
       ],
     },
+    headOfState: { title: "President", people: [{ name: "Volodymyr Zelenskyy", photo: "assets/leaders/ua-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Serhii Koretskyi", photo: "assets/leaders/ua.jpg" }] },
     famous: [
       { role: "sportsperson", name: "Andriy Shevchenko", photo: "assets/famous/ua-sportsperson.jpg" },
@@ -792,6 +838,7 @@ export const COUNTRIES = [
         { colours: [3], text: "Irish and English" },
       ],
     },
+    headOfState: { title: "King", people: [{ name: "Charles III", photo: "assets/leaders/gb-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Andy Burnham", photo: "assets/leaders/gb.jpg" }] },
     famous: [
       { role: "sportsperson", name: "David Beckham", photo: "assets/famous/gb-sportsperson.jpg" },
@@ -817,6 +864,7 @@ export const COUNTRIES = [
       map: "assets/maps/va-peoples.svg",
       key: [{ colours: [0], text: "Italian and Latin" }],
     },
+    headOfState: { title: "Pope", people: [{ name: "Leo XIV", wikipedia: "Pope_Leo_XIV", photo: "assets/leaders/va-head-of-state.jpg" }] },
     leader: { title: "President of the Governorate", people: [{ name: "Raffaella Petrini", photo: "assets/leaders/va.jpg" }] },
   },
 ];
