@@ -68,7 +68,6 @@ const countryMapNames = document.getElementById("country-map-names");
 const languagesKey = document.getElementById("languages-key");
 const languagesMap = document.getElementById("languages-map");
 const languagesMapShape = document.getElementById("languages-map-shape");
-const religions = document.getElementById("religions");
 const religionsMap = document.getElementById("religions-map");
 const religionsMapShape = document.getElementById("religions-map-shape");
 const religionsMapNames = document.getElementById("religions-map-names");
@@ -77,7 +76,7 @@ const createFormats = (locale) => ({
   population: new Intl.NumberFormat(locale),
   hdi: new Intl.NumberFormat(locale, { minimumFractionDigits: 3, maximumFractionDigits: 3 }),
   gdp: new Intl.NumberFormat(locale, { style: "currency", currency: "USD", maximumFractionDigits: 0 }),
-  share: new Intl.NumberFormat(locale, { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 }),
+  share: new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 1 }),
 });
 
 const FORMATS = { en: createFormats("en-US"), es: createFormats("es-ES") };
@@ -174,23 +173,16 @@ function renderPeoples({ name, peoples }) {
   languagesMap.setAttribute("aria-label", getTexts().languagesMapOf(translate("name", name), texts));
 }
 
-/** Shows the map of religions, which only the United Kingdom has. Without it, the file isn't loaded. */
-function renderReligions(country) {
-  const data = country.religions;
-  religions.hidden = !data;
-  if (data) {
-    religionsMapShape.setAttribute("href", `${data.map}#nations`);
-    religionsMapNames.setAttribute("href", `${data.map}#nations-names-${getLanguage()}`);
-  } else {
-    religionsMapShape.removeAttribute("href");
-    religionsMapNames.removeAttribute("href");
-  }
-  const nations = (data?.nations ?? []).map(({ name, religion, population, followers }) => ({
-    name: translate("area", name),
-    religion: translate("religion", religion),
-    share: FORMATS[getLanguage()].share.format(followers / population),
+/** Shows the map of the main religion of the country, or of its parts. */
+function renderReligions({ name, religions }) {
+  religionsMapShape.setAttribute("href", `${religions.map}#religions`);
+  religionsMapNames.setAttribute("href", `${religions.map}#religions-names-${getLanguage()}`);
+  const areas = religions.areas.map((area) => ({
+    name: translate(area.name === name ? "name" : "area", area.name),
+    religion: translate("religion", area.religion),
+    share: area.share === undefined ? "" : FORMATS[getLanguage()].share.format(area.share / 100),
   }));
-  religionsMap.setAttribute("aria-label", data ? getTexts().nationsMap(nations) : "");
+  religionsMap.setAttribute("aria-label", getTexts().religionsMapOf(translate("name", name), areas));
 }
 
 /** Fills the back of the card. */

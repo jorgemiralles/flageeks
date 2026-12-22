@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200">
+  <g id="religions">
+    <path class="land" fill="var(--map-land)" stroke="var(--map-line)" stroke-width=".7" stroke-linejoin="round" d="M25.5 -2L-2 -2L-2 202L302 202L302 161.9L302 -2zM222.9 129.5L217.2 136.3L210.5 139.4L203.3 139.5L196.1 136.9L194.5 134.4L192.9 133.7L191.1 134.6L188.9 137.2L182.4 159.2L163.1 167.4L125.2 172.3L121.8 176.2L119.2 180.8L115.4 185.5L108.4 189.3L103.5 190L67.1 185.1L60.2 179.9L60.2 169.7L42.9 142.5L53.1 137.9L56.5 137L68.4 128.5L66.3 115.6L55.8 106.1L42.2 107.9L44.3 98.6L54.2 81.4L54.3 78.2L49.3 74.8L50 67.1L56.1 54L69.3 48.5L78.6 16.4L97.6 17.4L115.2 10.7L124.4 10L157 32.4L163.5 35.5L231.8 42.1L226.6 58.7L236.3 64.8L250.3 69.2L257.8 80L242.7 81.4L231.7 92.2L225.1 109.1z"/>
+    <path class="catholicism" fill="var(--religion-catholicism)" stroke="var(--map-line)" stroke-width=".7" stroke-linejoin="round" d="M231.7 92.2L242.7 81.4L257.8 80L250.3 69.2L236.3 64.8L226.6 58.7L231.8 42.1L163.5 35.5L157 32.4L124.4 10L115.2 10.7L97.6 17.4L78.6 16.4L69.3 48.5L56.1 54L50 67.1L49.3 74.8L54.3 78.2L54.2 81.4L44.3 98.6L42.2 107.9L55.8 106.1L66.3 115.6L68.4 128.5L56.5 137L53.1 137.9L42.9 142.5L60.2 169.7L60.2 179.9L67.1 185.1L103.5 190L108.4 189.3L115.4 185.5L119.2 180.8L121.8 176.2L125.2 172.3L163.1 167.4L182.4 159.2L188.9 137.2L191.1 134.6L192.9 133.7L194.5 134.4L196.1 136.9L203.3 139.5L210.5 139.4L217.2 136.3L222.9 129.5L225.1 109.1z"/>
+  </g>
+  <g id="religions-names-en">
+    <text x="136.8" y="96.4" text-anchor="middle" fill="var(--text)" stroke="var(--religion-catholicism)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" font-size="80%">Andorra <tspan x="136.8" dy="1em">Catholicism 64%</tspan></text>
+  </g>
+  <g id="religions-names-es">
+    <text x="135.5" y="96.4" text-anchor="middle" fill="var(--text)" stroke="var(--religion-catholicism)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" font-size="80%">Andorra <tspan x="135.5" dy="1em">Catolicismo 64 %</tspan></text>
+  </g>
+</svg>
