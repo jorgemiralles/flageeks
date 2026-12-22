@@ -34,6 +34,30 @@ Feature: Slide between countries
     When I swipe the card to the left
     Then I see the name "Argentina"
 
+  Scenario Outline: The back of the next card stays at the same section
+    Given I am looking at the back of the "<current>" card
+    And I have scrolled down to "Main religion"
+    When I move to the next country with <control>
+    Then the back of the "<current>" card slides out to the left, without moving up or down
+    And the back of the "<new>" card slides in from the right
+    And I see "Main religion" of "<new>" at the same height on the screen
+
+    Examples:
+      | current | control         | new     |
+      | Spain   | a swipe         | Ghana   |
+      | Ghana   | the next arrow  | Albania |
+      | Albania | the arrow key   | Andorra |
+
+  Scenario: The top of the back stays at the top
+    Given I am looking at the back of the "Spain" card, without having scrolled
+    When I move to the next country
+    Then I see the name and the map of "Ghana" at the same height on the screen
+
+  Scenario: The end of a shorter card is shown when there is nothing more below
+    Given I am looking at the back of the "United Kingdom" card, scrolled to the end
+    When I move to "Vatican City", whose card is shorter
+    Then I see the end of the back of the "Vatican City" card
+
   Scenario: The card follows my finger and goes back after a short swipe
     Given I am learning "Argentina" on a touch screen
     When I drag the card 30 pixels to the left without lifting my finger

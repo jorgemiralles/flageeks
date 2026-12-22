@@ -12,7 +12,7 @@ This feature gives every card a back:
 - The **back** has the country's name and a **map**. The neighbours, the countries that share a land border, are named on the map and in its description for screen readers, but not listed below it.
 - A **tap or click anywhere on the card**, except on a link, turns it over, with a **flip animation**. There is no visible button: a **hint** below the card says to tap or click it. Keyboard and screen reader users get a **Back** button on the front and a **Front** button on the back, which are shown only when the keyboard focuses them.
 
-On the map, the country is highlighted, its neighbours have a second colour, and other land and the sea are around them. The country and its neighbours have their **names** on it. Every country opens on its front.
+On the map, the country is highlighted, its neighbours have a second colour, and other land and the sea are around them. The country and its neighbours have their **names** on it. Learn opens on the front, and moving to another country keeps the side that is showing.
 
 ### Out of scope
 
@@ -180,13 +180,14 @@ The old side turns from 0° to 90° in 180 ms, and then the new side turns from 
 
 | Function | Change |
 |---|---|
-| `render()` | Also calls `renderMap()` and shows the front. If the focus was on the back, it moves to `#map-button`. |
+| `render()` | Also calls `renderMap()`. It doesn't change the side that is showing, or the focus. |
+| `showLearn()` | Calls `showSide(cardFront, cardBack)` before `render()`. |
 | `renderMap(country)` | Set `#map-country-name`, the `href` of `#country-map-shape` to `{map}#map`, and the `aria-label` of `#country-map` to `Map of {name} and the surrounding area: {neighbours}`, or without the colon and the list when there are none. |
 | `showMap()` | On click on `#map-button`: flip to the back and focus `#flag-button`. |
 | `showFlag()` | On click on `#flag-button`: flip to the front and focus `#map-button`. |
 | `turnCard(event)` | On click on `.card`: flip to the side that is hidden, without moving the focus, because a button that gets the focus from a script is shown. It does nothing when the click comes from `#map-button` or `#flag-button`, which turn the card themselves, or when the pointer moved more than 10 px between `pointerdown` and the click, which is a swipe, a drag or a text selection. |
 
-The slide and the swipe work on both sides. `js/slide.js` doesn't change: its ghost copies the side that was showing.
+The slide and the swipe work on both sides. The ghost of `js/slide.js` copies the side that was showing. How the back keeps its place on the screen is in [`specs/slide/spec.md`](../slide/spec.md).
 
 ### Scenario mapping
 
@@ -198,7 +199,8 @@ The slide and the swipe work on both sides. `js/slide.js` doesn't change: its gh
 | Swiping changes the country without turning the card | the 10 px check in `turnCard()` |
 | A hint below the card says how to turn it over | `#flip-hint`, `hintTap` and `hintClick` in `js/texts.js`, and the `pointer` media query in section 6 |
 | A short swipe doesn't turn the card | the 10 px check in `turnCard()` |
-| The next country starts with its flag | `render()` → `showSide()` |
+| The next country shows the same side of the card | `move()` → `render()`, which leaves the side as it is |
+| Learn always opens with a flag | `showLearn()` → `showSide()` |
 | The card doesn't turn when my device asks for less motion | reduced motion check in `flip()` |
 | The card turns over with the keyboard | native buttons, shown on `:focus-visible`, and the focus moves to the button on the new side |
 | The country stands out from its neighbours | the `country`, `neighbour` and `land` paths, and the variables in section 6 |

@@ -52,7 +52,10 @@ export function slide(card, step, update) {
   const distance = step * card.offsetWidth;
   const ghost = createGhost(card);
   card.after(ghost);
+  const { top } = ghost.getBoundingClientRect();
   update();
+  // The update can scroll the page or move the card: the ghost stays where it was on the screen.
+  ghost.style.top = `${ghost.offsetTop + top - ghost.getBoundingClientRect().top}px`;
   play(
     [
       card.animate([at(offset + distance, 0), at(0)], TIMING),
