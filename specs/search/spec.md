@@ -84,7 +84,7 @@ The start of a word is used, and not any part of it, because short texts would f
 
 ### `js/search.js`
 
-A new module. It is added to `APP_FILES` in `sw.js`, and `APP_FILE_COUNT` in `tests/pwa.spec.js` becomes 19. The flags are already saved by `js/pwa.js`.
+A new module. It is added to `APP_FILES` in `sw.js`, and `APP_FILE_COUNT` in `tests/pwa.spec.js` goes up by one. The flags are already saved by `js/pwa.js`.
 
 | Function | Responsibility |
 |---|---|

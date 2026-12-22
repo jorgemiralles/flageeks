@@ -8,6 +8,10 @@
   --accent-hover: light-dark(#2449c4, #a5b9ff);
   --on-accent: light-dark(#ffffff, #12161f);
   --border: light-dark(#d7dce6, #3a445a);
+  --right: light-dark(#1b7a43, #5fc48c);
+  --on-right: light-dark(#ffffff, #12161f);
+  --wrong: light-dark(#b3261e, #f08a7e);
+  --on-wrong: light-dark(#ffffff, #12161f);
   --shadow: light-dark(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.5));
   --backdrop: rgba(0, 0, 0, 0.5);
   --map-sea: light-dark(#e3ebf7, #151b28);
@@ -198,13 +202,27 @@ select:focus-visible {
   color: var(--muted);
 }
 
-#learn-button {
-  padding: 0.75rem 2.5rem;
+#learn-button,
+#quiz-button {
+  display: block;
+  width: 12rem;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
   border-radius: 999px;
-  background: var(--accent);
-  color: var(--on-accent);
   font-size: 1.25rem;
   font-weight: 600;
+}
+
+#learn-button {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+#quiz-button {
+  margin-top: 1rem;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 2px 6px var(--shadow);
 }
 
 #learn-button:hover {
@@ -265,6 +283,7 @@ select:focus-visible {
 }
 
 #menu-button:hover,
+#quiz-button:hover,
 .home-button:hover,
 #prev:hover,
 #next:hover {
@@ -528,6 +547,107 @@ select:focus-visible {
   }
 }
 
+/* Quiz screen */
+
+#quiz-card {
+  width: min(360px, 100vw - 2rem);
+  padding: 1rem;
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: 0 4px 16px var(--shadow);
+  text-align: center;
+}
+
+#quiz-question {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+#quiz-flag {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border: 1px solid var(--border);
+}
+
+#quiz-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.quiz-option {
+  position: relative;
+  min-height: 3.5rem;
+  /* The sides leave room for the mark, so a name never moves when it gets one. */
+  padding: 0.25rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.quiz-option:enabled:hover {
+  background: var(--border);
+}
+
+.quiz-option:disabled {
+  cursor: default;
+}
+
+.quiz-option[data-mark="right"] {
+  background: var(--right);
+  color: var(--on-right);
+}
+
+.quiz-option[data-mark="wrong"] {
+  background: var(--wrong);
+  color: var(--on-wrong);
+}
+
+/* The marks have no text for screen readers, because the result says it. */
+.quiz-option[data-mark]::before {
+  position: absolute;
+  top: 50%;
+  left: 0.4rem;
+  translate: 0 -50%;
+  font-weight: 700;
+}
+
+.quiz-option[data-mark="right"]::before {
+  content: "✓" / "";
+}
+
+.quiz-option[data-mark="wrong"]::before {
+  content: "✗" / "";
+}
+
+/* The result and the button keep their space, so nothing moves after an answer. */
+#quiz-result {
+  min-height: 3em;
+  margin: 0.75rem 0 0.5rem;
+}
+
+#quiz-next-place {
+  min-height: 44px;
+}
+
+#quiz-next {
+  padding: 0.5rem 1.5rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+#quiz-next:hover {
+  background: var(--accent-hover);
+}
+
 /* Search */
 
 /* Keeps the place of the scrollbar, so the page doesn't move when the search hides it. */
@@ -690,6 +810,12 @@ html:has(#search[open]) {
   .home-button:hover {
     background: none;
     color: var(--accent-hover);
+  }
+
+  /* Long names such as Liechtenstein fit beside the mark. */
+  .quiz-option {
+    padding-inline: 1.25rem;
+    font-size: 0.875rem;
   }
 
   /* The arrows go in a row below the card, which has no height when they are hidden. */

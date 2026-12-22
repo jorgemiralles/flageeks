@@ -34,6 +34,7 @@
       <h1>Flageeks</h1>
       <p data-text="tagline">Learn the flags of the world.</p>
       <button id="learn-button" type="button" data-text="learn">Learn</button>
+      <button id="quiz-button" type="button" data-text="quiz">Quiz</button>
     </section>
 
     <section id="menu" hidden>
@@ -162,6 +163,24 @@
         <span class="hint-tap" data-text="hintTap">Tap the card to turn it over</span>
         <span class="hint-click" data-text="hintClick">Click the card to turn it over</span>
       </p>
+    </section>
+
+    <section id="quiz" aria-labelledby="quiz-question" hidden>
+      <button id="quiz-home-button" class="home-button" type="button" data-text="home">Home</button>
+      <div id="quiz-card">
+        <h2 id="quiz-question" tabindex="-1" data-text="quizQuestion">Which country has this flag?</h2>
+        <img id="quiz-flag" alt="">
+        <div id="quiz-options">
+          <button class="quiz-option" type="button"></button>
+          <button class="quiz-option" type="button"></button>
+          <button class="quiz-option" type="button"></button>
+          <button class="quiz-option" type="button"></button>
+        </div>
+        <p id="quiz-result" role="status"></p>
+        <div id="quiz-next-place">
+          <button id="quiz-next" type="button" data-text="quizNext" hidden>Next flag</button>
+        </div>
+      </div>
     </section>
   </main>
 

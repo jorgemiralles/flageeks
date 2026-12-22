@@ -45,6 +45,7 @@ js/countries.js       # module exporting COUNTRIES
 js/flip.js            # flip animation between the two sides of the card
 js/language.js        # language picker, and the functions that give texts and values in that language
 js/pwa.js             # registers sw.js and saves the flags, maps and photos for offline use
+js/quiz.js            # quiz: a random flag and four countries to choose from
 js/search.js          # search dialog: finds a country by its name or its capital
 js/slide.js           # slide animation and swipe gesture for the card
 js/spanish.js         # module exporting SPANISH: the Spanish for the values in countries.js
