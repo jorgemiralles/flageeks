@@ -98,7 +98,7 @@ In `tests/slide.spec.js`, a second test: "The back of the next card stays at the
 - **Card:** `touch-action: pan-y pinch-zoom`, so the browser keeps vertical scrolling and zooming, and leaves horizontal movement to the app.
 - **Card contents:** the flag and the name are styled with `.card img` and `.card h2` instead of their ids, because the ghost has no ids.
 - **Ghost:** `position: fixed` over the card's place, with the card's size and `pointer-events: none`, so it doesn't affect the layout. `#country-browser` is `position: relative`.
-- **Arrows:** stay above the moving cards. On phones, `#prev` and `#next` are visually hidden (`position: absolute` and `clip-path: inset(50%)`), except while they have `:focus-visible`.
+- **Arrows:** stay above the moving cards. On phones, `#prev` and `#next` are visually hidden (`position: absolute` and `clip-path: inset(50%)`), except while they have `:focus-visible`. Under 480px wide they then appear over the bottom of the card, so the page keeps its length: otherwise, the tap that hides them would move the page and be lost.
 - **Phones:** a device counts as a phone when touch is its main input and its short side is under 480px. This covers both orientations, and leaves out tablets and small desktop windows:
 
   ```css

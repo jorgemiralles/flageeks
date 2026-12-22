@@ -164,7 +164,7 @@ Several Claude Code sessions can work on this repo at the same time. Each one th
 - When several sessions test at the same time, a test can time out only because the computer is busy. Run `npm test -- --workers=2` then, and repeat a test that timed out before looking for a bug.
 - `node tests/server.js` serves the worktree and prints its address. With Live Server open on the main checkout, a worktree is at `http://127.0.0.1:5500/.claude/worktrees/<name>/`.
 
-**Merge**, only when the user asks, because every push to `main` publishes the site. Do it from the worktree, with everything committed:
+**Merge**, only when the user asks, because every push to `main` publishes the site. Every merge has a new version: set it on the branch first, as in "Versions". Do it from the worktree, with everything committed:
 
 ```
 git fetch origin
@@ -175,19 +175,19 @@ git push origin HEAD:main
 git switch <branch>
 ```
 
-If the push is rejected, another session merged first: repeat all the steps from `git fetch`. Never force the push. If the merge has conflicts, keep the changes of both sides, and ask the user when they contradict each other. After a conflict, check that the data of both sides is still in `js/countries.js`, and work out the counts in `tests/pwa.spec.js` again. After the push, wait until GitHub Actions has deployed the commit, and check the live site. Then the user updates the main checkout with `git pull --ff-only`.
+If the push is rejected, another session merged first: raise the version again on the branch, because that session has used the number, and repeat all the steps from `git fetch`. Never force the push. If the merge has conflicts, keep the changes of both sides, and ask the user when they contradict each other. After a conflict, check that the data of both sides is still in `js/countries.js`, and work out the counts in `tests/pwa.spec.js` again. After the push, wait until GitHub Actions has deployed the commit, and check the live site. Then the user updates the main checkout with `git pull --ff-only`.
 
 **Clean up**, after the merge: remove only your own worktree, with the `ExitWorktree` tool, or with `git worktree remove <path>` and `git branch -d <branch>` from the main checkout. Don't use `--force`: if git refuses, there is work that isn't saved. The exception is `git branch -d` when only the main checkout is behind: run `git branch -u origin/main <branch>` first, so that git compares the branch with the published `main`. Don't run `git worktree prune`: on Windows, git can't find the worktrees that were made in a Linux sandbox, and would forget them.
 
 ## Versions
 
-The home screen shows the version of the app and the date it was published. The version, the date and the git tag always go together: a tag is never made without updating the home screen first. They change only when the user asks for a new version.
+The home screen shows the version of the app and the date it was published. The version, the date and the git tag always go together: a tag is never made without updating the home screen first. **Every change gets a new version:** each merge to `main` publishes one, without the user having to ask for it. Several commits merged together share one version.
 
 **Number:** [Semantic Versioning](https://semver.org/), `MAJOR.MINOR.PATCH`, with a `v` before it in the tag only (`0.3.0` in the app, tag `v0.3.0`). Look at the commits since the last tag, `git log --no-merges $(git describe --tags --abbrev=0)..HEAD`, and raise the highest that applies, setting the ones after it to 0:
 
 - **MAJOR:** `1.0.0` when the user decides that the app is complete, and later for a change that breaks how people already use it.
 - **MINOR:** there is at least one `feat`.
-- **PATCH:** only fixes, corrected data or style changes.
+- **PATCH:** everything else, such as fixes, corrected data, style changes, tests and documentation.
 
 `v0.2` was made before this rule, and stays as it is.
 
