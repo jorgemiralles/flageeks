@@ -14,11 +14,10 @@ Do the steps in order and don't skip any. `AGENTS.md` has the project's rules fo
 
 ## 1. Create a branch
 
-1. Run `git status`. If there are uncommitted changes, ask the user what to do with them first.
-2. Update `main`: `git switch main`, then `git pull --ff-only`. If GitHub can't be reached, say so and continue from local `main`.
-3. Run `git switch -c feat/<feature-name>`, with a short kebab-case name.
+1. Run `git status`. If there are uncommitted changes, ask the user what to do with them first: a new worktree doesn't include them.
+2. Follow "Start" in "Working in several sessions" in `AGENTS.md`: enter a worktree, update it from `origin/main`, and name its branch `feat/<feature-name>`, with a short kebab-case name. If GitHub can't be reached, say so and continue from local `main`.
 
-Never build on `main`: every push to it publishes the live site.
+Never build on `main`, and never switch branches in the main checkout: other sessions use it, and every push to `main` publishes the live site.
 
 ## 2. Review the existing user stories
 
@@ -73,4 +72,4 @@ Fix what fails and run it again. If no browser is available, say so. Don't claim
 
 ## Finish
 
-Report what was built, the test results, anything not checked, and the files changed. Suggest a commit message, and ask whether to commit.
+Report what was built, the test results, anything not checked, and the files changed. Suggest a commit message, and ask whether to commit. To merge, follow "Merge" in the same section of `AGENTS.md`.

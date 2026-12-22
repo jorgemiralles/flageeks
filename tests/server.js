@@ -4,10 +4,10 @@ import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { PORT } from "./port.js";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const BASE = "/flageeks/";
-const PORT = Number(process.env.PORT ?? 4173);
 
 const TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -35,4 +35,4 @@ const server = createServer(async (request, response) => {
   }
 });
 
-server.listen(PORT, "127.0.0.1");
+server.listen(PORT, "127.0.0.1", () => console.log(`http://127.0.0.1:${PORT}${BASE}`));
