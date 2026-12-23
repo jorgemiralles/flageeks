@@ -12,8 +12,9 @@ const NAMES = {
   ru: "Russia", se: "Sweden", si: "Slovenia", sk: "Slovakia", sm: "San Marino", ua: "Ukraine", va: "Vatican City",
 };
 
-const RIGHT_NOTES = [523.25, 783.99];
-const WRONG_NOTES = [311.13, 233.08];
+// Each note is followed by the knock of the wood, two octaves higher.
+const RIGHT_NOTES = [523.25, 2093, 659.26, 2637.04, 783.99, 3135.96];
+const WRONG_NOTES = [392, 1568, 311.13, 1244.52];
 
 let problems = [];
 
