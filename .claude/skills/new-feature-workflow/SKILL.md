@@ -1,6 +1,6 @@
 ---
 name: new-feature-workflow
-description: Step-by-step workflow for building a feature in this project, from branch to Gherkin user story, technical spec, user review, build, run and tests. Use whenever the user asks to add, create or build a new feature, or to change how an existing feature behaves. Not for typos, docs-only edits or small fixes that don't change behaviour.
+description: Step-by-step workflow for building a feature in this project, from branch to Gherkin user story, technical spec, screenshots, user review, build, run and tests. Use whenever the user asks to add, create or build a new feature, or to change how an existing feature behaves. Not for typos, docs-only edits or small fixes that don't change behaviour.
 argument-hint: <feature description>
 ---
 
@@ -43,18 +43,28 @@ From the story, create or update `specs/<feature-name>/spec.md`, in the same fol
 
 Every scenario must appear in the scenario mapping table.
 
-## 5. Ask the user to review
+## 5. Generate screenshots
 
-**Stop here.** Give the paths of the story and the spec, inside the worktree so the user can open them, a short summary, and any decision you made that the user didn't ask for. Ask them to approve or request changes, then end your turn.
+Show the user what the feature will look like before they approve it. There is no app code yet, so make the pictures from a prototype:
 
-- Don't write any app code until the user clearly approves.
-- If they ask for changes, update the story and the spec together, then ask for review again.
+1. Copy the app to a temporary folder outside the repo, and build a quick version of the feature there, with real data. Never prototype in the worktree. The prototype is only for the pictures: don't reuse it as the finished code.
+2. Serve the copy and take the screenshots in a real browser, at a phone width (320 px) and a desktop width. Show each new or changed screen or state in the story. Add the dark theme or Spanish when the feature looks different there.
+3. Look at every picture. If something is wrong, fix the prototype and take it again. If the pictures show that the story or the spec is wrong, update them too.
 
-## 6. Build
+Keep the screenshots outside the repo, because every file in it is published. If the feature changes nothing the user can see, skip this step and say so in the review. If no browser is available, say so too, and don't present anything else as a screenshot.
 
-Implement what the approved spec says, and nothing more. If the spec turns out to be wrong or incomplete, update it and tell the user. If the change affects what the user sees or does, ask first.
+## 6. Ask the user to review
 
-## 7. Run
+**Stop here.** Show the screenshots, saying that they come from a prototype. Give the paths of the story and the spec, inside the worktree so the user can open them, a short summary, and any decision you made that the user didn't ask for. Ask them to approve or request changes, then end your turn.
+
+- Don't write any app code in the worktree until the user clearly approves.
+- If they ask for changes, update the story, the spec and the screenshots together, then ask for review again.
+
+## 7. Build
+
+Implement what the approved spec says, and nothing more. The result must look like the approved screenshots. If the spec turns out to be wrong or incomplete, update it and tell the user. If the change affects what the user sees or does, ask first.
+
+## 8. Run
 
 Serve the app from the worktree with `node tests/server.js`, and go through it in a real browser at the address it prints. Stop the server before running the tests, because they use the same port. In the browser:
 
@@ -64,7 +74,7 @@ Serve the app from the worktree with `node tests/server.js`, and go through it i
 
 Fix what fails and run it again. If no browser is available, say so. Don't claim that it works. Ask the user to try it with Live Server, at the worktree's address given in "Working in several sessions" in `AGENTS.md`.
 
-## 8. Create tests from the user story
+## 9. Create tests from the user story
 
 1. Write a test only for the most important scenarios, as "Testing" in `AGENTS.md` says. Name each one after its scenario, with the same steps and values. Find elements by the ids in the spec.
 2. Use the project's existing test setup. If there is none, propose one and ask before adding it, because `AGENTS.md` doesn't allow dependencies. Once it's agreed, update the "Testing" section of `AGENTS.md`.
