@@ -25,11 +25,13 @@ test.afterEach(() => {
 async function openHomeAndSave(page) {
   await page.goto("./");
   await expect
-    .poll(() =>
-      page.evaluate(async () => {
-        const cache = await caches.open("flageeks");
-        return navigator.serviceWorker.controller ? (await cache.keys()).length : 0;
-      }),
+    .poll(
+      () =>
+        page.evaluate(async () => {
+          const cache = await caches.open("flageeks");
+          return navigator.serviceWorker.controller ? (await cache.keys()).length : 0;
+        }),
+      { timeout: 15_000 }, // The maps and photos are saved a few at a time.
     )
     .toBe(APP_FILE_COUNT + 2 * COUNTRY_COUNT + PHOTO_COUNT + EXTRA_MAP_COUNT); // A flag and a map per country, the photos and the extra maps.
 }
@@ -62,6 +64,17 @@ test("The app opens without a connection after one visit", async ({ page, contex
   await page.locator("#learn-button").click();
   await expect(page.locator("#country-name")).toHaveText("Argentina");
   await expectFlag(page, "Argentina");
+});
+
+test("Saved flags don't wait for a slow connection", async ({ page, context }) => {
+  await openHomeAndSave(page);
+  // The requests of the worker go through here too. They never get an answer.
+  await context.route("**/assets/flags/**", () => {});
+  await page.locator("#learn-button").click();
+  await expectFlag(page, "Argentina");
+  await pressArrow(page, "#next");
+  await expect(page.locator("#country-name")).not.toHaveText("Argentina");
+  await expectFlag(page, await page.locator("#country-name").textContent());
 });
 
 test("The connection fails while the app opens", async ({ page, context }) => {
