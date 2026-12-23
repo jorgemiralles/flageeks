@@ -119,6 +119,31 @@ test("Choosing a wrong flag shows the right one", async ({ page }) => {
   expect(await notes(page)).toEqual(WRONG_NOTES);
 });
 
+test("The test is shorter when I have few flags left", async ({ page }) => {
+  // All the flags are known, except those of Spain, Italy, Ghana and Norway.
+  await page.evaluate(async () => {
+    const { COUNTRIES } = await import(new URL("js/countries.js", location.href));
+    const known = COUNTRIES.map(({ code }) => code).filter((code) => !["es", "it", "gh", "no"].includes(code));
+    localStorage.setItem("flageeks-levels", JSON.stringify(Object.fromEntries(known.map((code) => [code, 3]))));
+  });
+  const left = ["Ghana", "Italy", "Norway", "Spain"];
+  await page.locator("#quiz-button").click();
+  await expect(page.locator("#quiz-limits")).toHaveText("4 questions, with 10 seconds for each one.");
+  await page.locator("#quiz-country-button").click();
+  const asked = [];
+  for (let number = 1; number <= 4; number += 1) {
+    await expect(page.locator("#quiz-number")).toHaveText(`${number}/4`);
+    const { country, options } = await readQuestion(page);
+    asked.push(country);
+    expect(options.sort()).toEqual(left);
+    const choice = number === 1 ? left.find((name) => name !== country) : country; // 3 of them right.
+    await page.locator(".quiz-option", { hasText: choice }).click();
+    await page.locator("#quiz-next").click();
+  }
+  expect(asked.sort()).toEqual(left);
+  await expect(page.locator("#quiz-end-title")).toHaveText("3 of 4 right");
+});
+
 test("The time runs out", async ({ page }) => {
   await page.clock.install();
   await openQuiz(page, "country");

@@ -2,11 +2,11 @@ import { COUNTRIES } from "./countries.js";
 import { showImage } from "./images.js";
 import { getTexts, translate } from "./language.js";
 import { scoreAnswer, showPoints, startPoints } from "./points.js";
-import { recordAnswer } from "./progress.js";
+import { getUnknown, recordAnswer } from "./progress.js";
 import { playRight, playWrong } from "./sound.js";
 import { startTimer, stopTimer } from "./timer.js";
 
-export const QUESTIONS = 10; // In each test.
+const MAX_QUESTIONS = 10; // In each test. There are fewer when fewer flags are left to learn.
 
 const numberLabel = document.getElementById("quiz-number");
 const question = document.getElementById("quiz-question");
@@ -34,6 +34,9 @@ function shuffle(items) {
   return copy;
 }
 
+/** Returns the number of questions of the next test, which is 0 when the user knows all the flags. */
+export const countQuestions = () => Math.min(getUnknown().length, MAX_QUESTIONS);
+
 /** Shows the flag of an option, without saying which country it is. */
 function showFlagOption(button, index) {
   const image = document.createElement("img");
@@ -42,14 +45,16 @@ function showFlagOption(button, index) {
   button.replaceChildren(image);
 }
 
-/** Asks for the next country of the test, with three others to choose from. */
+/** Asks for the next country of the test, with three others to choose from: known ones only if there aren't enough. */
 function newQuestion() {
   answer = countries[number];
   number += 1;
-  const others = shuffle(COUNTRIES.filter((country) => country !== answer));
+  const unknown = getUnknown();
+  const known = COUNTRIES.filter((country) => !unknown.includes(country));
+  const others = [...shuffle(unknown), ...shuffle(known)].filter((country) => country !== answer);
   options = shuffle([answer, ...others.slice(0, buttons.length - 1)]);
   const texts = getTexts();
-  numberLabel.textContent = texts.quizNumber(number, QUESTIONS);
+  numberLabel.textContent = texts.quizNumber(number, countries.length);
   question.textContent = asksFlag ? texts.quizFlagQuestion(translate("name", answer.name)) : texts.quizQuestion;
   next.textContent = asksFlag ? texts.quizFlagNext : texts.quizNext;
   optionList.classList.toggle("flags", asksFlag);
@@ -74,7 +79,9 @@ function newQuestion() {
 /** Starts a type of test: "country", to guess the country of a flag, or "flag", to guess the flag of a country. */
 export function startQuiz(type) {
   asksFlag = type === "flag";
-  countries = shuffle(COUNTRIES.filter((country) => country !== answer)).slice(0, QUESTIONS);
+  countries = shuffle(getUnknown());
+  if (countries[0] === answer) countries.push(countries.shift()); // The first one is not the last one asked.
+  countries = countries.slice(0, MAX_QUESTIONS);
   number = 0;
   rightCount = 0;
   startPoints();
@@ -90,8 +97,8 @@ export function onEnd(show) {
 }
 
 function showNext() {
-  if (number < QUESTIONS) newQuestion();
-  else showEnd(rightCount, QUESTIONS);
+  if (number < countries.length) newQuestion();
+  else showEnd(rightCount, countries.length);
 }
 
 /** Returns what to say without a right answer: the country of the flag shown, or of the flag chosen. */
@@ -122,7 +129,7 @@ function finish(index) {
   }
   scoreAnswer(isRight);
   recordAnswer(answer.code, isRight);
-  if (number === QUESTIONS) next.textContent = getTexts().quizSeeEnd;
+  if (number === countries.length) next.textContent = getTexts().quizSeeEnd;
   next.hidden = false;
   next.focus();
   for (const button of buttons) button.disabled = true;

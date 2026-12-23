@@ -1,7 +1,7 @@
 Feature: Guess the country of a flag, or the flag of a country
   As a person who wants to learn the flags of the world
   I want a quiz that shows me a random flag and four possible countries, or a random country and four possible flags
-  So that I can check which flags I already know
+  So that I can find out which flags I know, and practise the ones that I don't know yet
 
   Scenario: The home page offers the quiz
     Given I am on the home page
@@ -136,7 +136,8 @@ Feature: Guess the country of a flag, or the flag of a country
     And the right country isn't always in the same place
 
   Scenario: A test has 10 questions
-    Given I have pressed the "Quiz" button
+    Given there are 10 or more flags that I don't know yet
+    When I press the "Quiz" button
     Then I see the text "10 questions, with 10 seconds for each one."
     When I press the "Guess the country" button
     Then I see "1/10" above the question
@@ -161,6 +162,71 @@ Feature: Guess the country of a flag, or the flag of a country
   Scenario: No country is asked twice in a test
     When I answer the 10 flags of a test
     Then they are the flags of 10 different countries
+
+  Scenario Outline: The quiz leaves out the flags that I know
+    Given I know the flag of "Spain", because it has level 3 of 3
+    When I answer all the questions of a "<type>" test
+    Then no question is about "Spain"
+    And "Spain" is never one of the 4 options
+
+    Examples:
+      | type              |
+      | Guess the country |
+      | Guess the flag    |
+
+  Scenario: A flag that I get to know leaves the next tests
+    Given the flag of "Spain" has level 2 of 3
+    When I answer it right in the quiz
+    And I start another test
+    Then no question is about "Spain"
+
+  Scenario: A flag that I no longer know comes back to the quiz
+    Given I know the flag of "Spain"
+    When I choose "Level 2" for "Spain" on the screen "Your flags"
+    Then the quiz can ask about "Spain" again
+
+  Scenario: The test is shorter when I have few flags left
+    Given I know all the flags except those of "Spain", "Italy", "Ghana" and "Norway"
+    When I press the "Quiz" button
+    Then I see the text "4 questions, with 10 seconds for each one."
+    When I press the "Guess the country" button
+    Then I see "1/4" above the question
+    When I answer the 4 flags, 3 of them right, and press the "See result" button
+    Then they were the flags of "Spain", "Italy", "Ghana" and "Norway"
+    And I see the title "3 of 4 right"
+
+  Scenario: Flags that I know complete the options when there are no others
+    Given I know all the flags except those of "Spain" and "Italy"
+    When I start a "Guess the country" test
+    Then I see 4 different countries
+    And "Spain" and "Italy" are two of them
+
+  Scenario: Only one flag left
+    Given I know all the flags except that of "Spain"
+    When I press the "Quiz" button
+    Then I see the text "1 question, with 10 seconds."
+    When I turn the timer off and press the "Quiz" button again
+    Then I see the text "1 question."
+
+  Scenario: I know all the flags
+    Given I know all the flags
+    When I press the "Quiz" button
+    Then I see the text "You know all the flags! To practise one again, lower its level in Your flags."
+    And I do not see the "Guess the country" button or the "Guess the flag" button
+
+  Scenario: Playing again after learning the last flag
+    Given I know all the flags except that of "Spain", which has level 2 of 3
+    When I answer it right in a test and press the "See result" button
+    And I press the "Play again" button
+    Then I see the text "You know all the flags! To practise one again, lower its level in Your flags."
+
+  Scenario: The flags left are in Spanish
+    Given the app is in Spanish
+    And I know all the flags except that of "España"
+    When I press the "Test" button
+    Then I see the text "1 pregunta, con 10 segundos."
+    When I know all the flags and press the "Test" button
+    Then I see the text "¡Ya te sabes todas las banderas! Para volver a practicar una, baja su nivel en Tus banderas."
 
   Scenario: Leaving a test doesn't keep my place in it
     Given I see "4/10"

@@ -15,6 +15,8 @@ This feature gives each flag a **level**, from 0 to 3, that changes with the ans
 
 The user can also choose the level of a flag, or make it new again. The quiz goes on from there.
 
+The quiz leaves out the known flags, as [`specs/quiz/spec.md`](../quiz/spec.md) describes, so only the user can lower the level of one.
+
 A flag without answers has no level, and its first answer starts from 0. The levels make three groups:
 
 | Group | Flags |
@@ -35,7 +37,7 @@ The flags are those of `COUNTRIES`, so new countries start as new without change
 
 ### Out of scope
 
-Choosing the questions of the quiz by level, levels that go down with time, changing the level of the wrong option chosen, levels for each type of test, a button to delete all the levels, choosing the level of several flags at once, opening a country from the flags screen, levels from the points won before this feature, and sharing the levels between devices or people.
+Levels that go down with time, changing the level of the wrong option chosen, levels for each type of test, a button to delete all the levels, choosing the level of several flags at once, opening a country from the flags screen, levels from the points won before this feature, and sharing the levels between devices or people.
 
 ## 2. HTML structure (`index.html`)
 
@@ -108,7 +110,7 @@ The current level has `aria-pressed="true"`, and the others `"false"`. The optio
 | `learning` | Learning | En progreso |
 | `newFlags` | New | Nuevas |
 | `seeAll` | See all | Ver todas |
-| `levelRule` | Answer a flag right in the quiz to raise its level. At level 3, you know it. Press a flag to choose its level yourself. | Acierta una bandera en el test para subir su nivel. En el nivel 3, ya te la sabes. Pulsa una bandera para elegir tú su nivel. |
+| `levelRule` | Answer a flag right in the quiz to raise its level. At level 3, you know it, and the quiz leaves it out. Press a flag to choose its level yourself. | Acierta una bandera en el test para subir su nivel. En el nivel 3, ya te la sabes y no sale en el test. Pulsa una bandera para elegir tú su nivel. |
 | `levelQuestion` | How well do you know this flag? | ¿Te sabes esta bandera? |
 | `levelNew` | New | Nueva |
 | `level0`, `level1`, `level2` | Level 0, Level 1, Level 2 | Nivel 0, Nivel 1, Nivel 2 |
@@ -135,6 +137,7 @@ State: `levels`, an object with the level of each answered flag by the code of i
 | `updateFlags(code)` | That function on the flags screen: call `showFlags()`, and leave the screen at the same height, with the focus on the same flag. In Learn, it is `showLevel()`. |
 | `isLevelOpen()` | Exported. Whether the window is open. |
 | `groupFlags()` | Return the countries of each group. |
+| `getUnknown()` | Exported. Call `loadLevels()`, and return the countries without level 3, which are the ones that the quiz uses. |
 | `showProgress()` | Exported. Call `loadLevels()`, and write the counts and the bar of the home screen. |
 | `showFlags()` | Exported. Call `loadLevels()`, and fill `#flags-groups`. |
 
@@ -162,7 +165,7 @@ In each group, the flags go from the lowest level to the highest, and then by na
 |---|---|
 | I start with all the flags new | `showProgress()` at the start |
 | A right answer raises the level of the flag | `finish()` → `recordAnswer(code, true)` |
-| I know a flag at level 3 | the limit of 3 in `recordAnswer()`, `groupFlags()` |
+| I know a flag at level 3 | the limit of 3 in `recordAnswer()`, `groupFlags()`, `getUnknown()` |
 | The level goes down without a right answer | `finish()` → `recordAnswer(code, false)` |
 | A new flag that I answer wrong is one that I am learning | the limit of 0 in `recordAnswer()`, `groupFlags()` |
 | Only the country of the question changes | `finish()` passes `answer.code` only |

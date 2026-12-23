@@ -4,7 +4,7 @@ import { preload, showImage } from "./images.js";
 import { getLanguage, getTexts, translate } from "./language.js";
 import { showPoints } from "./points.js";
 import { isLevelOpen, openLevel, showFlags, showLevel, showProgress } from "./progress.js";
-import { onEnd, QUESTIONS, startQuiz, stopQuiz } from "./quiz.js";
+import { countQuestions, onEnd, startQuiz, stopQuiz } from "./quiz.js";
 import { isSearchOpen, onChoose, openSearch } from "./search.js";
 import { SPANISH } from "./spanish.js";
 import { onSwipe, slide } from "./slide.js";
@@ -19,6 +19,8 @@ const learn = document.getElementById("learn");
 const quizTypes = document.getElementById("quiz-types");
 const quizTypesTitle = document.getElementById("quiz-types-title");
 const quizLimits = document.getElementById("quiz-limits");
+const quizPointsRule = document.getElementById("quiz-points-rule");
+const quizTypeButtons = [document.getElementById("quiz-country-button"), document.getElementById("quiz-flag-button")];
 const quiz = document.getElementById("quiz");
 const quizEnd = document.getElementById("quiz-end");
 const quizEndTitle = document.getElementById("quiz-end-title");
@@ -296,18 +298,27 @@ function showLearn() {
   render();
 }
 
-/** Shows the types of test to choose from. */
+/** Shows the types of test to choose from, or says that there are no flags left to ask for. */
 function showQuizTypes() {
   const texts = getTexts();
-  quizLimits.textContent = isTimerOn() ? texts.quizLimitsTime(QUESTIONS, SECONDS) : texts.quizLimits(QUESTIONS);
+  const questions = countQuestions();
+  if (questions === 0) quizLimits.textContent = texts.quizAllKnown;
+  else quizLimits.textContent = isTimerOn() ? texts.quizLimitsTime(questions, SECONDS) : texts.quizLimits(questions);
+  for (const element of [quizPointsRule, ...quizTypeButtons]) element.hidden = questions === 0;
   showPoints();
   home.hidden = true;
   version.hidden = true;
+  quizEnd.hidden = true;
   quizTypes.hidden = false;
   quizTypesTitle.focus();
 }
 
+/** Starts a test. After the last flag, "Play again" has none to ask for. */
 function showQuiz(type) {
+  if (countQuestions() === 0) {
+    showQuizTypes();
+    return;
+  }
   quizType = type;
   quizTypes.hidden = true;
   quizEnd.hidden = true;

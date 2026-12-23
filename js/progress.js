@@ -40,6 +40,12 @@ export function recordAnswer(code, isRight) {
   saveLevels();
 }
 
+/** Returns the countries whose flags the user doesn't know yet: the ones that the quiz uses. */
+export function getUnknown() {
+  loadLevels();
+  return COUNTRIES.filter(({ code }) => levels[code] !== TOP_LEVEL);
+}
+
 /** Returns the countries of each group, in the order of the flags screen. */
 function groupFlags() {
   const groups = { learning: [], known: [], new: [] };
