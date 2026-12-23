@@ -2,6 +2,7 @@ import { COUNTRIES } from "./countries.js";
 import { showImage } from "./images.js";
 import { getTexts, translate } from "./language.js";
 import { scoreAnswer, showPoints, startPoints } from "./points.js";
+import { recordAnswer } from "./progress.js";
 import { playRight, playWrong } from "./sound.js";
 import { startTimer, stopTimer } from "./timer.js";
 
@@ -120,6 +121,7 @@ function finish(index) {
     });
   }
   scoreAnswer(isRight);
+  recordAnswer(answer.code, isRight);
   if (number === QUESTIONS) next.textContent = getTexts().quizSeeEnd;
   next.hidden = false;
   next.focus();

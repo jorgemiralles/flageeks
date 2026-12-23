@@ -3,6 +3,7 @@ import { flip, showSide } from "./flip.js";
 import { preload, showImage } from "./images.js";
 import { getLanguage, getTexts, translate } from "./language.js";
 import { showPoints } from "./points.js";
+import { isLevelOpen, openLevel, showFlags, showLevel, showProgress } from "./progress.js";
 import { onEnd, QUESTIONS, startQuiz, stopQuiz } from "./quiz.js";
 import { isSearchOpen, onChoose, openSearch } from "./search.js";
 import { SPANISH } from "./spanish.js";
@@ -26,6 +27,9 @@ const version = document.getElementById("version");
 const menu = document.getElementById("menu");
 const menuButton = document.getElementById("menu-button");
 const menuHomeButton = document.getElementById("menu-home-button");
+const flags = document.getElementById("flags");
+const flagsTitle = document.getElementById("flags-title");
+const flagsButton = document.getElementById("flags-button");
 const card = document.querySelector(".card");
 const flag = document.getElementById("flag");
 const countryName = document.getElementById("country-name");
@@ -251,6 +255,7 @@ function render() {
   countryCurrency.textContent = `${translate("currency", country.currency)} (${country.currencyCode})`;
   renderFigure(countryHdi, hdiYear, formats.hdi, country.hdi, country.hdiYear);
   renderFigure(countryGdp, gdpYear, formats.gdp, country.gdpPerCapita, country.gdpYear);
+  showLevel(country.code);
   renderMap(country);
   preload([1, -1].map((step) => COUNTRIES[indexAfter(step)].flag));
 }
@@ -265,12 +270,19 @@ function showFlag() {
   mapButton.focus({ preventScroll: true });
 }
 
-/** Turns the card over after a tap or a click anywhere on it. The buttons turn it themselves, and links open instead. */
+/**
+ * Turns the card over after a tap or a click anywhere on it. The buttons turn it themselves, links open instead,
+ * and the button of the level opens its window.
+ */
 function turnCard(event) {
   const start = pressStart;
   pressStart = null;
   if (event.target.closest(".flip-button, a")) return;
   if (start && Math.hypot(event.clientX - start.x, event.clientY - start.y) > TAP_DISTANCE) return;
+  if (event.target.closest(".level-button")) {
+    openLevel(COUNTRIES[currentIndex].code, showLevel);
+    return;
+  }
   // The focus stays where it is: moving it to the hidden button would show it.
   if (cardBack.inert) flip(cardBack, cardFront, 1);
   else flip(cardFront, cardBack, -1);
@@ -318,13 +330,25 @@ function showMenu() {
   menuHomeButton.focus();
 }
 
+/** Shows the level of every flag, from the top of the screen. */
+function showFlagsScreen() {
+  home.hidden = true;
+  version.hidden = true;
+  flags.hidden = false;
+  showFlags();
+  flagsTitle.focus({ preventScroll: true });
+  document.body.scrollTop = 0; // The body scrolls on this screen, and it keeps the place of the home screen.
+}
+
 function showHome() {
+  flags.hidden = true;
   learn.hidden = true;
   menu.hidden = true;
   quizTypes.hidden = true;
   quiz.hidden = true;
   quizEnd.hidden = true;
   stopQuiz();
+  showProgress();
   home.hidden = false;
   version.hidden = false;
 }
@@ -382,6 +406,11 @@ for (const id of ["quiz-types-home-button", "quiz-home-button", "quiz-end-home-b
 }
 document.getElementById("search-button").addEventListener("click", openSearch);
 onChoose(showCountry);
+flagsButton.addEventListener("click", showFlagsScreen);
+document.getElementById("flags-home-button").addEventListener("click", () => {
+  showHome();
+  flagsButton.focus();
+});
 menuButton.addEventListener("click", showMenu);
 menuHomeButton.addEventListener("click", () => {
   showHome();
@@ -399,8 +428,10 @@ document.getElementById("prev").addEventListener("click", () => move(-1));
 document.getElementById("next").addEventListener("click", () => move(1));
 onSwipe(card, move);
 
+showProgress();
+
 document.addEventListener("keydown", (event) => {
-  if (learn.hidden || isSearchOpen()) return;
+  if (learn.hidden || isSearchOpen() || isLevelOpen()) return;
   // Leave browser shortcuts such as Alt+Left (back) alone.
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   if (event.key === "ArrowLeft") move(-1);

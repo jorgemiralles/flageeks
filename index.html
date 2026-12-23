@@ -35,6 +35,20 @@
       <p data-text="tagline">Learn the flags of the world.</p>
       <button id="learn-button" type="button" data-text="learn">Learn</button>
       <button id="quiz-button" type="button" data-text="quiz">Quiz</button>
+      <section id="progress" aria-labelledby="progress-title">
+        <h2 id="progress-title" data-text="yourFlags">Your flags</h2>
+        <div id="progress-bar" aria-hidden="true">
+          <span class="known"></span>
+          <span class="learning"></span>
+          <span class="new"></span>
+        </div>
+        <ul id="progress-counts">
+          <li class="known"><strong id="known-count"></strong> <span data-text="known">Known</span></li>
+          <li class="learning"><strong id="learning-count"></strong> <span data-text="learning">Learning</span></li>
+          <li class="new"><strong id="new-count"></strong> <span data-text="newFlags">New</span></li>
+        </ul>
+        <button id="flags-button" type="button" data-text="seeAll">See all</button>
+      </section>
     </section>
 
     <section id="menu" hidden>
@@ -78,6 +92,17 @@
       </section>
     </section>
 
+    <section id="flags" aria-labelledby="flags-title" hidden>
+      <button id="flags-home-button" class="home-button" type="button" aria-label="Home" data-label="home">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-6h4v6"/>
+        </svg>
+      </button>
+      <h1 id="flags-title" tabindex="-1" data-text="yourFlags">Your flags</h1>
+      <p id="flags-rule" data-text="levelRule">Answer a flag right in the quiz to raise its level. At level 3, you know it. Press a flag to choose its level yourself.</p>
+      <div id="flags-groups"></div>
+    </section>
+
     <section id="learn" hidden>
       <div id="learn-buttons">
         <button id="home-button" class="home-button" type="button" aria-label="Home" data-label="home">
@@ -96,6 +121,7 @@
         <article class="card" aria-live="polite">
           <div id="card-front" class="side">
             <h2 id="country-name"></h2>
+            <button id="level-button" class="level-button" type="button" aria-haspopup="dialog"></button>
             <img id="flag" src="" alt="">
             <dl>
               <dt data-text="capital">Capital</dt>
@@ -266,6 +292,30 @@
       <h2 id="news-title" data-text="news">What's new</h2>
       <button id="news-close" type="button" data-text="close" autofocus>Close</button>
       <div id="news-list" role="region" aria-labelledby="news-title" tabindex="0"></div>
+    </div>
+  </dialog>
+
+  <dialog id="level" aria-labelledby="level-title" aria-describedby="level-question">
+    <div id="level-panel">
+      <h2 id="level-title"></h2>
+      <button id="level-close" type="button" data-text="close">Close</button>
+      <img id="level-flag" alt="">
+      <p id="level-question" data-text="levelQuestion">How well do you know this flag?</p>
+      <div id="level-options">
+        <button class="level-option" type="button"><span data-text="levelNew">New</span></button>
+        <button class="level-option" type="button" data-level="0">
+          <span data-text="level0">Level 0</span>
+        </button>
+        <button class="level-option" type="button" data-level="1">
+          <span data-text="level1">Level 1</span>
+        </button>
+        <button class="level-option" type="button" data-level="2">
+          <span data-text="level2">Level 2</span>
+        </button>
+        <button class="level-option" type="button" data-level="3">
+          <span data-text="level3">Level 3: I know it</span>
+        </button>
+      </div>
     </div>
   </dialog>
 
