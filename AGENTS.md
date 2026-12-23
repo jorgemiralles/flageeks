@@ -49,6 +49,7 @@ js/pwa.js             # registers sw.js and saves the flags, maps and photos for
 js/quiz.js            # quiz: a random flag and four countries to choose from
 js/search.js          # search dialog: finds a country by its name or its capital
 js/slide.js           # slide animation and swipe gesture for the card
+js/sound.js           # sounds of the quiz answers, and the picker that turns them off
 js/spanish.js         # module exporting SPANISH: the Spanish for the values in countries.js
 js/texts.js           # module exporting TEXTS: the interface texts in English and Spanish
 js/theme.js           # theme picker: system, light or dark

@@ -165,12 +165,14 @@ select:focus-visible {
   line-height: 1.2;
 }
 
-#theme-picker {
+#theme-picker,
+#sound-picker {
   margin-top: 0.75rem;
 }
 
 #language-picker,
-#theme-picker {
+#theme-picker,
+#sound-picker {
   display: flex;
   align-items: center;
   justify-content: space-between;

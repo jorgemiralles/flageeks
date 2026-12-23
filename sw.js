@@ -17,6 +17,7 @@ const APP_FILES = [
   "js/quiz.js",
   "js/search.js",
   "js/slide.js",
+  "js/sound.js",
   "js/spanish.js",
   "js/texts.js",
   "js/theme.js",
