@@ -3,6 +3,14 @@
 // Only data, without imports: js/version.js loads the published copy again to look for a new version.
 export const VERSIONS = [
   {
+    version: "0.12.1",
+    date: "2026-12-23",
+    news: {
+      en: ["The buttons no longer stop working when the connection fails while the app opens"],
+      es: ["Los botones ya no dejan de funcionar cuando falla la conexión al abrir la aplicación"],
+    },
+  },
+  {
     version: "0.12.0",
     date: "2026-12-23",
     news: {
