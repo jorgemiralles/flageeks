@@ -350,6 +350,8 @@ select:focus-visible {
   width: min(360px, 70vw);
   /* Horizontal movement is a swipe; scrolling and zooming stay with the browser. */
   touch-action: pan-y pinch-zoom;
+  /* Phones paint a blue box over the card on every tap: the flip already shows the tap. */
+  -webkit-tap-highlight-color: transparent;
   /* A tap or a click anywhere on the card turns it over. */
   cursor: pointer;
 }
