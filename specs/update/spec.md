@@ -9,6 +9,7 @@
 This feature adds, to the footer of the home screen:
 
 - A **message** with an **Update** button, when a newer version than the open one has been published.
+- A **Check for updates** button, always there, which looks for a newer version at once and says what it found.
 - A **What's new** button, always there, which opens a dialog with the changes of each version.
 
 Opening the app with a connection already gives the latest version. The message is for an app that stays open, such as an installed one that a phone keeps in memory for days.
@@ -28,7 +29,10 @@ The footer keeps its id, and the text of the version moves to a paragraph inside
     <button id="update-button" type="button" data-text="update" hidden>Update</button>
   </div>
   <p id="version-text"></p>
-  <button id="news-button" type="button" data-text="news">What's new</button>
+  <div id="version-buttons">
+    <button id="check-button" type="button" data-text="check">Check for updates</button>
+    <button id="news-button" type="button" data-text="news">What's new</button>
+  </div>
 </footer>
 ```
 
@@ -105,6 +109,10 @@ The changes come from the messages of the git tags. `0.2` had none, so the list 
 |---|---|---|
 | `versionReady(version)` | Version 0.10.0 is ready | La versión 0.10.0 está lista |
 | `update` | Update | Actualizar |
+| `check` | Check for updates | Buscar actualizaciones |
+| `checking` | Checking… | Buscando… |
+| `latest` | You have the latest version | Tienes la última versión |
+| `checkFailed` | Couldn't check. Try again with a connection | No se ha podido comprobar. Inténtalo con conexión |
 | `news` | What's new | Novedades |
 | `versionName(version)` | Version 0.10.0 | Versión 0.10.0 |
 | `newMark` | New | Nueva |
@@ -119,7 +127,7 @@ The app imports the published list again, with a different address each time so 
 
 - The versions before the open one in that list are newer. If the open one isn't in the list, nothing is shown.
 - There is a message when at least one of the newer versions has `news`. It names the newest version, which is the one that will be installed.
-- If the request fails, nothing changes, and the app looks again in 30 seconds. A phone often has no connection yet when it wakes up.
+- If the request fails, or has no answer in 10 seconds, nothing changes, and the app looks again in 30 seconds. A phone often has no connection yet when it wakes up.
 
 The `updatefound` event of the service worker isn't used, because it needs a change in `sw.js`, and most versions don't change that file.
 
@@ -130,18 +138,26 @@ The `updatefound` event of the service worker isn't used, because it needs a cha
 
 Only a request that succeeds counts as a look. The timer compares the time instead of waiting 10 minutes, because phones pause timers while the app is in the background.
 
+### Checking with the button
+
+**Check for updates** looks at once, without the waits above, and always answers in `#update-text`: `checking` while it waits, and then `versionReady`, `latest` or `checkFailed`. Pressing it again while it waits does nothing. The button isn't disabled, because that would lose the focus.
+
+Someone who has pressed it wants any new version, so from then on a newer version without `news` is offered too, until the app is loaded again. The next automatic look that succeeds removes `latest` and `checkFailed`, which could be out of date by then.
+
 ### `js/version.js`
 
 | Function | Responsibility |
 |---|---|
 | `renderVersion()` | Write the version and its date to `#version-text`, and the message to `#update-text`, in the current language. Show or hide the message and its button. |
 | `findUpdate()` | Look for a new version, keep the newer ones, and call `renderVersion()`. |
+| `checkNow()` | Show `checking`, call `findUpdate()`, and show what it found. |
 | `renderNews()` | Fill `#news-list` with the versions that have `news`, the newer ones first, with their mark, and then the ones of the app. |
 
 | Trigger | Action |
 |---|---|
 | Module loads, `change` on `#language-select` | `renderVersion()` |
 | `visibilitychange`, every 30 seconds | `findUpdate()`, with the conditions above |
+| Click `#check-button` | `checkNow()` |
 | Click `#update-button` | `location.reload()`. The worker asks the network first, so the page opens with the new files. |
 | Click `#news-button` | `renderNews()`, `showModal()`, and the list at its top |
 | Click `#news-close`, or on the backdrop | Close the dialog |
@@ -167,6 +183,11 @@ In "Versions" in `AGENTS.md`, step 1 changes: instead of setting `VERSION` and `
 | A new version is found while the app stays on the screen | `setInterval` → `findUpdate()` |
 | The connection is slow to return when I come back | a failed request → `setInterval` → `findUpdate()` |
 | Opening the app from the beginning needs no button | the worker asks the network first ([`specs/pwa/spec.md`](../pwa/spec.md)) |
+| Checking for a new version myself | click on `#check-button` → `checkNow()` |
+| I check and I have the latest version | `checkNow()`, `latest` |
+| I check without a connection | `checkNow()`, `checkFailed` |
+| The check takes a while | `checking`, and the limit of 10 seconds in `findUpdate()` |
+| I check and the new version has nothing that I can notice | `checkNow()` accepts versions without `news` |
 | The latest version shows no message | no versions before the open one |
 | A version without anything new for me shows no message | a newer version needs `news` |
 | The message never interrupts me | the message is inside `#version`, which only `showHome()` shows |
@@ -181,13 +202,13 @@ In "Versions" in `AGENTS.md`, step 1 changes: instead of setting `VERSION` and `
 
 ### Tests
 
-In `tests/update.spec.js`: "Updating the app", and "Looking for a new version doesn't change the saved app", because the check goes through the same worker that saves the files. The tests give the app their own `js/versions.js`, with the versions of the story, so they don't change with each release. In `tests/version.spec.js`, the text is now in `#version-text`.
+In `tests/update.spec.js`: "Updating the app", and "Looking for a new version doesn't change the saved app", because the check goes through the same worker that saves the files. The first finds the version by coming back to the app, and the second with **Check for updates**. The tests give the app their own `js/versions.js`, with the versions of the story, so they don't change with each release. In `tests/version.spec.js`, the text is now in `#version-text`.
 
 ## 5. Styling (`css/styles.css`)
 
-- **Footer:** centred, from top to bottom: the message with its button, the version, and **What's new**. The message and its button are in a row that wraps on a narrow window. Without a message, that row takes no space.
+- **Footer:** centred, from top to bottom: the message with its button, the version, and **Check for updates** beside **What's new**, in a row that wraps on a narrow window. The message and its button are in a row that wraps on a narrow window. Without a message, that row takes no space. With any message, there are 0.75rem below it.
 - **Update:** a rounded button in `--right`, the green of the right answers in the quiz, with `--on-right` text. It is smaller than **Learn** and **Quiz**, and doesn't have their colours. A new variable, `--right-hover`, is its colour under the pointer.
-- **What's new:** only text, in `--accent`, underlined. Both buttons are at least 44px high.
+- **Check for updates** and **What's new:** only text, in `--accent`, underlined. All the buttons are at least 44px high.
 - **Dialog:** the same panel, sizes and backdrop as the search. Only the list scrolls. Under 480px it fills the window.
 - **Mark:** small text in `--on-accent` on `--accent`, with rounded corners.
 

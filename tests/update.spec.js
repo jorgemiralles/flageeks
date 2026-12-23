@@ -12,8 +12,16 @@ async function setHidden(page, hidden) {
   }, hidden);
 }
 
-/** Opens version 0.9.0, publishes version 0.10.0, and comes back to the app two minutes later. */
-async function openAndFindUpdate(page, context) {
+/** Leaves the app for two minutes. */
+async function leaveAndComeBack(page) {
+  await setHidden(page, true);
+  await page.clock.fastForward("02:00");
+  await expect(page.locator("#update-button")).toBeHidden();
+  await setHidden(page, false);
+}
+
+/** Opens version 0.9.0, publishes version 0.10.0, and finds it in the given way. */
+async function openAndFindUpdate(page, context, find) {
   let published = OLD;
   // The requests of the service worker go through here too.
   await context.route(/\/js\/versions\.js/, (route) =>
@@ -26,22 +34,19 @@ async function openAndFindUpdate(page, context) {
   // The worker controls the page once it has saved the app.
   await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
   published = NEW;
-  await setHidden(page, true);
-  await page.clock.fastForward("02:00");
-  await expect(page.locator("#update-button")).toBeHidden();
-  await setHidden(page, false);
+  await find();
   await expect(page.locator("#update-text")).toHaveText("Version 0.10.0 is ready");
 }
 
 test("Updating the app", async ({ page, context }) => {
-  await openAndFindUpdate(page, context);
+  await openAndFindUpdate(page, context, () => leaveAndComeBack(page));
   await page.locator("#update-button").click();
   await expect(page.locator("#version-text")).toContainText("Version 0.10.0");
   await expect(page.locator("#update-button")).toBeHidden();
 });
 
 test("Looking for a new version doesn't change the saved app", async ({ page, context }) => {
-  await openAndFindUpdate(page, context);
+  await openAndFindUpdate(page, context, () => page.locator("#check-button").click());
   const saved = await page.evaluate(async () => (await (await caches.open("flageeks")).keys()).map(({ url }) => url));
   expect(saved.filter((url) => url.includes("latest"))).toEqual([]);
   await context.setOffline(true);

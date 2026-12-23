@@ -43,6 +43,43 @@ Feature: Update the app and see what's new
     Then I see "Version 0.10.0" at the bottom of the home page
     And I do not see the "Update" button
 
+  Scenario Outline: Checking for a new version myself
+    Given the app is in <language>
+    And I have version 0.9.0 open on the home page
+    And version 0.10.0 has just been published
+    When I press the "<check>" button at the bottom
+    Then I see "<message>" and an "<button>" button above the version
+
+    Examples:
+      | language | check                  | message                      | button     |
+      | English  | Check for updates      | Version 0.10.0 is ready      | Update     |
+      | Spanish  | Buscar actualizaciones | La versión 0.10.0 está lista | Actualizar |
+
+  Scenario: I check and I have the latest version
+    Given I have the latest version open on the home page
+    When I press the "Check for updates" button
+    Then I see "You have the latest version" above the version
+    And I do not see the "Update" button
+
+  Scenario: I check without a connection
+    Given I am on the home page
+    And I have no connection
+    When I press the "Check for updates" button
+    Then I see "Couldn't check. Try again with a connection" above the version
+
+  Scenario: The check takes a while
+    Given I am on the home page with a slow connection
+    When I press the "Check for updates" button
+    Then I see "Checking…" above the version
+    When 10 seconds have passed without an answer
+    Then I see "Couldn't check. Try again with a connection"
+
+  Scenario: I check and the new version has nothing that I can notice
+    Given I have version 0.9.0 open on the home page
+    And version 0.9.1 has been published since then, with changes that people can't notice
+    When I press the "Check for updates" button
+    Then I see "Version 0.9.1 is ready" and an "Update" button
+
   Scenario: The latest version shows no message
     Given I have the latest version open on the home page
     When I leave the app and come back to it two minutes later
@@ -118,5 +155,5 @@ Feature: Update the app and see what's new
     Given the app is in Spanish on a phone 320 pixels wide
     And a new version is ready
     When I open the home page
-    Then I see the whole message, the "Actualizar" button, the version and the "Novedades" button
+    Then I see the whole message, the "Actualizar" button, the version, and the "Buscar actualizaciones" and "Novedades" buttons
     And the page doesn't scroll sideways

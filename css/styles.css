@@ -262,7 +262,7 @@ select:focus-visible {
   gap: 0.25rem 0.75rem;
 }
 
-#update:has(#update-button:not([hidden])) {
+#update:has(#update-text:not([hidden])) {
   margin-bottom: 0.75rem;
 }
 
@@ -282,6 +282,13 @@ select:focus-visible {
   background: var(--right-hover);
 }
 
+#version-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+#check-button,
 #news-button {
   padding: 0 1rem;
   background: none;
@@ -289,6 +296,7 @@ select:focus-visible {
   text-decoration: underline;
 }
 
+#check-button:hover,
 #news-button:hover {
   color: var(--accent-hover);
 }
