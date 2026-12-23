@@ -124,6 +124,40 @@ The other countries, in the order of `COUNTRIES` (— means the role is left out
 | Ukraine | Andriy Shevchenko | Mila Kunis | Taras Shevchenko |
 | United Kingdom | David Beckham | Daniel Craig | William Shakespeare |
 | Vatican City | — | — | — |
+| Antigua and Barbuda | Viv Richards | — | Jamaica Kincaid |
+| Bahamas | Shaunae Miller-Uibo | Sidney Poitier | Lynden Pindling |
+| Barbados | Garfield Sobers | — | Rihanna |
+| Belize | — | Arlen Escarpeta | Andy Palacio |
+| Bolivia | Marco Etcheverry | — | Jaime Escalante |
+| Brazil | Pelé | Wagner Moura | Paulo Coelho |
+| Canada | Wayne Gretzky | Ryan Reynolds | Celine Dion |
+| Chile | Alexis Sánchez | Pedro Pascal | Pablo Neruda |
+| Colombia | James Rodríguez | Sofía Vergara | Gabriel García Márquez |
+| Costa Rica | Keylor Navas | Harry Shum Jr. | Franklin Chang-Díaz |
+| Cuba | Javier Sotomayor | Ana de Armas | José Martí |
+| Dominica | Thea LaFond | — | Jean Rhys |
+| Dominican Republic | David Ortiz | María Montez | Juan Luis Guerra |
+| Ecuador | Moisés Caicedo | Roberto Manrique | Oswaldo Guayasamín |
+| El Salvador | Marcelo Arévalo | — | Óscar Romero |
+| Grenada | Kirani James | — | Maurice Bishop |
+| Guatemala | Kevin Cordón | Oscar Isaac | Rigoberta Menchú |
+| Guyana | Clive Lloyd | Letitia Wright | Eddy Grant |
+| Haiti | Duckens Nazon | Garcelle Beauvais | Toussaint Louverture |
+| Honduras | Wilson Palacios | — | Francisco Morazán |
+| Jamaica | Usain Bolt | Grace Jones | Bob Marley |
+| Mexico | Canelo Álvarez | Salma Hayek | Frida Kahlo |
+| Nicaragua | Alexis Argüello | Barbara Carrera | Rubén Darío |
+| Panama | Mariano Rivera | — | Rubén Blades |
+| Paraguay | José Luis Chilavert | Arnaldo André | Augusto Roa Bastos |
+| Peru | Paolo Guerrero | Magaly Solier | Mario Vargas Llosa |
+| Saint Kitts and Nevis | Kim Collins | — | Joan Armatrading |
+| Saint Lucia | Julien Alfred | Joseph Marcell | Derek Walcott |
+| Saint Vincent and the Grenadines | Adonal Foyle | — | Ralph Gonsalves |
+| Suriname | Clarence Seedorf | — | Anton de Kom |
+| Trinidad and Tobago | Brian Lara | Winston Duke | V. S. Naipaul |
+| United States | Serena Williams | Tom Hanks | Abraham Lincoln |
+| Uruguay | Luis Suárez | Natalia Oreiro | Eduardo Galeano |
+| Venezuela | Miguel Cabrera | Édgar Ramírez | Simón Bolívar |
 
 ### Sources
 
@@ -179,7 +213,7 @@ The ids are `sportsperson`, `movie-star` and `famous-person`, each with `-label`
 
 ### Tests
 
-Only three scenarios have tests, in `tests/famous.spec.js`: the Argentina card, every other country, and famous people in Spanish. In `tests/pwa.spec.js`, `PHOTO_COUNT` becomes 156: 47 leaders and 109 famous people. The photos add about 1 MB to what the app saves for offline use.
+Only three scenarios have tests, in `tests/famous.spec.js`: the Argentina card, every other country, and famous people in Spanish. In `tests/pwa.spec.js`, `PHOTO_COUNT` counts the photos of the leaders and the famous people. The photos add about 1 MB to what the app saves for offline use.
 
 ## 6. Styling (`css/styles.css`)
 
@@ -191,7 +225,7 @@ The names of the famous people are links to their Wikipedia articles, in the sam
 
 - `famous[]` entries get the optional `wikipedia` field. Only Joan Verdú needs it, with `Joan_Verdú_(alpine_skier)`, because `Joan_Verdú` is a disambiguation page. Henry Dunant is stored under the name of his English article.
 - `SPANISH.wikipedia` gets the Spanish titles that differ from the English: `Francisco_(papa)`, `Abédi_Pelé`, `Zenón_de_Citio`, `Napoleón_Bonaparte`, `Aristóteles`, `Dan_Bălan`, `Teresa_de_Calcuta`, `María_Sharápova` and `Tarás_Shevchenko`.
-- `SPANISH.noSpanishArticle` gets the people with no Spanish article: Joan Verdú, Jaromír Jágr and Donatas Banionis.
+- `SPANISH.noSpanishArticle` gets the people with no Spanish article: Joan Verdú, Jaromír Jágr, Donatas Banionis, Viv Richards, Arlen Escarpeta and Clive Lloyd.
 - The name `<span>` of each famous person (`#sportsperson-name`, `#movie-star-name`, `#famous-person-name`) gets the link inside it.
 - `renderFamous()` sets the link, like `renderLeader()`.
 - There are no automated tests for these scenarios, as for the leaders' links.

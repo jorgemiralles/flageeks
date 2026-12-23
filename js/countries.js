@@ -1112,4 +1112,729 @@ export const COUNTRIES = [
     headOfState: { title: "Pope", people: [{ name: "Leo XIV", wikipedia: "Pope_Leo_XIV", photo: "assets/leaders/va-head-of-state.jpg" }] },
     leader: { title: "President of the Governorate", people: [{ name: "Raffaella Petrini", photo: "assets/leaders/va.jpg" }] },
   },
+  // The other American countries, in alphabetical order.
+  {
+    code: "ag", name: "Antigua and Barbuda", continent: "North America", capital: "St. John's", population: 85567, populationYear: 2011, populationSource: "census",
+    language: "English, Spanish", religion: "Protestantism", currency: "Eastern Caribbean dollar", currencyCode: "XCD",
+    hdi: 0.857, hdiYear: 2025, gdpPerCapita: 23876.97, gdpYear: 2025, flag: "assets/flags/ag.svg",
+    neighbours: [], map: "assets/maps/ag.svg",
+    peoples: {
+      map: "assets/maps/ag-peoples.svg",
+      key: [{ colours: [0], text: "English and Spanish" }],
+    },
+    religions: {
+      map: "assets/maps/ag-religions.svg",
+      key: [{ religions: [{ name: "Protestantism", share: 71.3 }] }],
+    },
+    headOfState: { title: "King", people: [{ name: "Charles III", photo: "assets/leaders/gb-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Gaston Browne", photo: "assets/leaders/ag.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Viv Richards", photo: "assets/famous/ag-sportsperson.jpg" },
+      { role: "famousPerson", name: "Jamaica Kincaid", photo: "assets/famous/ag-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "bs", name: "Bahamas", continent: "North America", capital: "Nassau", population: 398165, populationYear: 2022, populationSource: "census",
+    language: "English", religion: "Protestantism", currency: "Bahamian dollar", currencyCode: "BSD",
+    hdi: 0.848, hdiYear: 2025, gdpPerCapita: 42722.80, gdpYear: 2025, flag: "assets/flags/bs.svg",
+    neighbours: [], map: "assets/maps/bs.svg",
+    peoples: {
+      map: "assets/maps/bs-peoples.svg",
+      key: [{ colours: [0], text: "English" }],
+    },
+    religions: {
+      map: "assets/maps/bs-religions.svg",
+      key: [{ religions: [{ name: "Protestantism", share: 75.1 }] }],
+    },
+    headOfState: { title: "King", people: [{ name: "Charles III", photo: "assets/leaders/gb-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Philip Davis", photo: "assets/leaders/bs.jpg", wikipedia: "Philip_Davis_(Bahamian_politician)" }] },
+    famous: [
+      { role: "sportsperson", name: "Shaunae Miller-Uibo", photo: "assets/famous/bs-sportsperson.jpg" },
+      { role: "movieStar", name: "Sidney Poitier", photo: "assets/famous/bs-movie-star.jpg" },
+      { role: "famousPerson", name: "Lynden Pindling", photo: "assets/famous/bs-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "bb", name: "Barbados", continent: "North America", capital: "Bridgetown", population: 269090, populationYear: 2021, populationSource: "census",
+    language: "English", religion: "Christianity", currency: "Barbadian dollar", currencyCode: "BBD",
+    hdi: 0.794, hdiYear: 2025, gdpPerCapita: 28364.82, gdpYear: 2025, flag: "assets/flags/bb.svg",
+    neighbours: [], map: "assets/maps/bb.svg",
+    peoples: {
+      map: "assets/maps/bb-peoples.svg",
+      key: [{ colours: [0], text: "English" }],
+    },
+    religions: {
+      map: "assets/maps/bb-religions.svg",
+      key: [{ religions: [{ name: "Christianity", share: 75.6 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "Jeffrey Bostic", photo: "assets/leaders/bb-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Mia Mottley", photo: "assets/leaders/bb.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Garfield Sobers", photo: "assets/famous/bb-sportsperson.jpg" },
+      { role: "famousPerson", name: "Rihanna", photo: "assets/famous/bb-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "bz", name: "Belize", continent: "North America", capital: "Belmopan", population: 397483, populationYear: 2022, populationSource: "census",
+    language: "English", religion: "Christianity", currency: "Belize dollar", currencyCode: "BZD",
+    hdi: 0.721, hdiYear: 2025, gdpPerCapita: 7884.28, gdpYear: 2025, flag: "assets/flags/bz.svg",
+    neighbours: ["Guatemala", "Mexico"], map: "assets/maps/bz.svg",
+    peoples: {
+      map: "assets/maps/bz-peoples.svg",
+      key: [{ colours: [0], text: "English" }],
+    },
+    religions: {
+      map: "assets/maps/bz-religions.svg",
+      key: [{ religions: [{ name: "Christianity", share: 61.9 }] }],
+    },
+    headOfState: { title: "King", people: [{ name: "Charles III", photo: "assets/leaders/gb-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Johnny Briceño", photo: "assets/leaders/bz.jpg" }] },
+    famous: [
+      { role: "movieStar", name: "Arlen Escarpeta", photo: "assets/famous/bz-movie-star.jpg" },
+      { role: "famousPerson", name: "Andy Palacio", photo: "assets/famous/bz-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "bo", name: "Bolivia", continent: "South America", capital: "Sucre", population: 11365333, populationYear: 2024, populationSource: "census",
+    language: "Spanish, Quechua, Aymara, Guaraní", religion: "Catholicism", currency: "Bolivian boliviano", currencyCode: "BOB",
+    hdi: 0.742, hdiYear: 2025, gdpPerCapita: 5147.81, gdpYear: 2025, flag: "assets/flags/bo.svg",
+    neighbours: ["Argentina", "Brazil", "Chile", "Paraguay", "Peru"], map: "assets/maps/bo.svg",
+    peoples: {
+      map: "assets/maps/bo-peoples.svg",
+      key: [{ colours: [0], text: "Spanish and 36 Indigenous languages" }],
+    },
+    religions: {
+      map: "assets/maps/bo-religions.svg",
+      key: [{ religions: [{ name: "Catholicism", share: 81.4 }] }],
+    },
+    leader: { title: "President", people: [{ name: "Rodrigo Paz", photo: "assets/leaders/bo.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Marco Etcheverry", photo: "assets/famous/bo-sportsperson.jpg" },
+      { role: "famousPerson", name: "Jaime Escalante", photo: "assets/famous/bo-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "br", name: "Brazil", continent: "South America", capital: "Brasília", population: 203080756, populationYear: 2022, populationSource: "census",
+    language: "Portuguese", religion: "Catholicism", currency: "Brazilian real", currencyCode: "BRL",
+    hdi: 0.798, hdiYear: 2025, gdpPerCapita: 10713.29, gdpYear: 2025, flag: "assets/flags/br.svg",
+    neighbours: ["Argentina", "Bolivia", "Colombia", "Guyana", "Paraguay", "Peru", "Suriname", "Uruguay", "Venezuela"], map: "assets/maps/br.svg",
+    peoples: {
+      map: "assets/maps/br-peoples.svg",
+      key: [
+        { colours: [0], text: "Portuguese" },
+        { colours: [1], text: "Portuguese and Indigenous languages" },
+      ],
+    },
+    religions: {
+      map: "assets/maps/br-religions.svg",
+      key: [
+        { religions: [{ name: "Catholicism", share: 56.5 }, { name: "Protestantism", share: 27 }] },
+        { place: "Acre and Rondônia", religions: [{ name: "Protestantism", share: 42.2 }, { name: "Catholicism", share: 40.2 }] },
+        { place: "Piauí and Sergipe", religions: [{ name: "Catholicism", share: 73.5 }] },
+      ],
+    },
+    leader: { title: "President", people: [{ name: "Luiz Inácio Lula da Silva", photo: "assets/leaders/br.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Pelé", photo: "assets/famous/br-sportsperson.jpg" },
+      { role: "movieStar", name: "Wagner Moura", photo: "assets/famous/br-movie-star.jpg" },
+      { role: "famousPerson", name: "Paulo Coelho", photo: "assets/famous/br-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "ca", name: "Canada", continent: "North America", capital: "Ottawa", population: 36991981, populationYear: 2021, populationSource: "census",
+    language: "English, French", religion: "Christianity", currency: "Canadian dollar", currencyCode: "CAD",
+    hdi: 0.938, hdiYear: 2025, gdpPerCapita: 55728.44, gdpYear: 2025, flag: "assets/flags/ca.svg",
+    neighbours: ["United States"], map: "assets/maps/ca.svg",
+    peoples: {
+      map: "assets/maps/ca-peoples.svg",
+      key: [
+        { colours: [0], text: "English and French" },
+        { colours: [1], text: "English, French and nine Indigenous languages" },
+        { colours: [2], text: "English, French and Inuktut" },
+      ],
+    },
+    religions: {
+      map: "assets/maps/ca-religions.svg",
+      key: [{ religions: [{ name: "Christianity", share: 53.3 }] }],
+    },
+    headOfState: { title: "King", people: [{ name: "Charles III", photo: "assets/leaders/gb-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Mark Carney", photo: "assets/leaders/ca.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Wayne Gretzky", photo: "assets/famous/ca-sportsperson.jpg" },
+      { role: "movieStar", name: "Ryan Reynolds", photo: "assets/famous/ca-movie-star.jpg" },
+      { role: "famousPerson", name: "Celine Dion", photo: "assets/famous/ca-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "cl", name: "Chile", continent: "South America", capital: "Santiago", population: 18480432, populationYear: 2024, populationSource: "census",
+    language: "Spanish", religion: "Catholicism", currency: "Chilean peso", currencyCode: "CLP",
+    hdi: 0.897, hdiYear: 2025, gdpPerCapita: 17994.59, gdpYear: 2025, flag: "assets/flags/cl.svg",
+    neighbours: ["Argentina", "Bolivia", "Peru"], map: "assets/maps/cl.svg",
+    peoples: {
+      map: "assets/maps/cl-peoples.svg",
+      key: [
+        { colours: [0], text: "Spanish" },
+        { colours: [0, 1], text: "Spanish, and Mapudungun in some towns" },
+      ],
+    },
+    religions: {
+      map: "assets/maps/cl-religions.svg",
+      key: [
+        { religions: [{ name: "Catholicism", share: 56.1 }] },
+        { place: "Biobío, La Araucanía, Los Ríos and Ñuble", religions: [{ name: "Catholicism", share: 45.4 }, { name: "Protestantism", share: 29.6 }] },
+      ],
+    },
+    leader: { title: "President", people: [{ name: "José Antonio Kast", photo: "assets/leaders/cl.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Alexis Sánchez", photo: "assets/famous/cl-sportsperson.jpg" },
+      { role: "movieStar", name: "Pedro Pascal", photo: "assets/famous/cl-movie-star.jpg" },
+      { role: "famousPerson", name: "Pablo Neruda", photo: "assets/famous/cl-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "co", name: "Colombia", continent: "South America", capital: "Bogotá", population: 48258494, populationYear: 2018, populationSource: "census",
+    language: "Spanish", religion: "Catholicism", currency: "Colombian peso", currencyCode: "COP",
+    hdi: 0.798, hdiYear: 2025, gdpPerCapita: 8555.73, gdpYear: 2025, flag: "assets/flags/co.svg",
+    neighbours: ["Brazil", "Ecuador", "Panama", "Peru", "Venezuela"], map: "assets/maps/co.svg",
+    peoples: {
+      map: "assets/maps/co-peoples.svg",
+      key: [{ colours: [0], text: "Spanish, and Indigenous languages, English and Creole in their territories" }],
+    },
+    religions: {
+      map: "assets/maps/co-religions.svg",
+      key: [{ religions: [{ name: "Catholicism", share: 63.6 }] }],
+    },
+    leader: { title: "President", people: [{ name: "Abelardo de la Espriella", photo: "assets/leaders/co.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "James Rodríguez", photo: "assets/famous/co-sportsperson.jpg" },
+      { role: "movieStar", name: "Sofía Vergara", photo: "assets/famous/co-movie-star.jpg" },
+      { role: "famousPerson", name: "Gabriel García Márquez", photo: "assets/famous/co-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "cr", name: "Costa Rica", continent: "North America", capital: "San José", population: 5044197, populationYear: 2022, populationSource: "estimate",
+    language: "Spanish", religion: "Christianity", currency: "Costa Rican colón", currencyCode: "CRC",
+    hdi: 0.838, hdiYear: 2025, gdpPerCapita: 19970.10, gdpYear: 2025, flag: "assets/flags/cr.svg",
+    neighbours: ["Nicaragua", "Panama"], map: "assets/maps/cr.svg",
+    peoples: {
+      map: "assets/maps/cr-peoples.svg",
+      key: [{ colours: [0], text: "Spanish" }],
+    },
+    religions: {
+      map: "assets/maps/cr-religions.svg",
+      key: [{ religions: [{ name: "Christianity", share: 72.6 }] }],
+    },
+    leader: { title: "President", people: [{ name: "Laura Fernández", photo: "assets/leaders/cr.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Keylor Navas", photo: "assets/famous/cr-sportsperson.jpg" },
+      { role: "movieStar", name: "Harry Shum Jr.", photo: "assets/famous/cr-movie-star.jpg" },
+      { role: "famousPerson", name: "Franklin Chang-Díaz", photo: "assets/famous/cr-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "cu", name: "Cuba", continent: "North America", capital: "Havana", population: 11167325, populationYear: 2012, populationSource: "census",
+    language: "Spanish", religion: "Christianity", currency: "Cuban peso", currencyCode: "CUP",
+    hdi: 0.761, hdiYear: 2025, gdpPerCapita: 9605.28, gdpYear: 2020, flag: "assets/flags/cu.svg",
+    neighbours: [], map: "assets/maps/cu.svg",
+    peoples: {
+      map: "assets/maps/cu-peoples.svg",
+      key: [{ colours: [0], text: "Spanish" }],
+    },
+    religions: {
+      map: "assets/maps/cu-religions.svg",
+      key: [{ religions: [{ name: "Christianity", share: 58.9 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "Miguel Díaz-Canel", photo: "assets/leaders/cu-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Manuel Marrero", photo: "assets/leaders/cu.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Javier Sotomayor", photo: "assets/famous/cu-sportsperson.jpg" },
+      { role: "movieStar", name: "Ana de Armas", photo: "assets/famous/cu-movie-star.jpg" },
+      { role: "famousPerson", name: "José Martí", photo: "assets/famous/cu-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "dm", name: "Dominica", continent: "North America", capital: "Roseau", population: 71293, populationYear: 2011, populationSource: "census",
+    language: "English", religion: "Christianity", currency: "Eastern Caribbean dollar", currencyCode: "XCD",
+    hdi: 0.769, hdiYear: 2025, gdpPerCapita: 11206.75, gdpYear: 2025, flag: "assets/flags/dm.svg",
+    neighbours: [], map: "assets/maps/dm.svg",
+    peoples: {
+      map: "assets/maps/dm-peoples.svg",
+      key: [{ colours: [0], text: "English" }],
+    },
+    religions: {
+      map: "assets/maps/dm-religions.svg",
+      key: [{ religions: [{ name: "Christianity", share: 94.4 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "Sylvanie Burton", photo: "assets/leaders/dm-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Roosevelt Skerrit", photo: "assets/leaders/dm.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Thea LaFond", photo: "assets/famous/dm-sportsperson.jpg" },
+      { role: "famousPerson", name: "Jean Rhys", photo: "assets/famous/dm-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "do", name: "Dominican Republic", continent: "North America", capital: "Santo Domingo", population: 10773983, populationYear: 2022, populationSource: "census",
+    language: "Spanish", religion: "Christianity", currency: "Dominican peso", currencyCode: "DOP",
+    hdi: 0.789, hdiYear: 2025, gdpPerCapita: 11059.21, gdpYear: 2025, flag: "assets/flags/do.svg",
+    neighbours: ["Haiti"], map: "assets/maps/do.svg",
+    peoples: {
+      map: "assets/maps/do-peoples.svg",
+      key: [{ colours: [0], text: "Spanish" }],
+    },
+    religions: {
+      map: "assets/maps/do-religions.svg",
+      key: [{ religions: [{ name: "Christianity", share: 72.9 }] }],
+    },
+    leader: { title: "President", people: [{ name: "Luis Abinader", photo: "assets/leaders/do.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "David Ortiz", photo: "assets/famous/do-sportsperson.jpg" },
+      { role: "movieStar", name: "María Montez", photo: "assets/famous/do-movie-star.jpg" },
+      { role: "famousPerson", name: "Juan Luis Guerra", photo: "assets/famous/do-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "ec", name: "Ecuador", continent: "South America", capital: "Quito", population: 16938986, populationYear: 2022, populationSource: "census",
+    language: "Spanish", religion: "Catholicism", currency: "United States dollar", currencyCode: "USD",
+    hdi: 0.784, hdiYear: 2025, gdpPerCapita: 7125.28, gdpYear: 2025, flag: "assets/flags/ec.svg",
+    neighbours: ["Colombia", "Peru"], map: "assets/maps/ec.svg",
+    peoples: {
+      map: "assets/maps/ec-peoples.svg",
+      key: [{ colours: [0], text: "Spanish, and Indigenous languages in their territories" }],
+    },
+    religions: {
+      map: "assets/maps/ec-religions.svg",
+      key: [{ religions: [{ name: "Catholicism", share: 68.2 }] }],
+    },
+    leader: { title: "President", people: [{ name: "Daniel Noboa", photo: "assets/leaders/ec.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Moisés Caicedo", photo: "assets/famous/ec-sportsperson.jpg" },
+      { role: "movieStar", name: "Roberto Manrique", photo: "assets/famous/ec-movie-star.jpg" },
+      { role: "famousPerson", name: "Oswaldo Guayasamín", photo: "assets/famous/ec-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "sv", name: "El Salvador", continent: "North America", capital: "San Salvador", population: 6029976, populationYear: 2024, populationSource: "census",
+    language: "Spanish", religion: "Christianity", currency: "United States dollar", currencyCode: "USD",
+    hdi: 0.681, hdiYear: 2025, gdpPerCapita: 5766.73, gdpYear: 2025, flag: "assets/flags/sv.svg",
+    neighbours: ["Guatemala", "Honduras"], map: "assets/maps/sv.svg",
+    peoples: {
+      map: "assets/maps/sv-peoples.svg",
+      key: [{ colours: [0], text: "Spanish" }],
+    },
+    religions: {
+      map: "assets/maps/sv-religions.svg",
+      key: [{ religions: [{ name: "Christianity", share: 81.5 }] }],
+    },
+    leader: { title: "President", people: [{ name: "Nayib Bukele", photo: "assets/leaders/sv.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Marcelo Arévalo", photo: "assets/famous/sv-sportsperson.jpg" },
+      { role: "famousPerson", name: "Óscar Romero", photo: "assets/famous/sv-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "gd", name: "Grenada", continent: "North America", capital: "St. George's", population: 109021, populationYear: 2021, populationSource: "census",
+    language: "English", religion: "Christianity", currency: "Eastern Caribbean dollar", currencyCode: "XCD",
+    hdi: 0.813, hdiYear: 2025, gdpPerCapita: 12449.35, gdpYear: 2025, flag: "assets/flags/gd.svg",
+    neighbours: [], map: "assets/maps/gd.svg",
+    peoples: {
+      map: "assets/maps/gd-peoples.svg",
+      key: [{ colours: [0], text: "English" }],
+    },
+    religions: {
+      map: "assets/maps/gd-religions.svg",
+      key: [{ religions: [{ name: "Christianity", share: 96.6 }] }],
+    },
+    headOfState: { title: "King", people: [{ name: "Charles III", photo: "assets/leaders/gb-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Dickon Mitchell", photo: "assets/leaders/gd.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Kirani James", photo: "assets/famous/gd-sportsperson.jpg" },
+      { role: "famousPerson", name: "Maurice Bishop", photo: "assets/famous/gd-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "gt", name: "Guatemala", continent: "North America", capital: "Guatemala City", population: 14901286, populationYear: 2018, populationSource: "census",
+    language: "Spanish", religion: "Christianity", currency: "Guatemalan quetzal", currencyCode: "GTQ",
+    hdi: 0.666, hdiYear: 2025, gdpPerCapita: 6598.18, gdpYear: 2025, flag: "assets/flags/gt.svg",
+    neighbours: ["Belize", "El Salvador", "Honduras", "Mexico"], map: "assets/maps/gt.svg",
+    peoples: {
+      map: "assets/maps/gt-peoples.svg",
+      key: [{ colours: [0], text: "Spanish" }],
+    },
+    religions: {
+      map: "assets/maps/gt-religions.svg",
+      key: [{ religions: [{ name: "Christianity", share: 88.1 }] }],
+    },
+    leader: { title: "President", people: [{ name: "Bernardo Arévalo", photo: "assets/leaders/gt.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Kevin Cordón", photo: "assets/famous/gt-sportsperson.jpg" },
+      { role: "movieStar", name: "Oscar Isaac", photo: "assets/famous/gt-movie-star.jpg" },
+      { role: "famousPerson", name: "Rigoberta Menchú", photo: "assets/famous/gt-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "gy", name: "Guyana", continent: "South America", capital: "Georgetown", population: 878674, populationYear: 2022, populationSource: "census",
+    language: "English", religion: "Christianity", currency: "Guyanese dollar", currencyCode: "GYD",
+    hdi: 0.778, hdiYear: 2025, gdpPerCapita: 32016.02, gdpYear: 2025, flag: "assets/flags/gy.svg",
+    neighbours: ["Brazil", "Suriname", "Venezuela"], map: "assets/maps/gy.svg",
+    peoples: {
+      map: "assets/maps/gy-peoples.svg",
+      key: [{ colours: [0], text: "English" }],
+    },
+    religions: {
+      map: "assets/maps/gy-religions.svg",
+      key: [
+        { religions: [{ name: "Christianity", share: 90.8 }] },
+        { religions: [{ name: "Christianity", share: 58.7 }, { name: "Hinduism", share: 29.4 }] },
+      ],
+    },
+    leader: { title: "President", people: [{ name: "Irfaan Ali", photo: "assets/leaders/gy.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Clive Lloyd", photo: "assets/famous/gy-sportsperson.jpg" },
+      { role: "movieStar", name: "Letitia Wright", photo: "assets/famous/gy-movie-star.jpg" },
+      { role: "famousPerson", name: "Eddy Grant", photo: "assets/famous/gy-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "ht", name: "Haiti", continent: "North America", capital: "Port-au-Prince", population: 8373750, populationYear: 2003, populationSource: "census",
+    language: "French, Haitian Creole", religion: "Christianity", currency: "Haitian gourde", currencyCode: "HTG",
+    hdi: 0.554, hdiYear: 2025, gdpPerCapita: 2694.19, gdpYear: 2025, flag: "assets/flags/ht.svg",
+    neighbours: ["Dominican Republic"], map: "assets/maps/ht.svg",
+    peoples: {
+      map: "assets/maps/ht-peoples.svg",
+      key: [{ colours: [0], text: "French and Haitian Creole" }],
+    },
+    religions: {
+      map: "assets/maps/ht-religions.svg",
+      key: [{ religions: [{ name: "Christianity", share: 87 }] }],
+    },
+    leader: { title: "Acting Prime Minister", people: [{ name: "Alix Didier Fils-Aimé", photo: "assets/leaders/ht.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Duckens Nazon", photo: "assets/famous/ht-sportsperson.jpg" },
+      { role: "movieStar", name: "Garcelle Beauvais", photo: "assets/famous/ht-movie-star.jpg" },
+      { role: "famousPerson", name: "Toussaint Louverture", photo: "assets/famous/ht-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "hn", name: "Honduras", continent: "North America", capital: "Tegucigalpa", population: 8303771, populationYear: 2013, populationSource: "census",
+    language: "Spanish", religion: "Protestantism", currency: "Honduran lempira", currencyCode: "HNL",
+    hdi: 0.632, hdiYear: 2025, gdpPerCapita: 3598.21, gdpYear: 2025, flag: "assets/flags/hn.svg",
+    neighbours: ["El Salvador", "Guatemala", "Nicaragua"], map: "assets/maps/hn.svg",
+    peoples: {
+      map: "assets/maps/hn-peoples.svg",
+      key: [{ colours: [0], text: "Spanish" }],
+    },
+    religions: {
+      map: "assets/maps/hn-religions.svg",
+      key: [{ religions: [{ name: "Protestantism", share: 55 }] }],
+    },
+    leader: { title: "President", people: [{ name: "Nasry Asfura", photo: "assets/leaders/hn.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Wilson Palacios", photo: "assets/famous/hn-sportsperson.jpg" },
+      { role: "famousPerson", name: "Francisco Morazán", photo: "assets/famous/hn-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "jm", name: "Jamaica", continent: "North America", capital: "Kingston", population: 2774538, populationYear: 2022, populationSource: "census",
+    language: "English", religion: "Protestantism", currency: "Jamaican dollar", currencyCode: "JMD",
+    hdi: 0.73, hdiYear: 2025, gdpPerCapita: 8002.92, gdpYear: 2025, flag: "assets/flags/jm.svg",
+    neighbours: [], map: "assets/maps/jm.svg",
+    peoples: {
+      map: "assets/maps/jm-peoples.svg",
+      key: [{ colours: [0], text: "English" }],
+    },
+    religions: {
+      map: "assets/maps/jm-religions.svg",
+      key: [{ religions: [{ name: "Protestantism", share: 64.8 }] }],
+    },
+    headOfState: { title: "King", people: [{ name: "Charles III", photo: "assets/leaders/gb-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Andrew Holness", photo: "assets/leaders/jm.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Usain Bolt", photo: "assets/famous/jm-sportsperson.jpg" },
+      { role: "movieStar", name: "Grace Jones", photo: "assets/famous/jm-movie-star.jpg" },
+      { role: "famousPerson", name: "Bob Marley", photo: "assets/famous/jm-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "mx", name: "Mexico", continent: "North America", capital: "Mexico City", population: 126014024, populationYear: 2020, populationSource: "census",
+    language: "Spanish", religion: "Catholicism", currency: "Mexican peso", currencyCode: "MXN",
+    hdi: 0.802, hdiYear: 2025, gdpPerCapita: 13907.41, gdpYear: 2025, flag: "assets/flags/mx.svg",
+    neighbours: ["Belize", "Guatemala", "United States"], map: "assets/maps/mx.svg",
+    peoples: {
+      map: "assets/maps/mx-peoples.svg",
+      key: [{ colours: [0], text: "Spanish and 68 Indigenous languages" }],
+    },
+    religions: {
+      map: "assets/maps/mx-religions.svg",
+      key: [
+        { religions: [{ name: "Catholicism", share: 79.9 }] },
+        { place: "Campeche, Chiapas, Quintana Roo and Tabasco", religions: [{ name: "Catholicism", share: 56.8 }, { name: "Protestantism", share: 28.6 }] },
+      ],
+    },
+    leader: { title: "President", people: [{ name: "Claudia Sheinbaum", photo: "assets/leaders/mx.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Canelo Álvarez", photo: "assets/famous/mx-sportsperson.jpg" },
+      { role: "movieStar", name: "Salma Hayek", photo: "assets/famous/mx-movie-star.jpg" },
+      { role: "famousPerson", name: "Frida Kahlo", photo: "assets/famous/mx-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "ni", name: "Nicaragua", continent: "North America", capital: "Managua", population: 5142098, populationYear: 2005, populationSource: "census",
+    language: "Spanish", religion: "Christianity", currency: "Nicaraguan córdoba", currencyCode: "NIO",
+    hdi: 0.691, hdiYear: 2025, gdpPerCapita: 3173.34, gdpYear: 2025, flag: "assets/flags/ni.svg",
+    neighbours: ["Costa Rica", "Honduras"], map: "assets/maps/ni.svg",
+    peoples: {
+      map: "assets/maps/ni-peoples.svg",
+      key: [
+        { colours: [0], text: "Spanish" },
+        { colours: [0, 1], text: "Spanish, and Miskito, Mayangna, Rama, Garifuna and Creole in their communities" },
+      ],
+    },
+    religions: {
+      map: "assets/maps/ni-religions.svg",
+      key: [{ religions: [{ name: "Christianity", share: 84.8 }] }],
+    },
+    leader: { title: "Co-Presidents", people: [{ name: "Daniel Ortega", photo: "assets/leaders/ni.jpg" }, { name: "Rosario Murillo", photo: "assets/leaders/ni-2.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Alexis Argüello", photo: "assets/famous/ni-sportsperson.jpg" },
+      { role: "movieStar", name: "Barbara Carrera", photo: "assets/famous/ni-movie-star.jpg" },
+      { role: "famousPerson", name: "Rubén Darío", photo: "assets/famous/ni-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "pa", name: "Panama", continent: "North America", capital: "Panama City", population: 4064780, populationYear: 2023, populationSource: "census",
+    language: "Spanish", religion: "Catholicism", currency: "Panamanian balboa", currencyCode: "PAB",
+    hdi: 0.842, hdiYear: 2025, gdpPerCapita: 19841.40, gdpYear: 2025, flag: "assets/flags/pa.svg",
+    neighbours: ["Colombia", "Costa Rica"], map: "assets/maps/pa.svg",
+    peoples: {
+      map: "assets/maps/pa-peoples.svg",
+      key: [{ colours: [0], text: "Spanish" }],
+    },
+    religions: {
+      map: "assets/maps/pa-religions.svg",
+      key: [{ religions: [{ name: "Catholicism", share: 63.2 }] }],
+    },
+    leader: { title: "President", people: [{ name: "José Raúl Mulino", photo: "assets/leaders/pa.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Mariano Rivera", photo: "assets/famous/pa-sportsperson.jpg" },
+      { role: "famousPerson", name: "Rubén Blades", photo: "assets/famous/pa-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "py", name: "Paraguay", continent: "South America", capital: "Asunción", population: 6109903, populationYear: 2022, populationSource: "census",
+    language: "Spanish, Guaraní", religion: "Catholicism", currency: "Paraguayan guaraní", currencyCode: "PYG",
+    hdi: 0.767, hdiYear: 2025, gdpPerCapita: 7026.62, gdpYear: 2025, flag: "assets/flags/py.svg",
+    neighbours: ["Argentina", "Bolivia", "Brazil"], map: "assets/maps/py.svg",
+    peoples: {
+      map: "assets/maps/py-peoples.svg",
+      key: [{ colours: [0], text: "Spanish and Guaraní" }],
+    },
+    religions: {
+      map: "assets/maps/py-religions.svg",
+      key: [{ religions: [{ name: "Catholicism", share: 87.4 }] }],
+    },
+    leader: { title: "President", people: [{ name: "Pedro Alliana", photo: "assets/leaders/py.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "José Luis Chilavert", photo: "assets/famous/py-sportsperson.jpg" },
+      { role: "movieStar", name: "Arnaldo André", photo: "assets/famous/py-movie-star.jpg" },
+      { role: "famousPerson", name: "Augusto Roa Bastos", photo: "assets/famous/py-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "pe", name: "Peru", continent: "South America", capital: "Lima", population: 34157732, populationYear: 2025, populationSource: "census",
+    language: "Spanish, Quechua, Aymara", religion: "Catholicism", currency: "Peruvian sol", currencyCode: "PEN",
+    hdi: 0.802, hdiYear: 2025, gdpPerCapita: 9684.41, gdpYear: 2025, flag: "assets/flags/pe.svg",
+    neighbours: ["Bolivia", "Brazil", "Chile", "Colombia", "Ecuador"], map: "assets/maps/pe.svg",
+    peoples: {
+      map: "assets/maps/pe-peoples.svg",
+      key: [{ colours: [0], text: "Spanish, and Quechua, Aymara and other Indigenous languages where they are most spoken" }],
+    },
+    religions: {
+      map: "assets/maps/pe-religions.svg",
+      key: [
+        { religions: [{ name: "Catholicism", share: 77.6 }] },
+        { religions: [{ name: "Catholicism", share: 66.2 }, { name: "Protestantism", share: 24.1 }] },
+      ],
+    },
+    leader: { title: "President", people: [{ name: "Keiko Fujimori", photo: "assets/leaders/pe.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Paolo Guerrero", photo: "assets/famous/pe-sportsperson.jpg" },
+      { role: "movieStar", name: "Magaly Solier", photo: "assets/famous/pe-movie-star.jpg" },
+      { role: "famousPerson", name: "Mario Vargas Llosa", photo: "assets/famous/pe-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "kn", name: "Saint Kitts and Nevis", continent: "North America", capital: "Basseterre", population: 51320, populationYear: 2022, populationSource: "census",
+    language: "English", religion: "Protestantism", currency: "Eastern Caribbean dollar", currencyCode: "XCD",
+    hdi: 0.844, hdiYear: 2025, gdpPerCapita: 25009.99, gdpYear: 2025, flag: "assets/flags/kn.svg",
+    neighbours: [], map: "assets/maps/kn.svg",
+    peoples: {
+      map: "assets/maps/kn-peoples.svg",
+      key: [{ colours: [0], text: "English" }],
+    },
+    religions: {
+      map: "assets/maps/kn-religions.svg",
+      key: [{ religions: [{ name: "Protestantism", share: 81.3 }] }],
+    },
+    headOfState: { title: "King", people: [{ name: "Charles III", photo: "assets/leaders/gb-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Terrance Drew", photo: "assets/leaders/kn.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Kim Collins", photo: "assets/famous/kn-sportsperson.jpg" },
+      { role: "famousPerson", name: "Joan Armatrading", photo: "assets/famous/kn-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "lc", name: "Saint Lucia", continent: "North America", capital: "Castries", population: 172948, populationYear: 2022, populationSource: "census",
+    language: "English", religion: "Catholicism", currency: "Eastern Caribbean dollar", currencyCode: "XCD",
+    hdi: 0.753, hdiYear: 2025, gdpPerCapita: 14745.84, gdpYear: 2025, flag: "assets/flags/lc.svg",
+    neighbours: [], map: "assets/maps/lc.svg",
+    peoples: {
+      map: "assets/maps/lc-peoples.svg",
+      key: [{ colours: [0], text: "English" }],
+    },
+    religions: {
+      map: "assets/maps/lc-religions.svg",
+      key: [{ religions: [{ name: "Catholicism", share: 50.3 }] }],
+    },
+    headOfState: { title: "King", people: [{ name: "Charles III", photo: "assets/leaders/gb-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Philip J. Pierre", photo: "assets/leaders/lc.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Julien Alfred", photo: "assets/famous/lc-sportsperson.jpg" },
+      { role: "movieStar", name: "Joseph Marcell", photo: "assets/famous/lc-movie-star.jpg" },
+      { role: "famousPerson", name: "Derek Walcott", photo: "assets/famous/lc-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "vc", name: "Saint Vincent and the Grenadines", continent: "North America", capital: "Kingstown", population: 109296, populationYear: 2023, populationSource: "census",
+    language: "English", religion: "Christianity", currency: "Eastern Caribbean dollar", currencyCode: "XCD",
+    hdi: 0.807, hdiYear: 2025, gdpPerCapita: 11964.24, gdpYear: 2025, flag: "assets/flags/vc.svg",
+    neighbours: [], map: "assets/maps/vc.svg",
+    peoples: {
+      map: "assets/maps/vc-peoples.svg",
+      key: [{ colours: [0], text: "English" }],
+    },
+    religions: {
+      map: "assets/maps/vc-religions.svg",
+      key: [{ religions: [{ name: "Christianity", share: 82.4 }] }],
+    },
+    headOfState: { title: "King", people: [{ name: "Charles III", photo: "assets/leaders/gb-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Godwin Friday", photo: "assets/leaders/vc.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Adonal Foyle", photo: "assets/famous/vc-sportsperson.jpg" },
+      { role: "famousPerson", name: "Ralph Gonsalves", photo: "assets/famous/vc-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "sr", name: "Suriname", continent: "South America", capital: "Paramaribo", population: 541638, populationYear: 2012, populationSource: "census",
+    language: "Dutch", religion: "Christianity", currency: "Surinamese dollar", currencyCode: "SRD",
+    hdi: 0.734, hdiYear: 2025, gdpPerCapita: 7416.08, gdpYear: 2025, flag: "assets/flags/sr.svg",
+    neighbours: ["Brazil", "Guyana"], map: "assets/maps/sr.svg",
+    peoples: {
+      map: "assets/maps/sr-peoples.svg",
+      key: [{ colours: [0], text: "Dutch" }],
+    },
+    religions: {
+      map: "assets/maps/sr-religions.svg",
+      key: [
+        { religions: [{ name: "Christianity", share: 48.1 }] },
+        { place: "Saramacca and Wanica", religions: [{ name: "Hinduism", share: 40.6 }, { name: "Christianity", share: 28.7 }] },
+        { place: "Nickerie", religions: [{ name: "Hinduism", share: 43.2 }, { name: "Islam", share: 22.5 }] },
+        { place: "Commewijne", religions: [{ name: "Islam", share: 40.4 }, { name: "Hinduism", share: 24.5 }] },
+      ],
+    },
+    leader: { title: "President", people: [{ name: "Jennifer Geerlings-Simons", photo: "assets/leaders/sr.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Clarence Seedorf", photo: "assets/famous/sr-sportsperson.jpg" },
+      { role: "famousPerson", name: "Anton de Kom", photo: "assets/famous/sr-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "tt", name: "Trinidad and Tobago", continent: "North America", capital: "Port of Spain", population: 1328019, populationYear: 2011, populationSource: "census",
+    language: "English", religion: "Christianity", currency: "Trinidad and Tobago dollar", currencyCode: "TTD",
+    hdi: 0.816, hdiYear: 2025, gdpPerCapita: 18954.77, gdpYear: 2025, flag: "assets/flags/tt.svg",
+    neighbours: [], map: "assets/maps/tt.svg",
+    peoples: {
+      map: "assets/maps/tt-peoples.svg",
+      key: [{ colours: [0], text: "English" }],
+    },
+    religions: {
+      map: "assets/maps/tt-religions.svg",
+      key: [
+        { religions: [{ name: "Christianity", share: 63.9 }] },
+        { religions: [{ name: "Christianity", share: 45.4 }, { name: "Hinduism", share: 28.1 }] },
+        { place: "Penal-Debe", religions: [{ name: "Hinduism", share: 43 }, { name: "Christianity", share: 34.6 }] },
+      ],
+    },
+    headOfState: { title: "President", people: [{ name: "Christine Kangaloo", photo: "assets/leaders/tt-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Kamla Persad-Bissessar", photo: "assets/leaders/tt.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Brian Lara", photo: "assets/famous/tt-sportsperson.jpg" },
+      { role: "movieStar", name: "Winston Duke", photo: "assets/famous/tt-movie-star.jpg" },
+      { role: "famousPerson", name: "V. S. Naipaul", photo: "assets/famous/tt-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "us", name: "United States", continent: "North America", capital: "Washington, D.C.", population: 331449281, populationYear: 2020, populationSource: "census",
+    language: "English", religion: "Christianity", currency: "United States dollar", currencyCode: "USD",
+    hdi: 0.94, hdiYear: 2025, gdpPerCapita: 90026.52, gdpYear: 2025, flag: "assets/flags/us.svg",
+    neighbours: ["Canada", "Mexico"], map: "assets/maps/us.svg",
+    peoples: {
+      map: "assets/maps/us-peoples.svg",
+      key: [
+        { colours: [0], text: "English" },
+        { colours: [1], text: "English and Hawaiian" },
+        { colours: [2], text: "English and Alaska Native languages" },
+        { colours: [3], text: "English and Sioux" },
+      ],
+    },
+    religions: {
+      map: "assets/maps/us-religions.svg",
+      key: [{ religions: [{ name: "Christianity", share: 65 }] }],
+    },
+    leader: { title: "President", people: [{ name: "Donald Trump", photo: "assets/leaders/us.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Serena Williams", photo: "assets/famous/us-sportsperson.jpg" },
+      { role: "movieStar", name: "Tom Hanks", photo: "assets/famous/us-movie-star.jpg" },
+      { role: "famousPerson", name: "Abraham Lincoln", photo: "assets/famous/us-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "uy", name: "Uruguay", continent: "South America", capital: "Montevideo", population: 3499451, populationYear: 2023, populationSource: "census",
+    language: "Spanish", religion: "Christianity", currency: "Uruguayan peso", currencyCode: "UYU",
+    hdi: 0.859, hdiYear: 2025, gdpPerCapita: 25215.55, gdpYear: 2025, flag: "assets/flags/uy.svg",
+    neighbours: ["Argentina", "Brazil"], map: "assets/maps/uy.svg",
+    peoples: {
+      map: "assets/maps/uy-peoples.svg",
+      key: [{ colours: [0], text: "Spanish" }],
+    },
+    religions: {
+      map: "assets/maps/uy-religions.svg",
+      key: [{ religions: [{ name: "Christianity", share: 48 }] }],
+    },
+    leader: { title: "President", people: [{ name: "Yamandú Orsi", photo: "assets/leaders/uy.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Luis Suárez", photo: "assets/famous/uy-sportsperson.jpg", wikipedia: "Luis_Suárez_(Uruguayan_footballer)" },
+      { role: "movieStar", name: "Natalia Oreiro", photo: "assets/famous/uy-movie-star.jpg" },
+      { role: "famousPerson", name: "Eduardo Galeano", photo: "assets/famous/uy-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "ve", name: "Venezuela", continent: "South America", capital: "Caracas", population: 27227930, populationYear: 2011, populationSource: "census",
+    language: "Spanish", religion: "Catholicism", currency: "Venezuelan bolívar", currencyCode: "VES",
+    hdi: 0.719, hdiYear: 2025, gdpPerCapita: 3494.81, gdpYear: 2025, flag: "assets/flags/ve.svg",
+    neighbours: ["Brazil", "Colombia", "Guyana"], map: "assets/maps/ve.svg",
+    peoples: {
+      map: "assets/maps/ve-peoples.svg",
+      key: [{ colours: [0], text: "Spanish, and Indigenous languages in their territories" }],
+    },
+    religions: {
+      map: "assets/maps/ve-religions.svg",
+      key: [{ religions: [{ name: "Catholicism", share: 72 }] }],
+    },
+    leader: { title: "Acting President", people: [{ name: "Delcy Rodríguez", photo: "assets/leaders/ve.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Miguel Cabrera", photo: "assets/famous/ve-sportsperson.jpg" },
+      { role: "movieStar", name: "Édgar Ramírez", photo: "assets/famous/ve-movie-star.jpg" },
+      { role: "famousPerson", name: "Simón Bolívar", photo: "assets/famous/ve-famous-person.jpg" },
+    ],
+  },
 ];

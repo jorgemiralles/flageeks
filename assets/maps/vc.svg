@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200">
+  <g id="map">
+    <path class="land" fill="var(--map-land)" stroke="var(--map-line)" stroke-width=".7" stroke-linejoin="round" d="M131.5 173.4L132.4 165.3L131.5 163L129.4 164.8L128 168.1L126.2 170.5L123.3 169.6L122.3 171.5L124.1 171.5L122.3 175.4L129.1 172.7zM195.3 -2L196.2 -1.7L196.7 -2z"/>
+    <path class="country" fill="var(--map-country)" stroke="var(--map-line)" stroke-width=".7" stroke-linejoin="round" d="M170.9 71.7L172.7 63.3L172.8 54.8L171.4 48.6L170 45.6L164.2 44.8L160.9 46.4L159.1 49.6L158.2 53.6L156.6 56.7L153 57.3L154 59.2L152.1 62.9L151.7 67.6L152.8 71.7L161.1 77.6L164.5 79.2L166.9 77.3zM163.7 117.7L164.7 116.8L165.9 114.1L164.8 113.8L163.6 116zM163.3 92.5L162.3 90.5L155.8 95.4L157.1 97.1L157.1 98.2L154 98.8L152 98.2L152 99.2L155 99.5L156.7 101.1L157.7 100.1L156.7 100.1L158.9 98.6L161.4 94.4zM146.3 134.6L144.1 135.6L144.3 138.1L143.6 139.1L141.7 139.8L144.3 140.2L145.1 139.4L145.5 138.2L147 136.4zM128.8 151.8L127.6 152.6L127.9 153.1L127.2 154.4L127.8 155.2L129.5 155.3L131.7 154.4L131.4 153.2z"/>
+  </g>
+  <g id="names-en">
+    <text x="226.0" y="67.8" text-anchor="middle" fill="var(--text)" stroke="var(--map-sea)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" font-weight="700">Saint Vincent and <tspan x="226.0" dy="1em">the Grenadines</tspan></text>
+  </g>
+  <g id="names-es">
+    <text x="226.0" y="67.8" text-anchor="middle" fill="var(--text)" stroke="var(--map-sea)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" font-weight="700">San Vicente y <tspan x="226.0" dy="1em">las Granadinas</tspan></text>
+  </g>
+</svg>

@@ -551,3 +551,453 @@ gb-famous-person.jpg: William Shakespeare.
 Author: Attributed to John Taylor.
 Source: https://commons.wikimedia.org/wiki/File:Shakespeare.jpg
 Licence: Public domain.
+
+ag-sportsperson.jpg: Viv Richards.
+Author: Original image by Pamri.
+Source: https://commons.wikimedia.org/wiki/File:Vivian_richards_crop.jpg
+Licence: Public domain.
+
+ag-famous-person.jpg: Jamaica Kincaid.
+Author: Sofie Sigrinn.
+Source: https://commons.wikimedia.org/wiki/File:Jamaica_Kincaid_2019.jpg
+Licence: CC BY-SA 4.0.
+
+bs-sportsperson.jpg: Shaunae Miller-Uibo.
+Author: filip bossuyt from Kortrijk, Belgium.
+Source: https://commons.wikimedia.org/wiki/File:DOH50168_400m_women_semifinal_miller_(48910430373)_(cropped).jpg
+Licence: CC BY 2.0.
+
+bs-movie-star.jpg: Sidney Poitier.
+Author: Unknown photographer.
+Source: https://commons.wikimedia.org/wiki/File:Sidney_Poitier_1968.jpg
+Licence: Public domain.
+
+bs-famous-person.jpg: Lynden Pindling.
+Author: AP Newsfeatures.
+Source: https://commons.wikimedia.org/wiki/File:Lynden_Pindling_headshot_1971.jpg
+Licence: Public domain.
+
+bb-sportsperson.jpg: Garfield Sobers.
+Author: The Madras.
+Source: https://commons.wikimedia.org/wiki/File:Sir_Garry_Sobers_2012_(3x4_close_up_cropped).jpg
+Licence: CC BY 3.0.
+
+bb-famous-person.jpg: Rihanna.
+Author: SIGMA.
+Source: https://commons.wikimedia.org/wiki/File:Rihanna_Fenty_2018.png
+Licence: CC BY 3.0.
+
+bz-movie-star.jpg: Arlen Escarpeta.
+Author: Gage Skidmore.
+Source: https://commons.wikimedia.org/wiki/File:Arlen_Escarpeta_2014_(cropped).jpg
+Licence: CC BY-SA 2.0.
+
+bz-famous-person.jpg: Andy Palacio.
+Author: John Leeson.
+Source: https://commons.wikimedia.org/wiki/File:Andy_Palacio.jpg
+Licence: CC BY 2.0.
+
+bo-sportsperson.jpg: Marco Etcheverry.
+Author: R. D. Ward / United States Department of Defense derivative work: Ytoyoda (talk).
+Source: https://commons.wikimedia.org/wiki/File:Marco_Etcheverry_cropped.jpg
+Licence: Public domain.
+
+bo-famous-person.jpg: Jaime Escalante.
+Author: Los Angeles Times.
+Source: https://commons.wikimedia.org/wiki/File:Jaime_Escalante_teaching,_1983_(cropped).jpg
+Licence: CC BY 4.0.
+
+br-sportsperson.jpg: Pelé.
+Author: Unknown.
+Source: https://commons.wikimedia.org/wiki/File:Pele_con_brasil_(cropped).jpg
+Licence: Public domain.
+
+br-movie-star.jpg: Wagner Moura.
+Author: Harald Krichel.
+Source: https://commons.wikimedia.org/wiki/File:Wagner_Moura-6546_(3x4).jpg
+Licence: CC BY-SA 4.0.
+
+br-famous-person.jpg: Paulo Coelho.
+Author: Lula Oficial.
+Source: https://commons.wikimedia.org/wiki/File:Paulo_Coelho,_June_2024.jpg
+Licence: CC BY-SA 2.0.
+
+ca-sportsperson.jpg: Wayne Gretzky.
+Author: Andre Forget - Andrew Scheer.
+Source: https://commons.wikimedia.org/wiki/File:Andrew_Scheer_with_Wayne_Gretzky_(48055697168)_(cropped).jpg
+Licence: CC0.
+
+ca-movie-star.jpg: Ryan Reynolds.
+Author: Dick Thomas Johnson from Tokyo, Japan.
+Source: https://commons.wikimedia.org/wiki/File:Deadpool_2_Japan_Premiere_Red_Carpet_Ryan_Reynolds_(cropped).jpg
+Licence: CC BY 2.0.
+
+ca-famous-person.jpg: Celine Dion.
+Author: Dionheart.
+Source: https://commons.wikimedia.org/wiki/File:C%C3%A9line_Dion._La_Plenitude_Arena,_Par%C3%ADs._2026._06_(cropped).jpg
+Licence: CC0.
+
+cl-sportsperson.jpg: Alexis Sánchez.
+Author: Кирилл Венедиктов.
+Source: https://commons.wikimedia.org/wiki/File:Alexis_S%C3%A1nchez_2017.jpg
+Licence: CC BY-SA 3.0.
+
+cl-movie-star.jpg: Pedro Pascal.
+Author: Bryan Berlin.
+Source: https://commons.wikimedia.org/wiki/File:Pedro_Pascal_at_the_2026_New_York_Film_Festival-042.jpg
+Licence: CC BY-SA 4.0.
+
+cl-famous-person.jpg: Pablo Neruda.
+Author: Unknown (Mondadori Publishers).
+Source: https://commons.wikimedia.org/wiki/File:Pablo_Neruda_1963.jpg
+Licence: Public domain.
+
+co-sportsperson.jpg: James Rodríguez.
+Author: jmmuguerza.
+Source: https://commons.wikimedia.org/wiki/File:Argentina_-_Colombia_2022_(28)_(cropped_2).jpg
+Licence: CC BY-SA 3.0.
+
+co-movie-star.jpg: Sofía Vergara.
+Author: Toglenn.
+Source: https://commons.wikimedia.org/wiki/File:Sof%C3%ADa_Vergara_2019_by_Glenn_Francis.jpg
+Licence: CC BY-SA 4.0.
+
+co-famous-person.jpg: Gabriel García Márquez.
+Author: Jose Lara.
+Source: https://commons.wikimedia.org/wiki/File:Gabriel_Garcia_Marquez.jpg
+Licence: CC BY-SA 2.0.
+
+cr-sportsperson.jpg: Keylor Navas.
+Author: Антон Зайцев.
+Source: https://commons.wikimedia.org/wiki/File:Keylor_Navas_2018_(cropped).jpg
+Licence: CC BY-SA 3.0.
+
+cr-movie-star.jpg: Harry Shum Jr..
+Author: Xbradscookiex.
+Source: https://commons.wikimedia.org/wiki/File:Harry_Shum_Jr._podczas_San_Diego_ComicCon_2017.jpg
+Licence: CC BY-SA 4.0.
+
+cr-famous-person.jpg: Franklin Chang-Díaz.
+Author: NASA.
+Source: https://commons.wikimedia.org/wiki/File:Changdiaz.jpg
+Licence: Public domain.
+
+cu-sportsperson.jpg: Javier Sotomayor.
+Author: ZBOBZ.
+Source: https://commons.wikimedia.org/wiki/File:Javier_Sotomayor_2009.jpg
+Licence: CC BY 2.0.
+
+cu-movie-star.jpg: Ana de Armas.
+Author: Gage Skidmore from Surprise, AZ, United States of America.
+Source: https://commons.wikimedia.org/wiki/File:Ana_de_Armas_(54462619561)_(cropped_3).jpg
+Licence: CC BY-SA 2.0.
+
+cu-famous-person.jpg: José Martí.
+Author: Cuba. Secretaría de Instrucción Pública y Bellas Artes.
+Source: https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Mart%C3%AD_retrato_hecho_en_M%C3%A9xico_1875.jpg
+Licence: CC0.
+
+dm-sportsperson.jpg: Thea LaFond.
+Author: Sebleouf.
+Source: https://commons.wikimedia.org/wiki/File:Thea_LaFond_au_Parc_des_Champions_pendant_les_JO_2024_(2).jpg
+Licence: CC BY-SA 4.0.
+
+dm-famous-person.jpg: Jean Rhys.
+Author: Unknown.
+Source: https://commons.wikimedia.org/wiki/File:Jean_Rhys_circa_1921.webp
+Licence: Public domain.
+
+do-sportsperson.jpg: David Ortiz.
+Author: Keith Allison from Hanover, MD, USA.
+Source: https://commons.wikimedia.org/wiki/File:David_Ortiz_on_July_27,_2013.jpg
+Licence: CC BY-SA 2.0.
+
+do-movie-star.jpg: María Montez.
+Author: Trailer screenshot.
+Source: https://commons.wikimedia.org/wiki/File:Maria_Montez_cropped.JPG
+Licence: Public domain.
+
+do-famous-person.jpg: Juan Luis Guerra.
+Author: Acancino.
+Source: https://commons.wikimedia.org/wiki/File:Juan_Luis_Guerra_AC_(cropped).jpg
+Licence: CC BY-SA 3.0.
+
+ec-sportsperson.jpg: Moisés Caicedo.
+Author: Bryan Berlin.
+Source: https://commons.wikimedia.org/wiki/File:Moises_Caicedo_Ecuador_v_Germany_25_June_2026-051_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+ec-movie-star.jpg: Roberto Manrique.
+Author: LocoWiki.
+Source: https://commons.wikimedia.org/wiki/File:Roberto_Manrique_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+ec-famous-person.jpg: Oswaldo Guayasamín.
+Author: Compte.
+Source: https://commons.wikimedia.org/wiki/File:RevistaMundoHispanico_102.jpg
+Licence: Public domain.
+
+sv-sportsperson.jpg: Marcelo Arévalo.
+Author: si.robi.
+Source: https://commons.wikimedia.org/wiki/File:Arevalo_RG19_(24)_(48199356311).jpg
+Licence: CC BY-SA 2.0.
+
+sv-famous-person.jpg: Óscar Romero.
+Author: Arzobispado de San Salvador; Congregatio de Causis Sanctorum.
+Source: https://commons.wikimedia.org/wiki/File:Monse%C3%B1or_Romero_(colour).jpg
+Licence: Public domain.
+
+gd-sportsperson.jpg: Kirani James.
+Author: SportsMax TV.
+Source: https://commons.wikimedia.org/wiki/File:Paris_2024_Grenada%27s_Kirani_James_speaks.png
+Licence: CC BY 3.0.
+
+gd-famous-person.jpg: Maurice Bishop.
+Author: Associated Press.
+Source: https://commons.wikimedia.org/wiki/File:Maurice_Bishop_(AP).jpg
+Licence: Public domain.
+
+gt-sportsperson.jpg: Kevin Cordón.
+Author: Gobierno de Guatemala.
+Source: https://commons.wikimedia.org/wiki/File:Kevin_Cord%C3%B3n_(Marzo_2024).jpg
+Licence: Public domain.
+
+gt-movie-star.jpg: Oscar Isaac.
+Author: LucaFazPhoto.
+Source: https://commons.wikimedia.org/wiki/File:Oscar_Isaac_at_82nd_Venice_International_Film_Festival-1_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+gt-famous-person.jpg: Rigoberta Menchú.
+Author: Gobierno de Guatemala.
+Source: https://commons.wikimedia.org/wiki/File:20240620_NP_PRESIDENTE_BERNARDO_AREVALO_Y_KARIN_HERRERA_PARTICIPAN_EN_DIALOGO_PREMIO_NOBEL_DE_LA_PAZ_054_(cropped).jpg
+Licence: Public domain.
+
+gy-sportsperson.jpg: Clive Lloyd.
+Author: Bollywood Hungama.
+Source: https://commons.wikimedia.org/wiki/File:Clive_Lloyd_at_%27Idea_Champions_Of_The_World%27_press_meet.jpg
+Licence: CC BY 3.0.
+
+gy-movie-star.jpg: Letitia Wright.
+Author: Duk3L1xon.
+Source: https://commons.wikimedia.org/wiki/File:Letitia_Wright_at_2025_SXSW_London_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+gy-famous-person.jpg: Eddy Grant.
+Author: Stuart Sevastos derivative work: Austin512 (talk).
+Source: https://commons.wikimedia.org/wiki/File:Eddy_Grant_at_Supreme_Court_Gardens_cropped.jpg
+Licence: CC BY 2.0.
+
+ht-sportsperson.jpg: Duckens Nazon.
+Author: Fouad Ashtari.
+Source: https://commons.wikimedia.org/wiki/File:2025_Iran_Football_Premier_League_Esteghlal_and_Zob_Ahan_football_match_3_Mehr_(cropped).jpg
+Licence: CC BY 4.0.
+
+ht-movie-star.jpg: Garcelle Beauvais.
+Author: Gage Skidmore.
+Source: https://commons.wikimedia.org/wiki/File:Garcelle_Beauvais_by_Gage_Skidmore.jpg
+Licence: CC BY-SA 3.0.
+
+ht-famous-person.jpg: Toussaint Louverture.
+Author: Alexandre-François-Louis, comte de Girardin.
+Source: https://commons.wikimedia.org/wiki/File:Toussaint_Louverture_-_Girardin.jpg
+Licence: Public domain.
+
+hn-sportsperson.jpg: Wilson Palacios.
+Author: Reyrod19.
+Source: https://commons.wikimedia.org/wiki/File:Wilson_Palacios_National_Team.jpg
+Licence: CC BY-SA 3.0.
+
+hn-famous-person.jpg: Francisco Morazán.
+Author: Aquiles Bigot.
+Source: https://commons.wikimedia.org/wiki/File:Francisco_Moraz%C3%A1n_Quesada.JPG
+Licence: Public domain.
+
+jm-sportsperson.jpg: Usain Bolt.
+Author: Barcex.
+Source: https://commons.wikimedia.org/wiki/File:25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Usain_Bolt_-_240422_190142_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+jm-movie-star.jpg: Grace Jones.
+Author: Raph_PH.
+Source: https://commons.wikimedia.org/wiki/File:GraceJonesCPBowl260724_(127_of_129)_(53883799067)_(cropped).jpg
+Licence: CC BY 2.0.
+
+jm-famous-person.jpg: Bob Marley.
+Author: Unknown.
+Source: https://commons.wikimedia.org/wiki/File:Bob_Marley_circa_1976_(cropped).jpg
+Licence: Public domain.
+
+mx-sportsperson.jpg: Canelo Álvarez.
+Author: Box Azteca.
+Source: https://commons.wikimedia.org/wiki/File:Sa%C3%BAl_%C3%81lvarez.png
+Licence: CC BY 3.0.
+
+mx-movie-star.jpg: Salma Hayek.
+Author: Martin Kraft.
+Source: https://commons.wikimedia.org/wiki/File:MKr383631_Salma_Hayek_(Women_In_Motion,_Cannes_2025)_crop.jpg
+Licence: CC BY-SA 4.0.
+
+mx-famous-person.jpg: Frida Kahlo.
+Author: Guillermo Kahlo.
+Source: https://commons.wikimedia.org/wiki/File:Frida_Kahlo,_by_Guillermo_Kahlo.jpg
+Licence: Public domain.
+
+ni-sportsperson.jpg: Alexis Argüello.
+Author: Bill Apter or Peter King or David Lee Waite Or Chaz Fenn.
+Source: https://commons.wikimedia.org/wiki/File:Alexis_Arg%C3%BCello_During_Career.jpg
+Licence: Public domain.
+
+ni-movie-star.jpg: Barbara Carrera.
+Author: Phonyfilm.
+Source: https://commons.wikimedia.org/wiki/File:Barbara_Carrera_101.jpg
+Licence: CC BY-SA 4.0.
+
+ni-famous-person.jpg: Rubén Darío.
+Author: Unknown.
+Source: https://commons.wikimedia.org/wiki/File:Rub%C3%A9n_Dar%C3%ADo.jpg
+Licence: Public domain.
+
+pa-sportsperson.jpg: Mariano Rivera.
+Author: User Keith Allison on Flickr.
+Source: https://commons.wikimedia.org/wiki/File:Mariano_Rivera_allison_7_29_07.jpg
+Licence: CC BY-SA 2.0.
+
+pa-famous-person.jpg: Rubén Blades.
+Author: Gage Skidmore from Peoria, AZ, United States of America.
+Source: https://commons.wikimedia.org/wiki/File:Ruben_Blades_(48403756251)_(cropped).jpg
+Licence: CC BY-SA 2.0.
+
+py-sportsperson.jpg: José Luis Chilavert.
+Author: Unknown.
+Source: https://commons.wikimedia.org/wiki/File:Chilavert_sanlorenzo.jpg
+Licence: Public domain.
+
+py-movie-star.jpg: Arnaldo André.
+Author: Unknown.
+Source: https://commons.wikimedia.org/wiki/File:Arnaldo_Andre.JPG
+Licence: Public domain.
+
+py-famous-person.jpg: Augusto Roa Bastos.
+Author: FF MM.
+Source: https://commons.wikimedia.org/wiki/File:Escritor_Augusto_R._Bastos.jpg
+Licence: CC BY-SA 3.0.
+
+pe-sportsperson.jpg: Paolo Guerrero.
+Author: LLs.
+Source: https://commons.wikimedia.org/wiki/File:Paolo_Guerrero_Mundial_2018.jpg
+Licence: CC BY-SA 4.0.
+
+pe-movie-star.jpg: Magaly Solier.
+Author: Congreso de la República del Perú.
+Source: https://commons.wikimedia.org/wiki/File:Presidente_del_Congreso_recibi%C3%B3_a_Magaly_Solier_(cropped).jpg
+Licence: CC BY 2.0.
+
+pe-famous-person.jpg: Mario Vargas Llosa.
+Author: Bernard Gotfryd.
+Source: https://commons.wikimedia.org/wiki/File:Mario_Vargas_Llosa_LCCN2020733847_(cropped).png
+Licence: Public domain.
+
+kn-sportsperson.jpg: Kim Collins.
+Author: André Zehetbauer from Schwerin, Deutschland.
+Source: https://commons.wikimedia.org/wiki/File:Kim_Collins_Berlin_2009.jpg
+Licence: CC BY-SA 2.0.
+
+kn-famous-person.jpg: Joan Armatrading.
+Author: Eckhard Henkel.
+Source: https://commons.wikimedia.org/wiki/File:2007-10-25_Joan_Armatrading,_Kantine,_Koeln_IMG_8237.jpg
+Licence: CC BY-SA 3.0 de.
+
+lc-sportsperson.jpg: Julien Alfred.
+Author: Quejaytee.
+Source: https://commons.wikimedia.org/wiki/File:Julien_Alfred_wins_the_100_meter_race_setting_a_national_record_at_the_2026_Wanda_Diamond_League%E2%80%99s_Weltklasse_Z%C3%BCrich_athletics_competition._01.jpg
+Licence: CC BY-SA 4.0.
+
+lc-movie-star.jpg: Joseph Marcell.
+Author: University of Essex.
+Source: https://commons.wikimedia.org/wiki/File:Joseph_Marcell_(14282811444_a008fff1c0_n)_(cropped).jpg
+Licence: CC BY 2.0.
+
+lc-famous-person.jpg: Derek Walcott.
+Author: Bert Nienhuis.
+Source: https://commons.wikimedia.org/wiki/File:Derek_Walcott.jpg
+Licence: CC BY-SA 3.0.
+
+vc-sportsperson.jpg: Adonal Foyle.
+Author: Keith Allison from Baltimore, USA.
+Source: https://commons.wikimedia.org/wiki/File:Adonal_Foyle.jpg
+Licence: CC BY-SA 2.0.
+
+vc-famous-person.jpg: Ralph Gonsalves.
+Author: 總統府.
+Source: https://commons.wikimedia.org/wiki/File:Ralph_Gonsalves_2024_Taiwan.jpg
+Licence: free to reuse with credit to the author, as the source page says.
+
+sr-sportsperson.jpg: Clarence Seedorf.
+Author: فاطمه عموزاد.
+Source: https://commons.wikimedia.org/wiki/File:Clarence_Seedorf_Introductory_Press_Conferences,_2_June_2025_-_40_(cropped).jpg
+Licence: CC BY 4.0.
+
+sr-famous-person.jpg: Anton de Kom.
+Author: Gustav Adolph Rheingans.
+Source: https://commons.wikimedia.org/wiki/File:DeKom1924_(cropped,_altered).jpg
+Licence: Public domain.
+
+tt-sportsperson.jpg: Brian Lara.
+Author: Bollywood Hungama.
+Source: https://commons.wikimedia.org/wiki/File:Brian_Lara_at_2012_Mumbai_Marathon_pre_bash.jpg
+Licence: CC BY 3.0.
+
+tt-movie-star.jpg: Winston Duke.
+Author: Zach Catanzareti Photo.
+Source: https://commons.wikimedia.org/wiki/File:Winston_duke_(49562238976).jpg
+Licence: CC BY 2.0.
+
+tt-famous-person.jpg: V. S. Naipaul.
+Author: Faizul Latif Chowdhury.
+Source: https://commons.wikimedia.org/wiki/File:VS_Naipaul_2016_Dhaka.jpg
+Licence: CC BY-SA 4.0.
+
+us-sportsperson.jpg: Serena Williams.
+Author: AndrewHenkelman.
+Source: https://commons.wikimedia.org/wiki/File:Serena-Smiling-2020.png
+Licence: CC BY-SA 4.0.
+
+us-movie-star.jpg: Tom Hanks.
+Author: Raph_PH.
+Source: https://commons.wikimedia.org/wiki/File:TomHanksPrincEdw031223_(11_of_41)_(cropped).jpg
+Licence: CC BY 2.0.
+
+us-famous-person.jpg: Abraham Lincoln.
+Author: Alexander Gardner.
+Source: https://commons.wikimedia.org/wiki/File:Abraham_Lincoln_O-77_matte_collodion_print.jpg
+Licence: Public domain.
+
+uy-sportsperson.jpg: Luis Suárez.
+Author: The White House.
+Source: https://commons.wikimedia.org/wiki/File:Luis_Su%C3%A1rez_2026_(cropped).jpg
+Licence: Public domain.
+
+uy-movie-star.jpg: Natalia Oreiro.
+Author: MiamiFilmFestival.
+Source: https://commons.wikimedia.org/wiki/File:Natalia_Oreiro_at_2017_MIFF_(cropped).jpg
+Licence: CC BY-SA 2.0.
+
+uy-famous-person.jpg: Eduardo Galeano.
+Author: Donostia Kultura.
+Source: https://commons.wikimedia.org/wiki/File:Eduardo_Galeano_ltk_(cropped).jpg
+Licence: CC BY-SA 2.0.
+
+ve-sportsperson.jpg: Miguel Cabrera.
+Author: Cbl62.
+Source: https://commons.wikimedia.org/wiki/File:Miguel_Cabrera_(2011).jpg
+Licence: CC BY-SA 3.0.
+
+ve-movie-star.jpg: Édgar Ramírez.
+Author: Frank Sun.
+Source: https://commons.wikimedia.org/wiki/File:Edgar_Ramirez_at_the_2024_Toronto_International_Film_Festival_3_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+ve-famous-person.jpg: Simón Bolívar.
+Author: Luis Enrique Toro Moreno (1897-1933).
+Source: https://commons.wikimedia.org/wiki/File:Sim%C3%B3n_Bol%C3%ADvar._Toro_Moreno,_Luis._1922,_Legislative_Palace,_La_Paz.png
+Licence: Public domain.

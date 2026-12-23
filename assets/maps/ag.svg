@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200">
+  <g id="map">
+    <path class="land" fill="var(--map-land)" stroke="var(--map-line)" stroke-width=".7" stroke-linejoin="round" d="M-0.9 84.1L-0.4 82.4L-2 81.2L-2 85.1zM102.5 183.1L98.3 176.3L99 173.8L95.4 173L93.2 178.8L91.7 185.4L93.2 190.6L99.8 192.5L102.1 191.6L103.3 189.6L101.9 185.8zM44.1 120.8L41.6 123.6L40.6 129.3L42.4 134.2L48.4 134.7L50.8 134.2L52.2 130.8L52 126.4L50.9 123.5L49.2 121.7L46.8 120.9zM39.3 113.3L35.4 111.3L31.8 103.1L28.6 99.7L15.8 91.9L14.9 93L11.4 94.7L10.4 99.1L14.2 103.5L19.7 107L23.8 108.6L29.5 108.7L30.7 109.1L32.4 111L35 112.6L36.3 117.8L38 118.9L40.8 117.8L40.8 115.6zM13.6 28.7L15.6 28.6L17.4 27.4L19.7 24.2L11.3 22.9L10.2 22.3L10 23.5L10.8 25.5L12.1 27.6z"/>
+    <path class="country" fill="var(--map-country)" stroke="var(--map-line)" stroke-width=".7" stroke-linejoin="round" d="M135.8 143.7L136.7 145L140.8 147.5L142.5 147.9L147 147.6L150.5 146L153.5 149L155.7 150L156.6 148.4L156.1 143.8L157.1 143.3L160.9 144.8L162.3 144.7L163.8 142.3L164.1 140.7L161.1 137.8L164.7 137.8L163 134.9L162 134.9L160.3 135.9L158.5 135.9L157.2 135L156.6 133.1L158.4 132.5L159.4 131.2L156.6 131.2L154.9 129.4L153.6 131.1L153.2 133.1L151 131.4L150 128.6L148.4 126.2L144.3 125.7L141.2 128.3L141 129.9L142 131.7L136.8 133.6L135.3 134.9L139 136.8L136.9 137.9L137.3 140.4zM148.2 70.5L150.5 72.2L151.3 74.7L155.7 73.5L156.9 68.9L155.8 62.6L153.4 58L151.6 55.8L149.6 54.2L147.9 53.9L145.2 54.9L143.5 54.2L145.2 53.3L142.7 50L140.9 51L140.2 53.6L141.2 55.1L143.5 56.4L144.3 59.4L143.5 65.4L142 64.6L142.5 59.8L139.8 55.9L138.1 52.3L138 54.9L139.9 61.6L140.1 67.2L140.8 69.1L142.5 68.2zM77.2 156.4L76.5 157.4L77 157.6z"/>
+  </g>
+  <g id="names-en">
+    <text x="205.0" y="125.8" text-anchor="middle" fill="var(--text)" stroke="var(--map-sea)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" font-weight="700">Antigua and <tspan x="205.0" dy="1em">Barbuda</tspan></text>
+  </g>
+  <g id="names-es">
+    <text x="205.0" y="125.8" text-anchor="middle" fill="var(--text)" stroke="var(--map-sea)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" font-weight="700">Antigua y <tspan x="205.0" dy="1em">Barbuda</tspan></text>
+  </g>
+</svg>

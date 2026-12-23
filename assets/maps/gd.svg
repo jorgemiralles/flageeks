@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200">
+  <g id="map">
+    <path class="land" fill="var(--map-land)" stroke="var(--map-line)" stroke-width=".7" stroke-linejoin="round" d="M206.1 16.3L206.3 18L206.7 17.9L208.4 14.4L207.3 14.2zM199.6 -1.4L196.6 -0.8L194.5 -1.4L194.5 -0.4L197.5 -0.2L199.3 1.5L200.3 0.4L199.3 0.4L201.4 -1.1L202 -2L199.6 -2zM188.9 35L186.7 35.9L186.9 38.5L186.2 39.4L184.3 40.2L186.9 40.6L187.7 39.8L188 38.6L189.6 36.8zM174 53.5L171.4 52.2L170.4 52.6L170.4 54.1L169.8 54.8L170.4 55.5L172.1 55.7L174.4 54.7z"/>
+    <path class="country" fill="var(--map-country)" stroke="var(--map-line)" stroke-width=".7" stroke-linejoin="round" d="M174.2 73.8L175 65.6L174.2 63.4L172.1 65.2L170.6 68.5L168.9 70.9L165.9 70L164.9 71.9L166.8 71.9L164.9 75.8L171.8 73.1zM149.1 107.2L150 106L147.1 104.1L144 103.7L141.1 104.2L133.2 113.9L133.1 116.3L130.3 121.7L129.6 124.8L131 129.9L130.5 132L125 135.9L129.5 136.5L131.8 136.1L133.2 134.8L135.5 136L138 136.6L138.2 135.3L139.6 133.5L140.7 132.9L140.7 134L146.6 130.9L147.3 129.6L147.5 127.4L149 125.8L148.2 122.5L150 118.4L150.5 111.6L150.2 109.6z"/>
+  </g>
+  <g id="names-en">
+    <text x="178.0" y="122.3" text-anchor="middle" fill="var(--text)" stroke="var(--map-sea)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" font-weight="700">Grenada</text>
+  </g>
+  <g id="names-es">
+    <text x="178.0" y="122.3" text-anchor="middle" fill="var(--text)" stroke="var(--map-sea)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" font-weight="700">Granada</text>
+  </g>
+</svg>

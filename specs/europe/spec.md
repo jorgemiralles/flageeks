@@ -8,7 +8,7 @@
 
 This feature adds:
 
-- The **44 European countries** that were missing from Learn, for a total of 47 countries.
+- The **44 European countries** that were missing from Learn, for a total of 47 countries. [`specs/americas/spec.md`](../americas/spec.md) adds more after them.
 - **"No data"** in place of an HDI or GDP per capita that nobody publishes.
 - **"estimate"** in place of "census" under the population of countries without a usable census.
 

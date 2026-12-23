@@ -8,6 +8,12 @@ const NAMES = {
   lu: "Luxembourg", lv: "Latvia", mc: "Monaco", md: "Moldova", me: "Montenegro", mk: "North Macedonia",
   mt: "Malta", nl: "Netherlands", no: "Norway", pl: "Poland", pt: "Portugal", ro: "Romania", rs: "Serbia",
   ru: "Russia", se: "Sweden", si: "Slovenia", sk: "Slovakia", sm: "San Marino", ua: "Ukraine", va: "Vatican City",
+  ag: "Antigua and Barbuda", bb: "Barbados", bo: "Bolivia", br: "Brazil", bs: "Bahamas", bz: "Belize",
+  ca: "Canada", cl: "Chile", co: "Colombia", cr: "Costa Rica", cu: "Cuba", dm: "Dominica",
+  do: "Dominican Republic", ec: "Ecuador", gd: "Grenada", gt: "Guatemala", gy: "Guyana", hn: "Honduras",
+  ht: "Haiti", jm: "Jamaica", kn: "Saint Kitts and Nevis", lc: "Saint Lucia", mx: "Mexico", ni: "Nicaragua",
+  pa: "Panama", pe: "Peru", py: "Paraguay", sr: "Suriname", sv: "El Salvador", tt: "Trinidad and Tobago",
+  us: "United States", uy: "Uruguay", vc: "Saint Vincent and the Grenadines", ve: "Venezuela",
 };
 
 /** Opens the menu screen from the home screen. */

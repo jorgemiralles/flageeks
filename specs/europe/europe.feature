@@ -5,7 +5,7 @@ Feature: Learn the countries of Europe
 
   Scenario: The European countries follow the first three in alphabetical order
     Given I am learning "Ghana"
-    When I press the next arrow until I have seen every country
+    When I press the next arrow until I see "Vatican City"
     Then I see these names, in order:
       | Albania                |
       | Andorra                |
@@ -51,7 +51,7 @@ Feature: Learn the countries of Europe
       | Ukraine                |
       | United Kingdom         |
       | Vatican City           |
-    And I have seen 47 different countries, with "Spain" only once
+    And I have seen "Spain" only once, before "Ghana"
 
   Scenario: Every European country shows its continent
     Given I am learning "Ghana"
@@ -233,6 +233,6 @@ Feature: Learn the countries of Europe
   Scenario: Years come back after a country without data
     Given I am learning "Vatican City"
     When I press the next arrow
-    Then I see the name "Argentina"
-    And I see the HDI "0.861" with the year "2025"
-    And I see the GDP per capita "$14,944" with the year "2025"
+    Then I see the name "Antigua and Barbuda"
+    And I see the HDI "0.857" with the year "2025"
+    And I see the GDP per capita "$23,877" with the year "2025"

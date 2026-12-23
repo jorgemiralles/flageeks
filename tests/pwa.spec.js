@@ -2,10 +2,10 @@
 import { expect, test } from "@playwright/test";
 import { pressArrow } from "./helpers.js";
 
-const COUNTRY_COUNT = 47;
+const COUNTRY_COUNT = 81;
 const APP_FILE_COUNT = 25;
-const PHOTO_COUNT = 198;
-const EXTRA_MAP_COUNT = 94; // A map of peoples and a map of religions per country.
+const PHOTO_COUNT = 327;
+const EXTRA_MAP_COUNT = 162; // A map of peoples and a map of religions per country.
 
 let problems = [];
 
@@ -95,7 +95,8 @@ test("The connection fails while the app opens", async ({ page, context }) => {
 });
 
 test("Flags and maps I have never seen are shown without a connection", async ({ page, context }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" }); // Don't wait for 47 slides.
+  test.slow(); // It visits every country.
+  await page.emulateMedia({ reducedMotion: "reduce" }); // Don't wait for 81 slides.
   await openHomeAndSave(page);
   await loseConnection(context);
   await page.locator("#learn-button").click();

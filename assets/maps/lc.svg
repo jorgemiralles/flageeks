@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200">
+  <g id="map">
+    <path class="land" fill="var(--map-land)" stroke="var(--map-line)" stroke-width=".7" stroke-linejoin="round" d="M172.9 23.7L170.9 17L169.2 16.1L171 14.2L169.9 12.7L169.4 11.1L170 7.5L168.2 8.5L168.3 6.1L167.8 5.1L165.6 4.3L164.5 1.8L161.8 0.3L160.3 -2L129 -2L133.2 0.9L135.1 3.7L141.6 3.8L145.2 2.8L145.5 5.1L148 9.4L147 11.4L145 12.2L142.9 11.5L141.5 9.4L140.4 10.5L136.9 12.2L133.2 16.1L135 17.3L135.1 18.9L138.1 23.1L139.2 23.7L141.2 23.4L144.5 22.1L146.6 21.7L154.5 22.8L158.2 22.1L159.1 22.3L159 23.7L161.1 23.9L165.1 21.8L166.4 23.7L166.3 25.9L163.5 27.1L162.7 28.5L163.2 30.5L164.8 31.2L168.3 30.4L169.6 28.5L171.3 24.5zM128.7 201L130.6 192.6L130.6 184.1L129.3 177.9L127.9 174.9L122.1 174L118.7 175.7L117 178.9L116 182.9L114.5 186L110.8 186.6L111.8 188.5L110 192.2L109.6 196.9L110.7 201L112.1 202L128 202z"/>
+    <path class="country" fill="var(--map-country)" stroke="var(--map-line)" stroke-width=".7" stroke-linejoin="round" d="M163.2 94.3L161.8 79L158.4 75.7L159 73.3L156.4 72.4L154.5 73.7L150.6 79.4L149.8 82.8L147.1 84.7L143.8 89.7L142.6 92.8L139.4 97.5L136.8 104.7L137.8 108.5L137.9 111.3L136.9 114.9L137.4 115.9L140.9 120.3L151 124.2L153.5 127.6L154.1 127.6L155.4 126.6L157.2 119.9L159.9 118.9L162 111.1L161.6 105z"/>
+  </g>
+  <g id="names-en">
+    <text x="198.0" y="104.3" text-anchor="middle" fill="var(--text)" stroke="var(--map-sea)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" font-weight="700">Saint Lucia</text>
+  </g>
+  <g id="names-es">
+    <text x="198.0" y="104.3" text-anchor="middle" fill="var(--text)" stroke="var(--map-sea)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" font-weight="700">Santa Lucía</text>
+  </g>
+</svg>
