@@ -21,6 +21,7 @@ const APP_FILES = [
   "js/texts.js",
   "js/theme.js",
   "js/version.js",
+  "js/versions.js",
   "js/wikipedia.js",
   "manifest.webmanifest",
   "assets/icons/icon.svg",
@@ -77,5 +78,7 @@ self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim(
 
 self.addEventListener("fetch", (event) => {
   const { method, url } = event.request;
+  // js/version.js asks for the published versions with "?latest=": they aren't part of the saved app.
+  if (url.includes("?latest=")) return;
   if (method === "GET" && url.startsWith(self.registration.scope)) event.respondWith(respond(event));
 });

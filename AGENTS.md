@@ -52,7 +52,8 @@ js/slide.js           # slide animation and swipe gesture for the card
 js/spanish.js         # module exporting SPANISH: the Spanish for the values in countries.js
 js/texts.js           # module exporting TEXTS: the interface texts in English and Spanish
 js/theme.js           # theme picker: system, light or dark
-js/version.js         # version of the app and its date, shown at the bottom of the home screen
+js/version.js         # bottom of the home screen: the version, the message of a new one, and What's new
+js/versions.js        # module exporting VERSIONS: the number, the date and the changes of each version
 assets/flags/<code>.svg
 assets/flags/license.txt # licence of the flag-icons artwork
 assets/maps/<code>.svg # map of each country, made from Natural Earth (public domain)
@@ -197,11 +198,11 @@ The home screen shows the version of the app and the date it was published. The 
 
 **Publish:**
 
-1. On the branch, set `VERSION` and `UPDATED` in `js/version.js`: the new number, and the day it is published, as `YYYY-MM-DD`. Put the same values in `specs/version/version.feature`, `specs/version/spec.md` and `tests/version.spec.js`. If the merge is on a later day, change the date first.
+1. On the branch, add the new version at the top of `VERSIONS` in `js/versions.js`: the number, the day it is published, as `YYYY-MM-DD`, and in `news` the changes that people can notice, in English and Spanish. Leave `news` out when there are none: then the app shows no message and doesn't list the version. Put the same number and date in `specs/version/version.feature`, `specs/version/spec.md` and `tests/version.spec.js`. If the merge is on a later day, change the date first.
 2. Commit it on its own: `chore(release): version 0.3.0`.
 3. Merge as in "Merge", with all the tests passing, and push `main`.
 4. Wait until GitHub Actions has tested and deployed that commit, and check that the site shows the new version and date.
-5. Tag the merge commit on `main`, not the one on the branch, and push only that tag. The message says what is new for the people who use the app:
+5. Tag the merge commit on `main`, not the one on the branch, and push only that tag. The message says what is new for the people who use the app, with the English texts of `news`:
 
 ```
 git fetch origin --tags
