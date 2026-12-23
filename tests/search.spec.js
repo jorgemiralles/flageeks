@@ -65,6 +65,20 @@ test("Searching for a country opens its card", async ({ page }) => {
   await expect(page.locator("#country-name")).toHaveText("Ghana");
 });
 
+test("The continent and the text work together", async ({ page }) => {
+  const names = page.locator("#search-results .result-name");
+  await page.keyboard.type("ma");
+  await page.locator("#search-continents").getByText("Europe", { exact: true }).click();
+  await expect(page.locator("#search-count")).toHaveText("4 countries");
+  await expect(names).toHaveText(["Malta", "North Macedonia", "San Marino", "Spain"]);
+  await page.locator("#search-continents").getByText("South America", { exact: true }).click();
+  await expect(page.locator("#search-count")).toHaveText("No countries found");
+  await expect(names).toHaveCount(0);
+  await expect(page.locator("#search-box")).toHaveValue("ma");
+  await page.locator("#search-continents").getByText("All", { exact: true }).click();
+  await expect(page.locator("#search-count")).toHaveText("14 countries");
+});
+
 test("The arrow keys don't change the country while I search", async ({ page }) => {
   await page.keyboard.type("ma");
   await page.keyboard.press("ArrowLeft");

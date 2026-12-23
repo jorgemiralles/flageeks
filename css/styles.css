@@ -1356,6 +1356,63 @@ html:has(#search[open], #level[open]) {
   opacity: 1;
 }
 
+#search-continents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0.75rem 1rem 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Only for screen readers: the names of the continents explain themselves. */
+#search-continents legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+#search-continents label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--muted);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+#search-continents label:hover {
+  background: var(--bg);
+}
+
+#search-continents label:has(:checked) {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+#search-continents label:has(:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Covers its label, which shows the choice and the focus. */
+#search-continents input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
 #search-count {
   margin: 0.5rem 1rem;
   color: var(--muted);

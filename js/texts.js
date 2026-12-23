@@ -94,6 +94,7 @@ export const TEXTS = {
     search: "Search",
     close: "Close",
     searchBox: "Country or capital",
+    allContinents: "All",
     countryCount: (count) => (count === 0 ? "No countries found" : count === 1 ? "1 country" : `${count} countries`),
     continent: "Continent",
     capital: "Capital",
@@ -220,6 +221,7 @@ export const TEXTS = {
     search: "Buscar",
     close: "Cerrar",
     searchBox: "País o capital",
+    allContinents: "Todos",
     countryCount: (count) =>
       count === 0 ? "No se ha encontrado ningún país" : count === 1 ? "1 país" : `${count} países`,
     continent: "Continente",
