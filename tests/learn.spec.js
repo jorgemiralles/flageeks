@@ -28,6 +28,7 @@ test("Opening Learn shows the first country", async ({ page }) => {
 
   await expect(page.locator("#country-name")).toHaveText("Argentina");
   await expect(page.locator("#country-capital")).toHaveText("Buenos Aires");
+  await expect(page.locator("#country-continent")).toHaveText("South America");
   await expect(page.locator("#country-population")).toHaveText("45,892,285");
   await expect(page.locator("#population-year")).toHaveText("2022 census");
   await expect(page.locator("#country-language")).toHaveText("Spanish");

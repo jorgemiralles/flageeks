@@ -44,6 +44,11 @@ export const SPANISH = {
     "United Kingdom": "Reino Unido",
     "Vatican City": "Ciudad del Vaticano",
   },
+  continent: {
+    "Africa": "África",
+    "Europe": "Europa",
+    "South America": "América del Sur",
+  },
   capital: {
     "Accra": "Acra",
     "Amsterdam": "Ámsterdam",

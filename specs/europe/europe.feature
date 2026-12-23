@@ -53,6 +53,11 @@ Feature: Learn the countries of Europe
       | Vatican City           |
     And I have seen 47 different countries, with "Spain" only once
 
+  Scenario: Every European country shows its continent
+    Given I am learning "Ghana"
+    When I press the next arrow until I have seen every country from "Albania" to "Vatican City"
+    Then I see the continent "Europe" in each one, including "Cyprus" and "Russia"
+
   Scenario Outline: Each European country shows its flag, capital and population
     Given I am on the home page
     When I am learning "<name>"
