@@ -6,14 +6,14 @@
   </g>
   <g id="names-en">
     <text x="187.0" y="86.3" text-anchor="middle" fill="var(--text)" stroke="var(--map-neighbour)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke">Togo</text>
-    <text x="136.0" y="28.3" text-anchor="middle" fill="var(--text)" stroke="var(--map-neighbour)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke">Burkina Faso</text>
+    <text x="136.0" y="21.8" text-anchor="middle" fill="var(--text)" stroke="var(--map-neighbour)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke">Burkina <tspan x="136.0" dy="1em">Faso</tspan></text>
     <text x="64.0" y="112.3" text-anchor="middle" fill="var(--text)" stroke="var(--map-neighbour)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke">Ivory Coast</text>
     <text x="148.0" y="102.3" text-anchor="middle" fill="var(--on-accent)" stroke="var(--map-country)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" font-weight="700">Ghana</text>
   </g>
   <g id="names-es">
-    <text x="148.0" y="102.3" text-anchor="middle" fill="var(--on-accent)" stroke="var(--map-country)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" font-weight="700">Ghana</text>
-    <text x="64.0" y="112.3" text-anchor="middle" fill="var(--text)" stroke="var(--map-neighbour)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke">Costa de Marfil</text>
-    <text x="136.0" y="28.3" text-anchor="middle" fill="var(--text)" stroke="var(--map-neighbour)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke">Burkina Faso</text>
     <text x="187.0" y="86.3" text-anchor="middle" fill="var(--text)" stroke="var(--map-neighbour)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke">Togo</text>
+    <text x="136.0" y="21.8" text-anchor="middle" fill="var(--text)" stroke="var(--map-neighbour)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke">Burkina <tspan x="136.0" dy="1em">Faso</tspan></text>
+    <text x="64.0" y="105.8" text-anchor="middle" fill="var(--text)" stroke="var(--map-neighbour)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke">Costa de <tspan x="64.0" dy="1em">Marfil</tspan></text>
+    <text x="148.0" y="102.3" text-anchor="middle" fill="var(--on-accent)" stroke="var(--map-country)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" font-weight="700">Ghana</text>
   </g>
 </svg>

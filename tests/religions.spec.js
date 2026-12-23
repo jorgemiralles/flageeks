@@ -18,7 +18,7 @@ test.afterEach(() => {
 
 /** Presses the next arrow until the card of a country. */
 async function moveTo(page, name) {
-  for (let i = 0; i < 81 && (await page.locator("#country-name").textContent()) !== name; i++) {
+  for (let i = 0; i < 134 && (await page.locator("#country-name").textContent()) !== name; i++) {
     await pressArrow(page, "#next");
   }
   await expect(page.locator("#country-name")).toHaveText(name);

@@ -6,7 +6,7 @@
 
 ## 1. Overview
 
-This feature adds the **34 American countries** that were missing from Learn, for a total of 81 countries. Each one has everything that the other cards have: flag, facts, three maps, government and famous people, in English and in Spanish. The app gets no new screens or controls, only one new colour.
+This feature adds the **34 American countries** that were missing from Learn, for a total of 81 countries. [`specs/africa/spec.md`](../africa/spec.md) adds more after them. Each one has everything that the other cards have: flag, facts, three maps, government and famous people, in English and in Spanish. The app gets no new screens or controls, only one new colour.
 
 ### Which countries
 

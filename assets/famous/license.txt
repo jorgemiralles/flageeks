@@ -1001,3 +1001,598 @@ ve-famous-person.jpg: Simón Bolívar.
 Author: Luis Enrique Toro Moreno (1897-1933).
 Source: https://commons.wikimedia.org/wiki/File:Sim%C3%B3n_Bol%C3%ADvar._Toro_Moreno,_Luis._1922,_Legislative_Palace,_La_Paz.png
 Licence: Public domain.
+
+dz-sportsperson.jpg: Riyad Mahrez.
+Author: Jeanpierrekepseu.
+Source: https://commons.wikimedia.org/wiki/File:Mahrez_2021.jpg
+Licence: CC BY-SA 4.0.
+
+dz-movie-star.jpg: Sofia Boutella.
+Author: LucaFazPhoto.
+Source: https://commons.wikimedia.org/wiki/File:Sofia_Boutella_at_the_83rd_Venice_FILM_festival-4_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+dz-famous-person.jpg: Assia Djebar.
+Author: Michel-georges bernard.
+Source: https://commons.wikimedia.org/wiki/File:Assia_Djebar.jpg
+Licence: CC BY-SA 3.0.
+
+ao-sportsperson.jpg: Akwá.
+Author: Mahdi Zare.
+Source: https://commons.wikimedia.org/wiki/File:FIFA_World_Cup_2006,_Iran_1-1_Angola_(07).jpg
+Licence: CC BY 4.0.
+
+ao-famous-person.jpg: Agostinho Neto.
+Author: Rob Mieremet / Anefo.
+Source: https://commons.wikimedia.org/wiki/File:President_MPLA,_heer_Neto_door_Den_Uyl_ontvangen_premier_Den_Uyl_en_A_Neto_(r),_Bestanddeelnr_927-8518_(cropped).jpg
+Licence: CC0.
+
+bj-sportsperson.jpg: Stéphane Sessègnon.
+Author: vagueonthehow from Tadcaster, York, England.
+Source: https://commons.wikimedia.org/wiki/File:Stephane_Sessegnon_cropped.jpg
+Licence: CC BY 2.0.
+
+bj-movie-star.jpg: Djimon Hounsou.
+Author: Gage Skidmore.
+Source: https://commons.wikimedia.org/wiki/File:Djimon_Hounsou_by_Gage_Skidmore_2.jpg
+Licence: CC BY-SA 3.0.
+
+bj-famous-person.jpg: Angélique Kidjo.
+Author: Library of Congress Life.
+Source: https://commons.wikimedia.org/wiki/File:Ang%C3%A9lique_Kidjo_Gershwin_2023.jpg
+Licence: CC0.
+
+bw-sportsperson.jpg: Letsile Tebogo.
+Author: Ssu.
+Source: https://commons.wikimedia.org/wiki/File:Bislett_Games_2026_-_Letsile_Tebogo_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+bw-famous-person.jpg: Seretse Khama.
+Author: European Communities.
+Source: https://commons.wikimedia.org/wiki/File:Seretse_Khama_1977_(2).png
+Licence: CC BY 4.0.
+
+bf-sportsperson.jpg: Hugues Fabrice Zango.
+Author: Erik van Leeuwen.
+Source: https://commons.wikimedia.org/wiki/File:Hugues_Fabrice_Zango_2019_(cropped).jpg
+Licence: GFDL.
+
+bf-famous-person.jpg: Thomas Sankara.
+Author: The Militant / Ernest Harsch.
+Source: https://commons.wikimedia.org/wiki/File:Thomas_Sankara_in_Harlem_(1984).png
+Licence: Public domain.
+
+bi-sportsperson.jpg: Francine Niyonsaba.
+Author: Fernando Frazão/Agência Brasil.
+Source: https://commons.wikimedia.org/wiki/File:Francine_Niyonsaba_Rio_2016.jpg
+Licence: CC BY 3.0 br.
+
+bi-famous-person.jpg: Khadja Nin.
+Author: Georges Biard.
+Source: https://commons.wikimedia.org/wiki/File:Khadja_Nin_Cannes_2018.jpg
+Licence: CC BY-SA 4.0.
+
+cm-sportsperson.jpg: Samuel Eto'o.
+Author: BACHELOR45.
+Source: https://commons.wikimedia.org/wiki/File:Sammuel_Eto%27o_Fils_02.jpg
+Licence: CC BY-SA 4.0.
+
+cm-famous-person.jpg: Manu Dibango.
+Author: Selbymay.
+Source: https://commons.wikimedia.org/wiki/File:LesEscales2019ManuDibango_03_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+cv-sportsperson.jpg: Edy Tavares.
+Author: Zafer.
+Source: https://commons.wikimedia.org/wiki/File:Edy_Tavares_22_Real_Madrid_Baloncesto_Euroleague_20261118_(1)_(cropped).JPG
+Licence: CC BY-SA 4.0.
+
+cv-famous-person.jpg: Cesária Évora.
+Author: Silvio Tanaka.
+Source: https://commons.wikimedia.org/wiki/File:Ces%C3%A1ria_%C3%89vora_2008.jpg
+Licence: CC BY-SA 2.0.
+
+cf-sportsperson.jpg: Geoffrey Kondogbia.
+Author: Paté kroute.
+Source: https://commons.wikimedia.org/wiki/File:Kondogbia_asse_om_2425.png
+Licence: CC0.
+
+cf-famous-person.jpg: Barthélemy Boganda.
+Author: Unknown, Présence Congolaise.
+Source: https://commons.wikimedia.org/wiki/File:Barth%C3%A9lemy_Boganda_in_1958.jpg
+Licence: Public domain.
+
+td-sportsperson.jpg: Marius Mouandilmadji.
+Author: Samsunspor.
+Source: https://commons.wikimedia.org/wiki/File:Marius_Mouandilmadji,_06012026_(cropped).jpg
+Licence: CC BY 4.0.
+
+td-famous-person.jpg: Mahamat-Saleh Haroun.
+Author: Elena Ternovaja.
+Source: https://commons.wikimedia.org/wiki/File:Mahamat_Saleh_Haroun_at_Belinale_2026-1.jpg
+Licence: CC BY-SA 3.0.
+
+km-sportsperson.jpg: El Fardou Ben Nabouhane.
+Author: Антон Зайцев.
+Source: https://commons.wikimedia.org/wiki/File:CSKA-CZ_(8).jpg
+Licence: CC BY-SA 3.0.
+
+km-famous-person.jpg: Ahmed Abdallah Mohamed Sambi.
+Author: Tech. Sgt. Jeremy T. Lock, U.S. Air Force.
+Source: https://commons.wikimedia.org/wiki/File:Ahmed_Abdallah_Mohamed_Sambi_detail_080701-F-1644L-150.jpg
+Licence: Public domain.
+
+cd-sportsperson.jpg: Dikembe Mutombo.
+Author: Steve Lipofsky.
+Source: https://commons.wikimedia.org/wiki/File:Lipofsky-Dikembe_Mutombo_(cropped).jpg
+Licence: CC BY-SA 3.0.
+
+cd-famous-person.jpg: Patrice Lumumba.
+Author: Harry Pot / Anefo.
+Source: https://commons.wikimedia.org/wiki/File:PatriceLumumba1960.jpg
+Licence: CC BY 4.0.
+
+dj-sportsperson.jpg: Ayanleh Souleiman.
+Author: Frankie Fouganthin.
+Source: https://commons.wikimedia.org/wiki/File:Ayanleh_Souleiman_in_2015.jpg
+Licence: CC BY-SA 4.0.
+
+dj-famous-person.jpg: Hassan Gouled Aptidon.
+Author: Unknown.
+Source: https://commons.wikimedia.org/wiki/File:Hassan_Gouled_Aptidon.jpg
+Licence: Public domain.
+
+eg-sportsperson.jpg: Mohamed Salah.
+Author: Bryan Berlin.
+Source: https://commons.wikimedia.org/wiki/File:Mohamed_Salah_Argentina_v_Egypt_7_July_2026-163_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+eg-movie-star.jpg: Omar Sharif.
+Author: Muhammad Mansour.
+Source: https://commons.wikimedia.org/wiki/File:Legendary_Hollywood_actor_Omar_Sharif.jpg
+Licence: CC BY 2.0.
+
+eg-famous-person.jpg: Cleopatra.
+Author: Louis le Grand.
+Source: https://commons.wikimedia.org/wiki/File:Kleopatra-VII.-Altes-Museum-Berlin1.jpg
+Licence: Public domain.
+
+gq-sportsperson.jpg: Emilio Nsue.
+Author: Birmingham City F.C.
+Source: https://commons.wikimedia.org/wiki/File:Emilio_Nsue_(2017).jpg
+Licence: CC0.
+
+gq-famous-person.jpg: Donato Ndongo-Bidyogo.
+Author: Tukes at English Wikipedia.
+Source: https://commons.wikimedia.org/wiki/File:Donato_ndongo.jpg
+Licence: CC BY 2.5.
+
+er-sportsperson.jpg: Biniam Girmay.
+Author: Lëa-Kim Châteauneuf.
+Source: https://commons.wikimedia.org/wiki/File:Biniam_Girmay,_Grand_Prix_Cycliste_de_Qu%C3%A9bec_2022_(UCI_WorldTour)_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+er-famous-person.jpg: Abraham Afewerki.
+Author: Abraham Afewerki.
+Source: https://commons.wikimedia.org/wiki/File:AbrahamAfewerki.png
+Licence: CC0.
+
+sz-movie-star.jpg: Richard E. Grant.
+Author: Greg2600.
+Source: https://commons.wikimedia.org/wiki/File:Richard_E._Grant_2018_(cropped).jpg
+Licence: CC BY-SA 2.0.
+
+sz-famous-person.jpg: Sobhuza II.
+Author: The National Archives UK - Flickr account.
+Source: https://commons.wikimedia.org/wiki/File:King_Sobhuza_II,_1945_(cropped).jpg
+Licence: OGL v1.0.
+
+et-sportsperson.jpg: Haile Gebrselassie.
+Author: Foreign and Commonwealth Office.
+Source: https://commons.wikimedia.org/wiki/File:Olympic_great_Haile_Gebrselassie_speaking_at_the_Olympic_hunger_summit_in_Downing_Street,_12_August_2012_(cropped).jpg
+Licence: OGL v1.0.
+
+et-famous-person.jpg: Haile Selassie.
+Author: Unknown.
+Source: https://commons.wikimedia.org/wiki/File:Haile_Selassie_in_full_dress_(3x4_cropped).jpg
+Licence: Public domain.
+
+ga-sportsperson.jpg: Pierre-Emerick Aubameyang.
+Author: Chensiyuan.
+Source: https://commons.wikimedia.org/wiki/File:1_Pierre-Emerick_Aubameyang_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+ga-famous-person.jpg: Omar Bongo.
+Author: © European Union 2015 - Source: EP.
+Source: https://commons.wikimedia.org/wiki/File:Omar_Bongo,_the_President_of_Gabon_in_Brussels_on_February_20,_1993_(1,_cropped).jpg
+Licence: free to reuse with credit to the European Union and the European Parliament, as the source page says.
+
+gm-sportsperson.jpg: Musa Barrow.
+Author: Anneprudence.
+Source: https://commons.wikimedia.org/wiki/File:Musa_Barrow_(cropped).jpg
+Licence: CC0.
+
+gm-famous-person.jpg: Dawda Jawara.
+Author: Fernando Pereira / Anefo.
+Source: https://commons.wikimedia.org/wiki/File:Dawda_Jawara_(1979).jpg
+Licence: CC BY-SA 3.0 nl.
+
+gn-sportsperson.jpg: Naby Keïta.
+Author: Fédération Guinéenne Football.
+Source: https://commons.wikimedia.org/wiki/File:0K8A9223_(53493337827)_(cropped).jpg
+Licence: Public domain.
+
+gn-famous-person.jpg: Ahmed Sékou Touré.
+Author: Robert Knudsen. White House Photographs. John F. Kennedy Presidential Library and Museum, Boston.
+Source: https://commons.wikimedia.org/wiki/File:Ahmed_Seko%C3%BA_in_1962_at_White_House_cropped.jpg
+Licence: Public domain.
+
+gw-sportsperson.jpg: Mama Baldé.
+Author: ESTAC Troyes.
+Source: https://commons.wikimedia.org/wiki/File:Mama_Bald%C3%A9.png
+Licence: CC BY 3.0.
+
+gw-famous-person.jpg: Amílcar Cabral.
+Author: Unknown.
+Source: https://commons.wikimedia.org/wiki/File:Cabral_2.png
+Licence: Public domain.
+
+ci-sportsperson.jpg: Didier Drogba.
+Author: Y.Leclercq©.
+Source: https://commons.wikimedia.org/wiki/File:Didier_Drogba_(2019)_(cropped2).jpg
+Licence: CC BY-SA 4.0.
+
+ci-movie-star.jpg: Isaach de Bankolé.
+Author: Harald Krichel.
+Source: https://commons.wikimedia.org/wiki/File:Isaach_de_Bankol%C3%A9_at_the_2026_Cannes_Film_Festival-67559.jpg
+Licence: CC BY-SA 4.0.
+
+ci-famous-person.jpg: Alpha Blondy.
+Author: livepict.com.
+Source: https://commons.wikimedia.org/wiki/File:Alpha_Blondy_2007.07.12_003.jpg
+Licence: CC BY-SA 3.0.
+
+ke-sportsperson.jpg: Eliud Kipchoge.
+Author: Denis Barthel.
+Source: https://commons.wikimedia.org/wiki/File:Eliud_Kipchoge_in_Berlin_-_2015_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+ke-movie-star.jpg: Lupita Nyong'o.
+Author: PhilipRomano.
+Source: https://commons.wikimedia.org/wiki/File:LupitaNyongo-byPhilipRomano3.jpg
+Licence: CC BY-SA 4.0.
+
+ke-famous-person.jpg: Wangari Maathai.
+Author: Kingkongphoto & www.celebrity-photos.com.
+Source: https://commons.wikimedia.org/wiki/File:Wangari_Maathai_in_2001.jpg
+Licence: CC BY-SA 2.0.
+
+ls-sportsperson.jpg: Tebello Ramakongoana.
+Author: Narnabi.
+Source: https://commons.wikimedia.org/wiki/File:Tebello_Ramakongoana_2023_Budapest.jpg
+Licence: CC BY-SA 4.0.
+
+ls-famous-person.jpg: Moshoeshoe I.
+Author: Unknown, Natal Archives.
+Source: https://commons.wikimedia.org/wiki/File:King_Moshoeshoe_of_the_Sotho_-_Lesotho_-_from_the_Natal_Archives.jpg
+Licence: Public domain.
+
+lr-sportsperson.jpg: George Weah.
+Author: United States Department of State.
+Source: https://commons.wikimedia.org/wiki/File:Clar_Weah,_George_Weah,_Joe_Biden,_Jill_Biden_(cropped).jpg
+Licence: Public domain.
+
+lr-famous-person.jpg: Ellen Johnson Sirleaf.
+Author: PMO Barbados.
+Source: https://commons.wikimedia.org/wiki/File:Ellen_Johnson-Sirleaf_(2022)_(cropped).jpg
+Licence: Public domain.
+
+ly-sportsperson.jpg: Moatasem Al-Musrati.
+Author: Paté kroute.
+Source: https://commons.wikimedia.org/wiki/File:Al_musrati_asse_asm_2425.png
+Licence: CC0.
+
+ly-famous-person.jpg: Omar al-Mukhtar.
+Author: Italian colonial administration of Libya.
+Source: https://commons.wikimedia.org/wiki/File:Omar_Mukhtar_13.jpg
+Licence: Public domain.
+
+mg-sportsperson.jpg: Carolus Andriamatsinoro.
+Author: S. Plaine.
+Source: https://commons.wikimedia.org/wiki/File:Stade_rennais_vs_USM_Alger,_July_16th_2016_-_Andria_Carolus.jpg
+Licence: CC BY-SA 4.0.
+
+mg-famous-person.jpg: Ranavalona III.
+Author: J. Geiser.
+Source: https://commons.wikimedia.org/wiki/File:Ranavalona.jpg
+Licence: Public domain.
+
+mw-sportsperson.jpg: Tabitha Chawinga.
+Author: ChaloNiZambia.
+Source: https://commons.wikimedia.org/wiki/File:Tabitha_Chawinga_2025-02-25_Women_Association_Football_Zambia_-_Malawi_match_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+mw-famous-person.jpg: William Kamkwamba.
+Author: Erik (HASH) Hersman from Orlando.
+Source: https://commons.wikimedia.org/wiki/File:William_Kamkwamba_at_TED_in_2007.jpg
+Licence: CC BY 2.0.
+
+ml-sportsperson.jpg: Seydou Keita.
+Author: Shay.
+Source: https://commons.wikimedia.org/wiki/File:Keita_August_2008_Joan_Gamper_Trophy.jpg
+Licence: CC BY-SA 3.0.
+
+ml-famous-person.jpg: Mansa Musa.
+Author: attributed to Abraham Cresques.
+Source: https://commons.wikimedia.org/wiki/File:Catalan_Atlas_BNF_Sheet_6_Mansa_Musa_(cropped).jpg
+Licence: Public domain.
+
+mr-sportsperson.jpg: Aboubakar Kamara.
+Author: Nick from Bristol, UK.
+Source: https://commons.wikimedia.org/wiki/File:Aboubakar_Kamara,_Fulham_FC.jpg
+Licence: CC BY 2.0.
+
+mr-famous-person.jpg: Abderrahmane Sissako.
+Author: Elena Ternovaja.
+Source: https://commons.wikimedia.org/wiki/File:Abderrahmane_Sissako_at_Berlinale_2024.jpg
+Licence: CC BY-SA 3.0.
+
+mu-sportsperson.jpg: Stéphan Buckland.
+Author: Zen, derivative work by Lepax.
+Source: https://commons.wikimedia.org/wiki/File:St%C3%A9phane_Buckland_Helsinki2005.jpg
+Licence: CC BY-SA 2.5.
+
+mu-famous-person.jpg: Seewoosagur Ramgoolam.
+Author: European Communities.
+Source: https://commons.wikimedia.org/wiki/File:Seewoosagur_Ramgoolam,_1970.jpg
+Licence: CC BY 4.0.
+
+ma-sportsperson.jpg: Achraf Hakimi.
+Author: Bryan Berlin.
+Source: https://commons.wikimedia.org/wiki/File:Achraf_Hakimi_Morocco_v_Norway_7_June_2026-32.jpg
+Licence: CC BY-SA 4.0.
+
+ma-movie-star.jpg: Gad Elmaleh.
+Author: Georges Biard.
+Source: https://commons.wikimedia.org/wiki/File:Gad_Elmaleh_Cannes_2019.jpg
+Licence: CC BY-SA 3.0.
+
+ma-famous-person.jpg: Ibn Battuta.
+Author: Léon Benett.
+Source: https://commons.wikimedia.org/wiki/File:Handmade_oil_painting_reproduction_of_Ibn_Battuta_in_Egypt,_a_painting_by_Hippolyte_Leon_Benett..jpg
+Licence: Public domain.
+
+mz-sportsperson.jpg: Maria Mutola.
+Author: Erik van Leeuwen, derivative work by MachoCarioca.
+Source: https://commons.wikimedia.org/wiki/File:Maria_Mutola_Valence_2008_cropped.jpg
+Licence: GFDL.
+
+mz-famous-person.jpg: Samora Machel.
+Author: United States Department of Defense.
+Source: https://commons.wikimedia.org/wiki/File:Samora_Moises_Machel_detail_DF-SC-88-01383.jpg
+Licence: Public domain.
+
+na-sportsperson.jpg: Frankie Fredericks.
+Author: Eckhard Pecher (Arcimboldo).
+Source: https://commons.wikimedia.org/wiki/File:Osaka07_Opening_Flag_Stars_(cropped).jpg
+Licence: CC BY 2.5.
+
+na-famous-person.jpg: Sam Nujoma.
+Author: Ana Nascimento/ABr.
+Source: https://commons.wikimedia.org/wiki/File:Sam_Nujoma_(2004)_cropped.jpg
+Licence: CC BY 3.0 br.
+
+ne-sportsperson.jpg: Abdoul Razak Issoufou.
+Author: Ilgar Jafarov.
+Source: https://commons.wikimedia.org/wiki/File:Abdoulrazak_Issoufou_at_the_2016_Summer_Olympics.jpg
+Licence: CC BY-SA 4.0.
+
+ne-famous-person.jpg: Bombino.
+Author: Schorle.
+Source: https://commons.wikimedia.org/wiki/File:Bombino_Niederstetten_02.JPG
+Licence: CC BY-SA 3.0.
+
+ng-sportsperson.jpg: Victor Osimhen.
+Author: Fédération Guinéenne Football.
+Source: https://commons.wikimedia.org/wiki/File:Victor-osimhen-nigeria-2024-3-4.jpg
+Licence: Public domain.
+
+ng-movie-star.jpg: Genevieve Nnaji.
+Author: irokotv.
+Source: https://commons.wikimedia.org/wiki/File:Genevieve_Nnaji_in_Weekend_Getaway.png
+Licence: CC BY 3.0.
+
+ng-famous-person.jpg: Chinua Achebe.
+Author: Carlo Bavagnoli.
+Source: https://commons.wikimedia.org/wiki/File:Chinua_Achebe,_1966.jpg
+Licence: Public domain.
+
+cg-sportsperson.jpg: Serge Ibaka.
+Author: Zafer.
+Source: https://commons.wikimedia.org/wiki/File:Serge_Ibaka_18_Real_Madrid_Baloncesto_Euroleague_20250206_(3).jpg
+Licence: CC BY 4.0.
+
+cg-famous-person.jpg: Alain Mabanckou.
+Author: Harald Krichel.
+Source: https://commons.wikimedia.org/wiki/File:Alain_Mabanckou-1050121.jpg
+Licence: CC BY-SA 4.0.
+
+rw-sportsperson.jpg: Adrien Niyonshuti.
+Author: Jérémy-Günther-Heinz Jähnick.
+Source: https://commons.wikimedia.org/wiki/File:Dunkerque_-_Quatre_jours_de_Dunkerque,_%C3%A9tape_1,_7_mai_2014,_d%C3%A9part_(A133).JPG
+Licence: CC BY-SA 3.0.
+
+rw-movie-star.jpg: Sonia Rolland.
+Author: Segolene Liger.
+Source: https://commons.wikimedia.org/wiki/File:Sonia_Rolland_at_the_Red_Sea_International_Film_Festival_2025.jpg
+Licence: CC BY-SA 4.0.
+
+rw-famous-person.jpg: Paul Rusesabagina.
+Author: US Embassy Sweden.
+Source: https://commons.wikimedia.org/wiki/File:Paul_Rusesabagina_(cropped).jpg
+Licence: CC BY 2.0.
+
+st-sportsperson.jpg: Luís Leal.
+Author: Newell's Old Boys.
+Source: https://commons.wikimedia.org/wiki/File:Lu%C3%ADs_Leal_en_Newell%27s_Old_Boys.jpg
+Licence: CC BY 3.0.
+
+st-famous-person.jpg: Manuel Pinto da Costa.
+Author: 總統府.
+Source: https://commons.wikimedia.org/wiki/File:Manuel_Pinto_da_Costa_2014_(cropped).jpg
+Licence: CC BY 2.0.
+
+sn-sportsperson.jpg: Sadio Mané.
+Author: Bryan Berlin.
+Source: https://commons.wikimedia.org/wiki/File:Sadio_Mane_France_v_Senegal_16_June_2026-450.jpg
+Licence: CC BY-SA 4.0.
+
+sn-famous-person.jpg: Léopold Sédar Senghor.
+Author: Dominique Roger.
+Source: https://commons.wikimedia.org/wiki/File:UNESCO_History,_Visite_de_S._Exc._M._L%C3%A9opold_Sedar_Senghor,_Pr%C3%A9sident_de_la_R%C3%A9publique_du_S%C3%A9n%C3%A9gal_-_UNESCO_-_PHOTO0000002688_0001_(cropped).tiff
+Licence: CC BY-SA 3.0 igo.
+
+sc-sportsperson.jpg: Lissa Labiche.
+Author: Louis Toussaint, Seychelles News Agency.
+Source: https://commons.wikimedia.org/wiki/File:Lissa_Labiche_with_Seychelles_female_athlete_of_the_year_trophy.jpg
+Licence: CC BY 4.0.
+
+sc-famous-person.jpg: James Michel.
+Author: Amanda Lucidon / White House.
+Source: https://commons.wikimedia.org/wiki/File:James_Michel_2014.png
+Licence: Public domain.
+
+sl-sportsperson.jpg: Kei Kamara.
+Author: Happiraphael.
+Source: https://commons.wikimedia.org/wiki/File:Kei_Kamara_Sierra_Leone_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+sl-famous-person.jpg: Ishmael Beah.
+Author: Udoweier.
+Source: https://commons.wikimedia.org/wiki/File:IshmaelBeahDUES.jpg
+Licence: CC BY-SA 4.0.
+
+so-sportsperson.jpg: Abdi Bile.
+Author: Beeshashirka.
+Source: https://commons.wikimedia.org/wiki/File:Bile_Abdi_(482x321).jpg
+Licence: CC BY-SA 4.0.
+
+so-movie-star.jpg: Barkhad Abdi.
+Author: Christopher William Adach from London, UK.
+Source: https://commons.wikimedia.org/wiki/File:Barkhad_Abdi_at_LFCC_Awards.jpg
+Licence: CC BY-SA 2.0.
+
+so-famous-person.jpg: Waris Dirie.
+Author: Desert Flower Foundation.
+Source: https://commons.wikimedia.org/wiki/File:Waris_Dirie,_2018_during_her_visit_to_Sierra_Leone.jpg
+Licence: CC BY-SA 4.0.
+
+za-sportsperson.jpg: Siya Kolisi.
+Author: Stefano Delfrate.
+Source: https://commons.wikimedia.org/wiki/File:Siya_Kolisi_2022.jpg
+Licence: CC BY-SA 2.0.
+
+za-movie-star.jpg: Charlize Theron.
+Author: PhilipRomano.
+Source: https://commons.wikimedia.org/wiki/File:CharlizeTheron-byPhilipRomano2.jpg
+Licence: CC BY-SA 4.0.
+
+za-famous-person.jpg: Nelson Mandela.
+Author: Kingkongphoto & www.celebrity-photos.com.
+Source: https://commons.wikimedia.org/wiki/File:Nelson_Mandela_1994.jpg
+Licence: CC BY-SA 2.0.
+
+ss-sportsperson.jpg: Luol Deng.
+Author: SusanLesch.
+Source: https://commons.wikimedia.org/wiki/File:Deng2-20190120_(cropped).jpg
+Licence: CC BY 4.0.
+
+ss-movie-star.jpg: Ger Duany.
+Author: Gwanki.
+Source: https://commons.wikimedia.org/wiki/File:Ger_Duany_1.jpg
+Licence: CC BY-SA 4.0.
+
+ss-famous-person.jpg: Alek Wek.
+Author: The Heart Truth.
+Source: https://commons.wikimedia.org/wiki/File:Alek_Wek,_Red_Dress_Collection_2007.jpg
+Licence: CC BY-SA 2.0.
+
+sd-sportsperson.jpg: Abubaker Kaki.
+Author: Erik van Leeuwen.
+Source: https://commons.wikimedia.org/wiki/File:Abubaker_Kaki_Valence_2008.jpg
+Licence: GFDL.
+
+sd-famous-person.jpg: Tayeb Salih.
+Author: Engfrompalestine.
+Source: https://commons.wikimedia.org/wiki/File:Tayeb_saleh.jpg
+Licence: CC BY-SA 3.0.
+
+tz-sportsperson.jpg: Mbwana Samatta.
+Author: Werner100359.
+Source: https://commons.wikimedia.org/wiki/File:FC_Salzburg_gegen_KRC_Genk_(UEFA_Championsleague_17._September_2019)_11_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+tz-famous-person.jpg: Julius Nyerere.
+Author: Rob Mieremet / Anefo.
+Source: https://commons.wikimedia.org/wiki/File:President_Nyerere_van_Tanzania,_koppen,_Bestanddeelnr_928-2879_(cropped).jpg
+Licence: CC0.
+
+tg-sportsperson.jpg: Emmanuel Adebayor.
+Author: Roger Gorączniak.
+Source: https://commons.wikimedia.org/wiki/File:Emmanuel_Adebayor_-_Lech_-_Manchester_026.jpg
+Licence: CC BY 3.0.
+
+tg-famous-person.jpg: Sylvanus Olympio.
+Author: Ludwig Wegmann.
+Source: https://commons.wikimedia.org/wiki/File:Sylvanus_Olympio.jpg
+Licence: CC BY-SA 3.0 de.
+
+tn-sportsperson.jpg: Ons Jabeur.
+Author: Hameltion.
+Source: https://commons.wikimedia.org/wiki/File:Ons_Jabeur_(2024_DC_Open)_08_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+tn-movie-star.jpg: Hend Sabry.
+Author: Nizar Chaari.
+Source: https://commons.wikimedia.org/wiki/File:Couv-Tunivisions_Juin_2011.jpg
+Licence: CC BY-SA 4.0.
+
+tn-famous-person.jpg: Habib Bourguiba.
+Author: Habib Osman.
+Source: https://commons.wikimedia.org/wiki/File:Habib_Bourguiba_portrait4_(cropped).jpg
+Licence: Public domain.
+
+ug-sportsperson.jpg: Joshua Cheptegei.
+Author: Erik van Leeuwen.
+Source: https://commons.wikimedia.org/wiki/File:Joshua_Cheptegei_at_Oregon_2022_(cropped).jpg
+Licence: GFDL.
+
+ug-famous-person.jpg: Bobi Wine.
+Author: VoA.
+Source: https://commons.wikimedia.org/wiki/File:Bobi_Wine_2024.png
+Licence: Public domain.
+
+zm-sportsperson.jpg: Barbra Banda.
+Author: Steffen Prößdorf.
+Source: https://commons.wikimedia.org/wiki/File:2023-07-07_Fussball,_Frauen,_L%C3%A4nderspiel,_Deutschland_-_Sambia_1DX_6960_by_Stepro.jpg
+Licence: CC BY-SA 4.0.
+
+zm-famous-person.jpg: Kenneth Kaunda.
+Author: Unknown.
+Source: https://commons.wikimedia.org/wiki/File:Kenneth_David_Kaunda.jpg
+Licence: Public domain.
+
+zw-sportsperson.jpg: Kirsty Coventry.
+Author: Nm5011.
+Source: https://commons.wikimedia.org/wiki/File:Kirsty_Coventry_2025.jpg
+Licence: CC BY-SA 4.0.
+
+zw-movie-star.jpg: Danai Gurira.
+Author: Gage Skidmore.
+Source: https://commons.wikimedia.org/wiki/File:Danai_Gurira_2024_(cropped).jpg
+Licence: CC BY 4.0.
+
+zw-famous-person.jpg: Tsitsi Dangarembga.
+Author: David Clarke, Ayebia Clarke Publishing Ltd.
+Source: https://commons.wikimedia.org/wiki/File:Tsitsi_Dangarembga_2006-11.jpg
+Licence: CC BY-SA 3.0.

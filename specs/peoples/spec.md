@@ -149,6 +149,59 @@ Areas are the first-level regions of Natural Earth, named as in its data. Where 
 | United States | 0: English · 1: English and Hawaiian · 2: English and Alaska Native languages · 3: English and Sioux | 1: Hawaii · 2: Alaska · 3: South Dakota |
 | Uruguay | 0: Spanish |  |
 | Venezuela | 0: Spanish, and Indigenous languages in their territories |  |
+| Algeria | 0: Arabic and Tamazight |  |
+| Angola | 0: Portuguese |  |
+| Benin | 0: French |  |
+| Botswana | 0: English |  |
+| Burkina Faso | 0: All the national languages, such as Mooré, Dyula, Fula and Bissa |  |
+| Burundi | 0: Kirundi, French and English |  |
+| Cameroon | 0: French and English |  |
+| Cape Verde | 0: Portuguese |  |
+| Central African Republic | 0: French and Sango |  |
+| Chad | 0: French and Arabic |  |
+| Comoros | 0: Comorian, French and Arabic |  |
+| Democratic Republic of the Congo | 0: French |  |
+| Djibouti | 0: French and Arabic |  |
+| Egypt | 0: Arabic |  |
+| Equatorial Guinea | 0: Spanish, French and Portuguese |  |
+| Eritrea | 0: Tigrinya, Arabic and English, the working languages |  |
+| Eswatini | 0: Swazi and English |  |
+| Ethiopia | 0: Amharic · 1: Oromo · 2: Somali · 3: Tigrinya · 4: Afar · 1+5: Oromo and Harari · 0+1: Amharic, Oromo and Somali | 1: Oromiya · 2: Somali · 3: Tigray · 4: Afar · 1+5: Harari People · 0+1: Dire Dawa |
+| Gabon | 0: French |  |
+| Gambia | 0: English |  |
+| Guinea | 0: French and the national languages |  |
+| Guinea-Bissau | 0: Portuguese |  |
+| Ivory Coast | 0: French |  |
+| Kenya | 0: Swahili and English |  |
+| Lesotho | 0: Sesotho, English, Xhosa and Phuthi |  |
+| Liberia | 0: English |  |
+| Libya | 0: Arabic |  |
+| Madagascar | 0: Malagasy and French |  |
+| Malawi | 0: English |  |
+| Mali | 0: 13 national languages, such as Bambara |  |
+| Mauritania | 0: Arabic |  |
+| Mauritius | 0: English and French |  |
+| Morocco | 0: Arabic and Tamazight |  |
+| Mozambique | 0: Portuguese |  |
+| Namibia | 0: English |  |
+| Niger | 0: Hausa |  |
+| Nigeria | 0: English |  |
+| Republic of the Congo | 0: French |  |
+| Rwanda | 0: Kinyarwanda, English, French and Swahili |  |
+| São Tomé and Príncipe | 0: Portuguese |  |
+| Senegal | 0: French |  |
+| Seychelles | 0: Seychellois Creole, English and French |  |
+| Sierra Leone | 0: English |  |
+| Somalia | 0: Somali and Arabic |  |
+| South Africa | 0: 12 official languages, such as Zulu, Xhosa, Afrikaans and English |  |
+| South Sudan | 0: English |  |
+| Sudan | 0: Arabic and English |  |
+| Tanzania | 0: Swahili and English |  |
+| Togo | 0: French |  |
+| Tunisia | 0: Arabic |  |
+| Uganda | 0: English and Swahili |  |
+| Zambia | 0: English |  |
+| Zimbabwe | 0: 16 official languages, such as Shona, Ndebele and English |  |
 
 ### Choices in the data
 
@@ -172,6 +225,10 @@ Areas are the first-level regions of Natural Earth, named as in its data. Where 
 | Chile | Mapudungun is co-official in some towns of La Araucanía, such as Temuco, so the region is striped. |
 | Nicaragua | The languages of the Caribbean coast are official in its two autonomous regions. |
 | Antigua and Barbuda | English, the working language, and Spanish, made official by the Cabinet in May 2026. |
+| Ethiopia | Amharic, Oromo, Somali, Tigrinya and Afar are working languages of the federal government. Each region has its own official one, and the map shows those: Amharic in the regions without a colour of their own, Harari with Oromo in Harari, and Amharic, Oromo and Somali in Dire Dawa. |
+| South Africa, Zimbabwe, Mali, Burkina Faso, Guinea, Lesotho | Their many official languages are official in the whole country, so each one has one colour and its key says so. The front of the card shows only the main ones. |
+| Eritrea | It has no official languages by law. The three working languages are shown. |
+| Cameroon | French and English are both official in the whole country, although each region uses mostly one of them. |
 
 ### Sources
 

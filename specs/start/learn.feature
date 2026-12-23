@@ -9,7 +9,7 @@ Feature: Learn countries
       | Argentina | Buenos Aires | 45,892,285 | 2022        |
       | Spain     | Madrid       | 47,400,798 | 2021        |
       | Ghana     | Accra        | 30,832,019 | 2021        |
-    And the last available country is "Venezuela"
+    And the last available country is "Zimbabwe"
     And their continents are:
       | name      | continent     |
       | Argentina | South America |
@@ -67,7 +67,7 @@ Feature: Learn countries
   Scenario: The arrows wrap around at both ends
     Given I am learning "Argentina"
     When I press the previous arrow
-    Then I see the name "Venezuela"
+    Then I see the name "Zimbabwe"
     When I press the next arrow
     Then I see the name "Argentina"
 
@@ -82,7 +82,7 @@ Feature: Learn countries
 
   Scenario: The next flag is ready before I move
     Given I am learning "Argentina"
-    And the app has had time to load the flags of "Spain" and "Venezuela"
+    And the app has had time to load the flags of "Spain" and "Zimbabwe"
     When I press the next arrow
     Then I see the flag of "Spain" at once
 

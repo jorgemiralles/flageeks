@@ -1837,4 +1837,1106 @@ export const COUNTRIES = [
       { role: "famousPerson", name: "Simón Bolívar", photo: "assets/famous/ve-famous-person.jpg" },
     ],
   },
+  // The other African countries, in alphabetical order.
+  {
+    code: "dz", name: "Algeria", continent: "Africa", capital: "Algiers", population: 34080030, populationYear: 2008, populationSource: "census",
+    language: "Arabic, Tamazight", religion: "Islam", currency: "Algerian dinar", currencyCode: "DZD",
+    hdi: 0.775, hdiYear: 2025, gdpPerCapita: 6051.00, gdpYear: 2025, flag: "assets/flags/dz.svg",
+    neighbours: ["Libya", "Mali", "Mauritania", "Morocco", "Niger", "Tunisia", "Western Sahara"], map: "assets/maps/dz.svg",
+    peoples: {
+      map: "assets/maps/dz-peoples.svg",
+      key: [{ colours: [0], text: "Arabic and Tamazight" }],
+    },
+    religions: {
+      map: "assets/maps/dz-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 98.2 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "Abdelmadjid Tebboune", photo: "assets/leaders/dz-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Sifi Ghrieb", photo: "assets/leaders/dz.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Riyad Mahrez", photo: "assets/famous/dz-sportsperson.jpg" },
+      { role: "movieStar", name: "Sofia Boutella", photo: "assets/famous/dz-movie-star.jpg" },
+      { role: "famousPerson", name: "Assia Djebar", photo: "assets/famous/dz-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "ao", name: "Angola", continent: "Africa", capital: "Luanda", population: 36604681, populationYear: 2024, populationSource: "census",
+    language: "Portuguese", religion: "Christianity", currency: "Angolan kwanza", currencyCode: "AOA",
+    hdi: 0.624, hdiYear: 2025, gdpPerCapita: 3106.40, gdpYear: 2025, flag: "assets/flags/ao.svg",
+    neighbours: ["Democratic Republic of the Congo", "Namibia", "Republic of the Congo", "Zambia"], map: "assets/maps/ao.svg",
+    peoples: {
+      map: "assets/maps/ao-peoples.svg",
+      key: [{ colours: [0], text: "Portuguese" }],
+    },
+    religions: {
+      map: "assets/maps/ao-religions.svg",
+      key: [
+        { religions: [{ name: "Catholicism", share: 52.9 }, { name: "Protestantism", share: 31.8 }] },
+        { religions: [{ name: "Protestantism", share: 40.3 }, { name: "Catholicism", share: 34.8 }] },
+        { place: "Cunene", religions: [{ name: "Catholicism", share: 72 }] },
+        { place: "Lunda Norte", religions: [{ name: "Protestantism", share: 45 }] },
+      ],
+    },
+    leader: { title: "President", people: [{ name: "João Lourenço", photo: "assets/leaders/ao.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Akwá", photo: "assets/famous/ao-sportsperson.jpg" },
+      { role: "famousPerson", name: "Agostinho Neto", photo: "assets/famous/ao-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "bj", name: "Benin", continent: "Africa", capital: "Porto-Novo", population: 10008749, populationYear: 2013, populationSource: "census",
+    language: "French", religion: "Christianity", currency: "West African CFA franc", currencyCode: "XOF",
+    hdi: 0.516, hdiYear: 2025, gdpPerCapita: 1963.53, gdpYear: 2025, flag: "assets/flags/bj.svg",
+    neighbours: ["Burkina Faso", "Niger", "Nigeria", "Togo"], map: "assets/maps/bj.svg",
+    peoples: {
+      map: "assets/maps/bj-peoples.svg",
+      key: [{ colours: [0], text: "French" }],
+    },
+    religions: {
+      map: "assets/maps/bj-religions.svg",
+      key: [
+        { religions: [{ name: "Christianity", share: 65.3 }] },
+        { place: "Atlantique and Zou", religions: [{ name: "Christianity", share: 52.3 }, { name: "Traditional religions", share: 34.2 }] },
+        { place: "Atakora, Kouffo and Mono", religions: [{ name: "Traditional religions", share: 52.8 }, { name: "Christianity", share: 26.7 }] },
+        { place: "Alibori, Borgou and Donga", religions: [{ name: "Islam", share: 71.2 }] },
+      ],
+    },
+    leader: { title: "President", people: [{ name: "Romuald Wadagni", photo: "assets/leaders/bj.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Stéphane Sessègnon", photo: "assets/famous/bj-sportsperson.jpg" },
+      { role: "movieStar", name: "Djimon Hounsou", photo: "assets/famous/bj-movie-star.jpg" },
+      { role: "famousPerson", name: "Angélique Kidjo", photo: "assets/famous/bj-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "bw", name: "Botswana", continent: "Africa", capital: "Gaborone", population: 2359609, populationYear: 2022, populationSource: "census",
+    language: "English", religion: "Christianity", currency: "Botswana pula", currencyCode: "BWP",
+    hdi: 0.733, hdiYear: 2025, gdpPerCapita: 7777.23, gdpYear: 2025, flag: "assets/flags/bw.svg",
+    neighbours: ["Namibia", "South Africa", "Zambia", "Zimbabwe"], map: "assets/maps/bw.svg",
+    peoples: {
+      map: "assets/maps/bw-peoples.svg",
+      key: [{ colours: [0], text: "English" }],
+    },
+    religions: {
+      map: "assets/maps/bw-religions.svg",
+      key: [{ religions: [{ name: "Christianity", share: 86.5 }] }],
+    },
+    leader: { title: "President", people: [{ name: "Duma Boko", photo: "assets/leaders/bw.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Letsile Tebogo", photo: "assets/famous/bw-sportsperson.jpg" },
+      { role: "famousPerson", name: "Seretse Khama", photo: "assets/famous/bw-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "bf", name: "Burkina Faso", continent: "Africa", capital: "Ouagadougou", population: 20505155, populationYear: 2019, populationSource: "census",
+    language: "Mooré, Dyula, Fula, Bissa", religion: "Islam", currency: "West African CFA franc", currencyCode: "XOF",
+    hdi: 0.464, hdiYear: 2025, gdpPerCapita: 1147.57, gdpYear: 2025, flag: "assets/flags/bf.svg",
+    neighbours: ["Benin", "Ghana", "Ivory Coast", "Mali", "Niger", "Togo"], map: "assets/maps/bf.svg",
+    peoples: {
+      map: "assets/maps/bf-peoples.svg",
+      key: [{ colours: [0], text: "All the national languages, such as Mooré, Dyula, Fula and Bissa" }],
+    },
+    religions: {
+      map: "assets/maps/bf-religions.svg",
+      key: [
+        { religions: [{ name: "Islam", share: 79.1 }] },
+        { religions: [{ name: "Islam", share: 61.7 }, { name: "Christianity", share: 33 }] },
+        { place: "Est", religions: [{ name: "Christianity", share: 43.3 }, { name: "Islam", share: 34.6 }] },
+        { place: "Sud-Ouest", religions: [{ name: "Traditional religions", share: 48.1 }, { name: "Christianity", share: 30.1 }] },
+      ],
+    },
+    headOfState: { title: "Interim President", people: [{ name: "Ibrahim Traoré", photo: "assets/leaders/bf-head-of-state.jpg" }] },
+    leader: { title: "Interim Prime Minister", people: [{ name: "Jean Emmanuel Ouédraogo", photo: "assets/leaders/bf.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Hugues Fabrice Zango", photo: "assets/famous/bf-sportsperson.jpg" },
+      { role: "famousPerson", name: "Thomas Sankara", photo: "assets/famous/bf-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "bi", name: "Burundi", continent: "Africa", capital: "Gitega", population: 12332788, populationYear: 2024, populationSource: "census",
+    language: "Kirundi, French, English", religion: "Catholicism", currency: "Burundian franc", currencyCode: "BIF",
+    hdi: 0.443, hdiYear: 2025, gdpPerCapita: 253.80, gdpYear: 2025, flag: "assets/flags/bi.svg",
+    neighbours: ["Democratic Republic of the Congo", "Rwanda", "Tanzania"], map: "assets/maps/bi.svg",
+    peoples: {
+      map: "assets/maps/bi-peoples.svg",
+      key: [{ colours: [0], text: "Kirundi, French and English" }],
+    },
+    religions: {
+      map: "assets/maps/bi-religions.svg",
+      key: [{ religions: [{ name: "Catholicism", share: 63.7 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "Évariste Ndayishimiye", photo: "assets/leaders/bi-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Nestor Ntahontuye", photo: "assets/leaders/bi.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Francine Niyonsaba", photo: "assets/famous/bi-sportsperson.jpg" },
+      { role: "famousPerson", name: "Khadja Nin", photo: "assets/famous/bi-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "cm", name: "Cameroon", continent: "Africa", capital: "Yaoundé", population: 17463836, populationYear: 2005, populationSource: "census",
+    language: "French, English", religion: "Christianity", currency: "Central African CFA franc", currencyCode: "XAF",
+    hdi: 0.595, hdiYear: 2025, gdpPerCapita: 1982.67, gdpYear: 2025, flag: "assets/flags/cm.svg",
+    neighbours: ["Central African Republic", "Chad", "Equatorial Guinea", "Gabon", "Nigeria", "Republic of the Congo"], map: "assets/maps/cm.svg",
+    peoples: {
+      map: "assets/maps/cm-peoples.svg",
+      key: [{ colours: [0], text: "French and English" }],
+    },
+    religions: {
+      map: "assets/maps/cm-religions.svg",
+      key: [{ religions: [{ name: "Christianity", share: 69.2 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "Paul Biya", photo: "assets/leaders/cm-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Joseph Ngute", photo: "assets/leaders/cm.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Samuel Eto'o", photo: "assets/famous/cm-sportsperson.jpg" },
+      { role: "famousPerson", name: "Manu Dibango", photo: "assets/famous/cm-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "cv", name: "Cape Verde", continent: "Africa", capital: "Praia", population: 491233, populationYear: 2021, populationSource: "census",
+    language: "Portuguese", religion: "Catholicism", currency: "Cape Verdean escudo", currencyCode: "CVE",
+    hdi: 0.703, hdiYear: 2025, gdpPerCapita: 5796.47, gdpYear: 2025, flag: "assets/flags/cv.svg",
+    neighbours: [], map: "assets/maps/cv.svg",
+    peoples: {
+      map: "assets/maps/cv-peoples.svg",
+      key: [{ colours: [0], text: "Portuguese" }],
+    },
+    religions: {
+      map: "assets/maps/cv-religions.svg",
+      key: [{ religions: [{ name: "Catholicism", share: 72.5 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "José Maria Neves", photo: "assets/leaders/cv-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Francisco Carvalho", photo: "assets/leaders/cv.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Edy Tavares", photo: "assets/famous/cv-sportsperson.jpg" },
+      { role: "famousPerson", name: "Cesária Évora", photo: "assets/famous/cv-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "cf", name: "Central African Republic", continent: "Africa", capital: "Bangui", population: 3895139, populationYear: 2003, populationSource: "census",
+    language: "French, Sango", religion: "Christianity", currency: "Central African CFA franc", currencyCode: "XAF",
+    hdi: 0.432, hdiYear: 2025, gdpPerCapita: 873.59, gdpYear: 2025, flag: "assets/flags/cf.svg",
+    neighbours: ["Cameroon", "Chad", "Democratic Republic of the Congo", "Republic of the Congo", "South Sudan", "Sudan"], map: "assets/maps/cf.svg",
+    peoples: {
+      map: "assets/maps/cf-peoples.svg",
+      key: [{ colours: [0], text: "French and Sango" }],
+    },
+    religions: {
+      map: "assets/maps/cf-religions.svg",
+      key: [{ religions: [{ name: "Christianity", share: 73.2 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "Faustin-Archange Touadéra", photo: "assets/leaders/cf-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Félix Moloua", photo: "assets/leaders/cf.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Geoffrey Kondogbia", photo: "assets/famous/cf-sportsperson.jpg" },
+      { role: "famousPerson", name: "Barthélemy Boganda", photo: "assets/famous/cf-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "td", name: "Chad", continent: "Africa", capital: "N'Djamena", population: 11039873, populationYear: 2009, populationSource: "census",
+    language: "French, Arabic", religion: "Islam", currency: "Central African CFA franc", currencyCode: "XAF",
+    hdi: 0.435, hdiYear: 2025, gdpPerCapita: 1021.99, gdpYear: 2025, flag: "assets/flags/td.svg",
+    neighbours: ["Cameroon", "Central African Republic", "Libya", "Niger", "Nigeria", "Sudan"], map: "assets/maps/td.svg",
+    peoples: {
+      map: "assets/maps/td-peoples.svg",
+      key: [{ colours: [0], text: "French and Arabic" }],
+    },
+    religions: {
+      map: "assets/maps/td-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 58.4 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "Mahamat Déby", photo: "assets/leaders/td-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Allamaye Halina", photo: "assets/leaders/td.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Marius Mouandilmadji", photo: "assets/famous/td-sportsperson.jpg" },
+      { role: "famousPerson", name: "Mahamat-Saleh Haroun", photo: "assets/famous/td-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "km", name: "Comoros", continent: "Africa", capital: "Moroni", population: 758316, populationYear: 2017, populationSource: "census",
+    language: "Comorian, French, Arabic", religion: "Islam", currency: "Comorian franc", currencyCode: "KMF",
+    hdi: 0.621, hdiYear: 2025, gdpPerCapita: 2034.06, gdpYear: 2025, flag: "assets/flags/km.svg",
+    neighbours: [], map: "assets/maps/km.svg",
+    peoples: {
+      map: "assets/maps/km-peoples.svg",
+      key: [{ colours: [0], text: "Comorian, French and Arabic" }],
+    },
+    religions: {
+      map: "assets/maps/km-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 99.6 }] }],
+    },
+    leader: { title: "President", people: [{ name: "Azali Assoumani", photo: "assets/leaders/km.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "El Fardou Ben Nabouhane", photo: "assets/famous/km-sportsperson.jpg" },
+      { role: "famousPerson", name: "Ahmed Abdallah Mohamed Sambi", photo: "assets/famous/km-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "cd", name: "Democratic Republic of the Congo", continent: "Africa", capital: "Kinshasa", population: 112832473, populationYear: 2025, populationSource: "estimate",
+    language: "French", religion: "Christianity", currency: "Congolese franc", currencyCode: "CDF",
+    hdi: 0.534, hdiYear: 2025, gdpPerCapita: 822.76, gdpYear: 2025, flag: "assets/flags/cd.svg",
+    neighbours: ["Angola", "Burundi", "Central African Republic", "Republic of the Congo", "Rwanda", "South Sudan", "Tanzania", "Uganda", "Zambia"], map: "assets/maps/cd.svg",
+    peoples: {
+      map: "assets/maps/cd-peoples.svg",
+      key: [{ colours: [0], text: "French" }],
+    },
+    religions: {
+      map: "assets/maps/cd-religions.svg",
+      key: [{ religions: [{ name: "Christianity", share: 95.9 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "Félix Tshisekedi", photo: "assets/leaders/cd-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Judith Suminwa", photo: "assets/leaders/cd.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Dikembe Mutombo", photo: "assets/famous/cd-sportsperson.jpg" },
+      { role: "famousPerson", name: "Patrice Lumumba", photo: "assets/famous/cd-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "dj", name: "Djibouti", continent: "Africa", capital: "Djibouti", population: 1066809, populationYear: 2024, populationSource: "census",
+    language: "French, Arabic", religion: "Islam", currency: "Djiboutian franc", currencyCode: "DJF",
+    hdi: 0.521, hdiYear: 2025, gdpPerCapita: 3791.46, gdpYear: 2025, flag: "assets/flags/dj.svg",
+    neighbours: ["Eritrea", "Ethiopia", "Somalia"], map: "assets/maps/dj.svg",
+    peoples: {
+      map: "assets/maps/dj-peoples.svg",
+      key: [{ colours: [0], text: "French and Arabic" }],
+    },
+    religions: {
+      map: "assets/maps/dj-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 94 }] }],
+    },
+    leader: { title: "President", people: [{ name: "Ismaïl Omar Guelleh", photo: "assets/leaders/dj.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Ayanleh Souleiman", photo: "assets/famous/dj-sportsperson.jpg" },
+      { role: "famousPerson", name: "Hassan Gouled Aptidon", photo: "assets/famous/dj-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "eg", name: "Egypt", continent: "Africa", capital: "Cairo", population: 94798827, populationYear: 2017, populationSource: "census",
+    language: "Arabic", religion: "Islam", currency: "Egyptian pound", currencyCode: "EGP",
+    hdi: 0.741, hdiYear: 2025, gdpPerCapita: 3085.81, gdpYear: 2025, flag: "assets/flags/eg.svg",
+    neighbours: ["Israel", "Libya", "Palestine", "Sudan"], map: "assets/maps/eg.svg",
+    peoples: {
+      map: "assets/maps/eg-peoples.svg",
+      key: [{ colours: [0], text: "Arabic" }],
+    },
+    religions: {
+      map: "assets/maps/eg-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 90 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "Abdel Fattah el-Sisi", photo: "assets/leaders/eg-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Mostafa Madbouly", photo: "assets/leaders/eg.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Mohamed Salah", photo: "assets/famous/eg-sportsperson.jpg" },
+      { role: "movieStar", name: "Omar Sharif", photo: "assets/famous/eg-movie-star.jpg" },
+      { role: "famousPerson", name: "Cleopatra", photo: "assets/famous/eg-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "gq", name: "Equatorial Guinea", continent: "Africa", capital: "Ciudad de la Paz", population: 1225377, populationYear: 2015, populationSource: "census",
+    language: "Spanish, French, Portuguese", religion: "Christianity", currency: "Central African CFA franc", currencyCode: "XAF",
+    hdi: 0.668, hdiYear: 2025, gdpPerCapita: 6615.25, gdpYear: 2025, flag: "assets/flags/gq.svg",
+    neighbours: ["Cameroon", "Gabon"], map: "assets/maps/gq.svg",
+    peoples: {
+      map: "assets/maps/gq-peoples.svg",
+      key: [{ colours: [0], text: "Spanish, French and Portuguese" }],
+    },
+    religions: {
+      map: "assets/maps/gq-religions.svg",
+      key: [{ religions: [{ name: "Christianity", share: 88.7 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "Teodoro Obiang", photo: "assets/leaders/gq-head-of-state.jpg", wikipedia: "Teodoro_Obiang_Nguema_Mbasogo" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Manuel Osa Nsue Nsua", photo: "assets/leaders/gq.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Emilio Nsue", photo: "assets/famous/gq-sportsperson.jpg" },
+      { role: "famousPerson", name: "Donato Ndongo-Bidyogo", photo: "assets/famous/gq-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "er", name: "Eritrea", continent: "Africa", capital: "Asmara", population: 3607003, populationYear: 2025, populationSource: "estimate",
+    language: "Tigrinya, Arabic, English", religion: "Christianity", currency: "Eritrean nakfa", currencyCode: "ERN",
+    hdi: 0.51, hdiYear: 2025, gdpPerCapita: 688.68, gdpYear: 2011, flag: "assets/flags/er.svg",
+    neighbours: ["Djibouti", "Ethiopia", "Sudan"], map: "assets/maps/er.svg",
+    peoples: {
+      map: "assets/maps/er-peoples.svg",
+      key: [{ colours: [0], text: "Tigrinya, Arabic and English, the working languages" }],
+    },
+    religions: {
+      map: "assets/maps/er-religions.svg",
+      key: [{ religions: [{ name: "Christianity", share: 61.4 }] }],
+    },
+    leader: { title: "President", people: [{ name: "Isaias Afwerki", photo: "assets/leaders/er.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Biniam Girmay", photo: "assets/famous/er-sportsperson.jpg" },
+      { role: "famousPerson", name: "Abraham Afewerki", photo: "assets/famous/er-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "sz", name: "Eswatini", continent: "Africa", capital: "Mbabane", population: 1093238, populationYear: 2017, populationSource: "census",
+    language: "Swazi, English", religion: "Protestantism", currency: "Swazi lilangeni", currencyCode: "SZL",
+    hdi: 0.686, hdiYear: 2025, gdpPerCapita: 4299.56, gdpYear: 2025, flag: "assets/flags/sz.svg",
+    neighbours: ["Mozambique", "South Africa"], map: "assets/maps/sz.svg",
+    peoples: {
+      map: "assets/maps/sz-peoples.svg",
+      key: [{ colours: [0], text: "Swazi and English" }],
+    },
+    religions: {
+      map: "assets/maps/sz-religions.svg",
+      key: [{ religions: [{ name: "Protestantism", share: 84.2 }] }],
+    },
+    headOfState: { title: "King", people: [{ name: "Mswati III", photo: "assets/leaders/sz-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Russell Dlamini", photo: "assets/leaders/sz.jpg" }] },
+    famous: [
+      { role: "movieStar", name: "Richard E. Grant", photo: "assets/famous/sz-movie-star.jpg" },
+      { role: "famousPerson", name: "Sobhuza II", photo: "assets/famous/sz-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "et", name: "Ethiopia", continent: "Africa", capital: "Addis Ababa", population: 73750932, populationYear: 2007, populationSource: "census",
+    language: "Amharic, Oromo, Somali, Tigrinya, Afar", religion: "Christianity", currency: "Ethiopian birr", currencyCode: "ETB",
+    hdi: 0.533, hdiYear: 2025, gdpPerCapita: 932.73, gdpYear: 2025, flag: "assets/flags/et.svg",
+    neighbours: ["Djibouti", "Eritrea", "Kenya", "Somalia", "South Sudan", "Sudan"], map: "assets/maps/et.svg",
+    peoples: {
+      map: "assets/maps/et-peoples.svg",
+      key: [
+        { colours: [0], text: "Amharic" },
+        { colours: [1], text: "Oromo" },
+        { colours: [2], text: "Somali" },
+        { colours: [3], text: "Tigrinya" },
+        { colours: [4], text: "Afar" },
+        { colours: [1, 5], text: "Oromo and Harari" },
+        { colours: [0, 1], text: "Amharic, Oromo and Somali" },
+      ],
+    },
+    religions: {
+      map: "assets/maps/et-religions.svg",
+      key: [
+        { religions: [{ name: "Christianity", share: 82.4 }] },
+        { place: "Oromia and Benishangul-Gumuz", religions: [{ name: "Christianity", share: 48.2 }, { name: "Islam", share: 47.4 }] },
+        { place: "Dire Dawa and Harari", religions: [{ name: "Islam", share: 70.2 }, { name: "Christianity", share: 29.5 }] },
+        { place: "Afar and Somali", religions: [{ name: "Islam", share: 97.6 }] },
+      ],
+    },
+    headOfState: { title: "President", people: [{ name: "Taye Atske Selassie", photo: "assets/leaders/et-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Abiy Ahmed", photo: "assets/leaders/et.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Haile Gebrselassie", photo: "assets/famous/et-sportsperson.jpg" },
+      { role: "famousPerson", name: "Haile Selassie", photo: "assets/famous/et-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "ga", name: "Gabon", continent: "Africa", capital: "Libreville", population: 1811079, populationYear: 2013, populationSource: "census",
+    language: "French", religion: "Christianity", currency: "Central African CFA franc", currencyCode: "XAF",
+    hdi: 0.746, hdiYear: 2025, gdpPerCapita: 9159.68, gdpYear: 2025, flag: "assets/flags/ga.svg",
+    neighbours: ["Cameroon", "Equatorial Guinea", "Republic of the Congo"], map: "assets/maps/ga.svg",
+    peoples: {
+      map: "assets/maps/ga-peoples.svg",
+      key: [{ colours: [0], text: "French" }],
+    },
+    religions: {
+      map: "assets/maps/ga-religions.svg",
+      key: [{ religions: [{ name: "Christianity", share: 80.2 }] }],
+    },
+    leader: { title: "President", people: [{ name: "Brice Oligui Nguema", photo: "assets/leaders/ga.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Pierre-Emerick Aubameyang", photo: "assets/famous/ga-sportsperson.jpg" },
+      { role: "famousPerson", name: "Omar Bongo", photo: "assets/famous/ga-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "gm", name: "Gambia", continent: "Africa", capital: "Banjul", population: 2422712, populationYear: 2024, populationSource: "census",
+    language: "English", religion: "Islam", currency: "Gambian dalasi", currencyCode: "GMD",
+    hdi: 0.543, hdiYear: 2025, gdpPerCapita: 992.79, gdpYear: 2025, flag: "assets/flags/gm.svg",
+    neighbours: ["Senegal"], map: "assets/maps/gm.svg",
+    peoples: {
+      map: "assets/maps/gm-peoples.svg",
+      key: [{ colours: [0], text: "English" }],
+    },
+    religions: {
+      map: "assets/maps/gm-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 95.7 }] }],
+    },
+    leader: { title: "President", people: [{ name: "Adama Barrow", photo: "assets/leaders/gm.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Musa Barrow", photo: "assets/famous/gm-sportsperson.jpg" },
+      { role: "famousPerson", name: "Dawda Jawara", photo: "assets/famous/gm-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "gn", name: "Guinea", continent: "Africa", capital: "Conakry", population: 17521167, populationYear: 2025, populationSource: "census",
+    language: "French", religion: "Islam", currency: "Guinean franc", currencyCode: "GNF",
+    hdi: 0.513, hdiYear: 2025, gdpPerCapita: 2811.38, gdpYear: 2025, flag: "assets/flags/gn.svg",
+    neighbours: ["Guinea-Bissau", "Ivory Coast", "Liberia", "Mali", "Senegal", "Sierra Leone"], map: "assets/maps/gn.svg",
+    peoples: {
+      map: "assets/maps/gn-peoples.svg",
+      key: [{ colours: [0], text: "French and the national languages" }],
+    },
+    religions: {
+      map: "assets/maps/gn-religions.svg",
+      key: [
+        { religions: [{ name: "Islam", share: 96.5 }] },
+        { place: "Nzérékoré", religions: [{ name: "Islam", share: 46.7 }, { name: "Christianity", share: 28.1 }] },
+      ],
+    },
+    headOfState: { title: "President", people: [{ name: "Mamady Doumbouya", photo: "assets/leaders/gn-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Bah Oury", photo: "assets/leaders/gn.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Naby Keïta", photo: "assets/famous/gn-sportsperson.jpg" },
+      { role: "famousPerson", name: "Ahmed Sékou Touré", photo: "assets/famous/gn-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "gw", name: "Guinea-Bissau", continent: "Africa", capital: "Bissau", population: 1520830, populationYear: 2009, populationSource: "census",
+    language: "Portuguese", religion: "Islam", currency: "West African CFA franc", currencyCode: "XOF",
+    hdi: 0.526, hdiYear: 2025, gdpPerCapita: 1122.66, gdpYear: 2025, flag: "assets/flags/gw.svg",
+    neighbours: ["Guinea", "Senegal"], map: "assets/maps/gw.svg",
+    peoples: {
+      map: "assets/maps/gw-peoples.svg",
+      key: [{ colours: [0], text: "Portuguese" }],
+    },
+    religions: {
+      map: "assets/maps/gw-religions.svg",
+      key: [
+        { religions: [{ name: "Islam", share: 77.2 }] },
+        { place: "Oio and Tombali", religions: [{ name: "Islam", share: 42.4 }, { name: "Traditional religions", share: 21.8 }] },
+        { place: "Biombo and Cacheu", religions: [{ name: "Traditional religions", share: 36 }, { name: "Christianity", share: 30.5 }] },
+        { place: "Bissau", religions: [{ name: "Christianity", share: 40.2 }, { name: "Islam", share: 34.2 }] },
+        { place: "Bolama", religions: [{ name: "Christianity", share: 30.7 }, { name: "Traditional religions", share: 24.6 }] },
+      ],
+    },
+    headOfState: { title: "Transitional President", people: [{ name: "Horta Inta-A Na Man", photo: "assets/leaders/gw-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Ilídio Vieira Té", photo: "assets/leaders/gw.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Mama Baldé", photo: "assets/famous/gw-sportsperson.jpg" },
+      { role: "famousPerson", name: "Amílcar Cabral", photo: "assets/famous/gw-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "ci", name: "Ivory Coast", continent: "Africa", capital: "Yamoussoukro", population: 29389150, populationYear: 2021, populationSource: "census",
+    language: "French", religion: "Islam", currency: "West African CFA franc", currencyCode: "XOF",
+    hdi: 0.59, hdiYear: 2025, gdpPerCapita: 3050.10, gdpYear: 2025, flag: "assets/flags/ci.svg",
+    neighbours: ["Burkina Faso", "Ghana", "Guinea", "Liberia", "Mali"], map: "assets/maps/ci.svg",
+    peoples: {
+      map: "assets/maps/ci-peoples.svg",
+      key: [{ colours: [0], text: "French" }],
+    },
+    religions: {
+      map: "assets/maps/ci-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 42.5 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "Alassane Ouattara", photo: "assets/leaders/ci-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Robert Beugré Mambé", photo: "assets/leaders/ci.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Didier Drogba", photo: "assets/famous/ci-sportsperson.jpg" },
+      { role: "movieStar", name: "Isaach de Bankolé", photo: "assets/famous/ci-movie-star.jpg" },
+      { role: "famousPerson", name: "Alpha Blondy", photo: "assets/famous/ci-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "ke", name: "Kenya", continent: "Africa", capital: "Nairobi", population: 47564296, populationYear: 2019, populationSource: "census",
+    language: "Swahili, English", religion: "Christianity", currency: "Kenyan shilling", currencyCode: "KES",
+    hdi: 0.635, hdiYear: 2025, gdpPerCapita: 2362.86, gdpYear: 2025, flag: "assets/flags/ke.svg",
+    neighbours: ["Ethiopia", "Somalia", "South Sudan", "Tanzania", "Uganda"], map: "assets/maps/ke.svg",
+    peoples: {
+      map: "assets/maps/ke-peoples.svg",
+      key: [{ colours: [0], text: "Swahili and English" }],
+    },
+    religions: {
+      map: "assets/maps/ke-religions.svg",
+      key: [
+        { religions: [{ name: "Christianity", share: 93.9 }] },
+        { place: "Coast", religions: [{ name: "Christianity", share: 56.8 }, { name: "Islam", share: 36.9 }] },
+        { place: "North Eastern", religions: [{ name: "Islam", share: 98.7 }] },
+      ],
+    },
+    leader: { title: "President", people: [{ name: "William Ruto", photo: "assets/leaders/ke.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Eliud Kipchoge", photo: "assets/famous/ke-sportsperson.jpg" },
+      { role: "movieStar", name: "Lupita Nyong'o", photo: "assets/famous/ke-movie-star.jpg" },
+      { role: "famousPerson", name: "Wangari Maathai", photo: "assets/famous/ke-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "ls", name: "Lesotho", continent: "Africa", capital: "Maseru", population: 2007201, populationYear: 2016, populationSource: "census",
+    language: "Sesotho, English", religion: "Christianity", currency: "Lesotho loti", currencyCode: "LSL",
+    hdi: 0.56, hdiYear: 2025, gdpPerCapita: 1065.86, gdpYear: 2025, flag: "assets/flags/ls.svg",
+    neighbours: ["South Africa"], map: "assets/maps/ls.svg",
+    peoples: {
+      map: "assets/maps/ls-peoples.svg",
+      key: [{ colours: [0], text: "Sesotho, English, Xhosa and Phuthi" }],
+    },
+    religions: {
+      map: "assets/maps/ls-religions.svg",
+      key: [{ religions: [{ name: "Christianity", share: 92.1 }] }],
+    },
+    headOfState: { title: "King", people: [{ name: "Letsie III", photo: "assets/leaders/ls-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Sam Matekane", photo: "assets/leaders/ls.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Tebello Ramakongoana", photo: "assets/famous/ls-sportsperson.jpg" },
+      { role: "famousPerson", name: "Moshoeshoe I", photo: "assets/famous/ls-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "lr", name: "Liberia", continent: "Africa", capital: "Monrovia", population: 5250187, populationYear: 2022, populationSource: "census",
+    language: "English", religion: "Protestantism", currency: "Liberian dollar", currencyCode: "LRD",
+    hdi: 0.522, hdiYear: 2025, gdpPerCapita: 910.11, gdpYear: 2025, flag: "assets/flags/lr.svg",
+    neighbours: ["Guinea", "Ivory Coast", "Sierra Leone"], map: "assets/maps/lr.svg",
+    peoples: {
+      map: "assets/maps/lr-peoples.svg",
+      key: [{ colours: [0], text: "English" }],
+    },
+    religions: {
+      map: "assets/maps/lr-religions.svg",
+      key: [{ religions: [{ name: "Protestantism", share: 76.3 }] }],
+    },
+    leader: { title: "President", people: [{ name: "Joseph Boakai", photo: "assets/leaders/lr.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "George Weah", photo: "assets/famous/lr-sportsperson.jpg" },
+      { role: "famousPerson", name: "Ellen Johnson Sirleaf", photo: "assets/famous/lr-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "ly", name: "Libya", continent: "Africa", capital: "Tripoli", population: 5657692, populationYear: 2006, populationSource: "census",
+    language: "Arabic", religion: "Islam", currency: "Libyan dinar", currencyCode: "LYD",
+    hdi: 0.722, hdiYear: 2025, gdpPerCapita: 5973.52, gdpYear: 2025, flag: "assets/flags/ly.svg",
+    neighbours: ["Algeria", "Chad", "Egypt", "Niger", "Sudan", "Tunisia"], map: "assets/maps/ly.svg",
+    peoples: {
+      map: "assets/maps/ly-peoples.svg",
+      key: [{ colours: [0], text: "Arabic" }],
+    },
+    religions: {
+      map: "assets/maps/ly-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 96.6 }] }],
+    },
+    headOfState: { title: "Chairman of the Presidential Council", people: [{ name: "Mohamed al-Menfi", photo: "assets/leaders/ly-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Abdul Hamid Dbeibeh", photo: "assets/leaders/ly.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Moatasem Al-Musrati", photo: "assets/famous/ly-sportsperson.jpg" },
+      { role: "famousPerson", name: "Omar al-Mukhtar", photo: "assets/famous/ly-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "mg", name: "Madagascar", continent: "Africa", capital: "Antananarivo", population: 25674196, populationYear: 2018, populationSource: "census",
+    language: "Malagasy, French", religion: "Christianity", currency: "Malagasy ariary", currencyCode: "MGA",
+    hdi: 0.48, hdiYear: 2025, gdpPerCapita: 594.94, gdpYear: 2025, flag: "assets/flags/mg.svg",
+    neighbours: [], map: "assets/maps/mg.svg",
+    peoples: {
+      map: "assets/maps/mg-peoples.svg",
+      key: [{ colours: [0], text: "Malagasy and French" }],
+    },
+    religions: {
+      map: "assets/maps/mg-religions.svg",
+      key: [{ religions: [{ name: "Christianity", share: 85 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "Michael Randrianirina", photo: "assets/leaders/mg-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Mamitiana Rajaonarison", photo: "assets/leaders/mg.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Carolus Andriamatsinoro", photo: "assets/famous/mg-sportsperson.jpg" },
+      { role: "famousPerson", name: "Ranavalona III", photo: "assets/famous/mg-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "mw", name: "Malawi", continent: "Africa", capital: "Lilongwe", population: 17563749, populationYear: 2018, populationSource: "census",
+    language: "English", religion: "Christianity", currency: "Malawian kwacha", currencyCode: "MWK",
+    hdi: 0.516, hdiYear: 2025, gdpPerCapita: 636.47, gdpYear: 2025, flag: "assets/flags/mw.svg",
+    neighbours: ["Mozambique", "Tanzania", "Zambia"], map: "assets/maps/mw.svg",
+    peoples: {
+      map: "assets/maps/mw-peoples.svg",
+      key: [{ colours: [0], text: "English" }],
+    },
+    religions: {
+      map: "assets/maps/mw-religions.svg",
+      key: [
+        { religions: [{ name: "Christianity", share: 82.8 }] },
+        { place: "Southern Region", religions: [{ name: "Christianity", share: 70.3 }, { name: "Islam", share: 24.2 }] },
+      ],
+    },
+    leader: { title: "President", people: [{ name: "Peter Mutharika", photo: "assets/leaders/mw.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Tabitha Chawinga", photo: "assets/famous/mw-sportsperson.jpg" },
+      { role: "famousPerson", name: "William Kamkwamba", photo: "assets/famous/mw-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "ml", name: "Mali", continent: "Africa", capital: "Bamako", population: 22395489, populationYear: 2022, populationSource: "census",
+    language: "Bambara", religion: "Islam", currency: "West African CFA franc", currencyCode: "XOF",
+    hdi: 0.427, hdiYear: 2025, gdpPerCapita: 1195.86, gdpYear: 2025, flag: "assets/flags/ml.svg",
+    neighbours: ["Algeria", "Burkina Faso", "Guinea", "Ivory Coast", "Mauritania", "Niger", "Senegal"], map: "assets/maps/ml.svg",
+    peoples: {
+      map: "assets/maps/ml-peoples.svg",
+      key: [{ colours: [0], text: "13 national languages, such as Bambara" }],
+    },
+    religions: {
+      map: "assets/maps/ml-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 96.4 }] }],
+    },
+    leader: { title: "President", people: [{ name: "Assimi Goïta", photo: "assets/leaders/ml.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Seydou Keita", photo: "assets/famous/ml-sportsperson.jpg" },
+      { role: "famousPerson", name: "Mansa Musa", photo: "assets/famous/ml-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "mr", name: "Mauritania", continent: "Africa", capital: "Nouakchott", population: 4927532, populationYear: 2023, populationSource: "census",
+    language: "Arabic", religion: "Islam", currency: "Mauritanian ouguiya", currencyCode: "MRU",
+    hdi: 0.578, hdiYear: 2025, gdpPerCapita: 2325.09, gdpYear: 2025, flag: "assets/flags/mr.svg",
+    neighbours: ["Algeria", "Mali", "Senegal", "Western Sahara"], map: "assets/maps/mr.svg",
+    peoples: {
+      map: "assets/maps/mr-peoples.svg",
+      key: [{ colours: [0], text: "Arabic" }],
+    },
+    religions: {
+      map: "assets/maps/mr-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 100 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "Mohamed Ould Ghazouani", photo: "assets/leaders/mr-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Mokhtar Ould Djay", photo: "assets/leaders/mr.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Aboubakar Kamara", photo: "assets/famous/mr-sportsperson.jpg" },
+      { role: "famousPerson", name: "Abderrahmane Sissako", photo: "assets/famous/mr-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "mu", name: "Mauritius", continent: "Africa", capital: "Port Louis", population: 1235260, populationYear: 2022, populationSource: "census",
+    language: "English, French", religion: "Hinduism", currency: "Mauritian rupee", currencyCode: "MUR",
+    hdi: 0.822, hdiYear: 2025, gdpPerCapita: 14164.18, gdpYear: 2025, flag: "assets/flags/mu.svg",
+    neighbours: [], map: "assets/maps/mu.svg",
+    peoples: {
+      map: "assets/maps/mu-peoples.svg",
+      key: [{ colours: [0], text: "English and French" }],
+    },
+    religions: {
+      map: "assets/maps/mu-religions.svg",
+      key: [{ religions: [{ name: "Hinduism", share: 47.9 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "Dharam Gokhool", photo: "assets/leaders/mu-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Navin Ramgoolam", photo: "assets/leaders/mu.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Stéphan Buckland", photo: "assets/famous/mu-sportsperson.jpg" },
+      { role: "famousPerson", name: "Seewoosagur Ramgoolam", photo: "assets/famous/mu-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "ma", name: "Morocco", continent: "Africa", capital: "Rabat", population: 36157337, populationYear: 2024, populationSource: "census",
+    language: "Arabic, Tamazight", religion: "Islam", currency: "Moroccan dirham", currencyCode: "MAD",
+    hdi: 0.722, hdiYear: 2025, gdpPerCapita: 4713.42, gdpYear: 2025, flag: "assets/flags/ma.svg",
+    neighbours: ["Algeria", "Spain", "Western Sahara"], map: "assets/maps/ma.svg",
+    peoples: {
+      map: "assets/maps/ma-peoples.svg",
+      key: [{ colours: [0], text: "Arabic and Tamazight" }],
+    },
+    religions: {
+      map: "assets/maps/ma-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 99.7 }] }],
+    },
+    headOfState: { title: "King", people: [{ name: "Mohammed VI", photo: "assets/leaders/ma-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Fatima Ezzahra El Mansouri", photo: "assets/leaders/ma.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Achraf Hakimi", photo: "assets/famous/ma-sportsperson.jpg" },
+      { role: "movieStar", name: "Gad Elmaleh", photo: "assets/famous/ma-movie-star.jpg" },
+      { role: "famousPerson", name: "Ibn Battuta", photo: "assets/famous/ma-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "mz", name: "Mozambique", continent: "Africa", capital: "Maputo", population: 26899105, populationYear: 2017, populationSource: "census",
+    language: "Portuguese", religion: "Christianity", currency: "Mozambican metical", currencyCode: "MZN",
+    hdi: 0.503, hdiYear: 2025, gdpPerCapita: 660.60, gdpYear: 2025, flag: "assets/flags/mz.svg",
+    neighbours: ["Eswatini", "Malawi", "South Africa", "Tanzania", "Zambia", "Zimbabwe"], map: "assets/maps/mz.svg",
+    peoples: {
+      map: "assets/maps/mz-peoples.svg",
+      key: [{ colours: [0], text: "Portuguese" }],
+    },
+    religions: {
+      map: "assets/maps/mz-religions.svg",
+      key: [
+        { religions: [{ name: "Christianity", share: 72.9 }] },
+        { place: "Cabo Delgado and Niassa", religions: [{ name: "Islam", share: 55.3 }, { name: "Christianity", share: 38.1 }] },
+        { place: "Nampula", religions: [{ name: "Christianity", share: 46.8 }, { name: "Islam", share: 39.7 }] },
+      ],
+    },
+    leader: { title: "President", people: [{ name: "Daniel Chapo", photo: "assets/leaders/mz.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Maria Mutola", photo: "assets/famous/mz-sportsperson.jpg" },
+      { role: "famousPerson", name: "Samora Machel", photo: "assets/famous/mz-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "na", name: "Namibia", continent: "Africa", capital: "Windhoek", population: 3022401, populationYear: 2023, populationSource: "census",
+    language: "English", religion: "Christianity", currency: "Namibian dollar", currencyCode: "NAD",
+    hdi: 0.738, hdiYear: 2025, gdpPerCapita: 4875.93, gdpYear: 2025, flag: "assets/flags/na.svg",
+    neighbours: ["Angola", "Botswana", "South Africa", "Zambia"], map: "assets/maps/na.svg",
+    peoples: {
+      map: "assets/maps/na-peoples.svg",
+      key: [{ colours: [0], text: "English" }],
+    },
+    religions: {
+      map: "assets/maps/na-religions.svg",
+      key: [{ religions: [{ name: "Christianity", share: 87.9 }] }],
+    },
+    leader: { title: "President", people: [{ name: "Netumbo Nandi-Ndaitwah", photo: "assets/leaders/na.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Frankie Fredericks", photo: "assets/famous/na-sportsperson.jpg" },
+      { role: "famousPerson", name: "Sam Nujoma", photo: "assets/famous/na-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "ne", name: "Niger", continent: "Africa", capital: "Niamey", population: 17138707, populationYear: 2012, populationSource: "census",
+    language: "Hausa", religion: "Islam", currency: "West African CFA franc", currencyCode: "XOF",
+    hdi: 0.466, hdiYear: 2025, gdpPerCapita: 760.43, gdpYear: 2025, flag: "assets/flags/ne.svg",
+    neighbours: ["Algeria", "Benin", "Burkina Faso", "Chad", "Libya", "Mali", "Nigeria"], map: "assets/maps/ne.svg",
+    peoples: {
+      map: "assets/maps/ne-peoples.svg",
+      key: [{ colours: [0], text: "Hausa" }],
+    },
+    religions: {
+      map: "assets/maps/ne-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 99.3 }] }],
+    },
+    headOfState: { title: "Transitional President", people: [{ name: "Abdourahamane Tiani", photo: "assets/leaders/ne-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Ali Lamine Zeine", photo: "assets/leaders/ne.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Abdoul Razak Issoufou", photo: "assets/famous/ne-sportsperson.jpg" },
+      { role: "famousPerson", name: "Bombino", photo: "assets/famous/ne-famous-person.jpg", wikipedia: "Bombino_(musician)" },
+    ],
+  },
+  {
+    code: "ng", name: "Nigeria", continent: "Africa", capital: "Abuja", population: 140431790, populationYear: 2006, populationSource: "census",
+    language: "English", religion: "Islam", currency: "Nigerian naira", currencyCode: "NGN",
+    hdi: 0.568, hdiYear: 2025, gdpPerCapita: 1224.25, gdpYear: 2025, flag: "assets/flags/ng.svg",
+    neighbours: ["Benin", "Cameroon", "Chad", "Niger"], map: "assets/maps/ng.svg",
+    peoples: {
+      map: "assets/maps/ng-peoples.svg",
+      key: [{ colours: [0], text: "English" }],
+    },
+    religions: {
+      map: "assets/maps/ng-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 53.5 }] }],
+    },
+    leader: { title: "President", people: [{ name: "Bola Tinubu", photo: "assets/leaders/ng.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Victor Osimhen", photo: "assets/famous/ng-sportsperson.jpg" },
+      { role: "movieStar", name: "Genevieve Nnaji", photo: "assets/famous/ng-movie-star.jpg" },
+      { role: "famousPerson", name: "Chinua Achebe", photo: "assets/famous/ng-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "cg", name: "Republic of the Congo", continent: "Africa", capital: "Brazzaville", population: 6142180, populationYear: 2023, populationSource: "census",
+    language: "French", religion: "Christianity", currency: "Central African CFA franc", currencyCode: "XAF",
+    hdi: 0.655, hdiYear: 2025, gdpPerCapita: 2514.73, gdpYear: 2025, flag: "assets/flags/cg.svg",
+    neighbours: ["Angola", "Cameroon", "Central African Republic", "Democratic Republic of the Congo", "Gabon"], map: "assets/maps/cg.svg",
+    peoples: {
+      map: "assets/maps/cg-peoples.svg",
+      key: [{ colours: [0], text: "French" }],
+    },
+    religions: {
+      map: "assets/maps/cg-religions.svg",
+      key: [{ religions: [{ name: "Christianity", share: 87.2 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "Denis Sassou Nguesso", photo: "assets/leaders/cg-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Anatole Collinet Makosso", photo: "assets/leaders/cg.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Serge Ibaka", photo: "assets/famous/cg-sportsperson.jpg" },
+      { role: "famousPerson", name: "Alain Mabanckou", photo: "assets/famous/cg-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "rw", name: "Rwanda", continent: "Africa", capital: "Kigali", population: 13246394, populationYear: 2022, populationSource: "census",
+    language: "Kinyarwanda, English, French, Swahili", religion: "Christianity", currency: "Rwandan franc", currencyCode: "RWF",
+    hdi: 0.593, hdiYear: 2025, gdpPerCapita: 1123.74, gdpYear: 2025, flag: "assets/flags/rw.svg",
+    neighbours: ["Burundi", "Democratic Republic of the Congo", "Tanzania", "Uganda"], map: "assets/maps/rw.svg",
+    peoples: {
+      map: "assets/maps/rw-peoples.svg",
+      key: [{ colours: [0], text: "Kinyarwanda, English, French and Swahili" }],
+    },
+    religions: {
+      map: "assets/maps/rw-religions.svg",
+      key: [{ religions: [{ name: "Christianity", share: 92.8 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "Paul Kagame", photo: "assets/leaders/rw-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Justin Nsengiyumva", photo: "assets/leaders/rw.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Adrien Niyonshuti", photo: "assets/famous/rw-sportsperson.jpg" },
+      { role: "movieStar", name: "Sonia Rolland", photo: "assets/famous/rw-movie-star.jpg" },
+      { role: "famousPerson", name: "Paul Rusesabagina", photo: "assets/famous/rw-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "st", name: "São Tomé and Príncipe", continent: "Africa", capital: "São Tomé", population: 209607, populationYear: 2024, populationSource: "census",
+    language: "Portuguese", religion: "Christianity", currency: "São Tomé and Príncipe dobra", currencyCode: "STN",
+    hdi: 0.642, hdiYear: 2025, gdpPerCapita: 4043.90, gdpYear: 2025, flag: "assets/flags/st.svg",
+    neighbours: [], map: "assets/maps/st.svg",
+    peoples: {
+      map: "assets/maps/st-peoples.svg",
+      key: [{ colours: [0], text: "Portuguese" }],
+    },
+    religions: {
+      map: "assets/maps/st-religions.svg",
+      key: [{ religions: [{ name: "Christianity", share: 81.1 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "Carlos Vila Nova", photo: "assets/leaders/st-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Américo Ramos", photo: "assets/leaders/st.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Luís Leal", photo: "assets/famous/st-sportsperson.jpg", wikipedia: "Luís_Leal_(footballer,_born_1987)" },
+      { role: "famousPerson", name: "Manuel Pinto da Costa", photo: "assets/famous/st-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "sn", name: "Senegal", continent: "Africa", capital: "Dakar", population: 18126390, populationYear: 2023, populationSource: "census",
+    language: "French", religion: "Islam", currency: "West African CFA franc", currencyCode: "XOF",
+    hdi: 0.543, hdiYear: 2025, gdpPerCapita: 2244.16, gdpYear: 2025, flag: "assets/flags/sn.svg",
+    neighbours: ["Gambia", "Guinea", "Guinea-Bissau", "Mali", "Mauritania"], map: "assets/maps/sn.svg",
+    peoples: {
+      map: "assets/maps/sn-peoples.svg",
+      key: [{ colours: [0], text: "French" }],
+    },
+    religions: {
+      map: "assets/maps/sn-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 91 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "Bassirou Diomaye Faye", photo: "assets/leaders/sn-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Ahmadou Al Aminou Lo", photo: "assets/leaders/sn.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Sadio Mané", photo: "assets/famous/sn-sportsperson.jpg" },
+      { role: "famousPerson", name: "Léopold Sédar Senghor", photo: "assets/famous/sn-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "sc", name: "Seychelles", continent: "Africa", capital: "Victoria", population: 119878, populationYear: 2022, populationSource: "census",
+    language: "Seychellois Creole, English, French", religion: "Catholicism", currency: "Seychellois rupee", currencyCode: "SCR",
+    hdi: 0.851, hdiYear: 2025, gdpPerCapita: 19449.38, gdpYear: 2025, flag: "assets/flags/sc.svg",
+    neighbours: [], map: "assets/maps/sc.svg",
+    peoples: {
+      map: "assets/maps/sc-peoples.svg",
+      key: [{ colours: [0], text: "Seychellois Creole, English and French" }],
+    },
+    religions: {
+      map: "assets/maps/sc-religions.svg",
+      key: [{ religions: [{ name: "Catholicism", share: 61.3 }] }],
+    },
+    leader: { title: "President", people: [{ name: "Patrick Herminie", photo: "assets/leaders/sc.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Lissa Labiche", photo: "assets/famous/sc-sportsperson.jpg" },
+      { role: "famousPerson", name: "James Michel", photo: "assets/famous/sc-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "sl", name: "Sierra Leone", continent: "Africa", capital: "Freetown", population: 7548702, populationYear: 2021, populationSource: "census",
+    language: "English", religion: "Islam", currency: "Sierra Leonean leone", currencyCode: "SLE",
+    hdi: 0.503, hdiYear: 2025, gdpPerCapita: 846.30, gdpYear: 2025, flag: "assets/flags/sl.svg",
+    neighbours: ["Guinea", "Liberia"], map: "assets/maps/sl.svg",
+    peoples: {
+      map: "assets/maps/sl-peoples.svg",
+      key: [{ colours: [0], text: "English" }],
+    },
+    religions: {
+      map: "assets/maps/sl-religions.svg",
+      key: [
+        { religions: [{ name: "Islam", share: 83.2 }] },
+        { place: "Eastern and Western", religions: [{ name: "Islam", share: 69.3 }, { name: "Christianity", share: 29.5 }] },
+      ],
+    },
+    leader: { title: "President", people: [{ name: "Julius Maada Bio", photo: "assets/leaders/sl.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Kei Kamara", photo: "assets/famous/sl-sportsperson.jpg" },
+      { role: "famousPerson", name: "Ishmael Beah", photo: "assets/famous/sl-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "so", name: "Somalia", continent: "Africa", capital: "Mogadishu", population: 19654739, populationYear: 2025, populationSource: "estimate",
+    language: "Somali, Arabic", religion: "Islam", currency: "Somali shilling", currencyCode: "SOS",
+    hdi: 0.416, hdiYear: 2025, gdpPerCapita: 673.32, gdpYear: 2025, flag: "assets/flags/so.svg",
+    neighbours: ["Djibouti", "Ethiopia", "Kenya"], map: "assets/maps/so.svg",
+    peoples: {
+      map: "assets/maps/so-peoples.svg",
+      key: [{ colours: [0], text: "Somali and Arabic" }],
+    },
+    religions: {
+      map: "assets/maps/so-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 99.9 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "Hassan Sheikh Mohamud", photo: "assets/leaders/so-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Hamza Abdi Barre", photo: "assets/leaders/so.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Abdi Bile", photo: "assets/famous/so-sportsperson.jpg" },
+      { role: "movieStar", name: "Barkhad Abdi", photo: "assets/famous/so-movie-star.jpg" },
+      { role: "famousPerson", name: "Waris Dirie", photo: "assets/famous/so-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "za", name: "South Africa", continent: "Africa", capital: "Pretoria", population: 62027503, populationYear: 2022, populationSource: "census",
+    language: "Zulu, Xhosa, Afrikaans, English", religion: "Christianity", currency: "South African rand", currencyCode: "ZAR",
+    hdi: 0.727, hdiYear: 2025, gdpPerCapita: 6944.82, gdpYear: 2025, flag: "assets/flags/za.svg",
+    neighbours: ["Botswana", "Eswatini", "Lesotho", "Mozambique", "Namibia", "Zimbabwe"], map: "assets/maps/za.svg",
+    peoples: {
+      map: "assets/maps/za-peoples.svg",
+      key: [{ colours: [0], text: "12 official languages, such as Zulu, Xhosa, Afrikaans and English" }],
+    },
+    religions: {
+      map: "assets/maps/za-religions.svg",
+      key: [{ religions: [{ name: "Christianity", share: 85.3 }] }],
+    },
+    leader: { title: "President", people: [{ name: "Cyril Ramaphosa", photo: "assets/leaders/za.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Siya Kolisi", photo: "assets/famous/za-sportsperson.jpg" },
+      { role: "movieStar", name: "Charlize Theron", photo: "assets/famous/za-movie-star.jpg" },
+      { role: "famousPerson", name: "Nelson Mandela", photo: "assets/famous/za-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "ss", name: "South Sudan", continent: "Africa", capital: "Juba", population: 8260490, populationYear: 2008, populationSource: "census",
+    language: "English", religion: "Christianity", currency: "South Sudanese pound", currencyCode: "SSP",
+    hdi: 0.41, hdiYear: 2025, gdpPerCapita: 1080.15, gdpYear: 2015, flag: "assets/flags/ss.svg",
+    neighbours: ["Central African Republic", "Democratic Republic of the Congo", "Ethiopia", "Kenya", "Sudan", "Uganda"], map: "assets/maps/ss.svg",
+    peoples: {
+      map: "assets/maps/ss-peoples.svg",
+      key: [{ colours: [0], text: "English" }],
+    },
+    religions: {
+      map: "assets/maps/ss-religions.svg",
+      key: [{ religions: [{ name: "Christianity", share: 60.5 }] }],
+    },
+    leader: { title: "President", people: [{ name: "Salva Kiir", photo: "assets/leaders/ss.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Luol Deng", photo: "assets/famous/ss-sportsperson.jpg" },
+      { role: "movieStar", name: "Ger Duany", photo: "assets/famous/ss-movie-star.jpg" },
+      { role: "famousPerson", name: "Alek Wek", photo: "assets/famous/ss-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "sd", name: "Sudan", continent: "Africa", capital: "Khartoum", population: 30894000, populationYear: 2008, populationSource: "census",
+    language: "Arabic, English", religion: "Islam", currency: "Sudanese pound", currencyCode: "SDG",
+    hdi: 0.489, hdiYear: 2025, gdpPerCapita: 1164.54, gdpYear: 2025, flag: "assets/flags/sd.svg",
+    neighbours: ["Central African Republic", "Chad", "Egypt", "Eritrea", "Ethiopia", "Libya", "South Sudan"], map: "assets/maps/sd.svg",
+    peoples: {
+      map: "assets/maps/sd-peoples.svg",
+      key: [{ colours: [0], text: "Arabic and English" }],
+    },
+    religions: {
+      map: "assets/maps/sd-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 97 }] }],
+    },
+    headOfState: { title: "Chairman of the Sovereignty Council", people: [{ name: "Abdel Fattah al-Burhan", photo: "assets/leaders/sd-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Kamil Idris", photo: "assets/leaders/sd.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Abubaker Kaki", photo: "assets/famous/sd-sportsperson.jpg" },
+      { role: "famousPerson", name: "Tayeb Salih", photo: "assets/famous/sd-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "tz", name: "Tanzania", continent: "Africa", capital: "Dodoma", population: 61741120, populationYear: 2022, populationSource: "census",
+    language: "Swahili, English", religion: "Christianity", currency: "Tanzanian shilling", currencyCode: "TZS",
+    hdi: 0.57, hdiYear: 2025, gdpPerCapita: 1318.82, gdpYear: 2025, flag: "assets/flags/tz.svg",
+    neighbours: ["Burundi", "Democratic Republic of the Congo", "Kenya", "Malawi", "Mozambique", "Rwanda", "Uganda", "Zambia"], map: "assets/maps/tz.svg",
+    peoples: {
+      map: "assets/maps/tz-peoples.svg",
+      key: [{ colours: [0], text: "Swahili and English" }],
+    },
+    religions: {
+      map: "assets/maps/tz-religions.svg",
+      key: [{ religions: [{ name: "Christianity", share: 57 }] }],
+    },
+    leader: { title: "President", people: [{ name: "Samia Suluhu Hassan", photo: "assets/leaders/tz.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Mbwana Samatta", photo: "assets/famous/tz-sportsperson.jpg" },
+      { role: "famousPerson", name: "Julius Nyerere", photo: "assets/famous/tz-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "tg", name: "Togo", continent: "Africa", capital: "Lomé", population: 8095498, populationYear: 2022, populationSource: "census",
+    language: "French", religion: "Christianity", currency: "West African CFA franc", currencyCode: "XOF",
+    hdi: 0.582, hdiYear: 2025, gdpPerCapita: 1383.90, gdpYear: 2025, flag: "assets/flags/tg.svg",
+    neighbours: ["Benin", "Burkina Faso", "Ghana"], map: "assets/maps/tg.svg",
+    peoples: {
+      map: "assets/maps/tg-peoples.svg",
+      key: [{ colours: [0], text: "French" }],
+    },
+    religions: {
+      map: "assets/maps/tg-religions.svg",
+      key: [{ religions: [{ name: "Christianity", share: 49.2 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "Jean-Lucien Savi de Tové", photo: "assets/leaders/tg-head-of-state.jpg" }] },
+    leader: { title: "President of the Council of Ministers", people: [{ name: "Faure Gnassingbé", photo: "assets/leaders/tg.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Emmanuel Adebayor", photo: "assets/famous/tg-sportsperson.jpg" },
+      { role: "famousPerson", name: "Sylvanus Olympio", photo: "assets/famous/tg-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "tn", name: "Tunisia", continent: "Africa", capital: "Tunis", population: 11972169, populationYear: 2024, populationSource: "census",
+    language: "Arabic", religion: "Islam", currency: "Tunisian dinar", currencyCode: "TND",
+    hdi: 0.746, hdiYear: 2025, gdpPerCapita: 4638.51, gdpYear: 2025, flag: "assets/flags/tn.svg",
+    neighbours: ["Algeria", "Libya"], map: "assets/maps/tn.svg",
+    peoples: {
+      map: "assets/maps/tn-peoples.svg",
+      key: [{ colours: [0], text: "Arabic" }],
+    },
+    religions: {
+      map: "assets/maps/tn-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 99 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "Kais Saied", photo: "assets/leaders/tn-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Sara Zaafarani", photo: "assets/leaders/tn.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Ons Jabeur", photo: "assets/famous/tn-sportsperson.jpg" },
+      { role: "movieStar", name: "Hend Sabry", photo: "assets/famous/tn-movie-star.jpg" },
+      { role: "famousPerson", name: "Habib Bourguiba", photo: "assets/famous/tn-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "ug", name: "Uganda", continent: "Africa", capital: "Kampala", population: 45905417, populationYear: 2024, populationSource: "census",
+    language: "English, Swahili", religion: "Christianity", currency: "Ugandan shilling", currencyCode: "UGX",
+    hdi: 0.585, hdiYear: 2025, gdpPerCapita: 1206.30, gdpYear: 2025, flag: "assets/flags/ug.svg",
+    neighbours: ["Democratic Republic of the Congo", "Kenya", "Rwanda", "South Sudan", "Tanzania"], map: "assets/maps/ug.svg",
+    peoples: {
+      map: "assets/maps/ug-peoples.svg",
+      key: [{ colours: [0], text: "English and Swahili" }],
+    },
+    religions: {
+      map: "assets/maps/ug-religions.svg",
+      key: [{ religions: [{ name: "Christianity", share: 81.7 }] }],
+    },
+    leader: { title: "President", people: [{ name: "Yoweri Museveni", photo: "assets/leaders/ug.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Joshua Cheptegei", photo: "assets/famous/ug-sportsperson.jpg" },
+      { role: "famousPerson", name: "Bobi Wine", photo: "assets/famous/ug-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "zm", name: "Zambia", continent: "Africa", capital: "Lusaka", population: 19693423, populationYear: 2022, populationSource: "census",
+    language: "English", religion: "Protestantism", currency: "Zambian kwacha", currencyCode: "ZMW",
+    hdi: 0.6, hdiYear: 2025, gdpPerCapita: 1427.32, gdpYear: 2025, flag: "assets/flags/zm.svg",
+    neighbours: ["Angola", "Botswana", "Democratic Republic of the Congo", "Malawi", "Mozambique", "Namibia", "Tanzania", "Zimbabwe"], map: "assets/maps/zm.svg",
+    peoples: {
+      map: "assets/maps/zm-peoples.svg",
+      key: [{ colours: [0], text: "English" }],
+    },
+    religions: {
+      map: "assets/maps/zm-religions.svg",
+      key: [{ religions: [{ name: "Protestantism", share: 74.5 }] }],
+    },
+    leader: { title: "President", people: [{ name: "Hakainde Hichilema", photo: "assets/leaders/zm.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Barbra Banda", photo: "assets/famous/zm-sportsperson.jpg" },
+      { role: "famousPerson", name: "Kenneth Kaunda", photo: "assets/famous/zm-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "zw", name: "Zimbabwe", continent: "Africa", capital: "Harare", population: 15178957, populationYear: 2022, populationSource: "census",
+    language: "Shona, Ndebele, English", religion: "Protestantism", currency: "Zimbabwe gold", currencyCode: "ZWG",
+    hdi: 0.626, hdiYear: 2025, gdpPerCapita: 2876.78, gdpYear: 2025, flag: "assets/flags/zw.svg",
+    neighbours: ["Botswana", "Mozambique", "South Africa", "Zambia"], map: "assets/maps/zw.svg",
+    peoples: {
+      map: "assets/maps/zw-peoples.svg",
+      key: [{ colours: [0], text: "16 official languages, such as Shona, Ndebele and English" }],
+    },
+    religions: {
+      map: "assets/maps/zw-religions.svg",
+      key: [{ religions: [{ name: "Protestantism", share: 69.2 }] }],
+    },
+    leader: { title: "President", people: [{ name: "Emmerson Mnangagwa", photo: "assets/leaders/zw.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Kirsty Coventry", photo: "assets/famous/zw-sportsperson.jpg" },
+      { role: "movieStar", name: "Danai Gurira", photo: "assets/famous/zw-movie-star.jpg" },
+      { role: "famousPerson", name: "Tsitsi Dangarembga", photo: "assets/famous/zw-famous-person.jpg" },
+    ],
+  },
 ];

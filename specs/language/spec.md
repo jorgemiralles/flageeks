@@ -212,17 +212,70 @@ Values that are the same in Spanish, such as `Portugal` and `Madrid`, are left o
 | United States | Estados Unidos | Washington D. C. |
 | Uruguay | Uruguay | Montevideo |
 | Venezuela | Venezuela | Caracas |
+| Algeria | Argelia | Argel |
+| Angola | Angola | Luanda |
+| Benin | Benín | Portonovo |
+| Botswana | Botsuana | Gaborone |
+| Burkina Faso | Burkina Faso | Uagadugú |
+| Burundi | Burundi | Gitega |
+| Cameroon | Camerún | Yaundé |
+| Cape Verde | Cabo Verde | Praia |
+| Central African Republic | República Centroafricana | Bangui |
+| Chad | Chad | Yamena |
+| Comoros | Comoras | Moroni |
+| Democratic Republic of the Congo | República Democrática del Congo | Kinsasa |
+| Djibouti | Yibuti | Yibuti |
+| Egypt | Egipto | El Cairo |
+| Equatorial Guinea | Guinea Ecuatorial | Ciudad de la Paz |
+| Eritrea | Eritrea | Asmara |
+| Eswatini | Esuatini | Mbabane |
+| Ethiopia | Etiopía | Adís Abeba |
+| Gabon | Gabón | Libreville |
+| Gambia | Gambia | Banjul |
+| Guinea | Guinea | Conakri |
+| Guinea-Bissau | Guinea-Bisáu | Bisáu |
+| Ivory Coast | Costa de Marfil | Yamusukro |
+| Kenya | Kenia | Nairobi |
+| Lesotho | Lesoto | Maseru |
+| Liberia | Liberia | Monrovia |
+| Libya | Libia | Trípoli |
+| Madagascar | Madagascar | Antananarivo |
+| Malawi | Malaui | Lilongüe |
+| Mali | Mali | Bamako |
+| Mauritania | Mauritania | Nuakchot |
+| Mauritius | Mauricio | Port Louis |
+| Morocco | Marruecos | Rabat |
+| Mozambique | Mozambique | Maputo |
+| Namibia | Namibia | Windhoek |
+| Niger | Níger | Niamey |
+| Nigeria | Nigeria | Abuya |
+| Republic of the Congo | República del Congo | Brazzaville |
+| Rwanda | Ruanda | Kigali |
+| São Tomé and Príncipe | Santo Tomé y Príncipe | Santo Tomé |
+| Senegal | Senegal | Dakar |
+| Seychelles | Seychelles | Victoria |
+| Sierra Leone | Sierra Leona | Freetown |
+| Somalia | Somalia | Mogadiscio |
+| South Africa | Sudáfrica | Pretoria |
+| South Sudan | Sudán del Sur | Yuba |
+| Sudan | Sudán | Jartum |
+| Tanzania | Tanzania | Dodoma |
+| Togo | Togo | Lomé |
+| Tunisia | Túnez | Túnez |
+| Uganda | Uganda | Kampala |
+| Zambia | Zambia | Lusaka |
+| Zimbabwe | Zimbabue | Harare |
 
-Neighbours that aren't in the app: Azerbaiyán, Bolivia, Brasil, Burkina Faso, Chile, China, Corea del Norte, Costa de Marfil, Georgia, Kazajistán, Marruecos, Mongolia, Paraguay, Togo, Turquía, Uruguay.
+Neighbours that aren't in the app: Azerbaiyán, China, Corea del Norte, Georgia, Israel, Kazajistán, Mongolia, Palestina, Sáhara Occidental, Turquía.
 
 ### Continents, languages, religions and currencies
 
 | Field | Values |
 |---|---|
 | Continents | África, América del Norte, América del Sur, Europa |
-| Languages | aimara, albanés, alemán, bielorruso, bosnio, búlgaro, catalán, checo, criollo haitiano, croata, danés, eslovaco, esloveno, español, estonio, finés, francés, griego, guaraní, húngaro, inglés, irlandés, islandés, italiano, letón, lituano, luxemburgués, macedonio, maltés, montenegrino, neerlandés, noruego, polaco, portugués, quechua, romanche, rumano, ruso, serbio, sueco, turco, ucraniano |
-| Religions | Catolicismo, Cristianismo, Cristianismo ortodoxo (Eastern Orthodoxy), Islam, Luteranismo. Also Protestantismo. Only on the maps of religions: Calvinismo, Hinduismo |
-| Currencies | Cedi ghanés, Corona checa, Corona danesa, Corona islandesa, Corona noruega, Corona sueca, Dinar macedonio, Dinar serbio, Esloti polaco, Euro, Forinto húngaro, Franco suizo, Grivna ucraniana, Lek albanés, Leu moldavo, Leu rumano, Libra esterlina, Marco convertible, Peso argentino, Rublo bielorruso, Rublo ruso. In America: Balboa panameño, Boliviano, Bolívar venezolano, Colón costarricense, Córdoba nicaragüense, Dólar bahameño, Dólar barbadense, Dólar beliceño, Dólar canadiense, Dólar de Trinidad y Tobago, Dólar del Caribe Oriental, Dólar estadounidense, Dólar guyanés, Dólar jamaicano, Dólar surinamés, Guaraní paraguayo, Gurde haitiano, Lempira hondureño, Peso chileno, Peso colombiano, Peso cubano, Peso dominicano, Peso mexicano, Peso uruguayo, Quetzal guatemalteco, Real brasileño, Sol peruano |
+| Languages | afar, afrikáans, aimara, albanés, alemán, amárico, amazig, árabe, bambara, bielorruso, bisa, bosnio, búlgaro, catalán, checo, comorense, criollo haitiano, criollo seychelense, croata, danés, diula, eslovaco, esloveno, español, estonio, finés, francés, fula, griego, guaraní, harari, hausa, húngaro, inglés, irlandés, islandés, italiano, kinyarwanda, kirundi, letón, lituano, luxemburgués, macedonio, malgache, maltés, montenegrino, mossi, ndebele, neerlandés, noruego, oromo, phuthi, polaco, portugués, quechua, romanche, rumano, ruso, sango, serbio, sesoto, shona, somalí, suajili, suazi, sueco, tigriña, turco, ucraniano, xhosa, zulú |
+| Religions | Catolicismo, Cristianismo, Cristianismo ortodoxo (Eastern Orthodoxy), Islam, Luteranismo. Also Hinduismo and Protestantismo. Only on the maps of religions: Calvinismo, Religiones tradicionales |
+| Currencies | Cedi ghanés, Corona checa, Corona danesa, Corona islandesa, Corona noruega, Corona sueca, Dinar macedonio, Dinar serbio, Esloti polaco, Euro, Forinto húngaro, Franco suizo, Grivna ucraniana, Lek albanés, Leu moldavo, Leu rumano, Libra esterlina, Marco convertible, Peso argentino, Rublo bielorruso, Rublo ruso. In America: Balboa panameño, Boliviano, Bolívar venezolano, Colón costarricense, Córdoba nicaragüense, Dólar bahameño, Dólar barbadense, Dólar beliceño, Dólar canadiense, Dólar de Trinidad y Tobago, Dólar del Caribe Oriental, Dólar estadounidense, Dólar guyanés, Dólar jamaicano, Dólar surinamés, Guaraní paraguayo, Gurde haitiano, Lempira hondureño, Peso chileno, Peso colombiano, Peso cubano, Peso dominicano, Peso mexicano, Peso uruguayo, Quetzal guatemalteco, Real brasileño, Sol peruano. In Africa: Ariari malgache, Bir etíope, Chelín keniano, Chelín somalí, Chelín tanzano, Chelín ugandés, Dalasi gambiano, Dinar argelino, Dinar libio, Dinar tunecino, Dírham marroquí, Dobra santotomense, Dólar liberiano, Dólar namibio, Escudo de Cabo Verde, Franco burundés, Franco CFA de África Central, Franco CFA de África Occidental, Franco comorense, Franco congoleño, Franco guineano, Franco ruandés, Franco yibutiano, Kuacha malauí, Kuacha zambiano, Kuanza angoleño, Leona sierraleonesa, Libra egipcia, Libra sudanesa, Libra sursudanesa, Lilangeni esuatiní, Loti lesotense, Metical mozambiqueño, Naira nigeriano, Nakfa eritreo, Oro zimbabuense, Pula botsuano, Rand sudafricano, Rupia mauriciana, Rupia seychellense, Uguiya mauritano |
 
 Spanish writes these in lowercase, so only the first letter of the whole value is a capital: `Neerlandés, francés, alemán`.
 
@@ -246,6 +299,9 @@ The options of `Intl.NumberFormat` are the same in both languages. In Spanish, f
 | Kiev | The form used by the RAE and CLDR, although English uses "Kyiv". |
 | Córdoba nicaragüense | CLDR says "córdoba oro", the official name of the banknotes. |
 | Washington D. C. | The Spanish form of the capital, without a comma. |
+| Costa de Marfil | CLDR says "Côte d'Ivoire". The Spanish name is the usual one. |
+| República del Congo | CLDR says "Congo". The long name tells it apart from its neighbour. |
+| Palestina | CLDR says "Territorios Palestinos". The short name is the one of the state. |
 | San Marino, Luxemburgo | Capitals with the same name as the country, as the RAE and CLDR list them. English adds "City". |
 | Ciudad del Vaticano | The same name as the country, like in English. |
 | Andorra la Vieja, La Valeta, Berna | Traditional Spanish forms, used by the RAE. |

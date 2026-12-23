@@ -118,6 +118,59 @@ neighbours: ["Andorra", "France", "Morocco", "Portugal"], map: "assets/maps/es.s
 | United States | Canada, Mexico |
 | Uruguay | Argentina, Brazil |
 | Venezuela | Brazil, Colombia, Guyana |
+| Algeria | Libya, Mali, Mauritania, Morocco, Niger, Tunisia, Western Sahara |
+| Angola | Democratic Republic of the Congo, Namibia, Republic of the Congo, Zambia |
+| Benin | Burkina Faso, Niger, Nigeria, Togo |
+| Botswana | Namibia, South Africa, Zambia, Zimbabwe |
+| Burkina Faso | Benin, Ghana, Ivory Coast, Mali, Niger, Togo |
+| Burundi | Democratic Republic of the Congo, Rwanda, Tanzania |
+| Cameroon | Central African Republic, Chad, Equatorial Guinea, Gabon, Nigeria, Republic of the Congo |
+| Cape Verde | None |
+| Central African Republic | Cameroon, Chad, Democratic Republic of the Congo, Republic of the Congo, South Sudan, Sudan |
+| Chad | Cameroon, Central African Republic, Libya, Niger, Nigeria, Sudan |
+| Comoros | None |
+| Democratic Republic of the Congo | Angola, Burundi, Central African Republic, Republic of the Congo, Rwanda, South Sudan, Tanzania, Uganda, Zambia |
+| Djibouti | Eritrea, Ethiopia, Somalia |
+| Egypt | Israel, Libya, Palestine, Sudan |
+| Equatorial Guinea | Cameroon, Gabon |
+| Eritrea | Djibouti, Ethiopia, Sudan |
+| Eswatini | Mozambique, South Africa |
+| Ethiopia | Djibouti, Eritrea, Kenya, Somalia, South Sudan, Sudan |
+| Gabon | Cameroon, Equatorial Guinea, Republic of the Congo |
+| Gambia | Senegal |
+| Guinea | Guinea-Bissau, Ivory Coast, Liberia, Mali, Senegal, Sierra Leone |
+| Guinea-Bissau | Guinea, Senegal |
+| Ivory Coast | Burkina Faso, Ghana, Guinea, Liberia, Mali |
+| Kenya | Ethiopia, Somalia, South Sudan, Tanzania, Uganda |
+| Lesotho | South Africa |
+| Liberia | Guinea, Ivory Coast, Sierra Leone |
+| Libya | Algeria, Chad, Egypt, Niger, Sudan, Tunisia |
+| Madagascar | None |
+| Malawi | Mozambique, Tanzania, Zambia |
+| Mali | Algeria, Burkina Faso, Guinea, Ivory Coast, Mauritania, Niger, Senegal |
+| Mauritania | Algeria, Mali, Senegal, Western Sahara |
+| Mauritius | None |
+| Morocco | Algeria, Spain, Western Sahara |
+| Mozambique | Eswatini, Malawi, South Africa, Tanzania, Zambia, Zimbabwe |
+| Namibia | Angola, Botswana, South Africa, Zambia |
+| Niger | Algeria, Benin, Burkina Faso, Chad, Libya, Mali, Nigeria |
+| Nigeria | Benin, Cameroon, Chad, Niger |
+| Republic of the Congo | Angola, Cameroon, Central African Republic, Democratic Republic of the Congo, Gabon |
+| Rwanda | Burundi, Democratic Republic of the Congo, Tanzania, Uganda |
+| São Tomé and Príncipe | None |
+| Senegal | Gambia, Guinea, Guinea-Bissau, Mali, Mauritania |
+| Seychelles | None |
+| Sierra Leone | Guinea, Liberia |
+| Somalia | Djibouti, Ethiopia, Kenya |
+| South Africa | Botswana, Eswatini, Lesotho, Mozambique, Namibia, Zimbabwe |
+| South Sudan | Central African Republic, Democratic Republic of the Congo, Ethiopia, Kenya, Sudan, Uganda |
+| Sudan | Central African Republic, Chad, Egypt, Eritrea, Ethiopia, Libya, South Sudan |
+| Tanzania | Burundi, Democratic Republic of the Congo, Kenya, Malawi, Mozambique, Rwanda, Uganda, Zambia |
+| Togo | Benin, Burkina Faso, Ghana |
+| Tunisia | Algeria, Libya |
+| Uganda | Democratic Republic of the Congo, Kenya, Rwanda, South Sudan, Tanzania |
+| Zambia | Angola, Botswana, Democratic Republic of the Congo, Malawi, Mozambique, Namibia, Tanzania, Zimbabwe |
+| Zimbabwe | Botswana, Mozambique, South Africa, Zambia |
 
 ### Choices in the data
 
@@ -133,13 +186,20 @@ Borders follow the United Nations, like the list of countries and the population
 | French Guiana | Not a neighbour of Brazil and Suriname, because it is a territory of France. |
 | Hans Island | Canada and Greenland share it, but Greenland is a territory of Denmark, so it isn't a border. |
 | Guyana | Drawn with the Essequibo region, which it governs and Venezuela claims. |
+| Western Sahara | Drawn apart from Morocco, with its name, as a neighbour of Algeria, Mauritania and Morocco, because the United Nations lists it as a non-self-governing territory. |
+| Somaliland | Drawn as part of Somalia, without a line. |
+| Palestine and Israel | Both are named as neighbours of Egypt. |
+| Abyei | Drawn in Sudan, as in the standard edition of Natural Earth. South Sudan claims it, and the other edition leaves it empty. |
+| Bir Tawil | Neither Egypt nor Sudan claims it, so it is drawn as other land, without a name. |
+| Halaib | Drawn in Egypt, which governs it. Sudan claims it. |
+| Ilemi | Drawn as in Natural Earth, in Kenya. |
 
 ### Sources
 
 | Data | Source |
 |---|---|
 | Neighbours | [List of countries and territories by number of land borders](https://en.wikipedia.org/wiki/List_of_countries_and_territories_by_number_of_land_borders), compared with the borders in the map data |
-| Map shapes | [Natural Earth](https://www.naturalearthdata.com/) 1:10m countries, public domain, in the edition that shows Crimea in Ukraine (`ne_10m_admin_0_countries_ukr`). The Kosovo line comes from the standard edition. |
+| Map shapes | [Natural Earth](https://www.naturalearthdata.com/) 1:10m countries, public domain, in the edition that shows Crimea in Ukraine (`ne_10m_admin_0_countries_ukr`). The Kosovo line, and Sudan with Abyei, come from the standard edition. |
 
 ## 3. Maps
 

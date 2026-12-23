@@ -6,7 +6,7 @@ Feature: Slide between countries
   Background:
     Given there are many available countries
     And the first two are "Argentina" and "Spain"
-    And the last one is "Venezuela"
+    And the last one is "Zimbabwe"
 
   Scenario Outline: The cards slide in the direction I move
     Given I am learning "<current>"
@@ -30,7 +30,7 @@ Feature: Slide between countries
     Then the "Spain" card slides out to the right
     And the "Argentina" card slides in from the left
     When I swipe the card to the right
-    Then I see the name "Venezuela"
+    Then I see the name "Zimbabwe"
     When I swipe the card to the left
     Then I see the name "Argentina"
 
@@ -74,7 +74,7 @@ Feature: Slide between countries
     And I see the name "Argentina"
 
   Scenario: Moving again doesn't wait for the slide to end
-    Given I am learning "Venezuela"
+    Given I am learning "Zimbabwe"
     When I press the next arrow twice quickly
     Then I see the name "Spain"
     And I see only one card when the slide ends

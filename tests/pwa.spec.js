@@ -2,10 +2,12 @@
 import { expect, test } from "@playwright/test";
 import { pressArrow } from "./helpers.js";
 
-const COUNTRY_COUNT = 81;
+const COUNTRY_COUNT = 134;
 const APP_FILE_COUNT = 25;
-const PHOTO_COUNT = 327;
-const EXTRA_MAP_COUNT = 162; // A map of peoples and a map of religions per country.
+const PHOTO_COUNT = 529;
+const EXTRA_MAP_COUNT = 268; // A map of peoples and a map of religions per country.
+
+test.describe.configure({ timeout: 90_000 }); // Longer than the wait for the saved files.
 
 let problems = [];
 
@@ -31,7 +33,7 @@ async function openHomeAndSave(page) {
           const cache = await caches.open("flageeks");
           return navigator.serviceWorker.controller ? (await cache.keys()).length : 0;
         }),
-      { timeout: 15_000 }, // The maps and photos are saved a few at a time.
+      { timeout: 60_000 }, // The maps and photos are saved a few at a time, and there are more than a thousand files.
     )
     .toBe(APP_FILE_COUNT + 2 * COUNTRY_COUNT + PHOTO_COUNT + EXTRA_MAP_COUNT); // A flag and a map per country, the photos and the extra maps.
 }
@@ -96,7 +98,7 @@ test("The connection fails while the app opens", async ({ page, context }) => {
 
 test("Flags and maps I have never seen are shown without a connection", async ({ page, context }) => {
   test.slow(); // It visits every country.
-  await page.emulateMedia({ reducedMotion: "reduce" }); // Don't wait for 81 slides.
+  await page.emulateMedia({ reducedMotion: "reduce" }); // Don't wait for 134 slides.
   await openHomeAndSave(page);
   await loseConnection(context);
   await page.locator("#learn-button").click();
