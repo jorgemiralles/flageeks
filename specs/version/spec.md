@@ -9,7 +9,7 @@
 This feature adds:
 
 - A **footer** at the bottom of the home screen only, with the version of the app and the date it was updated, in the current language.
-- A **git tag** with the same number after a `v`, `v0.10.2`, on the commit of `main` that publishes it.
+- A **git tag** with the same number after a `v`, `v0.10.3`, on the commit of `main` that publishes it.
 
 There is no build step, so the version and the date are written by hand in one place, `js/versions.js`, and change only with a new version. A push to `main` that isn't a new version leaves them as they are.
 
@@ -37,7 +37,7 @@ The first one in `VERSIONS` is the version of the app:
 
 ```js
 export const VERSIONS = [
-  { version: "0.10.2", date: "2026-12-23" }, // The day this version was published.
+  { version: "0.10.3", date: "2026-12-23" }, // The day this version was published.
   // …
 ];
 ```
@@ -46,7 +46,7 @@ export const VERSIONS = [
 
 | Key | English | Spanish |
 |---|---|---|
-| `version(version, date)` | Version 0.10.2 · Updated December 23, 2026 | Versión 0.10.2 · Actualizada el 23 de diciembre de 2026 |
+| `version(version, date)` | Version 0.10.3 · Updated December 23, 2026 | Versión 0.10.3 · Actualizada el 23 de diciembre de 2026 |
 
 The date is formatted with `Intl.DateTimeFormat`, with `dateStyle: "long"`, in `en-US` and `es-ES` like the figures. An ISO date without a time is midnight UTC, so the format uses `timeZone: "UTC"`: otherwise it would show the day before in America.
 
