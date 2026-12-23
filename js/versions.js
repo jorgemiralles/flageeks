@@ -3,6 +3,14 @@
 // Only data, without imports: js/version.js loads the published copy again to look for a new version.
 export const VERSIONS = [
   {
+    version: "0.20.0",
+    date: "2026-12-24",
+    news: {
+      en: ["The search can show only the countries of one continent"],
+      es: ["El buscador puede mostrar solo los países de un continente"],
+    },
+  },
+  {
     version: "0.19.0",
     date: "2026-12-23",
     news: {
