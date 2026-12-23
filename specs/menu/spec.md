@@ -9,7 +9,7 @@
 This feature adds:
 
 - A **menu button**, with three horizontal lines, in the top right corner of the home screen only.
-- A **menu screen**, which takes the place of the home screen when it is open. It has a **Home** button, a title, and a **Settings** section with the language and theme pickers. The pickers themselves, their ids and how they save choices don't change.
+- A **menu screen**, which takes the place of the home screen when it is open. It has a **Home** button, a title, and a **Settings** section with the language, theme and sound pickers. The sound picker is described in [`specs/quiz/spec.md`](../quiz/spec.md). The language and theme pickers, their ids and how they save choices don't change.
 
 ### Out of scope
 
@@ -37,6 +37,7 @@ The menu screen is a new section of `<main>`, between `#home` and `#learn`:
     <h2 id="settings-title" data-text="settings">Settings</h2>
     <div id="language-picker"><!-- unchanged --></div>
     <div id="theme-picker"><!-- unchanged --></div>
+    <div id="sound-picker"><!-- in specs/quiz/spec.md --></div>
   </section>
 </section>
 ```

@@ -40,6 +40,69 @@ Feature: Guess the country of a flag
     Then "Italy" is still marked as wrong
     And I still see the text "Not this one. This is the flag of Spain."
 
+  Scenario: A right answer has a cheerful sound
+    Given the quiz shows the flag of "Spain"
+    When I press "Spain"
+    Then I hear two short notes at once, the second higher than the first
+
+  Scenario: A wrong answer has a different sound
+    Given the quiz shows the flag of "Spain"
+    When I press "Italy"
+    Then I hear two short notes at once, the second lower than the first
+    And they are lower than the notes of a right answer
+
+  Scenario: Only the answers have a sound
+    Given I am on the home page
+    When I press the "Quiz" button
+    Then I hear nothing
+    When I press a country
+    Then I hear its sound once
+    When I press the "Next flag" button
+    Then I hear nothing
+
+  Scenario: Turning the sounds off is remembered
+    Given I have never changed the sound
+    When I open the menu
+    Then I see a "Sound" picker with the options "On" and "Off"
+    And it shows "On"
+    When I choose "Off"
+    And I open the home page again
+    Then the "Sound" picker in the menu shows "Off"
+    When I press the "Home" button
+    And I press the "Quiz" button
+    And I press a country
+    Then I hear nothing
+    And I see whether it was right or wrong
+
+  Scenario: Turning the sounds on again
+    Given I have turned the sound off
+    When I choose "On" in the "Sound" picker in the menu
+    And I go to the quiz and press a country
+    Then I hear the sound of a right or a wrong answer
+
+  Scenario: The sounds can be turned off when choices cannot be saved
+    Given my browser does not allow the app to save data
+    When I choose "Off" in the "Sound" picker in the menu
+    And I go to the quiz and press a country
+    Then I hear nothing
+
+  Scenario: The sounds work without a connection
+    Given I have opened the home page once with a connection
+    And the app has finished saving its files
+    When I lose the connection
+    And I open the home page again
+    And I press the "Quiz" button
+    And I press a country
+    Then I hear the sound of a right or a wrong answer
+
+  Scenario: The quiz works when it cannot play sounds
+    Given my browser does not allow the app to play sounds
+    And the quiz shows the flag of "Spain"
+    When I press "Italy"
+    Then I hear nothing
+    And I see the text "Not this one. This is the flag of Spain."
+    And I see the "Next flag" button
+
   Scenario: Going on to another flag
     Given the quiz shows the flag of "Spain"
     And I have pressed "Spain"

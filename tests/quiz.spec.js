@@ -12,6 +12,9 @@ const NAMES = {
   ru: "Russia", se: "Sweden", si: "Slovenia", sk: "Slovakia", sm: "San Marino", ua: "Ukraine", va: "Vatican City",
 };
 
+const RIGHT_NOTES = [523.25, 783.99];
+const WRONG_NOTES = [311.13, 233.08];
+
 let problems = [];
 
 test.beforeEach(async ({ page }) => {
@@ -19,6 +22,15 @@ test.beforeEach(async ({ page }) => {
   page.on("pageerror", (error) => problems.push(`Page error: ${error.message}`));
   page.on("response", (response) => {
     if (response.status() >= 400) problems.push(`${response.status()} ${response.url()}`);
+  });
+  // Keeps the frequency of each note that the app plays.
+  await page.addInitScript(() => {
+    window.notes = [];
+    const { start } = OscillatorNode.prototype;
+    OscillatorNode.prototype.start = function (...args) {
+      window.notes.push(Number(this.frequency.value.toFixed(2)));
+      return start.apply(this, args);
+    };
   });
   await page.goto("./");
   await page.locator("#quiz-button").click();
@@ -35,6 +47,9 @@ async function readQuestion(page) {
   return { country, options: await page.locator(".quiz-option").allTextContents() };
 }
 
+/** Returns the notes played since the page was opened. */
+const notes = (page) => page.evaluate(() => window.notes);
+
 test("Choosing the right country", async ({ page }) => {
   await expect(page.locator("#quiz-question")).toHaveText("Which country has this flag?");
   await expect(page.locator("#quiz-flag")).toHaveAttribute("alt", "Flag to guess");
@@ -42,14 +57,17 @@ test("Choosing the right country", async ({ page }) => {
   const { country, options } = await readQuestion(page);
   expect(new Set(options).size).toBe(4);
   expect(options).toContain(country);
+  expect(await notes(page)).toEqual([]);
 
   await page.locator(".quiz-option").nth(options.indexOf(country)).click();
   await expect(page.locator('[data-mark="right"]')).toHaveText(country);
   await expect(page.locator('[data-mark="wrong"]')).toHaveCount(0);
   await expect(page.locator("#quiz-result")).toHaveText(`Correct! This is the flag of ${country}.`);
+  expect(await notes(page)).toEqual(RIGHT_NOTES);
 
   await page.locator("#quiz-next").click();
   expect((await readQuestion(page)).country).not.toBe(country);
+  expect(await notes(page)).toEqual(RIGHT_NOTES);
   await expect(page.locator("[data-mark]")).toHaveCount(0);
   await expect(page.locator("#quiz-next")).toBeHidden();
 });
@@ -61,4 +79,5 @@ test("Choosing a wrong country shows the right one", async ({ page }) => {
   await expect(page.locator('[data-mark="wrong"]')).toHaveText(wrong);
   await expect(page.locator('[data-mark="right"]')).toHaveText(country);
   await expect(page.locator("#quiz-result")).toHaveText(`Not this one. This is the flag of ${country}.`);
+  expect(await notes(page)).toEqual(WRONG_NOTES);
 });

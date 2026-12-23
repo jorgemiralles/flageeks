@@ -26,6 +26,8 @@ test("The menu screen shows the settings", async ({ page }) => {
   await expect(page.locator("#language-select")).toHaveAccessibleName("Language");
   await expect(page.locator("#theme-select")).toBeInViewport({ ratio: 1 });
   await expect(page.locator("#theme-select")).toHaveAccessibleName("Theme");
+  await expect(page.locator("#sound-select")).toBeInViewport({ ratio: 1 });
+  await expect(page.locator("#sound-select")).toHaveAccessibleName("Sound");
   await expect(page.locator("#learn-button")).toBeHidden();
 });
 

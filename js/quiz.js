@@ -1,6 +1,7 @@
 import { COUNTRIES } from "./countries.js";
 import { showImage } from "./images.js";
 import { getTexts, translate } from "./language.js";
+import { playRight, playWrong } from "./sound.js";
 
 const question = document.getElementById("quiz-question");
 const flag = document.getElementById("quiz-flag");
@@ -38,10 +39,12 @@ export function newQuestion() {
   question.focus();
 }
 
-/** Marks the right country, and the chosen one if it is another. */
+/** Plays the sound of the answer. Marks the right country, and the chosen one if it is another. */
 function choose(index) {
   const isRight = options[index] === answer;
   const name = translate("name", answer.name);
+  if (isRight) playRight();
+  else playWrong();
   if (!isRight) buttons[index].dataset.mark = "wrong";
   buttons[options.indexOf(answer)].dataset.mark = "right";
   result.textContent = isRight ? getTexts().quizRight(name) : getTexts().quizWrong(name);

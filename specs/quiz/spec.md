@@ -10,12 +10,14 @@ This feature adds:
 
 - A **Quiz** button on the home screen, below **Learn**.
 - A **quiz screen**, which shows a random flag and four countries. After an answer, it marks the right country, and the chosen one if it was wrong, and offers the next flag.
+- A **sound** with each answer, one for a right answer and another for a wrong one.
+- A **sound picker** in the settings of the menu, to turn the sounds off. The choice is remembered in that browser.
 
 The questions go on until the user leaves, and use every country in `COUNTRIES`, so new countries are included without changes.
 
 ### Out of scope
 
-Scores, streaks, a fixed number of questions, a timer, difficulty levels, saving results, other kinds of question (capitals, maps), and choosing similar flags as wrong options on purpose.
+Scores, streaks, a fixed number of questions, a timer, difficulty levels, saving results, a volume control (the device has one), other kinds of question (capitals, maps), and choosing similar flags as wrong options on purpose.
 
 ## 2. HTML structure (`index.html`)
 
@@ -44,6 +46,18 @@ A new section of `<main>`, after `#learn`:
 </section>
 ```
 
+In `#settings`, on the menu screen, after `#theme-picker`:
+
+```html
+<div id="sound-picker">
+  <label for="sound-select" data-text="sound">Sound</label>
+  <select id="sound-select" autocomplete="off">
+    <option value="on" data-text="soundOn">On</option>
+    <option value="off" data-text="soundOff">Off</option>
+  </select>
+</div>
+```
+
 ## 3. Texts (`js/texts.js`)
 
 | Key | English | Spanish |
@@ -54,6 +68,9 @@ A new section of `<main>`, after `#learn`:
 | `quizRight(name)` | Correct! This is the flag of {name}. | ¡Correcto! Es la bandera de {name}. |
 | `quizWrong(name)` | Not this one. This is the flag of {name}. | No es esa. Es la bandera de {name}. |
 | `quizNext` | Next flag | Siguiente bandera |
+| `sound` | Sound | Sonido |
+| `soundOn` | On | Activado |
+| `soundOff` | Off | Desactivado |
 
 The names of the countries come from `translate("name", name)`.
 
@@ -72,9 +89,29 @@ State:
 |---|---|
 | `shuffle(items)` | Return a shuffled copy (Fisher–Yates, with `Math.random()`). |
 | `newQuestion()` | Choose a random `answer`, different from the previous one, and three other countries, and shuffle the four. Show the flag and the names, remove the marks and the result, enable the options, hide `#quiz-next`, and move the focus to `#quiz-question`. |
-| `choose(index)` | Mark the option of `answer` as right and, if it is another one, the chosen option as wrong. Disable the four options, write the result, show `#quiz-next` and move the focus to it. |
+| `choose(index)` | Play the sound of a right or a wrong answer. Mark the option of `answer` as right and, if it is another one, the chosen option as wrong. Disable the four options, write the result, show `#quiz-next` and move the focus to it. |
 
 The marks are `data-mark="right"` and `data-mark="wrong"` on the buttons.
+
+### The sounds (`js/sound.js`, new)
+
+The browser makes the sounds with the Web Audio API, so there are no audio files to save or license. The module is added to `APP_FILES` in `sw.js`.
+
+| Function | Responsibility |
+|---|---|
+| `playRight()`, `playWrong()` | Exported. Play the notes of that answer. |
+| `play(notes)` | Do nothing if the picker shows `off`. Otherwise, create the only `AudioContext` the first time, resume it if the browser has paused it, and play the notes one after another, `0.12` s apart. |
+
+| Answer | First note | Second note |
+|---|---|---|
+| Right | 523.25 Hz (C5) | 783.99 Hz (G5) |
+| Wrong | 311.13 Hz (E♭4) | 233.08 Hz (B♭3) |
+
+Each note is an oscillator with a `triangle` wave, which small phone speakers play better than a plain low tone. Its volume rises to `0.25` in 10 ms and fades out in 0.3 s, so that it doesn't click.
+
+Browsers allow sound only after the user has pressed something. The context is therefore created in the first answer, not when the page loads. If sound isn't available, `play()` does nothing and the quiz goes on.
+
+The sound is on until the user turns it off. **Off** is saved as `localStorage["flageeks-sound"] = "off"`, and **On** removes it. When the module loads, it shows the saved choice in the picker. When storage is blocked, the picker still works, but the choice lasts only until the page is closed or reloaded.
 
 ### The screens (`js/app.js`)
 
@@ -99,6 +136,14 @@ The marks are `data-mark="right"` and `data-mark="wrong"` on the buttons.
 | Choosing the right country | `choose()` → `data-mark="right"`, `quizRight` |
 | Choosing a wrong country shows the right one | `choose()` → both marks, `quizWrong` |
 | Each flag can be answered only once | `choose()` disables the options |
+| A right answer has a cheerful sound | `choose()` → `playRight()` |
+| A wrong answer has a different sound | `choose()` → `playWrong()` |
+| Only the answers have a sound | only `choose()` plays sounds, and it runs once per flag |
+| Turning the sounds off is remembered | `#sound-select`, `localStorage`, `play()` |
+| Turning the sounds on again | `change` on `#sound-select` removes the saved choice |
+| The sounds can be turned off when choices cannot be saved | `try`/`catch` around `localStorage`; `play()` reads the picker |
+| The sounds work without a connection | no audio files; `js/sound.js` in `APP_FILES` |
+| The quiz works when it cannot play sounds | `play()` ignores errors |
 | Going on to another flag | `#quiz-next` → `newQuestion()` leaves out the previous `answer` |
 | Flags and options are random | `shuffle()` |
 | Going home and coming back starts with a new flag | `#quiz-home-button` → `showHome()`; `showQuiz()` → `newQuestion()` |
@@ -114,6 +159,7 @@ The marks are `data-mark="right"` and `data-mark="wrong"` on the buttons.
 ## 5. Styling (`css/styles.css`)
 
 - **Home screen:** the two buttons are pills of the same width, one above the other. **Learn** keeps the accent colour, and **Quiz** is violet, in the `--quiz` colour (`--quiz-hover` under the pointer) with `--on-accent` text, so that it stands out as much and isn't confused with it.
+- **Sound picker:** a row in the settings, like the theme picker.
 - **Quiz screen:** centred in the window like the menu, and it scrolls inside when the window is too short. The **Home** button looks as it does on the other screens.
 - **Card:** `min(360px, 100vw - 2rem)` wide, in the `--surface` colour with the same rounded corners and shadow as the country card. The flag is full width, 3:2, with a 1px border.
 - **Options:** a grid of two columns and two rows of equal height, at least 44px high. Long names wrap inside their button. Under 480px the names are smaller (`0.875rem`), so that the longest words fit beside the mark.
@@ -125,3 +171,4 @@ The marks are `data-mark="right"` and `data-mark="wrong"` on the buttons.
 - The `alt` of the flag never names the country.
 - The result is announced through `role="status"`.
 - The focus goes to the question with each new flag and to **Next flag** after an answer, so it is never lost on a disabled or hidden button.
+- The sounds only repeat what the marks and the result already say, so nobody needs to hear them.
