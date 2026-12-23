@@ -3,6 +3,22 @@
 // Only data, without imports: js/version.js loads the published copy again to look for a new version.
 export const VERSIONS = [
   {
+    version: "0.17.0",
+    date: "2026-12-23",
+    news: {
+      en: [
+        "Your flags: the home page shows how many flags you know, and which ones you still have to learn",
+        "Each flag has a level from 0 to 3, which goes up and down with your answers in the quiz",
+        "You can also choose the level of a flag yourself, in Your flags and in Learn",
+      ],
+      es: [
+        "Tus banderas: la página de inicio muestra cuántas banderas te sabes y cuáles te faltan por aprender",
+        "Cada bandera tiene un nivel del 0 al 3, que sube y baja con tus respuestas en el test",
+        "También puedes elegir tú el nivel de una bandera, en Tus banderas y en Aprender",
+      ],
+    },
+  },
+  {
     version: "0.16.0",
     date: "2026-12-23",
     news: {
