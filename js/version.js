@@ -6,6 +6,7 @@ const MINUTE = 60 * SECOND;
 const WAIT_ON_RETURN = MINUTE; // Coming back to the app often doesn't look for a new version each time.
 const WAIT_ON_SCREEN = 10 * MINUTE;
 const TIMER = 30 * SECOND; // Also the wait after a failed request.
+const LONGEST_REQUEST = 10 * SECOND;
 
 const [current] = VERSIONS;
 
@@ -17,6 +18,7 @@ const FORMATS = { en: createFormat("en-US"), es: createFormat("es-ES") };
 const versionText = document.getElementById("version-text");
 const updateText = document.getElementById("update-text");
 const updateButton = document.getElementById("update-button");
+const checkButton = document.getElementById("check-button");
 const newsButton = document.getElementById("news-button");
 const dialog = document.getElementById("news");
 const list = document.getElementById("news-list");
@@ -24,31 +26,52 @@ const list = document.getElementById("news-list");
 let newer = []; // The published versions that are newer than the open one, from the newest.
 let lastLook = Date.now(); // The app has just been opened, so it is the latest version.
 let failed = false; // The last request failed, so the app looks again soon.
+let asked = false; // "Check for updates" has been pressed, so versions without news are offered too.
+let message = ""; // The key of the text that answers "Check for updates", or nothing.
 
 const formatDate = (date) => FORMATS[getLanguage()].format(new Date(date));
 
 function renderVersion() {
   const texts = getTexts();
   versionText.textContent = texts.version(current.version, formatDate(current.date));
-  const ready = newer.some(({ news }) => news);
-  updateText.textContent = ready ? texts.versionReady(newer[0].version) : "";
-  updateText.hidden = !ready;
+  const ready = message !== "checking" && newer.some(({ news }) => news || asked);
+  updateText.textContent = ready ? texts.versionReady(newer[0].version) : (texts[message] ?? "");
+  updateText.hidden = !updateText.textContent;
   updateButton.hidden = !ready;
 }
+
+/** Fails when the time for a request has passed. */
+const stopWaiting = () =>
+  new Promise((_, reject) => setTimeout(() => reject(new Error("No answer")), LONGEST_REQUEST));
 
 /** Loads the published versions and compares them with the open one. */
 async function findUpdate() {
   try {
     // With another address each time, because the browser never loads the same module twice.
-    const { VERSIONS: published } = await import(`./versions.js?latest=${Date.now()}`);
+    const { VERSIONS: published } = await Promise.race([
+      import(`./versions.js?latest=${Date.now()}`),
+      stopWaiting(),
+    ]);
     lastLook = Date.now();
     failed = false;
+    message = "";
     // If the open version isn't in the list, nothing is newer.
     newer = published.slice(0, Math.max(0, published.findIndex(({ version }) => version === current.version)));
     renderVersion();
   } catch {
     failed = true; // There is no connection, which is common when a phone has just woken up.
   }
+}
+
+/** Looks for a new version at once, and always says what it found. */
+async function checkNow() {
+  if (message === "checking") return;
+  asked = true;
+  message = "checking";
+  renderVersion();
+  await findUpdate();
+  message = failed ? "checkFailed" : "latest"; // A newer version is shown instead of these.
+  renderVersion();
 }
 
 function createVersion({ version, date, news }) {
@@ -90,6 +113,7 @@ setInterval(() => {
   if (!document.hidden && (failed || Date.now() - lastLook >= WAIT_ON_SCREEN)) findUpdate();
 }, TIMER);
 
+checkButton.addEventListener("click", checkNow);
 updateButton.addEventListener("click", () => location.reload());
 newsButton.addEventListener("click", () => {
   renderNews();
