@@ -31,11 +31,14 @@
   --lang-5: light-dark(#c0392b, #f08a7e);
   --lang-6: light-dark(#0f8a8a, #5ccfcf);
   --lang-7: light-dark(#6b6b2a, #c4c46a);
-  --religion-christianity: light-dark(#f0c878, #6e5524);
-  --religion-catholicism: light-dark(#f2b8a0, #7a4632);
-  --religion-eastern-orthodoxy: light-dark(#b9c4f0, #414f8c);
-  --religion-lutheranism: light-dark(#d9c2ea, #5e4478);
-  --religion-islam: light-dark(#a5d8b0, #2f6440);
+  /* The colours of the maps of religions: light, medium and dark, so that the two of every stripe can be told apart. */
+  --religion-christianity: light-dark(#f2d58a, #f6db8f);
+  --religion-catholicism: light-dark(#fbd9c8, #fef1eb);
+  --religion-eastern-orthodoxy: light-dark(#667ad0, #6d86ea);
+  --religion-lutheranism: light-dark(#e3cdf2, #ebd5f9);
+  --religion-protestantism: light-dark(#9a5fc0, #b76bda);
+  --religion-calvinism: light-dark(#4d1a52, #741174);
+  --religion-islam: light-dark(#0c3a1e, #064c23);
 }
 
 :root[data-theme="light"] {
@@ -452,7 +455,7 @@ img.loading {
   user-select: none;
 }
 
-/* The maps of peoples, only on the Spain card. */
+/* The maps of peoples and of religions, and their keys. */
 .card .peoples {
   margin-top: 0.5rem;
 }
@@ -491,6 +494,11 @@ img.loading {
 /* The colours of a swatch are set by js/app.js: one is solid, two or three are stripes, as on the map. */
 .card .swatch.colours-2 {
   background: repeating-linear-gradient(-45deg, var(--swatch-1) 0 3px, var(--swatch-2) 3px 6px);
+}
+
+/* On the maps of religions, the stripe of the main religion is twice as wide as the second one. */
+#religions-key .swatch.colours-2 {
+  background: repeating-linear-gradient(-45deg, var(--swatch-1) 0 4px, var(--swatch-2) 4px 6px);
 }
 
 .card .swatch.colours-3 {

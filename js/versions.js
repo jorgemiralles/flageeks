@@ -2,7 +2,14 @@
 // "news" has the changes that people can notice. A version without any has no "news".
 // Only data, without imports: js/version.js loads the published copy again to look for a new version.
 export const VERSIONS = [
-  { version: "0.9.1", date: "2026-12-23" },
+  {
+    version: "0.10.0",
+    date: "2026-12-23",
+    news: {
+      en: ["Map of religions with the main religion of each region, stripes where a second one is large, and a key with the percentages"],
+      es: ["Mapa de religiones con la religión principal de cada región, rayas donde hay una segunda importante y una leyenda con los porcentajes"],
+    },
+  },
   {
     version: "0.9.0",
     date: "2026-12-23",

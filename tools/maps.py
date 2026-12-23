@@ -19,7 +19,6 @@ import sys
 import tempfile
 import urllib.request
 from pathlib import Path
-from xml.sax.saxutils import escape
 
 import numpy as np
 import shapely
@@ -148,14 +147,14 @@ def path_data(shapes):
     return "".join(line_data(ring.coords[:-1]) + "z" for ring in rings)
 
 
-def name_size(name, em, lines=None):
-    lines = lines or TWO_LINES.get(name, [name])
+def name_size(name, em):
+    lines = TWO_LINES.get(name, [name])
     return max(FONT.getlength(line) for line in lines) / 100 * em * 1.06, em * (len(lines) - 0.05)
 
 
-def find_positions(name, area, is_country, is_small, country, neighbours, land, circle, em, fixed, lines=None):
-    """Lists the places where a name can go, best first, with a cost for each one. Lines replace the name's own ones."""
-    width, height = name_size(name, em, lines)
+def find_positions(name, area, is_country, is_small, country, neighbours, land, circle, em, fixed):
+    """Lists the places where a name can go, best first, with a cost for each one."""
+    width, height = name_size(name, em)
     largest = max(polygons(area), key=lambda p: p.area)
     target = largest.representative_point()
     if fixed:
@@ -472,15 +471,18 @@ def read_provinces():
     return provinces
 
 
-def stripes(area, colours):
-    """Diagonal bands over an area: {colour: shape}, without the first colour, which fills the area."""
+def stripes(area, colours, width=STRIPE):
+    """Diagonal bands over an area: {colour: shape}, without the first colour, which fills the area.
+
+    A colour that is there twice in a row has bands twice as wide.
+    """
     left, top, right, bottom = area.bounds
     height = bottom - top + 2
     bands = {}
-    for index, x in enumerate(np.arange(left - STRIPE, right + height + STRIPE, STRIPE)):
+    for index, x in enumerate(np.arange(left - width, right + height + width, width)):
         colour = colours[index % len(colours)]
         if colour != colours[0]:
-            band = shapely.Polygon([(x, top - 1), (x + STRIPE, top - 1), (x + STRIPE - height, bottom + 1), (x - height, bottom + 1)])
+            band = shapely.Polygon([(x, top - 1), (x + width, top - 1), (x + width - height, bottom + 1), (x - height, bottom + 1)])
             bands.setdefault(colour, []).append(band)
     return {colour: unary_union(b).intersection(area) for colour, b in bands.items()}
 
@@ -611,145 +613,153 @@ def draw_base(group, land, has_canaries):
     return svg
 
 
+def draw_areas(group, areas, land, has_canaries, variable, wide_first=False, borders=False):
+    """Draws areas in their colours, with stripes where they have several: [(colours, shape)].
+
+    With wide_first, the stripes of the first colour are 4 units wide and the others 2. With borders, areas of the same
+    colour keep the one between them.
+    """
+    def outline(shapes):
+        return "".join(path_data(shape) for shape in shapes) if borders else path_data(unary_union(shapes))
+
+    svg = draw_base(group, land, has_canaries)
+    # Each area in its first colour, with its borders.
+    fills = {}
+    for colours, area in areas:
+        fills.setdefault(colours[0], []).append(area)
+    for colour, shapes in sorted(fills.items()):
+        svg.append(f'    <path fill="var({variable(colour)})" {AREA_STYLE} d="{outline(shapes)}"/>')
+    # Then the stripes, and the borders again over them.
+    bands, striped = {}, []
+    for colours, area in areas:
+        if len(colours) > 1:
+            striped.append(area)
+            bands_of_area = stripes(area, (colours[0], *colours), 2) if wide_first else stripes(area, colours)
+            for colour, band in bands_of_area.items():
+                bands.setdefault(colour, []).append(band)
+    for colour, shapes in sorted(bands.items()):
+        svg.append(f'    <path fill="var({variable(colour)})" d="{path_data(unary_union(shapes))}"/>')
+    if striped:
+        svg.append(f'    <path fill="none" {AREA_STYLE} d="{outline(striped)}"/>')
+    svg.append("  </g>")
+    return "\n".join([*svg, "</svg>", ""])
+
+
 def draw_peoples(name, world, provinces, kosovo):
     """Draws assets/maps/<code>-peoples.svg: the official languages of a country, by area."""
     cleaned, land, has_canaries = cut_areas(name, world, provinces, kosovo, LANGUAGE_AREAS.get(name, []), (0,))
-    svg = draw_base("languages", land, has_canaries)
-    # Each area in its first colour, with its borders.
-    fills = {}
-    for colours, area in cleaned:
-        fills.setdefault(colours[0], []).append(area)
-    for colour, shapes in sorted(fills.items()):
-        svg.append(f'    <path fill="var(--lang-{colour})" {AREA_STYLE} d="{path_data(unary_union(shapes))}"/>')
-    # Then the stripes, and the borders again over them.
-    bands, striped = {}, []
-    for colours, area in cleaned:
-        if len(colours) > 1:
-            striped.append(area)
-            for colour, band in stripes(area, colours).items():
-                bands.setdefault(colour, []).append(band)
-    for colour, shapes in sorted(bands.items()):
-        svg.append(f'    <path fill="var(--lang-{colour})" d="{path_data(unary_union(shapes))}"/>')
-    if striped:
-        svg.append(f'    <path fill="none" {AREA_STYLE} d="{path_data(unary_union(striped))}"/>')
-    svg.append("  </g>")
-    return "\n".join([*svg, "</svg>", ""])
+    return draw_areas("languages", cleaned, land, has_canaries, lambda colour: f"--lang-{colour}")
 
 
-# The parts of the countries whose main religion changes: {country: {area: Natural Earth regions, as in LANGUAGE_AREAS}}.
-# The names are those in js/countries.js. The area that isn't here takes the rest. See specs/religions/spec.md.
+# The regions of each line of the key of the maps of religions, in the order of js/countries.js, as in LANGUAGE_AREAS.
+# None takes the rest. The countries that aren't here have one line. See specs/religions/spec.md.
 RELIGION_AREAS = {
-    "Albania": {"Lezhë": ["Lezhë"]},
-    "Bosnia and Herzegovina": {
-        "Republika Srpska": ["Banja Luka", "Bijeljina", "Doboj", "Foča", "Sarajevo-romanija", "Trebinje", "Vlasenica"],
-        "Brčko District": ["Brčko Distrikt"],
-    },
-    "Bulgaria": {"Kardzhali, Razgrad and Smolyan": ["Kardzhali", "Razgrad", "Smolyan"]},
-    "Ghana": {"Northern, Savannah and North East": ["Northern"]},
-    "Montenegro": {"Gusinje, Plav, Rožaje and Ulcinj": ["Plav", "Rožaje", "Ulcinj"]},
-    "North Macedonia": {
-        "21 municipalities": [
-            "Aračinovo", "Bogovinje", "Brvenica", "Centar župa", "Čair", "Čaška", "Debar", "Dolneni", "Gostivar",
-            "Kičevo", "Drugovo", "Oslomej", "Vraneštica", "Zajas",  # The last four joined Kičevo in 2013.
-            "Lipkovo", "Mavrovo and Rostusa", "Plasnica", "Saraj", "Struga", "Studeničani", "Šuto Orizari", "Tearce",
-            "Tetovo", "Vrapcište", "Želino",
+    "Albania": [
+        None,
+        ["Lezhë"],
+        ["Shkodër"],
+        ["Gjirokastër"],
+    ],
+    "Bosnia and Herzegovina": [
+        None,
+        ["Banja Luka", "Bijeljina", "Doboj", "Foča", "Sarajevo-romanija", "Trebinje", "Vlasenica"],
+        ["Central Bosnia"],
+        ["Posavina", "West Herzegovina", "West Bosnia"],
+        ["Herzegovina-Neretva"],
+        ["Brčko Distrikt"],
+    ],
+    "Bulgaria": [
+        None,
+        ["Shumen", "Silistra", "Targovishte"],
+        ["Razgrad", "Smolyan"],
+        ["Kardzhali"],
+    ],
+    "Estonia": [
+        ["Harju", "Ida-Viru"],
+        None,
+    ],
+    "Germany": [
+        None,
+        ["Baden-Württemberg", "Nordrhein-Westfalen", "Rheinland-Pfalz"],
+        ["Bayern", "Saarland"],
+    ],
+    "Ghana": [
+        None,
+        ["Northern"],
+        ["Upper East", "Upper West"],
+    ],
+    "Hungary": [
+        None,
+        ["Szabolcs-Szatmár-Bereg", "Nyíregyháza"],
+        ["Hajdú-Bihar", "Debrecen"],
+    ],
+    "Montenegro": [
+        None,
+        ["Bar", "Berane", "Bijelo Polje"],
+        ["Plav", "Rožaje", "Ulcinj"],
+    ],
+    "Netherlands": [
+        None,
+        ["Limburg", "Noord-Brabant", "Noord-Holland"],
+    ],
+    "North Macedonia": [
+        None,
+        [
+            "Aračinovo", "Bogovinje", "Centar župa", "Čair", "Debar", "Lipkovo", "Mavrovo and Rostusa", "Plasnica",
+            "Saraj", "Studeničani", "Šuto Orizari", "Tearce", "Tetovo", "Vrapcište", "Želino",
         ],
-    },
-    "Romania": {"Covasna and Harghita": ["Covasna", "Harghita"]},
-    "Serbia": {"North Bačka": ["Severno-Backi"], "Kosovo": ["Kosovo"]},
-    "United Kingdom": {
-        "Northern Ireland": ["region:Northern Ireland"],
-        "Scotland": ["region:Eastern", "region:South Western", "region:North Eastern", "region:Highlands and Islands"],
-        "Wales": ["region:West Wales and the Valleys", "region:East Wales"],
-    },
+        ["Butel", "Gazi Baba", "Gradsko", "Jegunovce", "Karbinci", "Konče", "Kruševo", "Kumanovo", "Resen", "Sopište", "Vasilevo"],
+        ["Brvenica", "Čaška", "Dolneni", "Gostivar", "Kičevo", "Drugovo", "Oslomej", "Vraneštica", "Zajas", "Struga"],
+    ],
+    "Romania": [
+        None,
+        ["Mures"],
+        ["Satu Mare"],
+        ["Harghita"],
+        ["Covasna"],
+    ],
+    "Serbia": [
+        None,
+        ["Kosovo"],
+        ["Raški", "Pcinjski"],
+        ["Severno-Backi"],
+        ["Severno-Banatski"],
+    ],
+    "Switzerland": [
+        None,
+        ["Zürich", "Basel-Landschaft", "Thurgau", "Appenzell Ausserrhoden", "Glarus"],
+        ["Bern", "Schaffhausen"],
+        ["Graubünden"],
+    ],
+    "United Kingdom": [
+        None,
+        ["region:Northern Ireland"],
+        ["region:Eastern", "region:South Western", "region:North Eastern", "region:Highlands and Islands"],
+        ["region:West Wales and the Valleys", "region:East Wales"],
+    ],
 }
-RELIGIONS_FONT = 0.8
-# Centre of a name, per country, when the automatic position isn't good. Keys are the English names of the areas.
-RELIGIONS_AT = {
-    "Bulgaria": {"Kardzhali, Razgrad and Smolyan": [136, 165]},
-    "Ghana": {"Northern, Savannah and North East": [146, 62]},
-    "Montenegro": {"Gusinje, Plav, Rožaje and Ulcinj": [212, 142]},
-    "Romania": {"Covasna and Harghita": [108, 62]},
-    "United Kingdom": {"Wales": [76, 150]},
-}
-
-
-def read_spanish_field(field):
-    """Returns {English: Spanish} of a field of js/spanish.js."""
-    source = (ROOT / "js" / "spanish.js").read_text(encoding="utf-8")
-    values = re.search(rf"\n  {field}: \{{(.*?)\}}", source, re.S)[1]
-    return dict(re.findall(r'"([^"]+)": "([^"]+)"', values))
 
 
 def read_religions(code):
-    """Returns {area: (religion, share)} of a country from js/countries.js. The share is None where there isn't one."""
+    """Returns the names of the religions of each entry of the key of a country, from js/countries.js."""
     source = (ROOT / "js" / "countries.js").read_text(encoding="utf-8")
-    areas = re.search(rf'"assets/maps/{code}-religions\.svg",\s*areas: \[(.*?)\]', source, re.S)[1]
-    entry = r'\{ name: "([^"]+)", religion: "([^"]+)"(?:, share: ([\d.]+))? \}'
-    return {name: (religion, float(share) if share else None) for name, religion, share in re.findall(entry, areas)}
+    key = re.search(rf'"assets/maps/{code}-religions\.svg",\s*key: \[(.*?)\],\n    ', source, re.S)[1]
+    return [tuple(re.findall(r'name: "([^"]+)"', entry)) for entry in re.findall(r"religions: \[(.*?)\]", key)]
 
 
-def format_share(share, language):
-    """46.3% in English and 46,3 % in Spanish, with a no-break space, as Intl.NumberFormat writes them."""
-    return f"{share:g}%" if language == "en" else f"{share:g}".replace(".", ",") + "\u00a0%"
-
-
-def draw_religions(name, code, world, provinces, kosovo, spanish_names):
-    """Draws assets/maps/<code>-religions.svg: the main religion of a country, or of its parts, with its share."""
+def draw_religions(name, code, world, provinces, kosovo):
+    """Draws assets/maps/<code>-religions.svg: the main religions of a country, by area."""
     religions = read_religions(code)
-    parts = RELIGION_AREAS.get(name, {})
-    rest = [area for area in religions if area not in parts]
-    if len(rest) != 1 or not set(parts) <= set(religions):
-        sys.exit(f"{name}: the areas in js/countries.js don't match RELIGION_AREAS.")
-    cleaned, land, has_canaries = cut_areas(name, world, provinces, kosovo, list(parts.items()), rest[0])
-    areas = dict(cleaned)
-    svg = draw_base("religions", land, has_canaries)
-
-    def kind(religion):
-        return religion.lower().replace(" ", "-")
-
-    for religion in dict.fromkeys(religion for religion, _ in religions.values()):
-        data = "".join(path_data(areas[area]) for area in religions if religions[area][0] == religion)
-        svg.append(f'    <path class="{kind(religion)}" fill="var(--religion-{kind(religion)})" {AREA_STYLE} d="{data}"/>')
-    svg.append("  </g>")
-
-    em = NAME_SIZE * RELIGIONS_FONT
-    inner = box(0, 0, FRAME_WIDTH, FRAME_HEIGHT)
-    everything = unary_union(list(areas.values()))
-    spanish_areas = {**spanish_names, **read_spanish_field("area")}
-    spanish_religions = read_spanish_field("religion")
-    for language in ["en", "es"]:
-        labels = {}
-        for area, (religion, share) in religions.items():
-            first = area
-            if language == "es":
-                first, religion = spanish_areas.get(area, area), spanish_religions.get(religion, religion)
-            labels[area] = [first, religion if share is None else f"{religion} {format_share(share, language)}"]
-        positions = place_names({
-            area: find_positions(
-                area, areas[area].intersection(inner), False, False, MultiPolygon(), everything, land, None, em,
-                RELIGIONS_AT.get(name, {}).get(area), labels[area],
-            )
-            for area in religions
-        })
-        lines, texts = [], []
-        for area, (_, x, y, label, pointer, _) in positions.items():
-            if pointer is not None and not label.contains(Point(pointer.coords[-1])):  # No line under the name itself.
-                (x1, y1), (x2, y2) = pointer.coords
-                lines.append(f'    <path stroke="var(--text)" stroke-width=".8" d="M{x1:.1f} {y1:.1f}L{x2:.1f} {y2:.1f}"/>')
-            # The outline takes the colour of the area under the middle of the name.
-            middle = Point(x, y)
-            under = [other for other, shapes in areas.items() if shapes.contains(middle)]
-            behind = f"--religion-{kind(religions[under[0]][0])}" if under else ("--map-land" if land.contains(middle) else "--map-sea")
-            first, second = (escape(line) for line in labels[area])
-            baseline = y + em * 0.33 - em * 0.5
-            texts.append(
-                f'    <text x="{x:.1f}" y="{baseline:.1f}" text-anchor="middle" fill="var(--text)" '
-                f'stroke="var({behind})" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" '
-                f'font-size="{RELIGIONS_FONT * 100:g}%">{first} <tspan x="{x:.1f}" dy="1em">{second}</tspan></text>'
-            )
-        svg += [f'  <g id="religions-names-{language}">', *lines, *texts, "  </g>"]
-    return "\n".join([*svg, "</svg>", ""])
+    regions = RELIGION_AREAS.get(name, [None])
+    if len(regions) != len(religions) or regions.count(None) != 1:
+        sys.exit(f"{name}: the key in js/countries.js doesn't match RELIGION_AREAS.")
+    parts = [(index, area) for index, area in enumerate(regions) if area]
+    cleaned, land, has_canaries = cut_areas(name, world, provinces, kosovo, parts, regions.index(None))
+    areas = [(religions[index], area) for index, area in cleaned]
+    return draw_areas(
+        "religions", areas, land, has_canaries,
+        lambda religion: f"--religion-{religion.lower().replace(' ', '-')}", wide_first=True, borders=True,
+    )
 
 
 def main():
@@ -777,7 +787,7 @@ def main():
         svg = draw_peoples(name, world, provinces, kosovo)
         (OUTPUT / f"{code}-peoples.svg").write_text(svg, encoding="utf-8", newline="\n")
         print(f"assets/maps/{code}-peoples.svg  {name}, peoples by language  {len(svg) / 1024:.0f} KB", flush=True)
-        svg = draw_religions(name, code, world, provinces, kosovo, spanish_names)
+        svg = draw_religions(name, code, world, provinces, kosovo)
         (OUTPUT / f"{code}-religions.svg").write_text(svg, encoding="utf-8", newline="\n")
         print(f"assets/maps/{code}-religions.svg  {name}, main religion  {len(svg) / 1024:.0f} KB", flush=True)
 

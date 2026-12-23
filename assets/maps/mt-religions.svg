@@ -1,11 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200">
   <g id="religions">
-    <path class="catholicism" fill="var(--religion-catholicism)" stroke="var(--map-line)" stroke-width=".7" stroke-linejoin="round" d="M223.4 124.7L222.9 111.6L220.2 106.5L204.7 101L186.9 85.7L178 82.1L136.1 77.3L142.9 71.2L146.1 69.6L150.9 68.7L150.9 63.8L142.5 64.6L135.1 67L128.3 71.2L121.6 77.2L127.1 84L130.1 94.4L132.4 117.5L132.4 137.9L134.1 141L141.6 145.1L153.1 162.6L175.9 175.3L201.5 183.3L219.8 185.1L230.7 190L230.7 181.9L233.3 176.4L241.6 167.2L248.9 171.2L251.8 160.9L249.6 144.9L241.6 131.7L226.3 125.2zM48.2 17L48.6 22.6L50.5 29.7L48.9 36.8L57.5 42.4L67.9 46.9L78.9 50L88.7 50.7L98 48.7L112.3 42.2L121.6 41.8L128.1 37.1L117.8 26.1L100.7 15.1L87 10L54.6 14.8z"/>
-  </g>
-  <g id="religions-names-en">
-    <text x="177.3" y="112.4" text-anchor="middle" fill="var(--text)" stroke="var(--religion-catholicism)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" font-size="80%">Malta <tspan x="177.3" dy="1em">Catholicism 82.6%</tspan></text>
-  </g>
-  <g id="religions-names-es">
-    <text x="176.0" y="112.4" text-anchor="middle" fill="var(--text)" stroke="var(--religion-catholicism)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" font-size="80%">Malta <tspan x="176.0" dy="1em">Catolicismo 82,6 %</tspan></text>
+    <path fill="var(--religion-catholicism)" stroke="var(--map-line)" stroke-width=".7" stroke-linejoin="round" d="M223.4 124.7L222.9 111.6L220.2 106.5L204.7 101L186.9 85.7L178 82.1L136.1 77.3L142.9 71.2L146.1 69.6L150.9 68.7L150.9 63.8L142.5 64.6L135.1 67L128.3 71.2L121.6 77.2L127.1 84L130.1 94.4L132.4 117.5L132.4 137.9L134.1 141L141.6 145.1L153.1 162.6L175.9 175.3L201.5 183.3L219.8 185.1L230.7 190L230.7 181.9L233.3 176.4L241.6 167.2L248.9 171.2L251.8 160.9L249.6 144.9L241.6 131.7L226.3 125.2zM48.2 17L48.6 22.6L50.5 29.7L48.9 36.8L57.5 42.4L67.9 46.9L78.9 50L88.7 50.7L98 48.7L112.3 42.2L121.6 41.8L128.1 37.1L117.8 26.1L100.7 15.1L87 10L54.6 14.8z"/>
   </g>
 </svg>

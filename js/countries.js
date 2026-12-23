@@ -15,7 +15,7 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/ar-religions.svg",
-      areas: [{ name: "Argentina", religion: "Catholicism", share: 62.9 }],
+      key: [{ religions: [{ name: "Catholicism", share: 62.9 }] }],
     },
     leader: { title: "President", people: [{ name: "Javier Milei", photo: "assets/leaders/ar.jpg" }] },
     famous: [
@@ -41,7 +41,7 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/es-religions.svg",
-      areas: [{ name: "Spain", religion: "Catholicism", share: 54.4 }],
+      key: [{ religions: [{ name: "Catholicism", share: 54.4 }] }],
     },
     headOfState: { title: "King", people: [{ name: "Felipe VI", photo: "assets/leaders/es-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Pedro Sánchez", photo: "assets/leaders/es.jpg" }] },
@@ -62,9 +62,10 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/gh-religions.svg",
-      areas: [
-        { name: "Northern, Savannah and North East", religion: "Islam", share: 65.1 },
-        { name: "Rest of Ghana", religion: "Christianity", share: 77.9 },
+      key: [
+        { religions: [{ name: "Christianity", share: 80.5 }] },
+        { place: "Northern, Savannah and North East", religions: [{ name: "Islam", share: 65.1 }, { name: "Christianity", share: 22.3 }] },
+        { place: "Upper East and Upper West", religions: [{ name: "Christianity", share: 48 }, { name: "Islam", share: 36 }] },
       ],
     },
     leader: { title: "President", people: [{ name: "John Mahama", photo: "assets/leaders/gh.jpg" }] },
@@ -86,9 +87,11 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/al-religions.svg",
-      areas: [
-        { name: "Lezhë", religion: "Catholicism", share: 74.4 },
-        { name: "Rest of Albania", religion: "Islam", share: 52.1 },
+      key: [
+        { religions: [{ name: "Islam", share: 52.9 }] },
+        { place: "Lezhë", religions: [{ name: "Catholicism", share: 74.4 }] },
+        { place: "Shkodër", religions: [{ name: "Islam", share: 47.3 }, { name: "Catholicism", share: 43.5 }] },
+        { place: "Gjirokastër", religions: [{ name: "Islam", share: 35.4 }, { name: "Eastern Orthodoxy", share: 25.3 }] },
       ],
     },
     headOfState: { title: "President", people: [{ name: "Bajram Begaj", photo: "assets/leaders/al-head-of-state.jpg" }] },
@@ -109,7 +112,7 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/ad-religions.svg",
-      areas: [{ name: "Andorra", religion: "Catholicism", share: 64 }],
+      key: [{ religions: [{ name: "Catholicism", share: 64 }] }],
     },
     headOfState: {
       title: "Co-Princes",
@@ -138,7 +141,7 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/at-religions.svg",
-      areas: [{ name: "Austria", religion: "Catholicism", share: 55.2 }],
+      key: [{ religions: [{ name: "Catholicism", share: 55.2 }] }],
     },
     headOfState: { title: "President", people: [{ name: "Alexander Van der Bellen", photo: "assets/leaders/at-head-of-state.jpg" }] },
     leader: { title: "Chancellor", people: [{ name: "Christian Stocker", photo: "assets/leaders/at.jpg" }] },
@@ -159,7 +162,7 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/by-religions.svg",
-      areas: [{ name: "Belarus", religion: "Eastern Orthodoxy", share: 53 }],
+      key: [{ religions: [{ name: "Eastern Orthodoxy", share: 53 }] }],
     },
     headOfState: { title: "President", people: [{ name: "Alexander Lukashenko", photo: "assets/leaders/by-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Alexander Turchin", photo: "assets/leaders/by.jpg" }] },
@@ -184,7 +187,7 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/be-religions.svg",
-      areas: [{ name: "Belgium", religion: "Christianity", share: 34 }],
+      key: [{ religions: [{ name: "Christianity", share: 34 }] }],
     },
     headOfState: { title: "King", people: [{ name: "Philippe", wikipedia: "Philippe_of_Belgium", photo: "assets/leaders/be-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Bart De Wever", photo: "assets/leaders/be.jpg" }] },
@@ -205,10 +208,13 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/ba-religions.svg",
-      areas: [
-        { name: "Federation of B&H", religion: "Islam", share: 71.3 },
-        { name: "Republika Srpska", religion: "Eastern Orthodoxy", share: 81.4 },
-        { name: "Brčko District", religion: "Islam", share: 42.9 },
+      key: [
+        { religions: [{ name: "Islam", share: 87.2 }] },
+        { place: "Republika Srpska", religions: [{ name: "Eastern Orthodoxy", share: 81.4 }] },
+        { place: "Central Bosnia", religions: [{ name: "Islam", share: 58 }, { name: "Catholicism", share: 37.7 }] },
+        { place: "Posavina, West Herzegovina and Canton 10", religions: [{ name: "Catholicism", share: 85.7 }] },
+        { place: "Herzegovina-Neretva", religions: [{ name: "Catholicism", share: 52.7 }, { name: "Islam", share: 41.2 }] },
+        { place: "Brčko District", religions: [{ name: "Islam", share: 42.9 }, { name: "Eastern Orthodoxy", share: 34.5 }] },
       ],
     },
     headOfState: { title: "Chairwoman of the Presidency", people: [{ name: "Željka Cvijanović", photo: "assets/leaders/ba-head-of-state.jpg" }] },
@@ -229,9 +235,11 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/bg-religions.svg",
-      areas: [
-        { name: "Kardzhali, Razgrad and Smolyan", religion: "Islam", share: 53.1 },
-        { name: "Rest of Bulgaria", religion: "Eastern Orthodoxy", share: 65 },
+      key: [
+        { religions: [{ name: "Eastern Orthodoxy", share: 66.2 }] },
+        { place: "Shumen, Silistra and Targovishte", religions: [{ name: "Eastern Orthodoxy", share: 44.5 }, { name: "Islam", share: 35.4 }] },
+        { place: "Razgrad and Smolyan", religions: [{ name: "Islam", share: 46.3 }, { name: "Eastern Orthodoxy", share: 28.2 }] },
+        { place: "Kardzhali", religions: [{ name: "Islam", share: 62.8 }] },
       ],
     },
     headOfState: { title: "President", people: [{ name: "Iliana Iotova", photo: "assets/leaders/bg-head-of-state.jpg" }] },
@@ -257,7 +265,7 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/hr-religions.svg",
-      areas: [{ name: "Croatia", religion: "Catholicism", share: 83 }],
+      key: [{ religions: [{ name: "Catholicism", share: 83 }] }],
     },
     headOfState: { title: "President", people: [{ name: "Zoran Milanović", photo: "assets/leaders/hr-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Andrej Plenković", photo: "assets/leaders/hr.jpg" }] },
@@ -278,7 +286,7 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/cy-religions.svg",
-      areas: [{ name: "Cyprus", religion: "Eastern Orthodoxy", share: 74.5 }],
+      key: [{ religions: [{ name: "Eastern Orthodoxy", share: 74.5 }] }],
     },
     leader: { title: "President", people: [{ name: "Nikos Christodoulides", photo: "assets/leaders/cy.jpg" }] },
     famous: [
@@ -297,7 +305,7 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/cz-religions.svg",
-      areas: [{ name: "Czechia", religion: "Christianity", share: 11.7 }],
+      key: [{ religions: [{ name: "Christianity", share: 11.7 }] }],
     },
     headOfState: { title: "President", people: [{ name: "Petr Pavel", photo: "assets/leaders/cz-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Andrej Babiš", photo: "assets/leaders/cz.jpg" }] },
@@ -317,7 +325,7 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/dk-religions.svg",
-      areas: [{ name: "Denmark", religion: "Lutheranism", share: 69.8 }],
+      key: [{ religions: [{ name: "Lutheranism", share: 69.8 }] }],
     },
     headOfState: { title: "King", people: [{ name: "Frederik X", photo: "assets/leaders/dk-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Mette Frederiksen", photo: "assets/leaders/dk.jpg" }] },
@@ -338,7 +346,10 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/ee-religions.svg",
-      areas: [{ name: "Estonia", religion: "Christianity", share: 26.7 }],
+      key: [
+        { place: "Harju and Ida-Viru", religions: [{ name: "Eastern Orthodoxy", share: 24.8 }] },
+        { religions: [{ name: "Lutheranism", share: 10.1 }] },
+      ],
     },
     headOfState: { title: "President", people: [{ name: "Ülle Madise", photo: "assets/leaders/ee-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Kristen Michal", photo: "assets/leaders/ee.jpg" }] },
@@ -363,7 +374,7 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/fi-religions.svg",
-      areas: [{ name: "Finland", religion: "Lutheranism", share: 62.2 }],
+      key: [{ religions: [{ name: "Lutheranism", share: 62.2 }] }],
     },
     headOfState: { title: "President", people: [{ name: "Alexander Stubb", photo: "assets/leaders/fi-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Petteri Orpo", photo: "assets/leaders/fi.jpg" }] },
@@ -383,7 +394,7 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/fr-religions.svg",
-      areas: [{ name: "France", religion: "Christianity", share: 38 }],
+      key: [{ religions: [{ name: "Christianity", share: 38 }] }],
     },
     headOfState: { title: "President", people: [{ name: "Emmanuel Macron", photo: "assets/leaders/fr-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Sébastien Lecornu", photo: "assets/leaders/fr.jpg" }] },
@@ -408,7 +419,11 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/de-religions.svg",
-      areas: [{ name: "Germany", religion: "Christianity", share: 46.3 }],
+      key: [
+        { religions: [{ name: "Protestantism", share: 25.4 }] },
+        { place: "Baden-Württemberg, North Rhine-Westphalia and Rhineland-Palatinate", religions: [{ name: "Catholicism", share: 32.9 }, { name: "Protestantism", share: 23.5 }] },
+        { place: "Bavaria and Saarland", religions: [{ name: "Catholicism", share: 44.6 }] },
+      ],
     },
     headOfState: { title: "President", people: [{ name: "Frank-Walter Steinmeier", photo: "assets/leaders/de-head-of-state.jpg" }] },
     leader: { title: "Chancellor", people: [{ name: "Friedrich Merz", photo: "assets/leaders/de.jpg" }] },
@@ -429,7 +444,7 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/gr-religions.svg",
-      areas: [{ name: "Greece", religion: "Eastern Orthodoxy", share: 81.4 }],
+      key: [{ religions: [{ name: "Eastern Orthodoxy", share: 81.4 }] }],
     },
     headOfState: { title: "President", people: [{ name: "Konstantinos Tasoulas", photo: "assets/leaders/gr-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Kyriakos Mitsotakis", photo: "assets/leaders/gr.jpg" }] },
@@ -450,7 +465,11 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/hu-religions.svg",
-      areas: [{ name: "Hungary", religion: "Christianity", share: 42.5 }],
+      key: [
+        { religions: [{ name: "Catholicism", share: 31.4 }] },
+        { place: "Szabolcs-Szatmár-Bereg", religions: [{ name: "Calvinism", share: 29.7 }, { name: "Catholicism", share: 25.8 }] },
+        { place: "Hajdú-Bihar", religions: [{ name: "Calvinism", share: 23.7 }] },
+      ],
     },
     headOfState: { title: "President", people: [{ name: "András Baka", photo: "assets/leaders/hu-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Péter Magyar", photo: "assets/leaders/hu.jpg" }] },
@@ -471,7 +490,7 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/is-religions.svg",
-      areas: [{ name: "Iceland", religion: "Lutheranism", share: 61.6 }],
+      key: [{ religions: [{ name: "Lutheranism", share: 61.6 }] }],
     },
     headOfState: { title: "President", people: [{ name: "Halla Tómasdóttir", photo: "assets/leaders/is-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Kristrún Frostadóttir", photo: "assets/leaders/is.jpg" }] },
@@ -491,7 +510,7 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/ie-religions.svg",
-      areas: [{ name: "Ireland", religion: "Catholicism", share: 69.1 }],
+      key: [{ religions: [{ name: "Catholicism", share: 69.1 }] }],
     },
     headOfState: { title: "President", people: [{ name: "Catherine Connolly", photo: "assets/leaders/ie-head-of-state.jpg" }] },
     leader: { title: "Taoiseach", people: [{ name: "Micheál Martin", photo: "assets/leaders/ie.jpg" }] },
@@ -517,7 +536,7 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/it-religions.svg",
-      areas: [{ name: "Italy", religion: "Catholicism", share: 79.2 }],
+      key: [{ religions: [{ name: "Catholicism", share: 79.2 }] }],
     },
     headOfState: { title: "President", people: [{ name: "Sergio Mattarella", photo: "assets/leaders/it-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Giorgia Meloni", photo: "assets/leaders/it.jpg" }] },
@@ -538,7 +557,7 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/lv-religions.svg",
-      areas: [{ name: "Latvia", religion: "Christianity", share: 68.8 }],
+      key: [{ religions: [{ name: "Christianity", share: 68.8 }] }],
     },
     headOfState: { title: "President", people: [{ name: "Edgars Rinkēvičs", photo: "assets/leaders/lv-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Andris Kulbergs", photo: "assets/leaders/lv.jpg" }] },
@@ -558,7 +577,7 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/li-religions.svg",
-      areas: [{ name: "Liechtenstein", religion: "Catholicism", share: 69.6 }],
+      key: [{ religions: [{ name: "Catholicism", share: 69.6 }] }],
     },
     headOfState: { title: "Prince", people: [{ name: "Hans-Adam II", wikipedia: "Hans-Adam_II_of_Liechtenstein", photo: "assets/leaders/li-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Brigitte Haas", photo: "assets/leaders/li.jpg" }] },
@@ -577,7 +596,7 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/lt-religions.svg",
-      areas: [{ name: "Lithuania", religion: "Catholicism", share: 74.2 }],
+      key: [{ religions: [{ name: "Catholicism", share: 74.2 }] }],
     },
     headOfState: { title: "President", people: [{ name: "Gitanas Nausėda", photo: "assets/leaders/lt-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Mindaugas Sinkevičius", photo: "assets/leaders/lt.jpg" }] },
@@ -597,7 +616,7 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/lu-religions.svg",
-      areas: [{ name: "Luxembourg", religion: "Christianity", share: 53 }],
+      key: [{ religions: [{ name: "Christianity", share: 53 }] }],
     },
     headOfState: { title: "Grand Duke", people: [{ name: "Guillaume V", wikipedia: "Guillaume_V_of_Luxembourg", photo: "assets/leaders/lu-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Luc Frieden", photo: "assets/leaders/lu.jpg" }] },
@@ -618,7 +637,7 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/mt-religions.svg",
-      areas: [{ name: "Malta", religion: "Catholicism", share: 82.6 }],
+      key: [{ religions: [{ name: "Catholicism", share: 82.6 }] }],
     },
     headOfState: { title: "President", people: [{ name: "Myriam Spiteri Debono", photo: "assets/leaders/mt-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Robert Abela", photo: "assets/leaders/mt.jpg" }] },
@@ -642,7 +661,7 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/md-religions.svg",
-      areas: [{ name: "Moldova", religion: "Eastern Orthodoxy", share: 94.3 }],
+      key: [{ religions: [{ name: "Eastern Orthodoxy", share: 94.3 }] }],
     },
     headOfState: { title: "President", people: [{ name: "Maia Sandu", photo: "assets/leaders/md-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Vasile Tofan", photo: "assets/leaders/md.jpg" }] },
@@ -661,7 +680,7 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/mc-religions.svg",
-      areas: [{ name: "Monaco", religion: "Catholicism", share: 82.3 }],
+      key: [{ religions: [{ name: "Catholicism", share: 82.3 }] }],
     },
     headOfState: { title: "Sovereign Prince", people: [{ name: "Albert II", wikipedia: "Albert_II_of_Monaco", photo: "assets/leaders/mc-head-of-state.jpg" }] },
     leader: { title: "Minister of State", people: [{ name: "Christophe Mirmand", photo: "assets/leaders/mc.jpg" }] },
@@ -683,9 +702,10 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/me-religions.svg",
-      areas: [
-        { name: "Gusinje, Plav, Rožaje and Ulcinj", religion: "Islam", share: 86.4 },
-        { name: "Rest of Montenegro", religion: "Eastern Orthodoxy", share: 77.3 },
+      key: [
+        { religions: [{ name: "Eastern Orthodoxy", share: 82.1 }] },
+        { place: "Bar, Berane, Bijelo Polje and Petnjica", religions: [{ name: "Eastern Orthodoxy", share: 58.4 }, { name: "Islam", share: 35.4 }] },
+        { place: "Gusinje, Plav, Rožaje and Ulcinj", religions: [{ name: "Islam", share: 86.4 }] },
       ],
     },
     headOfState: { title: "President", people: [{ name: "Jakov Milatović", photo: "assets/leaders/me-head-of-state.jpg" }] },
@@ -708,7 +728,10 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/nl-religions.svg",
-      areas: [{ name: "Netherlands", religion: "Christianity", share: 28 }],
+      key: [
+        { religions: [{ name: "Protestantism", share: 17.8 }] },
+        { place: "Limburg, North Brabant and North Holland", religions: [{ name: "Catholicism", share: 26 }] },
+      ],
     },
     headOfState: { title: "King", people: [{ name: "Willem-Alexander", wikipedia: "Willem-Alexander_of_the_Netherlands", photo: "assets/leaders/nl-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Rob Jetten", photo: "assets/leaders/nl.jpg" }] },
@@ -732,9 +755,11 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/mk-religions.svg",
-      areas: [
-        { name: "21 municipalities", religion: "Islam", share: 78.3 },
-        { name: "Rest of North Macedonia", religion: "Christianity", share: 79.6 },
+      key: [
+        { religions: [{ name: "Christianity", share: 84.2 }] },
+        { religions: [{ name: "Islam", share: 85.6 }] },
+        { religions: [{ name: "Christianity", share: 61.9 }, { name: "Islam", share: 30.4 }] },
+        { religions: [{ name: "Islam", share: 63.6 }, { name: "Christianity", share: 30.6 }] },
       ],
     },
     headOfState: { title: "President", people: [{ name: "Gordana Siljanovska-Davkova", photo: "assets/leaders/mk-head-of-state.jpg" }] },
@@ -758,7 +783,7 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/no-religions.svg",
-      areas: [{ name: "Norway", religion: "Lutheranism", share: 61.7 }],
+      key: [{ religions: [{ name: "Lutheranism", share: 61.7 }] }],
     },
     headOfState: { title: "King", people: [{ name: "Haakon VIII", photo: "assets/leaders/no-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Jonas Gahr Støre", photo: "assets/leaders/no.jpg" }] },
@@ -784,7 +809,7 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/pl-religions.svg",
-      areas: [{ name: "Poland", religion: "Catholicism", share: 71.4 }],
+      key: [{ religions: [{ name: "Catholicism", share: 71.4 }] }],
     },
     headOfState: { title: "President", people: [{ name: "Karol Nawrocki", photo: "assets/leaders/pl-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Donald Tusk", photo: "assets/leaders/pl.jpg" }] },
@@ -805,7 +830,7 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/pt-religions.svg",
-      areas: [{ name: "Portugal", religion: "Catholicism", share: 80.2 }],
+      key: [{ religions: [{ name: "Catholicism", share: 80.2 }] }],
     },
     headOfState: { title: "President", people: [{ name: "António José Seguro", photo: "assets/leaders/pt-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Luís Montenegro", photo: "assets/leaders/pt.jpg" }] },
@@ -826,9 +851,12 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/ro-religions.svg",
-      areas: [
-        { name: "Covasna and Harghita", religion: "Catholicism", share: 49.2 },
-        { name: "Rest of Romania", religion: "Eastern Orthodoxy", share: 75.2 },
+      key: [
+        { religions: [{ name: "Eastern Orthodoxy", share: 76.6 }] },
+        { place: "Mureș", religions: [{ name: "Eastern Orthodoxy", share: 48.4 }, { name: "Calvinism", share: 22.1 }] },
+        { place: "Satu Mare", religions: [{ name: "Eastern Orthodoxy", share: 46.2 }, { name: "Catholicism", share: 20.9 }] },
+        { place: "Harghita", religions: [{ name: "Catholicism", share: 61.3 }] },
+        { place: "Covasna", religions: [{ name: "Catholicism", share: 32.2 }, { name: "Calvinism", share: 30.3 }] },
       ],
     },
     headOfState: { title: "President", people: [{ name: "Nicușor Dan", photo: "assets/leaders/ro-head-of-state.jpg" }] },
@@ -859,7 +887,7 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/ru-religions.svg",
-      areas: [{ name: "Russia", religion: "Eastern Orthodoxy", share: 67 }],
+      key: [{ religions: [{ name: "Eastern Orthodoxy", share: 67 }] }],
     },
     headOfState: { title: "President", people: [{ name: "Vladimir Putin", photo: "assets/leaders/ru-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Mikhail Mishustin", photo: "assets/leaders/ru.jpg" }] },
@@ -879,7 +907,7 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/sm-religions.svg",
-      areas: [{ name: "San Marino", religion: "Catholicism", share: 85.5 }],
+      key: [{ religions: [{ name: "Catholicism", share: 85.5 }] }],
     },
     leader: { title: "Captains Regent", people: [{ name: "Gerardo Giovagnoli" }, { name: "William Casali" }] },
     famous: [
@@ -902,10 +930,12 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/rs-religions.svg",
-      areas: [
-        { name: "North Bačka", religion: "Catholicism", share: 46.8 },
-        { name: "Kosovo", religion: "Islam", share: 93.5 },
-        { name: "Rest of Serbia", religion: "Eastern Orthodoxy", share: 82.3 },
+      key: [
+        { religions: [{ name: "Eastern Orthodoxy", share: 85.2 }] },
+        { place: "Kosovo", religions: [{ name: "Islam", share: 93.5 }] },
+        { place: "Raška and Pčinja", religions: [{ name: "Eastern Orthodoxy", share: 56.6 }, { name: "Islam", share: 36.7 }] },
+        { place: "North Bačka", religions: [{ name: "Catholicism", share: 46.8 }, { name: "Eastern Orthodoxy", share: 30.8 }] },
+        { place: "North Banat", religions: [{ name: "Eastern Orthodoxy", share: 45.3 }, { name: "Catholicism", share: 43.5 }] },
       ],
     },
     headOfState: { title: "Acting President", people: [{ name: "Aleksandar Čupić", photo: "assets/leaders/rs-head-of-state.jpg" }] },
@@ -926,7 +956,7 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/sk-religions.svg",
-      areas: [{ name: "Slovakia", religion: "Catholicism", share: 59.8 }],
+      key: [{ religions: [{ name: "Catholicism", share: 59.8 }] }],
     },
     headOfState: { title: "President", people: [{ name: "Peter Pellegrini", photo: "assets/leaders/sk-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Robert Fico", photo: "assets/leaders/sk.jpg" }] },
@@ -950,7 +980,7 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/si-religions.svg",
-      areas: [{ name: "Slovenia", religion: "Catholicism", share: 53.8 }],
+      key: [{ religions: [{ name: "Catholicism", share: 53.8 }] }],
     },
     headOfState: { title: "President", people: [{ name: "Nataša Pirc Musar", photo: "assets/leaders/si-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Janez Janša", photo: "assets/leaders/si.jpg" }] },
@@ -970,7 +1000,7 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/se-religions.svg",
-      areas: [{ name: "Sweden", religion: "Lutheranism", share: 50.7 }],
+      key: [{ religions: [{ name: "Lutheranism", share: 50.7 }] }],
     },
     headOfState: { title: "King", people: [{ name: "Carl XVI Gustaf", photo: "assets/leaders/se-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Ulf Kristersson", photo: "assets/leaders/se.jpg" }] },
@@ -997,7 +1027,12 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/ch-religions.svg",
-      areas: [{ name: "Switzerland", religion: "Christianity", share: 54.7 }],
+      key: [
+        { religions: [{ name: "Catholicism", share: 39.3 }] },
+        { religions: [{ name: "Protestantism", share: 25.1 }, { name: "Catholicism", share: 23.5 }] },
+        { place: "Bern and Schaffhausen", religions: [{ name: "Protestantism", share: 43.5 }] },
+        { place: "Grisons", religions: [{ name: "Catholicism", share: 38.9 }, { name: "Protestantism", share: 28.5 }] },
+      ],
     },
     leader: { title: "President of the Confederation", people: [{ name: "Ignazio Cassis", photo: "assets/leaders/ch.jpg" }] },
     famous: [
@@ -1020,7 +1055,7 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/ua-religions.svg",
-      areas: [{ name: "Ukraine", religion: "Eastern Orthodoxy", share: 72 }],
+      key: [{ religions: [{ name: "Eastern Orthodoxy", share: 72 }] }],
     },
     headOfState: { title: "President", people: [{ name: "Volodymyr Zelenskyy", photo: "assets/leaders/ua-head-of-state.jpg" }] },
     leader: { title: "Prime Minister", people: [{ name: "Serhii Koretskyi", photo: "assets/leaders/ua.jpg" }] },
@@ -1046,11 +1081,11 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/gb-religions.svg",
-      areas: [
-        { name: "England", religion: "Christianity", share: 46.3 },
-        { name: "Northern Ireland", religion: "Christianity", share: 79.7 },
-        { name: "Scotland", religion: "Christianity", share: 38.8 },
-        { name: "Wales", religion: "Christianity", share: 43.6 },
+      key: [
+        { place: "England", religions: [{ name: "Christianity", share: 46.3 }] },
+        { place: "Northern Ireland", religions: [{ name: "Catholicism", share: 42.3 }, { name: "Protestantism", share: 37.4 }] },
+        { place: "Scotland", religions: [{ name: "Christianity", share: 38.8 }] },
+        { place: "Wales", religions: [{ name: "Christianity", share: 43.6 }] },
       ],
     },
     headOfState: { title: "King", people: [{ name: "Charles III", photo: "assets/leaders/gb-head-of-state.jpg" }] },
@@ -1072,7 +1107,7 @@ export const COUNTRIES = [
     },
     religions: {
       map: "assets/maps/va-religions.svg",
-      areas: [{ name: "Vatican City", religion: "Catholicism" }],
+      key: [{ religions: [{ name: "Catholicism" }] }],
     },
     headOfState: { title: "Pope", people: [{ name: "Leo XIV", wikipedia: "Pope_Leo_XIV", photo: "assets/leaders/va-head-of-state.jpg" }] },
     leader: { title: "President of the Governorate", people: [{ name: "Raffaella Petrini", photo: "assets/leaders/va.jpg" }] },
