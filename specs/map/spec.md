@@ -222,6 +222,7 @@ The slide and the swipe work on both sides. The ghost of `js/slide.js` copies th
 
 - **Sides:** the card is as tall as the side shown, so the front ends at its own contents. The padding, background, corners and shadow move from `.card` to `.side`. A side with `inert` has `visibility: hidden`, and is `position: absolute` with no height and `overflow: clip`, so it makes neither the card nor the page longer. `flip()` shows it whole while it turns. The Learn screen is aligned to the top of the window, so the card doesn't move when its height changes.
 - **Card:** `.card` has `cursor: pointer`.
+- **Tap:** `-webkit-tap-highlight-color: transparent` on `.card`, so phones don't paint a blue box over the card when it is tapped.
 - **Hint:** `.hint` is centred, 0.875rem, in `--muted`. `.hint-click` is shown only with `@media (pointer: fine)`, and `.hint-tap` only without it.
 - **Buttons:** `.flip-button` is a pill in the accent colour. It is always `position: absolute`, so it takes no space. It is hidden from view with `clip-path: inset(50%)`, as the arrows on phones, except on `:focus-visible`: then it appears centred over the bottom of its side (`.side` is `position: relative`). Screen readers find it either way.
 - **Map:** `.map` reaches the edges of the card, with `aspect-ratio: 3 / 2` and a 1px border above and below. It is styled by class, because the ghost has no ids.
