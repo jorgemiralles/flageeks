@@ -14,11 +14,14 @@ This feature adds:
 - A **sound** with each answer, one for a right answer and another for a wrong one.
 - A **sound picker** in the settings of the menu, to turn the sounds off. The choice is remembered in that browser.
 
-The questions go on until the user leaves, and use every country in `COUNTRIES`, so new countries are included without changes.
+- **Two limits:** a test has 10 questions, with 10 seconds for each one, and ends in a **result screen**.
+- A **timer picker** in the settings, to answer without the limit of time. The choice is remembered in that browser.
+
+The questions use every country in `COUNTRIES`, so new countries are included without changes.
 
 ### Out of scope
 
-Scores, streaks, a fixed number of questions, a timer, difficulty levels, saving results, a volume control (the device has one), other types of test (capitals, maps), remembering the last type, mixing both types, and choosing similar flags as wrong options on purpose.
+Choosing the number of questions or seconds, a history of results, difficulty levels, a volume control (the device has one), other types of test (capitals, maps), remembering the last type, mixing both types, and choosing similar flags as wrong options on purpose. The points are in [`specs/points/spec.md`](../points/spec.md).
 
 ## 2. HTML structure (`index.html`)
 
@@ -28,12 +31,13 @@ In `#home`, after `#learn-button`:
 <button id="quiz-button" type="button" data-text="quiz">Quiz</button>
 ```
 
-Two new sections of `<main>`, after `#learn`:
+Three new sections of `<main>`, after `#learn`:
 
 ```html
 <section id="quiz-types" aria-labelledby="quiz-types-title" hidden>
   <button id="quiz-types-home-button" class="home-button" type="button" aria-label="Home" data-label="home"><!-- house icon --></button>
   <h1 id="quiz-types-title" tabindex="-1" data-text="quiz">Quiz</h1>
+  <p id="quiz-limits"></p>
   <button id="quiz-country-button" class="quiz-type" type="button" data-text="quizTypeCountry">Guess the country</button>
   <button id="quiz-flag-button" class="quiz-type" type="button" data-text="quizTypeFlag">Guess the flag</button>
 </section>
@@ -41,6 +45,11 @@ Two new sections of `<main>`, after `#learn`:
 <section id="quiz" aria-labelledby="quiz-question" hidden>
   <button id="quiz-home-button" class="home-button" type="button" aria-label="Home" data-label="home"><!-- house icon --></button>
   <div id="quiz-card">
+    <div id="quiz-status">
+      <span id="quiz-number"></span>
+      <span id="quiz-time"></span>
+    </div>
+    <div id="quiz-time-bar" aria-hidden="true"></div>
     <h2 id="quiz-question" tabindex="-1"></h2>
     <img id="quiz-flag" alt="">
     <div id="quiz-options">
@@ -51,6 +60,12 @@ Two new sections of `<main>`, after `#learn`:
       <button id="quiz-next" type="button" hidden></button>
     </div>
   </div>
+</section>
+
+<section id="quiz-end" aria-labelledby="quiz-end-title" hidden>
+  <button id="quiz-end-home-button" class="home-button" type="button" aria-label="Home" data-label="home"><!-- house icon --></button>
+  <h1 id="quiz-end-title" tabindex="-1"></h1>
+  <button id="quiz-again-button" class="quiz-type" type="button" data-text="quizAgain">Play again</button>
 </section>
 ```
 
@@ -64,6 +79,13 @@ In `#settings`, on the menu screen, after `#theme-picker`:
   <select id="sound-select" autocomplete="off">
     <option value="on" data-text="soundOn">On</option>
     <option value="off" data-text="soundOff">Off</option>
+  </select>
+</div>
+<div id="timer-picker">
+  <label for="timer-select" data-text="timer">Timer</label>
+  <select id="timer-select" autocomplete="off">
+    <option value="on" data-text="timerOn">On</option>
+    <option value="off" data-text="timerOff">Off</option>
   </select>
 </div>
 ```
@@ -87,6 +109,17 @@ In `#settings`, on the menu screen, after `#theme-picker`:
 | `sound` | Sound | Sonido |
 | `soundOn` | On | Activado |
 | `soundOff` | Off | Desactivado |
+| `timer` | Timer | Cronómetro |
+| `timerOn` | On | Activado |
+| `timerOff` | Off | Desactivado |
+| `quizLimitsTime(questions, seconds)` | {questions} questions, with {seconds} seconds for each one. | {questions} preguntas, con {seconds} segundos para cada una. |
+| `quizLimits(questions)` | {questions} questions. | {questions} preguntas. |
+| `quizNumber(number, questions)` | {number}/{questions} | {number}/{questions} |
+| `quizSeconds(seconds)` | {seconds} s | {seconds} s |
+| `quizTimeUp(name)` | Time's up! This is the flag of {name}. | ¡Tiempo! Es la bandera de {name}. |
+| `quizSeeEnd` | See result | Ver resultado |
+| `quizEnd(right, questions)` | {right} of {questions} right | {right} de {questions} aciertos |
+| `quizAgain` | Play again | Jugar otra vez |
 
 The names of the countries come from `translate("name", name)`. In `quizWrong`, the name is that of the right country. In `quizFlagWrong`, it is that of the chosen flag, because the question already names the right one. **Guess the flag** also uses `quizRight` and the existing `flagOf`.
 
@@ -101,13 +134,18 @@ State:
 - `answer`: the country of the question. It is kept when going home, also for the other type, so that the next one is different.
 - `options`: the four countries, in the order of the buttons.
 - `asksFlag`: whether the type of test is **Guess the flag**.
+- `countries`: the 10 countries of the test, in a random order and without repeating any.
+- `number` and `rightCount`: the number of the question, and the right answers so far.
 
 | Function | Responsibility |
 |---|---|
 | `shuffle(items)` | Return a shuffled copy (Fisher–Yates, with `Math.random()`). |
-| `startQuiz(type)` | Exported. Keep the type, `"country"` or `"flag"`, and call `newQuestion()`. |
-| `newQuestion()` | Choose a random `answer`, different from the previous one, and three other countries, and shuffle the four. Show the flag and the names or, in **Guess the flag**, the question with the name and the four flags. Remove the marks and the result, enable the options, hide `#quiz-next`, and move the focus to `#quiz-question`. |
-| `choose(index)` | Play the sound of a right or a wrong answer. Mark the option of `answer` as right and, if it is another one, the chosen option as wrong. Disable the four options, write the result, and in **Guess the flag** name the country in the `alt` of each flag. Then show `#quiz-next` and move the focus to it. |
+| `startQuiz(type)` | Exported. Keep the type, `"country"` or `"flag"`, choose the 10 `countries`, the first one different from the previous `answer`, set the counts to 0, and call `newQuestion()`. |
+| `newQuestion()` | Take the next `answer` from `countries` and three other countries at random, and shuffle the four. Show the flag and the names or, in **Guess the flag**, the question with the name and the four flags. Remove the marks and the result, enable the options, hide `#quiz-next`, move the focus to `#quiz-question`, write the number of the question, and call `startTimer()` with the flags. |
+| `finish(index)` | End the question, with the chosen option or, when the time runs out, without one. Stop the timer. Play the sound of a right or a wrong answer. Mark the option of `answer` as right and, if it is another one, the chosen option as wrong. Disable the four options, write the result (`quizTimeUp` without an option, in both types), and in **Guess the flag** name the country in the `alt` of each flag. Then show `#quiz-next`, which says `quizSeeEnd` after the last question, and move the focus to it. |
+| `showNext()` | Call `newQuestion()` or, after the last question, the function given to `onEnd()`. |
+| `onEnd(show)` | Exported. Keep the function that shows the result screen. It receives the number of right answers and of questions. |
+| `stopQuiz()` | Exported. Stop the timer, when the user goes home. |
 
 The marks are `data-mark="right"` and `data-mark="wrong"` on the buttons.
 
@@ -132,22 +170,39 @@ Browsers allow sound only after the user has pressed something. The context is t
 
 The sound is on until the user turns it off. **Off** is saved as `localStorage["flageeks-sound"] = "off"`, and **On** removes it. When the module loads, it shows the saved choice in the picker. When storage is blocked, the picker still works, but the choice lasts only until the page is closed or reloaded.
 
+### The timer (`js/timer.js`, new)
+
+The module is added to `APP_FILES` in `sw.js`.
+
+| Function | Responsibility |
+|---|---|
+| `isTimerOn()` | Exported. Whether the picker shows `on`. |
+| `startTimer(images, onTimeUp)` | Exported. With the timer on, show 10 seconds and a full bar, and wait until the images have loaded or failed. Then, every second, take one away, and at 0 stop and call `onTimeUp()`. A second in which `document.hidden` is true doesn't count. With the timer off, hide the seconds and the bar. |
+| `stopTimer()` | Exported. Stop counting, and hide the seconds. |
+
+A flag that loads after the user has answered or left doesn't start the timer.
+
+The timer is on until the user turns it off. **Off** is saved as `localStorage["flageeks-timer"] = "off"`, and **On** removes it, as with the sound.
+
 ### The screens (`js/app.js`)
 
 | Function | Responsibility |
 |---|---|
-| `showQuizTypes()` | Hide `#home` and `#version`, show `#quiz-types`, move the focus to `#quiz-types-title`. |
-| `showQuiz(type)` | Hide `#quiz-types`, show `#quiz`, call `startQuiz(type)`. |
-| `showHome()` | Also hides `#quiz-types` and `#quiz`. |
+| `showQuizTypes()` | Write `quizLimitsTime`, or `quizLimits` with the timer off. Hide `#home` and `#version`, show `#quiz-types`, move the focus to `#quiz-types-title`. |
+| `showQuiz(type)` | Hide `#quiz-types` and `#quiz-end`, show `#quiz`, call `startQuiz(type)`. |
+| `showQuizEnd(right, questions)` | Hide `#quiz`, show `#quiz-end`, write `quizEnd` and move the focus to it. |
+| `showHome()` | Also hides `#quiz-types`, `#quiz` and `#quiz-end`, and calls `stopQuiz()`. |
 
 | Trigger | Action |
 |---|---|
 | Click `#quiz-button` | `showQuizTypes()` |
 | Click `#quiz-country-button` | `showQuiz("country")` |
 | Click `#quiz-flag-button` | `showQuiz("flag")` |
-| Click `#quiz-types-home-button` or `#quiz-home-button` | `showHome()`, then move the focus to `#quiz-button` |
-| Click a `.quiz-option` | `choose(index)` |
-| Click `#quiz-next` | `newQuestion()` |
+| Click `#quiz-again-button` | `showQuiz()` with the same type |
+| Click `#quiz-types-home-button`, `#quiz-home-button` or `#quiz-end-home-button` | `showHome()`, then move the focus to `#quiz-button` |
+| Click a `.quiz-option` | `finish(index)` |
+| The time runs out | `finish()` |
+| Click `#quiz-next` | `showNext()` |
 
 ### Scenario mapping
 
@@ -157,34 +212,49 @@ The sound is on until the user turns it off. **Off** is saved as `localStorage["
 | The quiz asks which type of test I want | `#quiz-button` → `showQuizTypes()` |
 | Going home without choosing a type of test | `#quiz-types-home-button` → `showHome()` |
 | The quiz shows a flag and four countries | `showQuiz("country")` → `startQuiz()` → `newQuestion()` |
-| Choosing the right country | `choose()` → `data-mark="right"`, `quizRight` |
-| Choosing a wrong country shows the right one | `choose()` → both marks, `quizWrong` |
-| Each flag can be answered only once | `choose()` disables the options |
-| A right answer has a cheerful sound | `choose()` → `playRight()` |
-| A wrong answer has a different sound | `choose()` → `playWrong()` |
-| Only the answers have a sound | only `choose()` plays sounds, and it runs once per flag |
+| Choosing the right country | `finish()` → `data-mark="right"`, `quizRight` |
+| Choosing a wrong country shows the right one | `finish()` → both marks, `quizWrong` |
+| Each flag can be answered only once | `finish()` disables the options |
+| A right answer has a cheerful sound | `finish()` → `playRight()` |
+| A wrong answer has a different sound | `finish()` → `playWrong()` |
+| Only the answers have a sound | only `finish()` plays sounds, and it runs once per flag |
 | Turning the sounds off is remembered | `#sound-select`, `localStorage`, `play()` |
 | Turning the sounds on again | `change` on `#sound-select` removes the saved choice |
 | The sounds can be turned off when choices cannot be saved | `try`/`catch` around `localStorage`; `play()` reads the picker |
 | The sounds work without a connection | no audio files; `js/sound.js` in `APP_FILES` |
 | The quiz works when it cannot play sounds | `play()` ignores errors |
-| Going on to another flag | `#quiz-next` → `newQuestion()` leaves out the previous `answer` |
+| Going on to another flag | `#quiz-next` → `newQuestion()` takes another country from `countries` |
 | Flags and options are random | `shuffle()` |
-| Going home and coming back starts with a new flag | `#quiz-home-button` → `showHome()`; `showQuiz()` → `newQuestion()` leaves out the previous `answer` |
+| A test has 10 questions | `quizLimitsTime`, `quizNumber`, `quizSeeEnd` in `finish()` |
+| The result of a test | `showNext()` → `showQuizEnd()` |
+| Playing again | `#quiz-again-button` → `showQuiz()` |
+| No country is asked twice in a test | `countries` in `startQuiz()` |
+| Leaving a test doesn't keep my place in it | `startQuiz()` sets the counts to 0 |
+| I see the time that I have left | `startTimer()`, `#quiz-time`, `#quiz-time-bar` |
+| The time runs out | `startTimer()` → `finish()`, `quizTimeUp`, `playWrong()` |
+| The time stops when I answer | `finish()` → `stopTimer()` |
+| The time starts when I can see the flag | `startTimer()` waits for the images |
+| The time stops while I am not looking at the app | `document.hidden` in `startTimer()` |
+| Leaving a test stops the time | `showHome()` → `stopQuiz()` |
+| Turning the timer off is remembered | `#timer-select`, `localStorage`, `isTimerOn()` |
+| The bar moves without an animation when my device asks for less motion | section 5 |
+| The limits are in Spanish | section 3 |
+| The result works with the keyboard and with a screen reader | `showQuizEnd()` moves the focus to `#quiz-end-title` |
+| Going home and coming back starts with a new flag | `#quiz-home-button` → `showHome()`; `startQuiz()` leaves out the previous `answer` |
 | The quiz doesn't change my country in Learn | the quiz doesn't use `currentIndex` |
 | The quiz is in Spanish | section 3, `translate()` |
 | Choosing a wrong country in Spanish | `quizWrong` |
-| The quiz works with the keyboard | native buttons, and the focus moves in `showQuizTypes()`, `newQuestion()`, `choose()` and the two **Home** buttons |
+| The quiz works with the keyboard | native buttons, and the focus moves in `showQuizTypes()`, `newQuestion()`, `finish()` and the two **Home** buttons |
 | Screen readers don't give the answer away | `quizFlag` as the `alt`; `role="status"` on `#quiz-result` |
 | The quiz works without a connection | `js/quiz.js` in `APP_FILES`; flags saved by `js/pwa.js` |
 | The quiz fits on a small phone | section 5 |
 | The quiz stays in its place when I answer | section 5, reserved space |
 | Guessing the flag of a country | `showQuiz("flag")` → `startQuiz()` → `newQuestion()`, `quizFlagQuestion` |
-| Choosing the right flag | `choose()` → `data-mark="right"`, `quizRight`, `playRight()` |
-| Choosing a wrong flag shows the right one | `choose()` → both marks, `quizFlagWrong`, `playWrong()` |
-| Each country can be answered only once | `choose()` disables the options |
-| Going on to another country | `#quiz-next` → `newQuestion()` leaves out the previous `answer` |
-| Changing the type of test | `showQuiz("flag")` → `newQuestion()` leaves out the previous `answer` |
+| Choosing the right flag | `finish()` → `data-mark="right"`, `quizRight`, `playRight()` |
+| Choosing a wrong flag shows the right one | `finish()` → both marks, `quizFlagWrong`, `playWrong()` |
+| Each country can be answered only once | `finish()` disables the options |
+| Going on to another country | `#quiz-next` → `newQuestion()` takes another country from `countries` |
+| Changing the type of test | `startQuiz("flag")` leaves out the previous `answer` |
 | Guessing the flag in Spanish | section 3, `translate()` |
 | Choosing a wrong flag in Spanish | `quizFlagWrong` |
 | Guessing the flag works with the keyboard | native buttons, and the focus moves as in the other type |
@@ -202,6 +272,9 @@ The sound is on until the user turns it off. **Off** is saved as `localStorage["
 - **Options:** a grid of two columns and two rows of equal height, at least 44px high. Long names wrap inside their button. Under 480px the names are smaller (`0.875rem`), so that the longest words fit beside the mark.
 - **Marks:** new variables `--right`, `--on-right`, `--wrong` and `--on-wrong`, for both themes, with a contrast of at least 4.5:1. The right option also has a ✓ before its name, and the wrong one a ✗. They are drawn with CSS, with an empty alternative text, because the result already says it.
 - **Flags as options:** each button has a flag of its full width, 3:2, with a 1px border and a margin of `0.375rem`, which takes the colour of the mark. The ✓ or the ✗ is in a circle of the same colour on the top left corner, so it is clear on any flag. The question always takes two lines, so the flags are in the same place for every country.
+- **Limits:** `#quiz-limits` is below the title of the types screen, in the `--muted` colour.
+- **Status line:** at the top of the card, at `0.875rem` and in `--muted`, with the number of the question on the left and the seconds on the right. It never wraps. Below it, a bar 4px high in the `--quiz` colour gets shorter towards the left, sliding for each second, or without sliding under `prefers-reduced-motion: reduce`. With a new question it is full at once, without sliding. The line and the bar keep their space after an answer and with the timer off.
+- **Result screen:** like the types screen, with a **Play again** button like those of the types.
 - **Reserved space:** the result always takes two lines and `#quiz-next-place` the height of the button, so nothing moves after an answer.
 
 ## 6. Accessibility
@@ -210,4 +283,6 @@ The sound is on until the user turns it off. **Off** is saved as `localStorage["
 - The types screen moves the focus to its title, so a screen reader says where the user is, and the next Tab reaches the first type.
 - The result is announced through `role="status"`.
 - The focus goes to the question with each new flag and to **Next flag** after an answer, so it is never lost on a disabled or hidden button.
+- The timer can be turned off in the menu, because 10 seconds aren't enough for everyone. The types screen says the limits before a test starts. The seconds aren't announced, so that they don't interrupt the question.
+- The result screen moves the focus to its title, so a screen reader says the result.
 - The sounds only repeat what the marks and the result already say, so nobody needs to hear them.

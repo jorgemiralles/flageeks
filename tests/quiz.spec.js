@@ -1,16 +1,7 @@
 // The most important scenarios in specs/quiz/quiz.feature, with the same names and texts.
-// The flag is random, so its country is found by its file, among the names written here.
+// The flag is random, so its country is found by its file, among the names in helpers.js.
 import { expect, test } from "@playwright/test";
-
-const NAMES = {
-  ad: "Andorra", al: "Albania", ar: "Argentina", at: "Austria", ba: "Bosnia and Herzegovina", be: "Belgium",
-  bg: "Bulgaria", by: "Belarus", ch: "Switzerland", cy: "Cyprus", cz: "Czechia", de: "Germany", dk: "Denmark",
-  ee: "Estonia", es: "Spain", fi: "Finland", fr: "France", gb: "United Kingdom", gh: "Ghana", gr: "Greece",
-  hr: "Croatia", hu: "Hungary", ie: "Ireland", is: "Iceland", it: "Italy", li: "Liechtenstein", lt: "Lithuania",
-  lu: "Luxembourg", lv: "Latvia", mc: "Monaco", md: "Moldova", me: "Montenegro", mk: "North Macedonia",
-  mt: "Malta", nl: "Netherlands", no: "Norway", pl: "Poland", pt: "Portugal", ro: "Romania", rs: "Serbia",
-  ru: "Russia", se: "Sweden", si: "Slovenia", sk: "Slovakia", sm: "San Marino", ua: "Ukraine", va: "Vatican City",
-};
+import { countryOf, readQuestion } from "./helpers.js";
 
 // Each note is followed by the knock of the wood, two octaves higher.
 const RIGHT_NOTES = [523.25, 2093, 659.26, 2637.04, 783.99, 3135.96];
@@ -46,15 +37,6 @@ async function openQuiz(page, type) {
   await expect(page.locator("#quiz-types-title")).toHaveText("Quiz");
   await expect(page.locator("#quiz")).toBeHidden();
   await page.locator(`#quiz-${type}-button`).click();
-}
-
-/** Returns the country of a flag, from the path of its file. */
-const countryOf = (src) => NAMES[src.match(/^assets\/flags\/(\w+)\.svg$/)[1]];
-
-/** Returns the country of the flag shown, and the names on the buttons. */
-async function readQuestion(page) {
-  const src = await page.locator("#quiz-flag").getAttribute("src");
-  return { country: countryOf(src), options: await page.locator(".quiz-option").allTextContents() };
 }
 
 /** Returns the country in the question, and the countries of the four flags. */
@@ -135,4 +117,23 @@ test("Choosing a wrong flag shows the right one", async ({ page }) => {
   await expect(page.locator('[data-mark="right"] img')).toHaveAttribute("alt", `Flag of ${country}`);
   await expect(page.locator("#quiz-result")).toHaveText(`Not this one. That is the flag of ${wrong}.`);
   expect(await notes(page)).toEqual(WRONG_NOTES);
+});
+
+test("The time runs out", async ({ page }) => {
+  await page.clock.install();
+  await openQuiz(page, "country");
+  await expect(page.locator("#quiz-number")).toHaveText("1/10");
+  const { country } = await readQuestion(page);
+  await expect(page.locator("#quiz-time")).toHaveText("9 s"); // The flag has loaded, and the time runs.
+  await page.clock.runFor(7000);
+  await expect(page.locator("#quiz-result")).toBeEmpty();
+  await page.clock.runFor(2000);
+  await expect(page.locator('[data-mark="right"]')).toHaveText(country);
+  await expect(page.locator('[data-mark="wrong"]')).toHaveCount(0);
+  await expect(page.locator("#quiz-result")).toHaveText(`Time's up! This is the flag of ${country}.`);
+  expect(await notes(page)).toEqual(WRONG_NOTES);
+
+  await page.locator("#quiz-next").click();
+  await expect(page.locator("#quiz-number")).toHaveText("2/10");
+  await expect(page.locator("#quiz-time")).toBeVisible();
 });

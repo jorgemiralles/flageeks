@@ -2,10 +2,12 @@ import { COUNTRIES } from "./countries.js";
 import { flip, showSide } from "./flip.js";
 import { preload, showImage } from "./images.js";
 import { getLanguage, getTexts, translate } from "./language.js";
-import { startQuiz } from "./quiz.js";
+import { showPoints } from "./points.js";
+import { onEnd, QUESTIONS, startQuiz, stopQuiz } from "./quiz.js";
 import { isSearchOpen, onChoose, openSearch } from "./search.js";
 import { SPANISH } from "./spanish.js";
 import { onSwipe, slide } from "./slide.js";
+import { isTimerOn, SECONDS } from "./timer.js";
 import { wikipediaUrl } from "./wikipedia.js";
 import "./pwa.js";
 import "./theme.js";
@@ -15,7 +17,10 @@ const home = document.getElementById("home");
 const learn = document.getElementById("learn");
 const quizTypes = document.getElementById("quiz-types");
 const quizTypesTitle = document.getElementById("quiz-types-title");
+const quizLimits = document.getElementById("quiz-limits");
 const quiz = document.getElementById("quiz");
+const quizEnd = document.getElementById("quiz-end");
+const quizEndTitle = document.getElementById("quiz-end-title");
 const quizButton = document.getElementById("quiz-button");
 const version = document.getElementById("version");
 const menu = document.getElementById("menu");
@@ -89,6 +94,7 @@ const createFormats = (locale) => ({
 
 const FORMATS = { en: createFormats("en-US"), es: createFormats("es-ES") };
 
+let quizType = "country"; // The type of the last test, to play it again.
 let currentIndex = 0;
 
 const TAP_DISTANCE = 10; // px a press can move and still turn the card
@@ -280,6 +286,9 @@ function showLearn() {
 
 /** Shows the types of test to choose from. */
 function showQuizTypes() {
+  const texts = getTexts();
+  quizLimits.textContent = isTimerOn() ? texts.quizLimitsTime(QUESTIONS, SECONDS) : texts.quizLimits(QUESTIONS);
+  showPoints();
   home.hidden = true;
   version.hidden = true;
   quizTypes.hidden = false;
@@ -287,9 +296,19 @@ function showQuizTypes() {
 }
 
 function showQuiz(type) {
+  quizType = type;
   quizTypes.hidden = true;
+  quizEnd.hidden = true;
   quiz.hidden = false;
   startQuiz(type);
+}
+
+/** Shows the result of a test. */
+function showQuizEnd(right, questions) {
+  quiz.hidden = true;
+  quizEnd.hidden = false;
+  quizEndTitle.textContent = getTexts().quizEnd(right, questions);
+  quizEndTitle.focus();
 }
 
 function showMenu() {
@@ -304,6 +323,8 @@ function showHome() {
   menu.hidden = true;
   quizTypes.hidden = true;
   quiz.hidden = true;
+  quizEnd.hidden = true;
+  stopQuiz();
   home.hidden = false;
   version.hidden = false;
 }
@@ -351,7 +372,9 @@ document.getElementById("home-button").addEventListener("click", showHome);
 quizButton.addEventListener("click", showQuizTypes);
 document.getElementById("quiz-country-button").addEventListener("click", () => showQuiz("country"));
 document.getElementById("quiz-flag-button").addEventListener("click", () => showQuiz("flag"));
-for (const id of ["quiz-types-home-button", "quiz-home-button"]) {
+document.getElementById("quiz-again-button").addEventListener("click", () => showQuiz(quizType));
+onEnd(showQuizEnd);
+for (const id of ["quiz-types-home-button", "quiz-home-button", "quiz-end-home-button"]) {
   document.getElementById(id).addEventListener("click", () => {
     showHome();
     quizButton.focus();

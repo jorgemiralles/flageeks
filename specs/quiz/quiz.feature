@@ -131,9 +131,119 @@ Feature: Guess the country of a flag, or the flag of a country
     Given I am on the home page
     When I press the "Quiz" button
     And I press the "Guess the country" button
-    And I answer 20 flags
+    And I answer the 10 flags of the test
     Then the flags don't follow the order of Learn
     And the right country isn't always in the same place
+
+  Scenario: A test has 10 questions
+    Given I have pressed the "Quiz" button
+    Then I see the text "10 questions, with 10 seconds for each one."
+    When I press the "Guess the country" button
+    Then I see "1/10" above the question
+    When I answer the flag and press the "Next flag" button
+    Then I see "2/10"
+    When I answer flags until I see "10/10"
+    And I press a country
+    Then I see the "See result" button instead of the "Next flag" button
+
+  Scenario: The result of a test
+    Given I have answered right 7 of the 10 flags of a test
+    When I press the "See result" button
+    Then I see the title "7 of 10 right"
+    And I see the "Play again" button and the "Home" button
+    And I do not see the flag or the countries
+
+  Scenario: Playing again
+    Given I see the result of a "Guess the country" test
+    When I press the "Play again" button
+    Then I see "1/10" and a new flag
+
+  Scenario: No country is asked twice in a test
+    When I answer the 10 flags of a test
+    Then they are the flags of 10 different countries
+
+  Scenario: Leaving a test doesn't keep my place in it
+    Given I see "4/10"
+    When I press the "Home" button
+    And I start a test again
+    Then I see "1/10"
+
+  Scenario: I see the time that I have left
+    Given the quiz shows the flag of "Spain"
+    Then I see "10 s" and a full bar above the question
+    When 3 seconds pass
+    Then I see "7 s" and a shorter bar
+
+  Scenario: The time runs out
+    Given the quiz shows the flag of "Spain"
+    When 10 seconds pass without an answer
+    Then "Spain" is marked as right, and no country is marked as wrong
+    And I see the text "Time's up! This is the flag of Spain."
+    And I hear the sound of a wrong answer
+    And I see the "Next flag" button
+
+  Scenario: The time stops when I answer
+    Given I see "6 s"
+    When I press a country
+    And 10 seconds pass
+    Then I still see the result of my answer
+    When I press the "Next flag" button
+    Then I see "10 s"
+
+  Scenario: The time starts when I can see the flag
+    Given I am on a slow connection, and the flag takes 5 seconds to appear
+    When the flag appears
+    Then I see "10 s"
+
+  Scenario: The time stops while I am not looking at the app
+    Given I see "8 s"
+    When I go to another app for a minute and come back
+    Then I see "8 s"
+
+  Scenario: Leaving a test stops the time
+    Given the quiz shows a flag
+    When I press the "Home" button
+    And 10 seconds pass
+    Then I hear nothing
+    And I am still on the home page
+
+  Scenario: Turning the timer off is remembered
+    Given I have never changed the timer
+    When I open the menu
+    Then I see a "Timer" picker with the options "On" and "Off"
+    And it shows "On"
+    When I choose "Off"
+    And I open the home page again
+    Then the "Timer" picker in the menu shows "Off"
+    When I go to the quiz
+    Then I see the text "10 questions."
+    When I start a test
+    Then I do not see the seconds or the bar
+    When 10 seconds pass
+    Then I can still answer
+
+  Scenario: The bar moves without an animation when my device asks for less motion
+    Given my device asks for less motion
+    When the quiz shows a flag
+    Then the bar gets shorter once a second, without sliding
+
+  Scenario: The limits are in Spanish
+    Given the app is in Spanish
+    When I press the "Test" button
+    Then I see the text "10 preguntas, con 10 segundos para cada una."
+    When I press the "Adivina el país" button
+    And the time runs out with the flag of "España"
+    Then I see the text "¡Tiempo! Es la bandera de España."
+    When I finish the test with 7 right answers and press the "Ver resultado" button
+    Then I see the title "7 de 10 aciertos"
+    And I see the "Jugar otra vez" button
+
+  Scenario: The result works with the keyboard and with a screen reader
+    Given the focus is on the "See result" button
+    When I press Enter
+    Then a screen reader says "7 of 10 right"
+    When I press the Tab key
+    Then the focus is on the "Play again" button
 
   Scenario: Going home and coming back starts with a new flag
     Given the quiz shows the flag of "Spain"

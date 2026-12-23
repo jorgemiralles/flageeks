@@ -68,6 +68,13 @@
             <option value="off" data-text="soundOff">Off</option>
           </select>
         </div>
+        <div id="timer-picker">
+          <label for="timer-select" data-text="timer">Timer</label>
+          <select id="timer-select" autocomplete="off">
+            <option value="on" data-text="timerOn">On</option>
+            <option value="off" data-text="timerOff">Off</option>
+          </select>
+        </div>
       </section>
     </section>
 
@@ -193,6 +200,9 @@
         </svg>
       </button>
       <h1 id="quiz-types-title" tabindex="-1" data-text="quiz">Quiz</h1>
+      <p id="quiz-total"></p>
+      <p id="quiz-limits"></p>
+      <p id="quiz-points-rule" data-text="pointsRule">10 points for each right answer, and 15 from the third in a row.</p>
       <button id="quiz-country-button" class="quiz-type" type="button" data-text="quizTypeCountry">Guess the country</button>
       <button id="quiz-flag-button" class="quiz-type" type="button" data-text="quizTypeFlag">Guess the flag</button>
     </section>
@@ -204,6 +214,13 @@
         </svg>
       </button>
       <div id="quiz-card">
+        <div id="quiz-status">
+          <span id="quiz-number"></span>
+          <span id="quiz-points"></span>
+          <span id="quiz-time"></span>
+          <span id="quiz-points-won" role="status"></span>
+        </div>
+        <div id="quiz-time-bar" aria-hidden="true"></div>
         <h2 id="quiz-question" tabindex="-1"></h2>
         <img id="quiz-flag" alt="">
         <div id="quiz-options">
@@ -217,6 +234,18 @@
           <button id="quiz-next" type="button" hidden></button>
         </div>
       </div>
+    </section>
+
+    <section id="quiz-end" aria-labelledby="quiz-end-title" hidden>
+      <button id="quiz-end-home-button" class="home-button" type="button" aria-label="Home" data-label="home">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-6h4v6"/>
+        </svg>
+      </button>
+      <h1 id="quiz-end-title" tabindex="-1"></h1>
+      <p id="quiz-end-points"></p>
+      <p id="quiz-end-total"></p>
+      <button id="quiz-again-button" class="quiz-type" type="button" data-text="quizAgain">Play again</button>
     </section>
   </main>
 
