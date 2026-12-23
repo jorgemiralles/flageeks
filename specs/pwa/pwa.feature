@@ -33,6 +33,29 @@ Feature: Install the app and use it offline
     And I press the next arrow until I have seen every country
     Then I have seen the flag and the map of each of the 47 countries
 
+  Scenario: Saved flags don't wait for a slow connection
+    Given I have opened the home page once with a connection
+    And the app has finished saving its files
+    When the connection becomes so slow that no flag arrives
+    And I press the "Learn" button
+    Then I see the flag of "Argentina" at once
+    When I press the next arrow
+    Then I see the flag of the next country at once
+
+  Scenario: A corrected flag is shown the next time
+    Given the app has saved the flag of "Argentina"
+    And that flag has been corrected since then
+    When I see "Argentina" in Learn with a connection
+    Then I see the flag that was saved
+    When I open the app again and see "Argentina" in Learn
+    Then I see the corrected flag
+
+  Scenario: The first flags don't wait for all the maps and photos
+    Given I open the home page for the first time on a slow connection
+    And the app is still saving its maps and photos
+    When I start a quiz
+    Then I see the flag of each question before all the maps and photos are saved
+
   Scenario: A new version is shown as soon as I open the app with a connection
     Given I have opened the home page before
     And a new version of the app has been published since then

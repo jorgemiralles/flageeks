@@ -17,7 +17,7 @@ The screens don't change.
 
 ### Out of scope
 
-An install button inside the app (each browser has its own), an "offline" message, push notifications, background sync, and a time limit for slow connections: the saved copy is used only when a request fails.
+An install button inside the app (each browser has its own), an "offline" message, push notifications, background sync, and a time limit for the photos on slow connections: their saved copy is used only when a request fails.
 
 ## 2. Files
 
@@ -84,7 +84,8 @@ It starts with `APP_FILES`, the relative paths of everything needed to open the 
 | `activate` | `clients.claim()`, so the page of the first visit also works if the connection is lost. |
 | `fetch`, the page | Download all the `APP_FILES` with `cache: "no-cache"` and save them together, then return the saved page. If one of them fails, none is saved, and the page is the one of the version that was saved before. |
 | `fetch`, another of the `APP_FILES` | Return the saved copy, which is of the same version as the page. Ask the network only if there is none. |
-| `fetch`, the rest | For other `GET` requests to the app's own scope, such as flags: ask the network, with `cache: "no-cache"` except for `assets/`. If the response is OK, save a copy and return it. If the request fails, return the saved copy, or the network error if there is none. Other requests are left to the browser. |
+| `fetch`, a flag or a map | Return the saved copy at once, then ask the network for the file and save it, so a change is shown the next time. If there is no saved copy, do the same as with the rest. |
+| `fetch`, the rest | For other `GET` requests to the app's own scope, such as photos: ask the network, with `cache: "no-cache"` except for `assets/`. If the response is OK, save a copy and return it. If the request fails, return the saved copy, or the network error if there is none. Other requests are left to the browser. |
 
 A page request with no saved copy of its exact URL, such as `index.html` or `./?x=1`, falls back to the saved `./`.
 
@@ -95,8 +96,15 @@ A new module, imported by `js/app.js` with `import "./pwa.js";`. It exports noth
 | Function | Responsibility |
 |---|---|
 | `saveImages()` | Add to the cache the `flag` and the `map` of every country in `COUNTRIES` that aren't there yet. The flags go first, and the rest starts when they are done, so that nothing slows down the first cards. |
+| `saveInTurns()` | Save the maps and photos four at a time (`DOWNLOADS`). All at once, they would share the connection with the flag on the screen, which then took more than 10 seconds on a slow connection. One that fails doesn't stop the rest: it is tried again on the next visit. |
 
 When the module loads, it registers `sw.js` and calls `saveImages()`. Both run on every visit with a connection, so the images of countries added later are saved without changing `sw.js`. An image whose artwork changes is saved again when it is shown.
+
+### Flags and maps, and photos
+
+Asking the network first made people wait for flags that were already on their device: a weak connection doesn't fail, it only takes seconds to answer. So flags and maps are shown from the saved copy, and a corrected one is seen the second time.
+
+Photos still ask the network first. The photo of a leader keeps its file name when the leader changes, so the saved copy could show the previous person next to the name of the new one.
 
 If the browser has no service workers, or blocks them or the cache, the error is ignored: the app works as before, only with a connection.
 
@@ -108,6 +116,9 @@ If the browser has no service workers, or blocks them or the cache, the error is
 | The installed app opens in its own window | `start_url` and `display: "standalone"` |
 | The app opens without a connection after one visit | `install` saves `APP_FILES`; `fetch` falls back to the cache |
 | Flags and maps I have never seen are shown without a connection | `saveImages()`; `clients.claim()` |
+| Saved flags don't wait for a slow connection | `showSavedFirst()` |
+| A corrected flag is shown the next time | `updateCopy()` |
+| The first flags don't wait for all the maps and photos | `saveInTurns()` |
 | A new version is shown as soon as I open the app with a connection | `openApp()` downloads the latest version before it returns the page |
 | The files of two versions are never mixed | `cache: "no-cache"` in `saveAppFiles()` and `askNetwork()` |
 | The connection fails while the app opens | `cache.addAll()` saves all the files or none; `findAppFile()` never asks for a newer one |

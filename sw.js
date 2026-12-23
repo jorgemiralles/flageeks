@@ -34,6 +34,10 @@ const APP_FILES = [
 const PAGE = self.registration.scope;
 const APP_URLS = new Set(APP_FILES.map((file) => new URL(file, PAGE).href));
 
+// Shown from the saved copy first. The photos aren't here: a new leader has the same file name as the previous one,
+// so the saved photo could be of another person.
+const SAVED_FIRST = ["assets/flags/", "assets/maps/"].map((folder) => `${PAGE}${folder}`);
+
 /** Saves the files of the latest version. If one of them fails, addAll() saves none, so two versions are never mixed. */
 async function saveAppFiles() {
   const cache = await caches.open(CACHE);
@@ -92,6 +96,20 @@ async function respond(event) {
   }
 }
 
+/** Downloads a file again and saves it, so that a change is shown the next time. */
+async function updateCopy(request) {
+  const response = await askNetwork(request).catch(() => undefined);
+  if (response?.ok) await saveCopy(request, response);
+}
+
+/** Gives the saved copy without waiting for the network, which can take seconds on a weak connection. */
+async function showSavedFirst(event) {
+  const copy = await findCopy(event.request).catch(() => undefined);
+  if (!copy) return respond(event);
+  event.waitUntil(updateCopy(event.request));
+  return copy;
+}
+
 self.addEventListener("install", (event) => event.waitUntil(install()));
 
 self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
@@ -104,5 +122,6 @@ self.addEventListener("fetch", (event) => {
   const address = url.split(/[?#]/)[0];
   if (mode === "navigate" && (address === PAGE || address === `${PAGE}index.html`)) event.respondWith(openApp(event.request));
   else if (APP_URLS.has(url)) event.respondWith(findAppFile(event.request));
+  else if (SAVED_FIRST.some((folder) => url.startsWith(folder))) event.respondWith(showSavedFirst(event));
   else event.respondWith(respond(event));
 });
