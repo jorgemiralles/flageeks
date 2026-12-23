@@ -9,38 +9,44 @@
 This feature adds:
 
 - A **footer** at the bottom of the home screen only, with the version of the app and the date it was updated, in the current language.
-- A **git tag** with the same number after a `v`, `v0.8.1`, on the commit of `main` that publishes it.
+- A **git tag** with the same number after a `v`, `v0.9.0`, on the commit of `main` that publishes it.
 
-There is no build step, so the version and the date are written by hand in one place, `js/version.js`, and change only with a new version. A push to `main` that isn't a new version leaves them as they are.
+There is no build step, so the version and the date are written by hand in one place, `js/versions.js`, and change only with a new version. A push to `main` that isn't a new version leaves them as they are.
 
 ### Out of scope
 
-A list of changes, a link to the release on GitHub, and a message when there is a new version.
+A link to the release on GitHub. The list of changes and the message when there is a new version are in [`specs/update/spec.md`](../update/spec.md).
 
 ## 2. HTML structure (`index.html`)
 
 After `<main>`, in `<body>`, so that it is the footer of the page for screen readers:
 
 ```html
-<footer id="version"></footer>
+<footer id="version">
+  <p id="version-text"></p>
+</footer>
 ```
 
-It is empty until `js/version.js` fills it, so the version isn't repeated in the HTML.
+The paragraph is empty until `js/version.js` fills it, so the version isn't repeated in the HTML. The rest of the footer is in [`specs/update/spec.md`](../update/spec.md).
 
 ## 3. Data
 
-### Version (`js/version.js`)
+### Version (`js/versions.js`)
+
+The first one in `VERSIONS` is the version of the app:
 
 ```js
-const VERSION = "0.8.1";
-const UPDATED = "2026-12-23"; // The day this version was published.
+export const VERSIONS = [
+  { version: "0.9.0", date: "2026-12-23" }, // The day this version was published.
+  // …
+];
 ```
 
 ### Texts (`js/texts.js`)
 
 | Key | English | Spanish |
 |---|---|---|
-| `version(version, date)` | Version 0.8.1 · Updated December 23, 2026 | Versión 0.8.1 · Actualizada el 23 de diciembre de 2026 |
+| `version(version, date)` | Version 0.9.0 · Updated December 23, 2026 | Versión 0.9.0 · Actualizada el 23 de diciembre de 2026 |
 
 The date is formatted with `Intl.DateTimeFormat`, with `dateStyle: "long"`, in `en-US` and `es-ES` like the figures. An ISO date without a time is midnight UTC, so the format uses `timeZone: "UTC"`: otherwise it would show the day before in America.
 
@@ -52,7 +58,7 @@ A new module, imported by `js/app.js` with `import "./version.js";`. It exports 
 
 | Function | Responsibility |
 |---|---|
-| `renderVersion()` | Write the text to `#version`, in the current language. |
+| `renderVersion()` | Write the text to `#version-text`, in the current language. |
 
 | Trigger | Action |
 |---|---|
