@@ -7,7 +7,7 @@ Feature: Update the app and see what's new
     Given the app is in <language>
     And I have version 0.9.0 open on the home page
     And version 0.10.0 has been published since then
-    When I leave the app and come back to it an hour later
+    When I leave the app and come back to it two minutes later
     Then I see "<message>" and an "<button>" button above the version
 
     Examples:
@@ -25,18 +25,33 @@ Feature: Update the app and see what's new
   Scenario: A new version is found while the app stays on the screen
     Given I have version 0.9.0 open on the home page
     And version 0.10.0 has been published since then
-    When I leave the app on the screen for an hour
+    When I leave the app on the screen for eleven minutes
     Then I see "Version 0.10.0 is ready"
+
+  Scenario: The connection is slow to return when I come back
+    Given I have version 0.9.0 open on the home page
+    And version 0.10.0 has been published since then
+    When I leave the app and come back to it two minutes later, without a connection
+    Then I do not see the "Update" button
+    When the connection returns
+    Then I see "Version 0.10.0 is ready" in less than a minute
+
+  Scenario: Opening the app from the beginning needs no button
+    Given I have closed the app with version 0.9.0
+    And version 0.10.0 has been published since then
+    When I open the app with a connection
+    Then I see "Version 0.10.0" at the bottom of the home page
+    And I do not see the "Update" button
 
   Scenario: The latest version shows no message
     Given I have the latest version open on the home page
-    When I leave the app and come back to it an hour later
+    When I leave the app and come back to it two minutes later
     Then I do not see the "Update" button
 
   Scenario: A version without anything new for me shows no message
     Given I have version 0.9.0 open on the home page
     And version 0.9.1 has been published since then, with changes that people can't notice
-    When I leave the app and come back to it an hour later
+    When I leave the app and come back to it two minutes later
     Then I do not see the "Update" button
 
   Scenario: The message never interrupts me

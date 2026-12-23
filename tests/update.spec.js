@@ -4,7 +4,15 @@ import { expect, test } from "@playwright/test";
 const OLD = [{ version: "0.9.0", date: "2027-01-10", news: { en: ["An old change"], es: ["Un cambio antiguo"] } }];
 const NEW = [{ version: "0.10.0", date: "2027-01-20", news: { en: ["A new change"], es: ["Un cambio nuevo"] } }, ...OLD];
 
-/** Opens version 0.9.0, publishes version 0.10.0, and waits an hour until the app finds it. */
+/** Leaves the app, or comes back to it. */
+async function setHidden(page, hidden) {
+  await page.evaluate((value) => {
+    Object.defineProperty(document, "hidden", { configurable: true, value });
+    document.dispatchEvent(new Event("visibilitychange"));
+  }, hidden);
+}
+
+/** Opens version 0.9.0, publishes version 0.10.0, and comes back to the app two minutes later. */
 async function openAndFindUpdate(page, context) {
   let published = OLD;
   // The requests of the service worker go through here too.
@@ -18,7 +26,10 @@ async function openAndFindUpdate(page, context) {
   // The worker controls the page once it has saved the app.
   await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
   published = NEW;
-  await page.clock.fastForward("01:00:00");
+  await setHidden(page, true);
+  await page.clock.fastForward("02:00");
+  await expect(page.locator("#update-button")).toBeHidden();
+  await setHidden(page, false);
   await expect(page.locator("#update-text")).toHaveText("Version 0.10.0 is ready");
 }
 
