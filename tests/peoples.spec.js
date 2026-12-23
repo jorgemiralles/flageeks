@@ -46,26 +46,26 @@ test("The back of the Spain card shows the peoples by language", async ({ page }
 });
 
 test("Every country shows its map of languages", async ({ page }) => {
+  // In the order of the cards. "presses" counts from the previous example.
   const examples = [
+    { name: "Ghana", code: "gh", presses: 2, key: ["English"] },
+    { name: "Belgium", code: "be", presses: 5, key: ["Dutch", "French", "Dutch and French", "French and German"] },
+    { name: "Malta", code: "mt", presses: 20, key: ["Maltese and English"] },
+    { name: "Portugal", code: "pt", presses: 8, key: ["Portuguese"] },
     {
       name: "Switzerland",
       code: "ch",
-      arrow: "#prev",
-      presses: 4,
+      presses: 8,
       key: ["German", "French", "Italian", "German and French", "German, Romansh and Italian"],
     },
-    { name: "Belgium", code: "be", arrow: "#next", presses: 7, key: ["Dutch", "French", "Dutch and French", "French and German"] },
-    { name: "Portugal", code: "pt", arrow: "#prev", presses: 12, key: ["Portuguese"] },
-    { name: "Ghana", code: "gh", arrow: "#next", presses: 2, key: ["English"] },
-    { name: "Malta", code: "mt", arrow: "#prev", presses: 20, key: ["Maltese and English"] },
   ];
-  for (const { name, code, arrow, presses, key } of examples) {
+  await page.goto("./");
+  await page.locator("#learn-button").click();
+  await tapCard(page);
+  for (const { name, code, presses, key } of examples) {
     await test.step(name, async () => {
-      await page.goto("./");
-      await page.locator("#learn-button").click();
-      for (let i = 0; i < presses; i++) await pressArrow(page, arrow);
+      for (let i = 0; i < presses; i++) await pressArrow(page, "#next");
       await expect(page.locator("#country-name")).toHaveText(name);
-      await tapCard(page);
       await expect(page.locator("#languages-title")).toBeVisible();
       await expect(page.locator("#languages-title")).toHaveText("Peoples by language");
       await expect(page.locator("#languages-map-shape")).toHaveAttribute("href", `assets/maps/${code}-peoples.svg#languages`);

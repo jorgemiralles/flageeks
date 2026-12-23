@@ -22,17 +22,19 @@ test.afterEach(() => {
 
 test("Searching for a country opens its card", async ({ page }) => {
   await page.keyboard.type("ma");
-  await expect(page.locator("#search-count")).toHaveText("4 countries");
+  await expect(page.locator("#search-count")).toHaveText("5 countries");
   await expect(page.locator("#search-results .result-name")).toHaveText([
     "Malta",
     "North Macedonia",
     "San Marino",
+    "Nicaragua",
     "Spain",
   ]);
   await expect(page.locator("#search-results .result-capital")).toHaveText([
     "Valletta",
     "Skopje",
     "City of San Marino",
+    "Managua",
     "Madrid",
   ]);
   const spain = page.locator('#search-results [data-code="es"]');

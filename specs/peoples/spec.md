@@ -115,6 +115,40 @@ Areas are the first-level regions of Natural Earth, named as in its data. Where 
 | Ukraine | 0: Ukrainian · 0+1: Ukrainian, Russian and Crimean Tatar | 0+1: Crimea |
 | United Kingdom | 0: English · 1: Welsh and English · 2: Scottish Gaelic, Scots and English · 3: Irish and English | 1: the Welsh areas · 2: the Scottish areas · 3: the Northern Irish areas |
 | Vatican City | 0: Italian and Latin | |
+| Antigua and Barbuda | 0: English and Spanish |  |
+| Bahamas | 0: English |  |
+| Barbados | 0: English |  |
+| Belize | 0: English |  |
+| Bolivia | 0: Spanish and 36 Indigenous languages |  |
+| Brazil | 0: Portuguese · 1: Portuguese and Indigenous languages | 1: Amazonas, Roraima |
+| Canada | 0: English and French · 1: English, French and nine Indigenous languages · 2: English, French and Inuktut | 1: Northwest Territories · 2: Nunavut |
+| Chile | 0: Spanish · 0+1: Spanish, and Mapudungun in some towns | 0+1: La Araucanía |
+| Colombia | 0: Spanish, and Indigenous languages, English and Creole in their territories |  |
+| Costa Rica | 0: Spanish |  |
+| Cuba | 0: Spanish |  |
+| Dominica | 0: English |  |
+| Dominican Republic | 0: Spanish |  |
+| Ecuador | 0: Spanish, and Indigenous languages in their territories |  |
+| El Salvador | 0: Spanish |  |
+| Grenada | 0: English |  |
+| Guatemala | 0: Spanish |  |
+| Guyana | 0: English |  |
+| Haiti | 0: French and Haitian Creole |  |
+| Honduras | 0: Spanish |  |
+| Jamaica | 0: English |  |
+| Mexico | 0: Spanish and 68 Indigenous languages |  |
+| Nicaragua | 0: Spanish · 0+1: Spanish, and Miskito, Mayangna, Rama, Garifuna and Creole in their communities | 0+1: Atlántico Norte, Atlántico Sur |
+| Panama | 0: Spanish |  |
+| Paraguay | 0: Spanish and Guaraní |  |
+| Peru | 0: Spanish, and Quechua, Aymara and other Indigenous languages where they are most spoken |  |
+| Saint Kitts and Nevis | 0: English |  |
+| Saint Lucia | 0: English |  |
+| Saint Vincent and the Grenadines | 0: English |  |
+| Suriname | 0: Dutch |  |
+| Trinidad and Tobago | 0: English |  |
+| United States | 0: English · 1: English and Hawaiian · 2: English and Alaska Native languages · 3: English and Sioux | 1: Hawaii · 2: Alaska · 3: South Dakota |
+| Uruguay | 0: Spanish |  |
+| Venezuela | 0: Spanish, and Indigenous languages in their territories |  |
 
 ### Choices in the data
 
@@ -131,6 +165,13 @@ Areas are the first-level regions of Natural Earth, named as in its data. Where 
 | North Macedonia | Albanian is official in the whole country since 2019, so it is in colour 0, with Macedonian. |
 | Norway | The Sámi administrative area is drawn in Finnmark and Troms, where most of its municipalities are. Its few municipalities further south are not. |
 | United Kingdom | Gaelic and Scots have been official in Scotland since the Scottish Languages Act 2025, and Irish in Northern Ireland since 2022. |
+| Mexico, Bolivia, Peru, Ecuador, Colombia, Venezuela | Indigenous languages are official in the whole country, or wherever their speakers live. No source gives those areas by region, so each country has one colour and its key says so. San Andrés, in Colombia, is too small to be seen on the map. |
+| Brazil | Portuguese is official everywhere. Amazonas and Roraima have made their Indigenous languages co-official by state law. The towns of other states with a second official language are not drawn. |
+| Canada | English and French are official in the federal government, so everywhere, although most provinces have their own rules. The languages of the Northwest Territories and Nunavut are official by their own laws. |
+| United States | Hawaii, Alaska and South Dakota have other official languages by state law. |
+| Chile | Mapudungun is co-official in some towns of La Araucanía, such as Temuco, so the region is striped. |
+| Nicaragua | The languages of the Caribbean coast are official in its two autonomous regions. |
+| Antigua and Barbuda | English, the working language, and Spanish, made official by the Cabinet in May 2026. |
 
 ### Sources
 

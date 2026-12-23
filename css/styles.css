@@ -38,7 +38,8 @@
   --religion-lutheranism: light-dark(#e3cdf2, #ebd5f9);
   --religion-protestantism: light-dark(#9a5fc0, #b76bda);
   --religion-calvinism: light-dark(#4d1a52, #741174);
-  --religion-islam: light-dark(#0c3a1e, #064c23);
+  --religion-islam: light-dark(#0a361b, #043a1a);
+  --religion-hinduism: light-dark(#ba601c, #bf631d);
 }
 
 :root[data-theme="light"] {

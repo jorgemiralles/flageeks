@@ -81,6 +81,33 @@ religions: {
 | Sweden | Lutheranism | 50.7% | members of the Church of Sweden, 2025, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Sweden), as in `specs/europe/spec.md` |
 | Ukraine | Eastern Orthodoxy | 72% | KIIS survey, 2022, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Ukraine), as in `specs/europe/spec.md` |
 | Vatican City | Catholicism | none | No figure is published |
+| Antigua and Barbuda | Protestantism | 71.3% | World Religion Database, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Antigua_and_Barbuda) |
+| Bahamas | Protestantism | 75.1% | 2022 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/The_Bahamas) |
+| Barbados | Christianity | 75.6% | 2020 estimate, CIA World Factbook, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Barbados) |
+| Belize | Christianity | 61.9% | 2022 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Belize). The branches are counted one by one, and only the Catholic Church passes 20%, in every district |
+| Bolivia | Catholicism | 81.4% | World Religion Database, 2020, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Bolivia) |
+| Canada | Christianity | 53.3% | 2021 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Canada). No other religion reaches 20% in any province or territory: the highest is Sikhism, 5.9% in British Columbia |
+| Colombia | Catholicism | 63.6% | CIA World Factbook, 2023, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Colombia) |
+| Costa Rica | Christianity | 72.6% | CIEP-UCR survey, 2021, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Costa_Rica) |
+| Cuba | Christianity | 58.9% | CIA World Factbook, 2020, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Cuba) |
+| Dominica | Christianity | 94.4% | Pew-Templeton, 2020, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Dominica) |
+| Dominican Republic | Christianity | 72.9% | Latinobarómetro, 2024, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Dominican_Republic) |
+| Ecuador | Catholicism | 68.2% | survey, 2023, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Ecuador) |
+| El Salvador | Christianity | 81.5% | US Department of State report, 2023, [as cited by Wikipedia](https://en.wikipedia.org/wiki/El_Salvador) |
+| Grenada | Christianity | 96.6% | World Religion Database, 2020, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Grenada) |
+| Guatemala | Christianity | 88.1% | survey, 2023, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Guatemala) |
+| Haiti | Christianity | 87% | Pew Research Center, 2020, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Haiti) |
+| Honduras | Protestantism | 55% | CIA World Factbook, 2023, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Honduras) |
+| Jamaica | Protestantism | 64.8% | 2011 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Jamaica) |
+| Nicaragua | Christianity | 84.8% | Latinobarómetro, 2020, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Nicaragua) |
+| Panama | Catholicism | 63.2% | government household survey, 2015, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Panama) |
+| Paraguay | Catholicism | 87.4% | World Religion Database, 2020, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Paraguay) |
+| Saint Kitts and Nevis | Protestantism | 81.3% | World Religion Database, 2020, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Saint_Kitts_and_Nevis) |
+| Saint Lucia | Catholicism | 50.3% | 2022 census: 86,967 of 172,948, [as cited by City Population](https://www.citypopulation.de/en/stlucia/admin/). It is the largest group in every district |
+| Saint Vincent and the Grenadines | Christianity | 82.4% | 2023 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Saint_Vincent_and_the_Grenadines). Its churches are counted one by one, so there is no figure for a branch |
+| United States | Christianity | 65% | Gallup, 2025, [as cited by Wikipedia](https://en.wikipedia.org/wiki/United_States) |
+| Uruguay | Christianity | 48% | survey, 2018, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Uruguay): 38% Catholic and 10% other Christians |
+| Venezuela | Catholicism | 72% | Latinobarómetro, 2024, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Venezuela) |
 
 Their regions were checked where an official source has them, and no second religion reaches 20% in any region that Natural Earth has:
 
@@ -153,6 +180,24 @@ In the order of the key. An entry without a name in the key has "–". The regio
 | United Kingdom | Northern Ireland | Irlanda del Norte | Catholicism 42.3%, Protestantism 37.4% | region:Northern Ireland |
 | United Kingdom | Scotland | Escocia | Christianity 38.8% | its four regions, as now |
 | United Kingdom | Wales | Gales | Christianity 43.6% | its two regions, as now |
+| Brazil | – | – | Catholicism 56.5%, Protestantism 27% | the rest |
+| Brazil | Acre and Rondônia | Acre y Rondonia | Protestantism 42.2%, Catholicism 40.2% | Acre, Rondônia |
+| Brazil | Piauí and Sergipe | Piauí y Sergipe | Catholicism 73.5% | Piauí, Sergipe |
+| Chile | – | – | Catholicism 56.1% | the rest |
+| Chile | Biobío, La Araucanía, Los Ríos and Ñuble | Biobío, La Araucanía, Los Ríos y Ñuble | Catholicism 45.4%, Protestantism 29.6% | Bío-Bío, La Araucanía, Los Ríos, Ñuble |
+| Guyana | – | – | Christianity 90.8% | the rest |
+| Guyana | – | – | Christianity 58.7%, Hinduism 29.4% | Cuyuni-Mazaruni, Demerara-Mahaica, East Berbice-Corentyne, Essequibo Islands-West Demerara, Mahaica-Berbice |
+| Mexico | – | – | Catholicism 79.9% | the rest |
+| Mexico | Campeche, Chiapas, Quintana Roo and Tabasco | Campeche, Chiapas, Quintana Roo y Tabasco | Catholicism 56.8%, Protestantism 28.6% | Campeche, Chiapas, Quintana Roo, Tabasco |
+| Peru | – | – | Catholicism 77.6% | the rest |
+| Peru | – | – | Catholicism 66.2%, Protestantism 24.1% | Amazonas, Ayacucho, Huancavelica, Huánuco, Loreto, Pasco, San Martín, Ucayali |
+| Suriname | – | – | Christianity 48.1% | the rest |
+| Suriname | Saramacca and Wanica | Saramacca y Wanica | Hinduism 40.6%, Christianity 28.7% | Saramacca, Wanica |
+| Suriname | Nickerie | Nickerie | Hinduism 43.2%, Islam 22.5% | Nickerie |
+| Suriname | Commewijne | Commewijne | Islam 40.4%, Hinduism 24.5% | Commewijne |
+| Trinidad and Tobago | – | – | Christianity 63.9% | the rest, with Tobago |
+| Trinidad and Tobago | – | – | Christianity 45.4%, Hinduism 28.1% | Chaguanas, Couva-Tabaquite-Talparo, Princes Town, Rio Claro-Mayaro, Siparia |
+| Trinidad and Tobago | Penal-Debe | Penal-Debe | Hinduism 43%, Christianity 34.6% | Penal-Debe |
 
 | Country | Source |
 |---|---|
@@ -170,6 +215,13 @@ In the order of the key. An entry without a name in the key has "–". The regio
 | Serbia | [2022 census, religion by municipality](https://popis2022.stat.gov.rs/media/31365/6_stanovnistvo-prema-veroispovesti.xlsx). Kosovo: 2024 census of the Kosovo Agency of Statistics, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Kosovo); part of the Serbs in the north didn't take part |
 | Switzerland | [Federal Statistical Office, religion by canton, 2022](https://www.bfs.admin.ch/asset/en/30166046), aged 15 and over |
 | United Kingdom | 2021 census: [ONS, table TS030](https://www.nomisweb.co.uk/sources/census_2021_bulk), and [NISRA, table MS-B19](https://www.nisra.gov.uk/publications/census-2021-main-statistics-religion-tables). Scotland: 2022 census, National Records of Scotland, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Scotland) |
+| Brazil | 2022 census, aged 10 and over, [IBGE, table 9537](https://sidra.ibge.gov.br/tabela/9537) |
+| Chile | 2024 census, aged 15 and over, [as cited by City Population](https://www.citypopulation.de/en/chile/admin/) |
+| Guyana | [2012 census, Bureau of Statistics, table 2.19](https://statisticsguyana.gov.gy/wp-content/uploads/2019/10/Final_2012_Census_Compendium2.pdf). The 2022 figures by religion are not published |
+| Mexico | 2020 census, [as cited by City Population](https://www.citypopulation.de/en/mexico/admin/) |
+| Peru | 2017 census, aged 12 and over, [as cited by City Population](https://www.citypopulation.de/en/peru/admin/) |
+| Suriname | 2004 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Suriname), because no figures by district were found for 2012. Joined districts are weighted by their population |
+| Trinidad and Tobago | [2011 census, CSO, table 8](https://cso.gov.tt/wp-content/uploads/2020/01/2011-Demographic-Report.pdf). "Other" and "Not stated" aren't counted as Christians |
 
 Choices in the split countries:
 
@@ -184,10 +236,13 @@ Choices in the split countries:
 | North Macedonia | All the Christian answers are counted together, because many people answered only "Christian". Islam: Arachinovo, Bogovinje, Centar Zhupa, Chair, Debar, Lipkovo, Mavrovo i Rostushe, Plasnica, Saraj, Studenichani, Shuto Orizari, Tearce, Tetovo, Vrapchishte and Zhelino. Christianity and Islam: Butel, Gazi Baba, Gradsko, Jegunovce, Karbinci, Konche, Krushevo, Kumanovo, Resen, Sopishte and Vasilevo. Islam and Christianity: Brvenica, Chashka, Dolneni, Gostivar, Kichevo and Struga. Natural Earth has no shape for Petrovec (Christianity 54.1%, Islam 39.2%): it is drawn, and counted, with the rest. |
 | Serbia | Kosovo is drawn inside Serbia, as in the country maps, but its figure comes from its own census, because Serbia's doesn't cover it. |
 | United Kingdom | The census of England and Wales doesn't ask for the branch, so they show Christianity, and so does Scotland, where only one branch, the Church of Scotland (20.4%), reaches 20%. In Northern Ireland, "Protestantism" includes the other Christians (6.9%). |
+| Guyana | Natural Earth has the names of its regions mixed up. The striped ones are really Pomeroon-Supenaam, Essequibo Islands-West Demerara, Demerara-Mahaica, Mahaica-Berbice and East Berbice-Corentyne. |
+| Suriname | The map uses the 2004 census, and the front of the card the 2012 one, which has no figures by district. |
+| Trinidad and Tobago | "The rest" includes Tobago and the towns of the north. |
 
 ### Spanish (`js/spanish.js`)
 
-`area` has only the names in the table of split countries. `religion` gets "Protestantismo" and "Calvinismo".
+`area` has only the names in the table of split countries. `religion` gets "Protestantismo", "Calvinismo" and "Hinduismo".
 
 ### Interface texts (`js/texts.js`)
 
@@ -270,7 +325,8 @@ Choices in the split countries:
 | `--religion-lutheranism` | `#e3cdf2` | `#ebd5f9` | light |
 | `--religion-eastern-orthodoxy` | `#667ad0` | `#6d86ea` | medium |
 | `--religion-protestantism` | `#9a5fc0` | `#b76bda` | medium |
-| `--religion-islam` | `#0c3a1e` | `#064c23` | dark |
+| `--religion-hinduism` | `#ba601c` | `#bf631d` | medium |
+| `--religion-islam` | `#0a361b` | `#043a1a` | dark |
 | `--religion-calvinism` | `#4d1a52` | `#741174` | dark |
 
 The key uses `.map-key` and `.swatch`, which don't change. `#religions-key .swatch.colours-2` has the first stripe twice as wide, as on the map.
@@ -278,7 +334,7 @@ The key uses `.map-key` and `.swatch`, which don't change. `#religions-key .swat
 ## 7. Accessibility
 
 - The map has `role="img"` and a label with every line of its key.
-- The two colours of every stripe have 3:1 contrast with each other in both themes: Catholicism with Protestantism, Calvinism, Eastern Orthodoxy and Islam; Eastern Orthodoxy with Calvinism and Islam; Christianity with Islam.
+- The two colours of every stripe have 3:1 contrast with each other in both themes: Catholicism with Protestantism, Calvinism, Eastern Orthodoxy and Islam; Eastern Orthodoxy with Calvinism and Islam; Christianity with Islam and Hinduism; Hinduism with Islam.
 - Borders in `--map-line` separate every area.
 
 ## 8. Project instructions (`AGENTS.md`)

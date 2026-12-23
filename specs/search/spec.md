@@ -66,7 +66,7 @@ Each result is made in JavaScript, and `data-code` is the country's `code`:
 | `search` | Search | Buscar |
 | `close` | Close | Cerrar |
 | `searchBox` | Country or capital | País o capital |
-| `countryCount(count)` | 47 countries / 1 country / No countries found | 47 países / 1 país / No se ha encontrado ningún país |
+| `countryCount(count)` | 81 countries / 1 country / No countries found | 81 países / 1 país / No se ha encontrado ningún país |
 
 `renderTexts()` in `js/language.js` also sets the `placeholder` of the elements with `data-placeholder`.
 

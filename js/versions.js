@@ -3,6 +3,14 @@
 // Only data, without imports: js/version.js loads the published copy again to look for a new version.
 export const VERSIONS = [
   {
+    version: "0.15.0",
+    date: "2026-12-23",
+    news: {
+      en: ["34 more countries: all those of North America, Central America, the Caribbean and South America"],
+      es: ["34 países más: todos los de América del Norte, América Central, el Caribe y América del Sur"],
+    },
+  },
+  {
     version: "0.14.0",
     date: "2026-12-23",
     news: {

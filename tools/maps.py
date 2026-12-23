@@ -37,7 +37,12 @@ KOSOVO_FILE = "ne_10m_admin_0_countries.geojson"  # Only for the Kosovo line.
 PROVINCES_FILE = "ne_10m_admin_1_states_provinces.geojson"  # Only for the maps of peoples and religions.
 
 # Names in js/countries.js that are different in Natural Earth.
-NATURAL_EARTH_NAMES = {"Serbia": "Republic of Serbia", "Vatican City": "Vatican"}
+NATURAL_EARTH_NAMES = {
+    "Serbia": "Republic of Serbia",
+    "Vatican City": "Vatican",
+    "Bahamas": "The Bahamas",
+    "United States": "United States of America",
+}
 
 # Long names that take two lines.
 TWO_LINES = {
@@ -47,6 +52,18 @@ TWO_LINES = {
     "Bosnia y Herzegovina": ["Bosnia y", "Herzegovina"],
     "Macedonia del Norte": ["Macedonia", "del Norte"],
     "Reino Unido": ["Reino", "Unido"],
+    "Antigua and Barbuda": ["Antigua and", "Barbuda"],
+    "Dominican Republic": ["Dominican", "Republic"],
+    "Saint Kitts and Nevis": ["Saint Kitts", "and Nevis"],
+    "Saint Vincent and the Grenadines": ["Saint Vincent and", "the Grenadines"],
+    "Trinidad and Tobago": ["Trinidad", "and Tobago"],
+    "United States": ["United", "States"],
+    "Antigua y Barbuda": ["Antigua y", "Barbuda"],
+    "República Dominicana": ["República", "Dominicana"],
+    "San Cristóbal y Nieves": ["San Cristóbal", "y Nieves"],
+    "San Vicente y las Granadinas": ["San Vicente y", "las Granadinas"],
+    "Trinidad y Tobago": ["Trinidad", "y Tobago"],
+    "Estados Unidos": ["Estados", "Unidos"],
 }
 
 # Adjustments for each country. All are optional. Positions are in map units (300 x 200).
@@ -76,6 +93,18 @@ SETTINGS = {
     "Germany": {"fill": 0.7},
     "Italy": {"fill": 0.8},
     "Greece": {"fill": 0.75},
+    "Antigua and Barbuda": {"near": 1.5, "fill": 0.5, "at": {"Antigua and Barbuda": [205, 128]}},
+    "Bahamas": {"near": 4, "fill": 0.8, "at": {"Bahamas": [185, 58]}},
+    "Barbados": {"min": 420, "at": {"Barbados": [150, 128]}},
+    "Canada": {"fill": 0.85, "at": {"Canada": [112, 112]}},
+    "Chile": {"fill": 0.85},
+    "Dominica": {"min": 300, "at": {"Dominica": [192, 100]}},
+    "Grenada": {"near": 1.5, "fill": 0.45, "at": {"Grenada": [178, 118]}},
+    "Saint Kitts and Nevis": {"at": {"Saint Kitts and Nevis": [108, 128]}},
+    "Saint Lucia": {"at": {"Saint Lucia": [198, 100]}},
+    "Saint Vincent and the Grenadines": {"near": 2.5, "at": {"Saint Vincent and the Grenadines": [226, 70]}},
+    "Trinidad and Tobago": {"at": {"Trinidad and Tobago": [215, 110]}},
+    "United States": {"near": 0.9, "fill": 0.94},
 }
 
 FRAME_WIDTH, FRAME_HEIGHT = 300, 200
@@ -449,6 +478,11 @@ LANGUAGE_AREAS = {
         ((2,), ["region:Eastern", "region:South Western", "region:North Eastern", "region:Highlands and Islands"]),
         ((3,), ["region:Northern Ireland"]),
     ],
+    "Brazil": [((1,), ["Amazonas", "Roraima"])],
+    "Canada": [((1,), ["Northwest Territories"]), ((2,), ["Nunavut"])],
+    "Chile": [((0, 1), ["La Araucanía"])],
+    "Nicaragua": [((0, 1), ["Atlántico Norte", "Atlántico Sur"])],
+    "United States": [((1,), ["Hawaii"]), ((2,), ["Alaska"]), ((3,), ["South Dakota"])],
 }
 # Names of countries in Natural Earth admin 1, where they are different.
 PROVINCE_COUNTRIES = {"North Macedonia": "Macedonia"}
@@ -736,6 +770,38 @@ RELIGION_AREAS = {
         ["region:Northern Ireland"],
         ["region:Eastern", "region:South Western", "region:North Eastern", "region:Highlands and Islands"],
         ["region:West Wales and the Valleys", "region:East Wales"],
+    ],
+    "Brazil": [
+        None,
+        ["Acre", "Rondônia"],
+        ["Piauí", "Sergipe"],
+    ],
+    "Chile": [
+        None,
+        ["Bío-Bío", "La Araucanía", "Los Ríos", "Ñuble"],
+    ],
+    "Guyana": [
+        None,
+        ["Cuyuni-Mazaruni", "Demerara-Mahaica", "East Berbice-Corentyne", "Essequibo Islands-West Demerara", "Mahaica-Berbice"],
+    ],
+    "Mexico": [
+        None,
+        ["Campeche", "Chiapas", "Quintana Roo", "Tabasco"],
+    ],
+    "Peru": [
+        None,
+        ["Amazonas", "Ayacucho", "Huancavelica", "Huánuco", "Loreto", "Pasco", "San Martín", "Ucayali"],
+    ],
+    "Suriname": [
+        None,
+        ["Saramacca", "Wanica"],
+        ["Nickerie"],
+        ["Commewijne"],
+    ],
+    "Trinidad and Tobago": [
+        None,
+        ["Chaguanas", "Couva-Tabaquite-Talparo", "Princes Town", "Rio Claro-Mayaro", "Siparia"],
+        ["Penal-Debe"],
     ],
 }
 

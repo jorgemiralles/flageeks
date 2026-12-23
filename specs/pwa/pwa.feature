@@ -31,7 +31,7 @@ Feature: Install the app and use it offline
     When I lose the connection
     And I press the "Learn" button
     And I press the next arrow until I have seen every country
-    Then I have seen the flag and the map of each of the 47 countries
+    Then I have seen the flag and the map of each of the 81 countries
 
   Scenario: Saved flags don't wait for a slow connection
     Given I have opened the home page once with a connection

@@ -84,6 +84,40 @@ neighbours: ["Andorra", "France", "Morocco", "Portugal"], map: "assets/maps/es.s
 | Ukraine | Belarus, Hungary, Moldova, Poland, Romania, Russia, Slovakia |
 | United Kingdom | Ireland |
 | Vatican City | Italy |
+| Antigua and Barbuda | None |
+| Bahamas | None |
+| Barbados | None |
+| Belize | Guatemala, Mexico |
+| Bolivia | Argentina, Brazil, Chile, Paraguay, Peru |
+| Brazil | Argentina, Bolivia, Colombia, Guyana, Paraguay, Peru, Suriname, Uruguay, Venezuela |
+| Canada | United States |
+| Chile | Argentina, Bolivia, Peru |
+| Colombia | Brazil, Ecuador, Panama, Peru, Venezuela |
+| Costa Rica | Nicaragua, Panama |
+| Cuba | None |
+| Dominica | None |
+| Dominican Republic | Haiti |
+| Ecuador | Colombia, Peru |
+| El Salvador | Guatemala, Honduras |
+| Grenada | None |
+| Guatemala | Belize, El Salvador, Honduras, Mexico |
+| Guyana | Brazil, Suriname, Venezuela |
+| Haiti | Dominican Republic |
+| Honduras | El Salvador, Guatemala, Nicaragua |
+| Jamaica | None |
+| Mexico | Belize, Guatemala, United States |
+| Nicaragua | Costa Rica, Honduras |
+| Panama | Colombia, Costa Rica |
+| Paraguay | Argentina, Bolivia, Brazil |
+| Peru | Bolivia, Brazil, Chile, Colombia, Ecuador |
+| Saint Kitts and Nevis | None |
+| Saint Lucia | None |
+| Saint Vincent and the Grenadines | None |
+| Suriname | Brazil, Guyana |
+| Trinidad and Tobago | None |
+| United States | Canada, Mexico |
+| Uruguay | Argentina, Brazil |
+| Venezuela | Brazil, Colombia, Guyana |
 
 ### Choices in the data
 
@@ -96,6 +130,9 @@ Borders follow the United Nations, like the list of countries and the population
 | Northern Cyprus, Transnistria | Part of Cyprus and Moldova. |
 | Ceuta and Melilla | Part of Spain, so Morocco is a neighbour. |
 | Overseas territories | Left out, with their borders: French Guiana, Saint Martin, Greenland, Gibraltar, and Akrotiri and Dhekelia. |
+| French Guiana | Not a neighbour of Brazil and Suriname, because it is a territory of France. |
+| Hans Island | Canada and Greenland share it, but Greenland is a territory of Denmark, so it isn't a border. |
+| Guyana | Drawn with the Essequibo region, which it governs and Venezuela claims. |
 
 ### Sources
 

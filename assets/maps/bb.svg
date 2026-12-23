@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200">
+  <g id="map">
+    <path class="land" fill="var(--map-land)" stroke="var(--map-line)" stroke-width=".7" stroke-linejoin="round" d="M52.3 -0.6L51.9 -2L31.8 -2L33 -0.8L37.3 -1.9L41.8 -1.2L43.9 -1.6L44.4 -1.5L44.3 -0.7L45.6 -0.6L47.9 -1.8L48.6 -0.7L48.5 0.5L46.9 1.2L46.4 2L46.8 3.2L47.7 3.6L49.6 3.1L51.4 -0.2zM3.6 158.5L4.2 153.8L3.7 152.5L2.5 153.6L0.6 156.8L-1.1 156.3L-1.7 157.4L-0.6 157.4L-1.7 159.6L2.3 158.1zM24.2 103.7L26.5 100.5L27.6 95.7L27.6 90.9L26.1 85.6L22.8 85.1L20.8 86L18.4 91.9L16.3 92.2L16.9 93.3L15.8 95.4L15.6 98.1L16.2 100.5L20.9 103.8L22.8 104.8zM22.2 125.8L22.5 126.7L23.5 124.7L22.8 124.6zM22.1 112.4L21.5 111.2L17.8 114L18.5 115.6L16.8 116L15.6 115.6L15.6 116.2L17.3 116.3L18.3 117.3L18.9 116.7L18.3 116.7L19.5 115.8zM12.2 136.4L11 136.9L11.1 138.4L9.6 139.3L11.1 139.6L11.5 139.1L12.6 137.4zM2.7 146.3L1.6 146.4L1.2 147.6L1.5 148L3.8 147.6L3.6 146.9zM46.5 39.6L45.8 30.9L43.8 29L44.2 27.6L42.7 27.1L41.6 27.9L39.4 31.1L38.9 33L37.4 34.1L35.5 37L32.9 41.4L31.4 45.5L32 49.3L31.4 51.3L31.7 51.9L33.7 54.4L39.5 56.7L40.9 58.7L42 58.1L43 54.3L44.6 53.7L45.8 49.3L45.6 45.8z"/>
+    <path class="country" fill="var(--map-country)" stroke="var(--map-line)" stroke-width=".7" stroke-linejoin="round" d="M157.9 101.8L153.8 100L150.3 97.3L145.8 89.1L144.4 88.3L143 88.9L141.9 90L141.2 92.3L141.8 103L143.7 108.3L144.8 109L148.2 109.5L149.6 110.3L150.3 111.7L152.5 111.2L158.5 105.7L158.8 103z"/>
+  </g>
+  <g id="names-en">
+    <text x="150.0" y="132.3" text-anchor="middle" fill="var(--text)" stroke="var(--map-sea)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" font-weight="700">Barbados</text>
+  </g>
+  <g id="names-es">
+    <text x="150.0" y="132.3" text-anchor="middle" fill="var(--text)" stroke="var(--map-sea)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" font-weight="700">Barbados</text>
+  </g>
+</svg>

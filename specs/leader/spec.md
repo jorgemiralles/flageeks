@@ -9,7 +9,7 @@
 The back of every card shows, below the map, a **Government** section with the people who govern the country: their title, a small photo and their name.
 
 - **Head of government:** in every country. Where two people share the office, both are shown.
-- **Head of state:** a president in 30 countries and a monarch in 12, above the head of government. Andorra has two, its co-princes, and the Vatican's is the Pope. In Argentina, Ghana and Cyprus the president leads the government too, so there is only one person, and San Marino and Switzerland show the people who hold both offices.
+- **Head of state:** a president in 34 countries and a monarch in 21, above the head of government. Andorra has two, its co-princes, and the Vatican's is the Pope. In Argentina, Ghana and Cyprus the president leads the government too, so there is only one person, and San Marino and Switzerland show the people who hold both offices.
 
 ### Out of scope
 
@@ -88,6 +88,10 @@ As on 22 December 2026. The English title is "President" and the Spanish one "Pr
 | Slovakia | Peter Pellegrini | Presidente |
 | Slovenia | Nataša Pirc Musar | Presidenta |
 | Ukraine | Volodymyr Zelenskyy | Presidente |
+| Barbados | Jeffrey Bostic | Presidente |
+| Cuba | Miguel Díaz-Canel | Presidente |
+| Dominica | Sylvanie Burton | Presidenta |
+| Trinidad and Tobago | Christine Kangaloo | Presidenta |
 
 #### Heads of state: monarchs
 
@@ -107,6 +111,15 @@ As on 22 December 2026.
 | Sweden | King | Rey | Carl XVI Gustaf | Carlos XVI Gustavo |
 | United Kingdom | King | Rey | Charles III | Carlos III |
 | Vatican City | Pope | Papa | Leo XIV | León XIV |
+| Antigua and Barbuda | King | Rey | Charles III | Carlos III |
+| Bahamas | King | Rey | Charles III | Carlos III |
+| Belize | King | Rey | Charles III | Carlos III |
+| Canada | King | Rey | Charles III | Carlos III |
+| Grenada | King | Rey | Charles III | Carlos III |
+| Jamaica | King | Rey | Charles III | Carlos III |
+| Saint Kitts and Nevis | King | Rey | Charles III | Carlos III |
+| Saint Lucia | King | Rey | Charles III | Carlos III |
+| Saint Vincent and the Grenadines | King | Rey | Charles III | Carlos III |
 
 #### Heads of government
 
@@ -161,6 +174,40 @@ As on 20 December 2026.
 | Ukraine | Prime Minister | Primer ministro | Serhii Koretskyi |
 | United Kingdom | Prime Minister | Primer ministro | Andy Burnham |
 | Vatican City | President of the Governorate | Presidenta de la Gobernación | Raffaella Petrini |
+| Antigua and Barbuda | Prime Minister | Primer ministro | Gaston Browne |
+| Bahamas | Prime Minister | Primer ministro | Philip Davis |
+| Barbados | Prime Minister | Primera ministra | Mia Mottley |
+| Belize | Prime Minister | Primer ministro | Johnny Briceño |
+| Bolivia | President | Presidente | Rodrigo Paz |
+| Brazil | President | Presidente | Luiz Inácio Lula da Silva |
+| Canada | Prime Minister | Primer ministro | Mark Carney |
+| Chile | President | Presidente | José Antonio Kast |
+| Colombia | President | Presidente | Abelardo de la Espriella |
+| Costa Rica | President | Presidenta | Laura Fernández |
+| Cuba | Prime Minister | Primer ministro | Manuel Marrero |
+| Dominica | Prime Minister | Primer ministro | Roosevelt Skerrit |
+| Dominican Republic | President | Presidente | Luis Abinader |
+| Ecuador | President | Presidente | Daniel Noboa |
+| El Salvador | President | Presidente | Nayib Bukele |
+| Grenada | Prime Minister | Primer ministro | Dickon Mitchell |
+| Guatemala | President | Presidente | Bernardo Arévalo |
+| Guyana | President | Presidente | Irfaan Ali |
+| Haiti | Acting Prime Minister | Primer ministro interino | Alix Didier Fils-Aimé |
+| Honduras | President | Presidente | Nasry Asfura |
+| Jamaica | Prime Minister | Primer ministro | Andrew Holness |
+| Mexico | President | Presidenta | Claudia Sheinbaum |
+| Nicaragua | Co-Presidents | Copresidentes | Daniel Ortega and Rosario Murillo |
+| Panama | President | Presidente | José Raúl Mulino |
+| Paraguay | President | Presidente | Pedro Alliana |
+| Peru | President | Presidenta | Keiko Fujimori |
+| Saint Kitts and Nevis | Prime Minister | Primer ministro | Terrance Drew |
+| Saint Lucia | Prime Minister | Primer ministro | Philip J. Pierre |
+| Saint Vincent and the Grenadines | Prime Minister | Primer ministro | Godwin Friday |
+| Suriname | President | Presidenta | Jennifer Geerlings-Simons |
+| Trinidad and Tobago | Prime Minister | Primera ministra | Kamla Persad-Bissessar |
+| United States | President | Presidente | Donald Trump |
+| Uruguay | President | Presidente | Yamandú Orsi |
+| Venezuela | Acting President | Presidenta interina | Delcy Rodríguez |
 
 ### Choices in the data
 
@@ -174,6 +221,9 @@ As on 20 December 2026.
 | Switzerland | The Federal Council is collective. It is both head of state and government, so its president is shown once: Ignazio Cassis takes office on 1 January 2027, so for the last days of 2026 the app is ahead of reality. |
 | Vatican City | The President of the Governorate runs the state. The Pope, its sovereign, is shown above, as the head of state. |
 | Belarus | "Turchin", as on Wikipedia's list. |
+| American countries | Their leaders are those of 23 December 2026. |
+| Haiti | The presidency is vacant. The acting prime minister is shown. |
+| Venezuela | Delcy Rodríguez is shown as acting president, and leads the government. |
 
 ### Sources
 
@@ -189,7 +239,7 @@ As on 20 December 2026.
 ## 3. Photos
 
 - `assets/leaders/<code>.jpg`: a square crop of the head and shoulders, 192 × 192 px, under 30 KB. `assets/presidents/ar.jpg` moves here.
-- `assets/leaders/<code>-head-of-state.jpg`: the same, for the 30 presidents and 12 of the 13 monarchs, because Emmanuel Macron's is France's.
+- `assets/leaders/<code>-head-of-state.jpg`: the same, for the presidents and the monarchs, except Emmanuel Macron in Andorra, whose photo is France's, and Charles III in nine American countries, whose photo is the United Kingdom's.
 - `assets/leaders/license.txt`: for each photo, the person, author, source, licence and changes. Only free licences are used: public domain, CC0, CC BY, CC BY-SA, the UK Open Government Licence, and the attribution-only terms of the EU institutions and governments.
 - Photos are chosen from Wikidata (`P18`), or the photo in the person's Wikipedia article. San Marino's Captains Regent have none on Wikimedia Commons.
 

@@ -20,7 +20,7 @@ test.afterEach(() => {
 async function lookAtBack(page, name) {
   await page.locator("#learn-button").click();
   const countryName = page.locator("#country-name");
-  for (let i = 0; i < 47 && (await countryName.textContent()) !== name; i++) {
+  for (let i = 0; i < 81 && (await countryName.textContent()) !== name; i++) {
     await page.keyboard.press("ArrowRight");
   }
   await expect(countryName).toHaveText(name);

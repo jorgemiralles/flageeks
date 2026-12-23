@@ -178,6 +178,40 @@ Values that are the same in Spanish, such as `Portugal` and `Madrid`, are left o
 | Ukraine | Ucrania | Kiev |
 | United Kingdom | Reino Unido | Londres |
 | Vatican City | Ciudad del Vaticano | Ciudad del Vaticano |
+| Antigua and Barbuda | Antigua y Barbuda | St. John's |
+| Bahamas | Bahamas | Nassau |
+| Barbados | Barbados | Bridgetown |
+| Belize | Belice | Belmopan |
+| Bolivia | Bolivia | Sucre |
+| Brazil | Brasil | Brasilia |
+| Canada | Canadá | Ottawa |
+| Chile | Chile | Santiago |
+| Colombia | Colombia | Bogotá |
+| Costa Rica | Costa Rica | San José |
+| Cuba | Cuba | La Habana |
+| Dominica | Dominica | Roseau |
+| Dominican Republic | República Dominicana | Santo Domingo |
+| Ecuador | Ecuador | Quito |
+| El Salvador | El Salvador | San Salvador |
+| Grenada | Granada | St. George's |
+| Guatemala | Guatemala | Ciudad de Guatemala |
+| Guyana | Guyana | Georgetown |
+| Haiti | Haití | Puerto Príncipe |
+| Honduras | Honduras | Tegucigalpa |
+| Jamaica | Jamaica | Kingston |
+| Mexico | México | Ciudad de México |
+| Nicaragua | Nicaragua | Managua |
+| Panama | Panamá | Panamá |
+| Paraguay | Paraguay | Asunción |
+| Peru | Perú | Lima |
+| Saint Kitts and Nevis | San Cristóbal y Nieves | Basseterre |
+| Saint Lucia | Santa Lucía | Castries |
+| Saint Vincent and the Grenadines | San Vicente y las Granadinas | Kingstown |
+| Suriname | Surinam | Paramaribo |
+| Trinidad and Tobago | Trinidad y Tobago | Puerto España |
+| United States | Estados Unidos | Washington D. C. |
+| Uruguay | Uruguay | Montevideo |
+| Venezuela | Venezuela | Caracas |
 
 Neighbours that aren't in the app: Azerbaiyán, Bolivia, Brasil, Burkina Faso, Chile, China, Corea del Norte, Costa de Marfil, Georgia, Kazajistán, Marruecos, Mongolia, Paraguay, Togo, Turquía, Uruguay.
 
@@ -185,10 +219,10 @@ Neighbours that aren't in the app: Azerbaiyán, Bolivia, Brasil, Burkina Faso, C
 
 | Field | Values |
 |---|---|
-| Continents | África, América del Sur, Europa |
-| Languages | albanés, alemán, bielorruso, bosnio, búlgaro, catalán, checo, croata, danés, eslovaco, esloveno, español, estonio, finés, francés, griego, húngaro, inglés, irlandés, islandés, italiano, letón, lituano, luxemburgués, macedonio, maltés, montenegrino, neerlandés, noruego, polaco, portugués, romanche, rumano, ruso, serbio, sueco, turco, ucraniano |
-| Religions | Catolicismo, Cristianismo, Cristianismo ortodoxo (Eastern Orthodoxy), Islam, Luteranismo. Only on the maps of religions: Calvinismo, Protestantismo |
-| Currencies | Cedi ghanés, Corona checa, Corona danesa, Corona islandesa, Corona noruega, Corona sueca, Dinar macedonio, Dinar serbio, Esloti polaco, Euro, Forinto húngaro, Franco suizo, Grivna ucraniana, Lek albanés, Leu moldavo, Leu rumano, Libra esterlina, Marco convertible, Peso argentino, Rublo bielorruso, Rublo ruso |
+| Continents | África, América del Norte, América del Sur, Europa |
+| Languages | aimara, albanés, alemán, bielorruso, bosnio, búlgaro, catalán, checo, criollo haitiano, croata, danés, eslovaco, esloveno, español, estonio, finés, francés, griego, guaraní, húngaro, inglés, irlandés, islandés, italiano, letón, lituano, luxemburgués, macedonio, maltés, montenegrino, neerlandés, noruego, polaco, portugués, quechua, romanche, rumano, ruso, serbio, sueco, turco, ucraniano |
+| Religions | Catolicismo, Cristianismo, Cristianismo ortodoxo (Eastern Orthodoxy), Islam, Luteranismo. Also Protestantismo. Only on the maps of religions: Calvinismo, Hinduismo |
+| Currencies | Cedi ghanés, Corona checa, Corona danesa, Corona islandesa, Corona noruega, Corona sueca, Dinar macedonio, Dinar serbio, Esloti polaco, Euro, Forinto húngaro, Franco suizo, Grivna ucraniana, Lek albanés, Leu moldavo, Leu rumano, Libra esterlina, Marco convertible, Peso argentino, Rublo bielorruso, Rublo ruso. In America: Balboa panameño, Boliviano, Bolívar venezolano, Colón costarricense, Córdoba nicaragüense, Dólar bahameño, Dólar barbadense, Dólar beliceño, Dólar canadiense, Dólar de Trinidad y Tobago, Dólar del Caribe Oriental, Dólar estadounidense, Dólar guyanés, Dólar jamaicano, Dólar surinamés, Guaraní paraguayo, Gurde haitiano, Lempira hondureño, Peso chileno, Peso colombiano, Peso cubano, Peso dominicano, Peso mexicano, Peso uruguayo, Quetzal guatemalteco, Real brasileño, Sol peruano |
 
 Spanish writes these in lowercase, so only the first letter of the whole value is a capital: `Neerlandés, francés, alemán`.
 
@@ -210,6 +244,8 @@ The options of `Intl.NumberFormat` are the same in both languages. In Spanish, f
 | América del Sur | The form used by the UN, not CLDR's, "Sudamérica". |
 | Costa de Marfil | The traditional Spanish name, used by the RAE, not CLDR's main form, "Côte d'Ivoire". |
 | Kiev | The form used by the RAE and CLDR, although English uses "Kyiv". |
+| Córdoba nicaragüense | CLDR says "córdoba oro", the official name of the banknotes. |
+| Washington D. C. | The Spanish form of the capital, without a comma. |
 | San Marino, Luxemburgo | Capitals with the same name as the country, as the RAE and CLDR list them. English adds "City". |
 | Ciudad del Vaticano | The same name as the country, like in English. |
 | Andorra la Vieja, La Valeta, Berna | Traditional Spanish forms, used by the RAE. |
@@ -226,7 +262,7 @@ The options of `Intl.NumberFormat` are the same in both languages. In Spanish, f
 
 ## 5. Maps
 
-`tools/maps.py` reads the Spanish names from `js/spanish.js` and draws all 47 maps again. The shapes, the frame and the colours don't change. Each file has three groups instead of one:
+`tools/maps.py` reads the Spanish names from `js/spanish.js` and draws all the maps again. The shapes, the frame and the colours don't change. Each file has three groups instead of one:
 
 ```html
 <g id="map"><!-- areas, the Kosovo line and the circle --></g>
