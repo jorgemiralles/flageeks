@@ -41,6 +41,7 @@ manifest.webmanifest  # name, icons and window mode of the installed app
 sw.js                 # service worker: saves the app's files for offline use
 css/styles.css
 js/app.js             # entry module: state, rendering, events
+js/backup.js          # link with the levels and the points: saves and restores them
 js/countries.js       # module exporting COUNTRIES
 js/flip.js            # flip animation between the two sides of the card
 js/images.js          # shows flags and photos without the previous one, and loads them early

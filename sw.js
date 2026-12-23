@@ -9,6 +9,7 @@ const APP_FILES = [
   "./",
   "css/styles.css",
   "js/app.js",
+  "js/backup.js",
   "js/countries.js",
   "js/flip.js",
   "js/images.js",
