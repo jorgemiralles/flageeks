@@ -7,7 +7,7 @@
 This first feature adds:
 
 - A **home screen** with a **Learn** button.
-- A **Learn screen** that shows one country at a time: its flag, name, capital, population, language, main religion, currency, Human Development Index (HDI) and GDP per capita. The population, HDI and GDP per capita show their year.
+- A **Learn screen** that shows one country at a time: its flag, name, capital, continent, population, language, main religion, currency, Human Development Index (HDI) and GDP per capita. The population, HDI and GDP per capita show their year.
 - **Previous/next arrows** (and the keyboard ← and → keys) to move between countries. They wrap around at both ends.
 - A **Home** button on the Learn screen. Pressing **Learn** again continues with the same country.
 
@@ -24,17 +24,17 @@ The order of `COUNTRIES` is the display order.
 ```js
 export const COUNTRIES = [
   {
-    code: "ar", name: "Argentina", capital: "Buenos Aires", population: 45892285, populationYear: 2022, populationSource: "census",
+    code: "ar", name: "Argentina", continent: "South America", capital: "Buenos Aires", population: 45892285, populationYear: 2022, populationSource: "census",
     language: "Spanish", religion: "Catholicism", currency: "Argentine peso", currencyCode: "ARS",
     hdi: 0.861, hdiYear: 2025, gdpPerCapita: 14944.08, gdpYear: 2025, flag: "assets/flags/ar.svg",
   },
   {
-    code: "es", name: "Spain", capital: "Madrid", population: 47400798, populationYear: 2021, populationSource: "census",
+    code: "es", name: "Spain", continent: "Europe", capital: "Madrid", population: 47400798, populationYear: 2021, populationSource: "census",
     language: "Spanish", religion: "Catholicism", currency: "Euro", currencyCode: "EUR",
     hdi: 0.926, hdiYear: 2025, gdpPerCapita: 38689.55, gdpYear: 2025, flag: "assets/flags/es.svg",
   },
   {
-    code: "gh", name: "Ghana", capital: "Accra", population: 30832019, populationYear: 2021, populationSource: "census",
+    code: "gh", name: "Ghana", continent: "Africa", capital: "Accra", population: 30832019, populationYear: 2021, populationSource: "census",
     language: "English", religion: "Christianity", currency: "Ghanaian cedi", currencyCode: "GHS",
     hdi: 0.64, hdiYear: 2025, gdpPerCapita: 3257.16, gdpYear: 2025, flag: "assets/flags/gh.svg",
   },
@@ -46,6 +46,7 @@ export const COUNTRIES = [
 |---|---|---|
 | `code` | string | ISO 3166-1 alpha-2 code in lowercase. |
 | `name` | string | English short name. |
+| `continent` | string | English name of one continent: `"Africa"`, `"Asia"`, `"Europe"`, `"North America"`, `"Oceania"` or `"South America"`. A country in two continents has only the one where the source puts it. |
 | `capital` | string | English name of the capital. |
 | `population` | integer | Official total from a national census, or an estimate when there is none. |
 | `populationYear` | integer | Year of that total. |
@@ -72,6 +73,7 @@ export const COUNTRIES = [
 
 | Data | Source |
 |---|---|
+| Continents | [United Nations M49 standard](https://unstats.un.org/unsd/methodology/m49/overview/). It groups the Americas in one region, so South America is its sub-region. |
 | HDI | [UNDP Human Development Report 2026](https://hdr.undp.org/data-center/country-insights) |
 | GDP per capita | [World Bank, NY.GDP.PCAP.CD](https://data.worldbank.org/indicator/NY.GDP.PCAP.CD) |
 | Religion, Argentina | [CONICET survey, 2019](https://www.conicet.gov.ar/wp-content/uploads/Infografía-Encuesta-Religión-1.pdf): 62.9% Catholic |
@@ -114,6 +116,7 @@ export const COUNTRIES = [
           <img id="flag" src="" alt="">
           <dl>
             <dt>Capital</dt>    <dd id="country-capital"></dd>
+            <dt>Continent</dt>  <dd id="country-continent"></dd>
             <dt>Population</dt> <dd id="country-population"></dd>
                                 <dd id="population-year" class="year"></dd>   <!-- e.g. "2022 census" -->
             <dt>Language</dt>   <dd id="country-language"></dd>

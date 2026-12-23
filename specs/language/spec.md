@@ -92,6 +92,7 @@ A new module that exports `TEXTS`, with the same keys in both languages. A text 
 | `theme` | Theme | Tema |
 | `system`, `light`, `dark` | System, Light, Dark | Sistema, Claro, Oscuro |
 | `previous`, `next` | Previous country, Next country | País anterior, País siguiente |
+| `continent` | Continent | Continente |
 | `capital` | Capital | Capital |
 | `population` | Population | Población |
 | `language` | Language | Idioma |
@@ -116,6 +117,7 @@ A new module that exports `TEXTS`, with the same keys in both languages. A text 
 ```js
 export const SPANISH = {
   name: { "Spain": "España", "Ivory Coast": "Costa de Marfil", … },  // Also the neighbours that aren't in the app.
+  continent: { "South America": "América del Sur", … },
   capital: { "Accra": "Acra", … },
   language: { "Dutch, French, German": "Neerlandés, francés, alemán", … },
   religion: { "Catholicism": "Catolicismo", … },
@@ -179,10 +181,11 @@ Values that are the same in Spanish, such as `Portugal` and `Madrid`, are left o
 
 Neighbours that aren't in the app: Azerbaiyán, Bolivia, Brasil, Burkina Faso, Chile, China, Corea del Norte, Costa de Marfil, Georgia, Kazajistán, Marruecos, Mongolia, Paraguay, Togo, Turquía, Uruguay.
 
-### Languages, religions and currencies
+### Continents, languages, religions and currencies
 
 | Field | Values |
 |---|---|
+| Continents | África, América del Sur, Europa |
 | Languages | albanés, alemán, bielorruso, bosnio, búlgaro, catalán, checo, croata, danés, eslovaco, esloveno, español, estonio, finés, francés, griego, húngaro, inglés, irlandés, islandés, italiano, letón, lituano, luxemburgués, macedonio, maltés, montenegrino, neerlandés, noruego, polaco, portugués, romanche, rumano, ruso, serbio, sueco, turco, ucraniano |
 | Religions | Catolicismo, Cristianismo, Cristianismo ortodoxo (Eastern Orthodoxy), Islam, Luteranismo |
 | Currencies | Cedi ghanés, Corona checa, Corona danesa, Corona islandesa, Corona noruega, Corona sueca, Dinar macedonio, Dinar serbio, Esloti polaco, Euro, Forinto húngaro, Franco suizo, Grivna ucraniana, Lek albanés, Leu moldavo, Leu rumano, Libra esterlina, Marco convertible, Peso argentino, Rublo bielorruso, Rublo ruso |
@@ -204,6 +207,7 @@ The options of `Intl.NumberFormat` are the same in both languages. In Spanish, f
 
 | Value | Choice |
 |---|---|
+| América del Sur | The form used by the UN, not CLDR's, "Sudamérica". |
 | Costa de Marfil | The traditional Spanish name, used by the RAE, not CLDR's main form, "Côte d'Ivoire". |
 | Kiev | The form used by the RAE and CLDR, although English uses "Kyiv". |
 | San Marino, Luxemburgo | Capitals with the same name as the country, as the RAE and CLDR list them. English adds "City". |
@@ -215,6 +219,7 @@ The options of `Intl.NumberFormat` are the same in both languages. In Spanish, f
 | Data | Source |
 |---|---|
 | Countries, languages and currencies | [Unicode CLDR](https://github.com/unicode-org/cldr-json), Spanish (`es`), except "Marco convertible", shortened like in English, and "montenegrino", which CLDR doesn't list |
+| Continents | [United Nations M49 standard](https://unstats.un.org/unsd/methodology/m49/overview/), in Spanish |
 | Capitals | City names in Unicode CLDR, Spanish (`es`), except the rows below. Cities that it doesn't list separately keep their English spelling. |
 | Andorra la Vieja, La Valeta, Berna, Costa de Marfil | [RAE, Diccionario panhispánico de dudas](https://www.rae.es/dpd/ayuda/paises-y-capitales-con-sus-gentilicios) |
 | San Marino, Kiev | [RAE, Libro de estilo de la lengua española](https://www.rae.es/libro-estilo-lengua-española/s) |

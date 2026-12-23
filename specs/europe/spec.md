@@ -29,6 +29,7 @@ The new countries go after Ghana, in alphabetical order by `name`. Their values 
 
 | Field | Change |
 |---|---|
+| `continent` | `"Europe"` in all of them. |
 | `populationYear` | Replaces `censusYear` in every country. |
 | `populationSource` | New, in every country: `"census"` or `"estimate"`. |
 | `language` | Can hold several languages, separated by commas. |
@@ -37,7 +38,7 @@ The new countries go after Ghana, in alphabetical order by `name`. Their values 
 
 ```js
   {
-    code: "va", name: "Vatican City", capital: "Vatican City", population: 882, populationYear: 2024, populationSource: "estimate",
+    code: "va", name: "Vatican City", continent: "Europe", capital: "Vatican City", population: 882, populationYear: 2024, populationSource: "estimate",
     language: "Italian", religion: "Catholicism", currency: "Euro", currencyCode: "EUR",
     hdi: null, hdiYear: null, gdpPerCapita: null, gdpYear: null, flag: "assets/flags/va.svg",
   },
@@ -49,10 +50,12 @@ The new countries go after Ghana, in alphabetical order by `name`. Their values 
 |---|---|
 | Andorra, San Marino, Vatican City | Population from official registers, shown as an estimate, because no recent census total is available. |
 | Bosnia and Herzegovina | The constitution names no official language. The three languages in official use are shown. |
+| Cyprus | Its continent is Europe, because it is a member of the European Union and one of the European countries of the app. The UN puts it in Western Asia. |
 | Cyprus | Population and religion cover only the area controlled by the government, like the census. |
 | France | Census total for 1 January 2023, rounded by INSEE to the nearest thousand, without Mayotte. |
 | Finland, Liechtenstein, Switzerland | The census date is 31 December 2020, so the year is 2020. |
 | Moldova | Population without Transnistria, like the census. |
+| Russia | Its continent is Europe, as in the UN list, although most of its land is in Asia. |
 | Russia | Census total of 147,182,123 minus the 2,482,450 people counted in Crimea and Sevastopol, which the UN recognises as part of Ukraine. |
 | Serbia | Population without Kosovo, like the census. |
 | Switzerland | Bern is the seat of government. The law names no capital. |
@@ -108,6 +111,7 @@ In `css/styles.css`, a label spans two rows only when the year under its figure 
 | Scenario in `europe.feature` | Satisfied by |
 |---|---|
 | The European countries follow the first three in alphabetical order | order of `COUNTRIES` |
+| Every European country shows its continent | `continent` in `COUNTRIES`, `render()` → `#country-continent` |
 | Each European country shows its flag, capital and population | `COUNTRIES`, `assets/flags/`, `render()` → `#flag`, `#country-capital`, `#country-population`, `#population-year` |
 | Each European country shows its languages, main religion and currency | `COUNTRIES`, `render()` → `#country-language`, `#country-religion`, `#country-currency` |
 | Each European country shows its HDI and GDP per capita with their years | `COUNTRIES`, `render()` → `#country-hdi`, `#hdi-year`, `#country-gdp`, `#gdp-year` |

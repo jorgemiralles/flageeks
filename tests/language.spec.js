@@ -55,17 +55,17 @@ async function expectFact(page, id, label, value) {
 }
 
 test("Each country shows its facts in Spanish", async ({ page }) => {
-  for (const { name, capital, population, source, language, religion, currency, hdi, gdp } of [
+  for (const { name, continent, capital, population, source, language, religion, currency, hdi, gdp } of [
     {
-      name: "Argentina", capital: "Buenos Aires", population: "45.892.285", source: "censo de 2022", language: "Español",
-      religion: "Catolicismo", currency: "Peso argentino (ARS)", hdi: "0,861", gdp: "14.944 US$",
+      name: "Argentina", continent: "América del Sur", capital: "Buenos Aires", population: "45.892.285",
+      source: "censo de 2022", language: "Español", religion: "Catolicismo", currency: "Peso argentino (ARS)", hdi: "0,861", gdp: "14.944 US$",
     },
     {
-      name: "España", capital: "Madrid", population: "47.400.798", source: "censo de 2021", language: "Español",
+      name: "España", continent: "Europa", capital: "Madrid", population: "47.400.798", source: "censo de 2021", language: "Español",
       religion: "Catolicismo", currency: "Euro (EUR)", hdi: "0,926", gdp: "38.690 US$",
     },
     {
-      name: "Ghana", capital: "Acra", population: "30.832.019", source: "censo de 2021", language: "Inglés",
+      name: "Ghana", continent: "África", capital: "Acra", population: "30.832.019", source: "censo de 2021", language: "Inglés",
       religion: "Cristianismo", currency: "Cedi ghanés (GHS)", hdi: "0,640", gdp: "3257 US$",
     },
   ]) {
@@ -73,6 +73,7 @@ test("Each country shows its facts in Spanish", async ({ page }) => {
       await openInSpanish(page);
       await learn(page, name);
       await expectFact(page, "#country-capital", "Capital", capital);
+      await expectFact(page, "#country-continent", "Continente", continent);
       await expectFact(page, "#country-population", "Población", population);
       await expect(page.locator("#population-year")).toHaveText(source);
       await expectFact(page, "#country-language", "Idioma", language);
