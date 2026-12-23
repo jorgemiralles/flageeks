@@ -5,6 +5,7 @@ import { SPANISH } from "./spanish.js";
 const dialog = document.getElementById("search");
 const form = document.getElementById("search-form");
 const box = document.getElementById("search-box");
+const continents = document.getElementById("search-continents");
 const count = document.getElementById("search-count");
 const results = document.getElementById("search-results");
 
@@ -17,12 +18,14 @@ const simplify = (text) =>
 /** Says whether a word of the value starts with the text, which is already simplified. */
 const matches = (value, text) => ` ${simplify(value)}`.includes(` ${text}`);
 
-/** Returns the countries with a name or a capital that matches, in either language. */
-function findCountries(search) {
+/** Returns the countries of the continent, or of all of them if it is empty, with a name or a capital that matches, in either language. */
+function findCountries(search, chosen) {
   const text = simplify(search);
   const language = getLanguage();
-  return COUNTRIES.filter(({ name, capital }) =>
-    [name, SPANISH.name[name] ?? name, capital, SPANISH.capital[capital] ?? capital].some((value) => matches(value, text)),
+  return COUNTRIES.filter(
+    ({ name, capital, continent }) =>
+      (!chosen || continent === chosen) &&
+      [name, SPANISH.name[name] ?? name, capital, SPANISH.capital[capital] ?? capital].some((value) => matches(value, text)),
   )
     .map((country) => {
       const name = translate("name", country.name);
@@ -31,6 +34,26 @@ function findCountries(search) {
     // The names that match in the current language go first.
     .sort((a, b) => b.nameMatches - a.nameMatches || a.name.localeCompare(b.name, language))
     .map(({ country }) => country);
+}
+
+function createContinent({ value, text }) {
+  const label = document.createElement("label");
+  const input = document.createElement("input");
+  input.type = "radio";
+  input.name = "continent";
+  input.value = value;
+  label.append(input, text);
+  return label;
+}
+
+/** Shows the continents in the current language, with "All" first and chosen. */
+function renderContinents() {
+  const names = [...new Set(COUNTRIES.map(({ continent }) => continent))]
+    .map((value) => ({ value, text: translate("continent", value) }))
+    .sort((a, b) => a.text.localeCompare(b.text, getLanguage()));
+  const all = { value: "", text: getTexts().allContinents };
+  continents.replaceChildren(continents.querySelector("legend"), ...[all, ...names].map(createContinent));
+  continents.querySelector("input").checked = true;
 }
 
 function createResult(country) {
@@ -56,7 +79,7 @@ function createResult(country) {
 }
 
 function renderResults() {
-  const countries = findCountries(box.value);
+  const countries = findCountries(box.value, continents.querySelector(":checked").value);
   count.textContent = getTexts().countryCount(countries.length);
   results.replaceChildren(...countries.map(createResult));
   results.scrollTop = 0;
@@ -69,6 +92,7 @@ function chooseResult(button) {
 
 export function openSearch() {
   box.value = "";
+  renderContinents();
   dialog.showModal();
   renderResults(); // After showModal(), because a hidden list can't scroll to its top.
 }
@@ -81,6 +105,7 @@ export function onChoose(callback) {
 }
 
 box.addEventListener("input", renderResults);
+continents.addEventListener("change", renderResults);
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   const first = results.querySelector("button");

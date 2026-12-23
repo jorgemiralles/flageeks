@@ -1,6 +1,6 @@
 Feature: Search for a country
   As a person who wants to learn the flags of the world
-  I want to search for a country by its name or its capital
+  I want to search for a country by its name or its capital, and to see only those of one continent
   So that I can go straight to its card instead of passing all the others
 
   Background:
@@ -80,6 +80,55 @@ Feature: Search for a country
     When I press Enter
     Then the search is still open
 
+  Scenario Outline: Seeing only the countries of a continent
+    Given the search is open
+    Then I see the continents "All", "Africa", "Europe", "North America" and "South America", in this order
+    And "All" is chosen
+    When I choose the continent "<continent>"
+    Then I see "<count>"
+    And the first country is "<first>"
+    And the last country is "<last>"
+
+    Examples:
+      | continent     | count         | first               | last          |
+      | Africa        | 54 countries  | Algeria             | Zimbabwe      |
+      | Europe        | 45 countries  | Albania             | Vatican City  |
+      | North America | 23 countries  | Antigua and Barbuda | United States |
+      | South America | 12 countries  | Argentina           | Venezuela     |
+      | All           | 134 countries | Albania             | Zimbabwe      |
+
+  Scenario: The continent and the text work together
+    Given the search is open
+    When I type "ma"
+    And I choose the continent "Europe"
+    Then I see "4 countries"
+    And I see only "Malta", "North Macedonia", "San Marino" and "Spain", in this order
+    When I choose the continent "South America"
+    Then I see "No countries found"
+    And the search box still says "ma"
+    When I choose the continent "All"
+    Then I see "14 countries"
+
+  Scenario: Enter opens the first country found in the continent
+    Given the search is open
+    When I choose the continent "Europe"
+    And I type "ma" and press Enter
+    Then I see the front of the "Malta" card
+
+  Scenario: The continent doesn't change the order of the cards
+    Given the search is open
+    When I choose the continent "Europe"
+    And I choose "Spain"
+    And I move to the next country
+    Then I see the name "Ghana"
+
+  Scenario: Choosing a continent with the keyboard
+    Given the search is open
+    When I move from the empty search box to the continents with the Tab key
+    And I press the right arrow key
+    Then the continent "Africa" is chosen
+    And I see "54 countries"
+
   Scenario Outline: Closing the search keeps the country
     Given I am looking at the back of the "Spain" card
     When I press the "Search" button
@@ -93,9 +142,10 @@ Feature: Search for a country
       | click outside the search on a computer |
 
   Scenario: A new search starts empty
-    Given I searched for "ma" and closed the search
+    Given I searched for "ma" in "Europe" and closed the search
     When I press the "Search" button
     Then the search box is empty
+    And the continent "All" is chosen
     And I see "134 countries"
 
   Scenario: The arrow keys don't change the country while I search
@@ -117,6 +167,7 @@ Feature: Search for a country
     When I press the "Buscar" button
     Then I see "134 países"
     And the first countries are "Albania", "Alemania" and "Andorra"
+    And I see the continents "Todos", "África", "América del Norte", "América del Sur" and "Europa", in this order
     When I type "Spain"
     Then I see "1 país"
     And the only country I see is "España", with the capital "Madrid"
@@ -131,6 +182,7 @@ Feature: Search for a country
     Given the window is 320 pixels wide
     When I open the search
     Then it fills the window
+    And I see all the continents without scrolling
     And nothing scrolls sideways
 
   Scenario: Scrolling the list on a phone hides the keyboard
@@ -142,6 +194,7 @@ Feature: Search for a country
     Given I open the search with a screen reader
     Then the box is announced as "Country or capital"
     And each country is announced with its name and its capital
+    And the continents are announced as a group called "Continent", with the one that is chosen
     When I type "ma"
     Then "14 countries" is announced
 
