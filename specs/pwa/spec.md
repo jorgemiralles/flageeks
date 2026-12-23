@@ -11,7 +11,7 @@ This feature turns the app into a progressive web app:
 - A **web app manifest** and **icons**, so browsers can install it and open it in its own window.
 - A **service worker** that keeps a copy of the app's files, so it opens without a connection.
 - All flags and maps are saved on the first visit, including those not seen yet.
-- With a connection, files always come from the network first, so opening the app gives the latest version, without a cache name change. The message for an app that stays open is in [`specs/update/spec.md`](../update/spec.md).
+- With a connection, opening the app downloads its latest version first, without a cache name change. The message for an app that stays open is in [`specs/update/spec.md`](../update/spec.md).
 
 The screens don't change.
 
@@ -82,7 +82,9 @@ It starts with `APP_FILES`, the relative paths of everything needed to open the 
 |---|---|
 | `install` | Save `APP_FILES` in the cache, asking for them with `cache: "no-cache"`, then `skipWaiting()`. |
 | `activate` | `clients.claim()`, so the page of the first visit also works if the connection is lost. |
-| `fetch` | For `GET` requests to the app's own scope: ask the network, with `cache: "no-cache"` except for `assets/`. If the response is OK, save a copy and return it. If the request fails, return the saved copy, or the network error if there is none. Other requests are left to the browser. |
+| `fetch`, the page | Download all the `APP_FILES` with `cache: "no-cache"` and save them together, then return the saved page. If one of them fails, none is saved, and the page is the one of the version that was saved before. |
+| `fetch`, another of the `APP_FILES` | Return the saved copy, which is of the same version as the page. Ask the network only if there is none. |
+| `fetch`, the rest | For other `GET` requests to the app's own scope, such as flags: ask the network, with `cache: "no-cache"` except for `assets/`. If the response is OK, save a copy and return it. If the request fails, return the saved copy, or the network error if there is none. Other requests are left to the browser. |
 
 A page request with no saved copy of its exact URL, such as `index.html` or `./?x=1`, falls back to the saved `./`.
 
@@ -106,8 +108,11 @@ If the browser has no service workers, or blocks them or the cache, the error is
 | The installed app opens in its own window | `start_url` and `display: "standalone"` |
 | The app opens without a connection after one visit | `install` saves `APP_FILES`; `fetch` falls back to the cache |
 | Flags and maps I have never seen are shown without a connection | `saveImages()`; `clients.claim()` |
-| A new version is shown as soon as I open the app with a connection | `fetch` asks the network first |
-| The files of two versions are never mixed | `cache: "no-cache"` in `askNetwork()` and `install` |
+| A new version is shown as soon as I open the app with a connection | `openApp()` downloads the latest version before it returns the page |
+| The files of two versions are never mixed | `cache: "no-cache"` in `saveAppFiles()` and `askNetwork()` |
+| The connection fails while the app opens | `cache.addAll()` saves all the files or none; `findAppFile()` never asks for a newer one |
 | The app works when its files cannot be saved | errors ignored in `js/pwa.js` |
+
+A phone that has just woken up often fails its first request and answers the next ones. Asking for each file on its own then gave the old page with the new code, which stopped while it started, so no button worked.
 
 GitHub Pages lets browsers reuse a file for 10 minutes. With `no-cache`, the browser asks each time whether the file has changed, and downloads it only if it has. Without the worker, on the first visit or when it is blocked, that limit still applies. It also applies to the files in `assets/`, which hardly ever change and would make the cards slower.
