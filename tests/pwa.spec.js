@@ -64,6 +64,23 @@ test("The app opens without a connection after one visit", async ({ page, contex
   await expectFlag(page, "Argentina");
 });
 
+test("The connection fails while the app opens", async ({ page, context }) => {
+  await openHomeAndSave(page);
+  const version = await page.locator("#version-text").textContent();
+  // The page can't be downloaded, but the code of a new version can. The requests of the worker go through here too.
+  await context.route(/\/flageeks\/$/, (route) => route.abort("connectionfailed"));
+  await context.route(/\/js\/versions\.js/, (route) =>
+    route.fulfill({
+      contentType: "text/javascript",
+      body: 'export const VERSIONS = [{ version: "99.0.0", date: "2027-01-20" }];',
+    }),
+  );
+  await page.goto("./");
+  await expect(page.locator("#version-text")).toHaveText(version);
+  await page.locator("#learn-button").click();
+  await expect(page.locator("#country-name")).toHaveText("Argentina");
+});
+
 test("Flags and maps I have never seen are shown without a connection", async ({ page, context }) => {
   await page.emulateMedia({ reducedMotion: "reduce" }); // Don't wait for 47 slides.
   await openHomeAndSave(page);

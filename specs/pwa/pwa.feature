@@ -45,6 +45,13 @@ Feature: Install the app and use it offline
     When I open the home page with a connection
     Then I see the texts, the styles and the buttons of the new version
 
+  Scenario: The connection fails while the app opens
+    Given I have opened the home page before
+    And a new version of the app has been published since then
+    When I open the home page and the connection fails for only some of its files
+    Then I see the whole version that I had before
+    And the "Learn" button works
+
   Scenario: The app works when its files cannot be saved
     Given my browser does not allow the app to save files
     When I open the home page with a connection

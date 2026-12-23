@@ -158,7 +158,7 @@ Someone who has pressed it wants any new version, so from then on a newer versio
 | Module loads, `change` on `#language-select` | `renderVersion()` |
 | `visibilitychange`, every 30 seconds | `findUpdate()`, with the conditions above |
 | Click `#check-button` | `checkNow()` |
-| Click `#update-button` | `location.reload()`. The worker asks the network first, so the page opens with the new files. |
+| Click `#update-button` | `location.reload()`. The worker downloads the latest version first, so the page opens with the new files. |
 | Click `#news-button` | `renderNews()`, `showModal()`, and the list at its top |
 | Click `#news-close`, or on the backdrop | Close the dialog |
 | Escape, or the back gesture on Android | Close the dialog, which the browser does by itself |
@@ -182,7 +182,7 @@ In "Versions" in `AGENTS.md`, step 1 changes: instead of setting `VERSION` and `
 | Updating the app | click on `#update-button` |
 | A new version is found while the app stays on the screen | `setInterval` → `findUpdate()` |
 | The connection is slow to return when I come back | a failed request → `setInterval` → `findUpdate()` |
-| Opening the app from the beginning needs no button | the worker asks the network first ([`specs/pwa/spec.md`](../pwa/spec.md)) |
+| Opening the app from the beginning needs no button | the worker downloads the latest version first ([`specs/pwa/spec.md`](../pwa/spec.md)) |
 | Checking for a new version myself | click on `#check-button` → `checkNow()` |
 | I check and I have the latest version | `checkNow()`, `latest` |
 | I check without a connection | `checkNow()`, `checkFailed` |

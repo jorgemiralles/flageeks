@@ -1,5 +1,5 @@
 // Service worker: keeps a copy of the app's files, so the app opens without a connection.
-// With a connection, files always come from the network first.
+// With a connection, opening the app downloads its latest version first.
 
 const CACHE = "flageeks";
 
@@ -31,9 +31,17 @@ const APP_FILES = [
   "assets/icons/icon-512.png",
 ];
 
+const PAGE = self.registration.scope;
+const APP_URLS = new Set(APP_FILES.map((file) => new URL(file, PAGE).href));
+
+/** Saves the files of the latest version. If one of them fails, addAll() saves none, so two versions are never mixed. */
 async function saveAppFiles() {
   const cache = await caches.open(CACHE);
   await cache.addAll(APP_FILES.map((file) => new Request(file, { cache: "no-cache" })));
+}
+
+async function install() {
+  await saveAppFiles();
   await self.skipWaiting();
 }
 
@@ -60,6 +68,17 @@ function askNetwork(request) {
   return fetch(request, { cache: "no-cache" });
 }
 
+/** Gives a file of the saved version, and never a newer one. Storage can be blocked: then it asks the network. */
+async function findAppFile(request, file = request) {
+  return (await findCopy(file).catch(() => undefined)) ?? askNetwork(request);
+}
+
+/** Opens the latest version, or the saved one when a file can't be downloaded. */
+async function openApp(request) {
+  await saveAppFiles().catch(() => {});
+  return findAppFile(request, PAGE);
+}
+
 async function respond(event) {
   const { request } = event;
   try {
@@ -73,13 +92,17 @@ async function respond(event) {
   }
 }
 
-self.addEventListener("install", (event) => event.waitUntil(saveAppFiles()));
+self.addEventListener("install", (event) => event.waitUntil(install()));
 
 self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
 
 self.addEventListener("fetch", (event) => {
-  const { method, url } = event.request;
+  const { method, mode, url } = event.request;
   // js/version.js asks for the published versions with "?latest=": they aren't part of the saved app.
   if (url.includes("?latest=")) return;
-  if (method === "GET" && url.startsWith(self.registration.scope)) event.respondWith(respond(event));
+  if (method !== "GET" || !url.startsWith(PAGE)) return;
+  const address = url.split(/[?#]/)[0];
+  if (mode === "navigate" && (address === PAGE || address === `${PAGE}index.html`)) event.respondWith(openApp(event.request));
+  else if (APP_URLS.has(url)) event.respondWith(findAppFile(event.request));
+  else event.respondWith(respond(event));
 });
