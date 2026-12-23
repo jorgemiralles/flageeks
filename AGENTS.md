@@ -46,7 +46,7 @@ js/flip.js            # flip animation between the two sides of the card
 js/images.js          # shows flags and photos without the previous one, and loads them early
 js/language.js        # language picker, and the functions that give texts and values in that language
 js/pwa.js             # registers sw.js and saves the flags, maps and photos for offline use
-js/quiz.js            # quiz: a random flag and four countries to choose from
+js/quiz.js            # quiz: guess the country of a random flag, or the flag of a random country, from four options
 js/search.js          # search dialog: finds a country by its name or its capital
 js/slide.js           # slide animation and swipe gesture for the card
 js/sound.js           # sounds of the quiz answers, and the picker that turns them off

@@ -34,24 +34,41 @@ test.beforeEach(async ({ page }) => {
     };
   });
   await page.goto("./");
-  await page.locator("#quiz-button").click();
 });
 
 test.afterEach(() => {
   expect(problems).toEqual([]);
 });
 
+/** Opens a type of test from the home page: "country" or "flag". */
+async function openQuiz(page, type) {
+  await page.locator("#quiz-button").click();
+  await expect(page.locator("#quiz-types-title")).toHaveText("Quiz");
+  await expect(page.locator("#quiz")).toBeHidden();
+  await page.locator(`#quiz-${type}-button`).click();
+}
+
+/** Returns the country of a flag, from the path of its file. */
+const countryOf = (src) => NAMES[src.match(/^assets\/flags\/(\w+)\.svg$/)[1]];
+
 /** Returns the country of the flag shown, and the names on the buttons. */
 async function readQuestion(page) {
   const src = await page.locator("#quiz-flag").getAttribute("src");
-  const country = NAMES[src.match(/^assets\/flags\/(\w+)\.svg$/)[1]];
-  return { country, options: await page.locator(".quiz-option").allTextContents() };
+  return { country: countryOf(src), options: await page.locator(".quiz-option").allTextContents() };
+}
+
+/** Returns the country in the question, and the countries of the four flags. */
+async function readFlagQuestion(page) {
+  const text = await page.locator("#quiz-question").textContent();
+  const sources = await page.locator(".quiz-option img").evaluateAll((images) => images.map((image) => image.getAttribute("src")));
+  return { country: text.match(/^Which is the flag of (.+)\?$/)[1], options: sources.map(countryOf) };
 }
 
 /** Returns the notes played since the page was opened. */
 const notes = (page) => page.evaluate(() => window.notes);
 
 test("Choosing the right country", async ({ page }) => {
+  await openQuiz(page, "country");
   await expect(page.locator("#quiz-question")).toHaveText("Which country has this flag?");
   await expect(page.locator("#quiz-flag")).toHaveAttribute("alt", "Flag to guess");
   await expect(page.locator("#quiz-next")).toBeHidden();
@@ -74,11 +91,48 @@ test("Choosing the right country", async ({ page }) => {
 });
 
 test("Choosing a wrong country shows the right one", async ({ page }) => {
+  await openQuiz(page, "country");
   const { country, options } = await readQuestion(page);
   const wrong = options.find((name) => name !== country);
   await page.locator(".quiz-option").nth(options.indexOf(wrong)).click();
   await expect(page.locator('[data-mark="wrong"]')).toHaveText(wrong);
   await expect(page.locator('[data-mark="right"]')).toHaveText(country);
   await expect(page.locator("#quiz-result")).toHaveText(`Not this one. This is the flag of ${country}.`);
+  expect(await notes(page)).toEqual(WRONG_NOTES);
+});
+
+test("Choosing the right flag", async ({ page }) => {
+  await openQuiz(page, "flag");
+  await expect(page.locator("#quiz-flag")).toBeHidden();
+  await expect(page.locator("#quiz-next")).toBeHidden();
+  const { country, options } = await readFlagQuestion(page);
+  expect(new Set(options).size).toBe(4);
+  expect(options).toContain(country);
+
+  await page.locator(".quiz-option").nth(options.indexOf(country)).click();
+  await expect(page.locator('[data-mark="right"] img')).toHaveAttribute("alt", `Flag of ${country}`);
+  await expect(page.locator('[data-mark="wrong"]')).toHaveCount(0);
+  await expect(page.locator("#quiz-result")).toHaveText(`Correct! This is the flag of ${country}.`);
+  expect(await notes(page)).toEqual(RIGHT_NOTES);
+
+  await expect(page.locator("#quiz-next")).toHaveText("Next country");
+  await page.locator("#quiz-next").click();
+  expect((await readFlagQuestion(page)).country).not.toBe(country);
+  await expect(page.locator("[data-mark]")).toHaveCount(0);
+  await expect(page.locator("#quiz-next")).toBeHidden();
+});
+
+test("Choosing a wrong flag shows the right one", async ({ page }) => {
+  await openQuiz(page, "flag");
+  const { country, options } = await readFlagQuestion(page);
+  const wrong = options.find((name) => name !== country);
+  for (const [index, image] of (await page.locator(".quiz-option img").all()).entries()) {
+    await expect(image).toHaveAttribute("alt", `Flag ${index + 1}`); // The names would give the answer away.
+  }
+
+  await page.locator(".quiz-option").nth(options.indexOf(wrong)).click();
+  await expect(page.locator('[data-mark="wrong"] img')).toHaveAttribute("alt", `Flag of ${wrong}`);
+  await expect(page.locator('[data-mark="right"] img')).toHaveAttribute("alt", `Flag of ${country}`);
+  await expect(page.locator("#quiz-result")).toHaveText(`Not this one. That is the flag of ${wrong}.`);
   expect(await notes(page)).toEqual(WRONG_NOTES);
 });
