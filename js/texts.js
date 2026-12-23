@@ -50,9 +50,9 @@ export const TEXTS = {
     movieStar: "Movie star",
     famousPerson: "Famous person",
     peoplesByLanguage: "Peoples by language",
-    religionsMapOf: (name, areas) =>
-      `Map of the main religion of ${name}: ` +
-      areas.map(({ name, religion, share }) => [name, religion, share].filter(Boolean).join(", ")).join("; "),
+    religionsLine: (place, religions) =>
+      (place ? `${place}: ` : "") + religions.map(({ name, share }) => [name, share].filter(Boolean).join(" ")).join(", "),
+    religionsMapOf: (name, key) => `Map of the main religion of ${name}: ${key.join("; ")}`,
     languagesMapOf: (name, key) => `Map of the official languages of ${name}: ${key.join("; ")}`,
   },
   es: {
@@ -106,11 +106,13 @@ export const TEXTS = {
     movieStar: "Estrella de cine",
     famousPerson: "Personaje famoso",
     peoplesByLanguage: "Pueblos por lengua",
-    religionsMapOf: (name, areas) =>
-      `Mapa de la religión principal de ${name}: ` +
-      areas
-        .map(({ name, religion, share }) => [name, religion.toLocaleLowerCase("es"), share].filter(Boolean).join(", "))
-        .join("; "),
+    religionsLine: (place, religions) => {
+      const line = religions
+        .map(({ name, share }) => [name.toLocaleLowerCase("es"), share].filter(Boolean).join(" "))
+        .join(", ");
+      return place ? `${place}: ${line}` : line[0].toLocaleUpperCase("es") + line.slice(1);
+    },
+    religionsMapOf: (name, key) => `Mapa de la religión principal de ${name}: ${key.join("; ")}`,
     languagesMapOf: (name, key) => `Mapa de las lenguas oficiales de ${name}: ${key.join("; ")}`,
   },
 };

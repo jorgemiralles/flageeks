@@ -76,7 +76,7 @@ const languagesMap = document.getElementById("languages-map");
 const languagesMapShape = document.getElementById("languages-map-shape");
 const religionsMap = document.getElementById("religions-map");
 const religionsMapShape = document.getElementById("religions-map-shape");
-const religionsMapNames = document.getElementById("religions-map-names");
+const religionsKey = document.getElementById("religions-key");
 
 const createFormats = (locale) => ({
   population: new Intl.NumberFormat(locale),
@@ -160,35 +160,49 @@ function renderFamous({ famous = [] }) {
   });
 }
 
-/** Shows the map of peoples by language, and its key: a swatch of its colours and a text per line. */
-function renderPeoples({ name, peoples }) {
-  languagesMapShape.setAttribute("href", `${peoples.map}#languages`);
-  const texts = peoples.key.map(({ text }) => translate("languageKey", text));
-  languagesKey.replaceChildren(
-    ...peoples.key.map(({ colours }, index) => {
+/** Fills the key of a map: a swatch of its CSS colours and a text per line. */
+function renderKey(list, lines) {
+  list.replaceChildren(
+    ...lines.map(({ colours, text }) => {
       const item = document.createElement("li");
       const swatch = document.createElement("span");
       swatch.className = `swatch colours-${colours.length}`;
-      colours.forEach((colour, position) => swatch.style.setProperty(`--swatch-${position + 1}`, `var(--lang-${colour})`));
-      const text = document.createElement("span");
-      text.textContent = texts[index];
-      item.append(swatch, text);
+      colours.forEach((colour, index) => swatch.style.setProperty(`--swatch-${index + 1}`, `var(${colour})`));
+      const label = document.createElement("span");
+      label.textContent = text;
+      item.append(swatch, label);
       return item;
     }),
   );
-  languagesMap.setAttribute("aria-label", getTexts().languagesMapOf(translate("name", name), texts));
 }
 
-/** Shows the map of the main religion of the country, or of its parts. */
+/** Shows the map of peoples by language, and its key. */
+function renderPeoples({ name, peoples }) {
+  languagesMapShape.setAttribute("href", `${peoples.map}#languages`);
+  const lines = peoples.key.map(({ colours, text }) => ({
+    colours: colours.map((colour) => `--lang-${colour}`),
+    text: translate("languageKey", text),
+  }));
+  renderKey(languagesKey, lines);
+  languagesMap.setAttribute("aria-label", getTexts().languagesMapOf(translate("name", name), lines.map(({ text }) => text)));
+}
+
+/** Shows the map of the religions of the country, and its key. */
 function renderReligions({ name, religions }) {
   religionsMapShape.setAttribute("href", `${religions.map}#religions`);
-  religionsMapNames.setAttribute("href", `${religions.map}#religions-names-${getLanguage()}`);
-  const areas = religions.areas.map((area) => ({
-    name: translate(area.name === name ? "name" : "area", area.name),
-    religion: translate("religion", area.religion),
-    share: area.share === undefined ? "" : FORMATS[getLanguage()].share.format(area.share / 100),
+  const { share: format } = FORMATS[getLanguage()];
+  const lines = religions.key.map((entry) => ({
+    colours: entry.religions.map((religion) => `--religion-${religion.name.toLowerCase().replaceAll(" ", "-")}`),
+    text: getTexts().religionsLine(
+      entry.place && translate("area", entry.place),
+      entry.religions.map((religion) => ({
+        name: translate("religion", religion.name),
+        share: religion.share === undefined ? "" : format.format(religion.share / 100),
+      })),
+    ),
   }));
-  religionsMap.setAttribute("aria-label", getTexts().religionsMapOf(translate("name", name), areas));
+  renderKey(religionsKey, lines);
+  religionsMap.setAttribute("aria-label", getTexts().religionsMapOf(translate("name", name), lines.map(({ text }) => text)));
 }
 
 /** Fills the back of the card. */
@@ -292,7 +306,8 @@ function keepPlace(update) {
   const top = (section) => section.getBoundingClientRect().top;
   const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
   const limit = atEnd ? innerHeight : innerHeight / 2;
-  const section = [...cardBack.children].findLast((child) => top(child) < limit);
+  // Not the button: it is below the last key, whose height changes from card to card.
+  const section = [...cardBack.children].findLast((child) => child !== flagButton && top(child) < limit);
   if (scrollY === 0 || !section) {
     update();
     return;

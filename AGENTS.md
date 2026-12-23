@@ -57,7 +57,7 @@ assets/flags/<code>.svg
 assets/flags/license.txt # licence of the flag-icons artwork
 assets/maps/<code>.svg # map of each country, made from Natural Earth (public domain)
 assets/maps/<code>-peoples.svg # map of the official languages of each country, made the same way
-assets/maps/<code>-religions.svg # map of the main religion of each country, made the same way
+assets/maps/<code>-religions.svg # map of the religions of each country, made the same way
 assets/leaders/<code>.jpg # photo of the leader of each country
 assets/leaders/<code>-head-of-state.jpg # photo of the president or monarch, where it is someone else
 assets/leaders/license.txt # author, source and licence of each photo
@@ -92,12 +92,12 @@ To add a country:
 1. Add it to `js/countries.js`, with its `neighbours`, its `map` path and its `religions`. The script reads them from there.
 2. Add its values to `js/spanish.js`, and the names of new neighbours, unless they are the same in Spanish. The script reads the Spanish names from there.
 3. Run the script with its name. If it says that a name isn't in Natural Earth, add the name used there to `NATURAL_EARTH_NAMES`.
-4. Look at the map in the app, on a desktop and on a phone, in both languages. If a name is badly placed or the country is too small, adjust it in `SETTINGS`, or in `RELIGIONS_AT` for the map of religions, and run the script again.
+4. Look at the map in the app, on a desktop and on a phone, in both languages. If a name is badly placed or the country is too small, adjust it in `SETTINGS`, and run the script again.
 5. Update `COUNTRY_COUNT` and `EXTRA_MAP_COUNT` (two more per country) in `tests/pwa.spec.js`.
 
 For each country, the script also draws `assets/maps/<code>-peoples.svg`, the map of its official languages, from the Natural Earth provinces. Its areas are in `LANGUAGE_AREAS`, with the same colour numbers as the key in `js/countries.js`: change both together. The choices for those maps are in `specs/peoples/spec.md`.
 
-It also draws `assets/maps/<code>-religions.svg`, the map of the main religion. The areas of the countries that are split are in `RELIGION_AREAS`, with the same names as in `religions.areas` in `js/countries.js`: change both together. Split a country only when an official census shows that the main religion changes between its parts. Elsewhere, use the census, or else a survey, a register or an estimate. The app shows no sources, so write the source of every figure in `specs/religions/spec.md`, with the choices, and leave `share` out where no figure is published.
+It also draws `assets/maps/<code>-religions.svg`, the map of its religions, with stripes where a second religion has at least 20% of the population. The regions of the countries that are split are in `RELIGION_AREAS`, in the same order as `religions.key` in `js/countries.js`: change both together. Split a country only with a census, a church register or the figures of its official statistics office. For a country with one colour, use the census, or else a survey, a register or an estimate. The app shows no sources, so write the source of every figure in `specs/religions/spec.md`, with the choices, and leave `share` out where no figure is published.
 
 Don't edit the map files by hand, because the script overwrites them. The choices about borders are in `specs/map/spec.md`.
 
