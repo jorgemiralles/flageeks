@@ -5,7 +5,7 @@ Feature: Learn the countries of America
 
   Scenario: The American countries follow the European ones in alphabetical order
     Given I am learning "Vatican City"
-    When I press the next arrow until I see "Argentina"
+    When I press the next arrow until I see "Venezuela"
     Then I see these names, in order:
       | Antigua and Barbuda              |
       | Bahamas                          |
@@ -41,7 +41,7 @@ Feature: Learn the countries of America
       | United States                    |
       | Uruguay                          |
       | Venezuela                        |
-    And I have seen 81 different countries in the whole app, with "Argentina" only once
+    And I haven't seen "Argentina" again
 
   Scenario: Every American country shows its part of the continent
     Given I am learning "Vatican City"

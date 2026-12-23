@@ -635,3 +635,418 @@ ve.jpg: Delcy Rodríguez.
 Author: Presidency of Venezuela.
 Source: https://commons.wikimedia.org/wiki/File:Delcy_Rodr%C3%ADguez_-_02_(19-01-2026)_(cropped_2)_(b).jpg
 Licence: Public domain.
+
+dz-head-of-state.jpg: Abdelmadjid Tebboune.
+Author: State Duma of the Russian Federation.
+Source: https://commons.wikimedia.org/wiki/File:Abdelmadjid_Tebboune_(2023)_(cropped)_(b).jpg
+Licence: CC BY 4.0.
+
+dz.jpg: Sifi Ghrieb.
+Author: Algeria Press Service.
+Source: https://commons.wikimedia.org/wiki/File:Sifi_Ghrieb,_August_2026.png
+Licence: CC BY 4.0.
+
+ao.jpg: João Lourenço.
+Author: Lula Oficial.
+Source: https://commons.wikimedia.org/wiki/File:23.05.2025_-_Chegada_do_Presidente_da_Rep%C3%BAblica_de_Angola,_Jo%C3%A3o_Louren%C3%A7o_e_da_senhora_Ana_Dias_Louren%C3%A7o_(54539887154)_(cropped).jpg
+Licence: CC BY-SA 2.0.
+
+bj.jpg: Romuald Wadagni.
+Author: Aurore Martignoni / European Union, 2026 / EC - Audiovisual Service.
+Source: https://commons.wikimedia.org/wiki/File:Romuald_Wadagni_in_June_2026.jpg
+Licence: CC BY 4.0.
+
+bw.jpg: Duma Boko.
+Author: U.S. Department of State.
+Source: https://commons.wikimedia.org/wiki/File:Duma_Boko_2025_(cropped).jpg
+Licence: Public domain.
+
+bf-head-of-state.jpg: Ibrahim Traoré.
+Author: Bamjo226.
+Source: https://commons.wikimedia.org/wiki/File:Ibrahim_Traor%C3%A9_portrait.jpg
+Licence: CC0.
+
+bf.jpg: Jean Emmanuel Ouédraogo.
+Author: Bamjo226.
+Source: https://commons.wikimedia.org/wiki/File:Jean-Emmanuel_Ou%C3%A9draogo.jpg
+Licence: CC0.
+
+bi-head-of-state.jpg: Évariste Ndayishimiye.
+Author: Lukasz Kobus / European Commission.
+Source: https://commons.wikimedia.org/wiki/File:%C3%89variste_Ndayishimiye_(3x4_cropped).jpg
+Licence: CC BY 4.0.
+
+bi.jpg: Nestor Ntahontuye.
+Author: Xuthoria.
+Source: https://commons.wikimedia.org/wiki/File:COP31_-_Nestor_Ntahontuye_02_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+cm-head-of-state.jpg: Paul Biya.
+Author: United States Department of State.
+Source: https://commons.wikimedia.org/wiki/File:Paul_Biya_in_December_14th,_2022.jpg
+Licence: Public domain.
+
+cm.jpg: Joseph Ngute.
+Author: Foreign Commonwealth and Development Office.
+Source: https://commons.wikimedia.org/wiki/File:BOOK_OF_CONDOLENCE_(52364883717)_(cropped).jpg
+Licence: CC BY 2.0.
+
+cv-head-of-state.jpg: José Maria Neves.
+Author: Ricardo Stuckert / Palácio do Planalto.
+Source: https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Maria_Neves,_2023.jpg
+Licence: CC BY 2.0.
+
+cv.jpg: Francisco Carvalho.
+Author: Nha Terra Nha Cretcheu.
+Source: https://commons.wikimedia.org/wiki/File:Francisco_Carvalho_06072026.jpg
+Licence: CC BY 3.0.
+
+cf-head-of-state.jpg: Faustin-Archange Touadéra.
+Author: Christophe Licoppe / European Communities, 2025 / EC - Audiovisual Service.
+Source: https://commons.wikimedia.org/wiki/File:Visit_of_Faustin-Archange_Touad%C3%A9ra,_President_of_the_Central_African_Republic,_to_the_European_Commission_(P067074-430913,_cropped).jpg
+Licence: CC BY 4.0.
+
+cf.jpg: Félix Moloua.
+Author: U.S. Embassy Bangui.
+Source: https://commons.wikimedia.org/wiki/File:Felix_Moloua.png
+Licence: Public domain.
+
+td-head-of-state.jpg: Mahamat Déby.
+Author: United States Department of State.
+Source: https://commons.wikimedia.org/wiki/File:Mahamat_D%C3%A9by_(2).jpg
+Licence: Public domain.
+
+td.jpg: Allamaye Halina.
+Author: Mahmoud Sabir97.
+Source: https://commons.wikimedia.org/wiki/File:Premier_Ministre,_Allamaye_Halina.jpg
+Licence: CC BY-SA 4.0.
+
+km.jpg: Azali Assoumani.
+Author: U.S. Department of State.
+Source: https://commons.wikimedia.org/wiki/File:Azali_Assoumani_in_New_York_City_on_September_19,_2023_-_53199606411_(cropped).jpg
+Licence: Public domain.
+
+cd-head-of-state.jpg: Félix Tshisekedi.
+Author: U.S. Department of State.
+Source: https://commons.wikimedia.org/wiki/File:Felix_Tshisekedi,_President_of_the_Democratic_Republic_of_the_Congo_(55078564106)_(cropped).jpg
+Licence: Public domain.
+
+cd.jpg: Judith Suminwa.
+Author: 首相官邸ホームページ.
+Source: https://commons.wikimedia.org/wiki/File:Prime_Minister_of_DRC_Judith_Suminwa_Tuluka_(2025)_(cropped).jpg
+Licence: CC BY 4.0.
+
+dj.jpg: Ismaïl Omar Guelleh.
+Author: Prime Minister's Office.
+Source: https://commons.wikimedia.org/wiki/File:Ismail_Omar_Guelleh_2018.jpg
+Licence: Government Open Data License - India (GODL-India), free to reuse with credit to the author.
+
+eg-head-of-state.jpg: Abdel Fattah el-Sisi.
+Author: Ministry of Communications and Information Technology in Egypt.
+Source: https://commons.wikimedia.org/wiki/File:AbdelFattah_Elsisi_(cropped).jpg
+Licence: CC BY 4.0.
+
+eg.jpg: Mostafa Madbouly.
+Author: Office of the Prime Minister of Egypt.
+Source: https://commons.wikimedia.org/wiki/File:Mostafa_Madbouly_(cropped).jpg
+Licence: Public domain.
+
+gq-head-of-state.jpg: Teodoro Obiang.
+Author: U.S. Department of State.
+Source: https://commons.wikimedia.org/wiki/File:2026_Teodoro_Obiang_(cropped).jpg
+Licence: Public domain.
+
+gq.jpg: Manuel Osa Nsue Nsua.
+Author: Cabinet Public Relations Office of the Cabinet Secretariat.
+Source: https://commons.wikimedia.org/wiki/File:Manuel_Osa_Nsue_Nsua_(cropped).jpg
+Licence: CC BY 4.0.
+
+er.jpg: Isaias Afwerki.
+Author: Kremlin.ru.
+Source: https://commons.wikimedia.org/wiki/File:Isaias_Afewerki_(2026-10-30).jpg
+Licence: CC BY 4.0.
+
+sz-head-of-state.jpg: Mswati III.
+Author: 總統府.
+Source: https://commons.wikimedia.org/wiki/File:Mswati_III_20261010.jpg
+Licence: CC BY 4.0.
+
+sz.jpg: Russell Dlamini.
+Author: 總統府.
+Source: https://commons.wikimedia.org/wiki/File:Russell_Dlamini_official_portrait.jpg
+Licence: free to reuse with credit to the author, as the source page says.
+
+et-head-of-state.jpg: Taye Atske Selassie.
+Author: Ministry of Foreign Affairs of Ethiopia.
+Source: https://commons.wikimedia.org/wiki/File:Taye_Atske_Selassie_MFA_Portrait.jpg
+Licence: Public domain.
+
+et.jpg: Abiy Ahmed.
+Author: Ethiopia Prime Minister's Office.
+Source: https://commons.wikimedia.org/wiki/File:Prime_Minister_of_Ethiopia_Abiy_Ahmed_Ali_(cropped).jpg
+Licence: Public domain.
+
+ga.jpg: Brice Oligui Nguema.
+Author: The White House.
+Source: https://commons.wikimedia.org/wiki/File:Brice_Oligui_Nguema_2025.png
+Licence: Public domain.
+
+gm.jpg: Adama Barrow.
+Author: Марсель Бадышкин.
+Source: https://commons.wikimedia.org/wiki/File:Adama_Barrow_at_the_15th_OIC_Summit_2.jpg
+Licence: CC BY 4.0.
+
+gn-head-of-state.jpg: Mamady Doumbouya.
+Author: Ambassade des Etats-Unis Conakry, Guinée.
+Source: https://commons.wikimedia.org/wiki/File:Mamadi_Doumbouya_2022.jpg
+Licence: Public domain.
+
+gn.jpg: Bah Oury.
+Author: GdMrjess.
+Source: https://commons.wikimedia.org/wiki/File:Bah_Oury_(cropped2).jpg
+Licence: CC0.
+
+gw-head-of-state.jpg: Horta Inta-A Na Man.
+Author: Abakar B.
+Source: https://commons.wikimedia.org/wiki/File:Le_Tchad_c%C3%A9l%C3%A8bre_ce_mardi_11_ao%C3%BBt_2026_le_66%E1%B5%89_anniversaire_101_(cropped).jpg
+Licence: CC0.
+
+gw.jpg: Ilídio Vieira Té.
+Author: Xuthoria.
+Source: https://commons.wikimedia.org/wiki/File:COP31_-_Il%C3%ADdio_Vieira_T%C3%A9_01_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+ci-head-of-state.jpg: Alassane Ouattara.
+Author: Dario Pignatelli / European Union.
+Source: https://commons.wikimedia.org/wiki/File:Alassane_Ouattara_-_2024_(cropped).jpg
+Licence: free to reuse with credit to the author, as the source page says.
+
+ci.jpg: Robert Beugré Mambé.
+Author: Prisca diom.
+Source: https://commons.wikimedia.org/wiki/File:Robert_Beugr%C3%A9_Mamb%C3%A9_2.jpg
+Licence: CC BY 4.0.
+
+ke.jpg: William Ruto.
+Author: Government of Kenya.
+Source: https://commons.wikimedia.org/wiki/File:President_Ruto_Potrait_2022_(cropped).jpg
+Licence: Public domain.
+
+ls-head-of-state.jpg: Letsie III.
+Author: 首相官邸ホームページ.
+Source: https://commons.wikimedia.org/wiki/File:King_Letsie_III_at_the_Enthronement_of_Naruhito_(1).jpg
+Licence: CC BY 4.0.
+
+ls.jpg: Sam Matekane.
+Author: United States Department of State.
+Source: https://commons.wikimedia.org/wiki/File:Sam_Matekane.jpg
+Licence: Public domain.
+
+lr.jpg: Joseph Boakai.
+Author: Cabinet Public Relations Office of the Cabinet Secretariat.
+Source: https://commons.wikimedia.org/wiki/File:Joseph_Boakai_in_Yokohama_(cropped).jpg
+Licence: CC BY 4.0.
+
+ly-head-of-state.jpg: Mohamed al-Menfi.
+Author: European Union.
+Source: https://commons.wikimedia.org/wiki/File:Mohamed_al-Menfi_(2023-07-23)_(cropped).jpg
+Licence: free to reuse with credit to the author, as the source page says.
+
+ly.jpg: Abdul Hamid Dbeibeh.
+Author: © European Union, 2024.
+Source: https://commons.wikimedia.org/wiki/File:Visit_of_Abdul_Hamid_Dbeibah,_Prime_Minister_of_the_Government_of_National_Unity_of_Libya,_to_the_European_Commission_04_(cropped).jpg
+Licence: CC BY 4.0.
+
+mg-head-of-state.jpg: Michael Randrianirina.
+Author: Presidential Executive Office of Russia.
+Source: https://commons.wikimedia.org/wiki/File:Michael_Randrianirina_in_February_2026.jpg
+Licence: CC BY 4.0.
+
+mg.jpg: Mamitiana Rajaonarison.
+Author: Aizawaiza, crop by SenseiAC.
+Source: https://commons.wikimedia.org/wiki/File:Mamitiana_Rajonarison_cropped_1.png
+Licence: CC BY-SA 4.0.
+
+mw.jpg: Peter Mutharika.
+Author: DFID - UK Department for International Development.
+Source: https://commons.wikimedia.org/wiki/File:Malawian_President_Peter_Mutharika_in_2020.jpg
+Licence: CC BY 2.0.
+
+ml.jpg: Assimi Goïta.
+Author: Presidential Press and Information Office of Russia.
+Source: https://commons.wikimedia.org/wiki/File:Assimi_Goita_at_the_Kremlin_(2026-10-30)_(cropped).jpg
+Licence: CC BY 4.0.
+
+mr-head-of-state.jpg: Mohamed Ould Ghazouani.
+Author: The White House.
+Source: https://commons.wikimedia.org/wiki/File:Mohamed_Ould_Ghazouani_2025_(alt_crop).jpg
+Licence: Public domain.
+
+mr.jpg: Mokhtar Ould Djay.
+Author: Madar - مدار.
+Source: https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D8%A7%D8%B1_%D9%88%D9%84%D8%AF_%D8%A3%D8%AC%D8%A7%D9%8A_2025_(2)_(cropped).jpg
+Licence: CC BY 3.0.
+
+mu-head-of-state.jpg: Dharam Gokhool.
+Author: Prime Minister's Office.
+Source: https://commons.wikimedia.org/wiki/File:Dharam_Gokhool_on_March_11,_2025_(cropped).jpg
+Licence: Government Open Data License - India (GODL-India), free to reuse with credit to the author.
+
+mu.jpg: Navin Ramgoolam.
+Author: Ministry of External Affairs.
+Source: https://commons.wikimedia.org/wiki/File:Navin_Ramgoolam,_2025.jpg
+Licence: Government Open Data License - India (GODL-India), free to reuse with credit to the author.
+
+ma-head-of-state.jpg: Mohammed VI.
+Author: Pool Moncloa/Borja Puig de la Bellacasa.
+Source: https://commons.wikimedia.org/wiki/File:Pedro_S%C3%A1nchez_se_re%C3%BAne_con_el_rey_de_Marruecos,_Mohamed_VI_(1)_(cropped).jpg
+Licence: free to reuse with credit to the author, as the source page says.
+
+ma.jpg: Fatima Ezzahra El Mansouri.
+Author: Maxim Blinov / RIA Novosti.
+Source: https://commons.wikimedia.org/wiki/File:Fatima_Ezzahra_El_Mansouri_Moscow_2026.jpg
+Licence: CC BY-SA 3.0.
+
+mz.jpg: Daniel Chapo.
+Author: Lula Oficial.
+Source: https://commons.wikimedia.org/wiki/File:Daniel_Chapo,_November_2025.jpg
+Licence: CC BY-SA 4.0.
+
+na.jpg: Netumbo Nandi-Ndaitwah.
+Author: Prime Minister's Office.
+Source: https://commons.wikimedia.org/wiki/File:Netumbo_Nandi-Ndaitwah_2025.jpg
+Licence: Government Open Data License - India (GODL-India), free to reuse with credit to the author.
+
+ne-head-of-state.jpg: Abdourahamane Tiani.
+Author: Unknown.
+Source: https://commons.wikimedia.org/wiki/File:Abdourahamane_Tiani_in_2024_(cropped).png
+Licence: Public domain.
+
+ne.jpg: Ali Lamine Zeine.
+Author: U.S. Department of State.
+Source: https://commons.wikimedia.org/wiki/File:Ali_Lamine_Zeine_(2024)_(cropped).jpg
+Licence: Public domain.
+
+ng.jpg: Bola Tinubu.
+Author: Nosa Asemota.
+Source: https://commons.wikimedia.org/wiki/File:Bola_Tinubu_portrait.jpg
+Licence: CC BY-SA 4.0.
+
+cg-head-of-state.jpg: Denis Sassou Nguesso.
+Author: Presidential Executive Office.
+Source: https://commons.wikimedia.org/wiki/File:Denis_Sassou_Nguesso_on_April_29,_2026_(cropped).jpg
+Licence: CC BY 4.0.
+
+cg.jpg: Anatole Collinet Makosso.
+Author: Michele Spatari / European Union, 2023 / EC - Audiovisual Service.
+Source: https://commons.wikimedia.org/wiki/File:Anatole_Collinet_Makosso_-_2023_(cropped).jpg
+Licence: CC BY 4.0.
+
+rw-head-of-state.jpg: Paul Kagame.
+Author: Saeima.
+Source: https://commons.wikimedia.org/wiki/File:Paul_Kagame_2024_(cropped).jpg
+Licence: CC BY-SA 2.0.
+
+rw.jpg: Justin Nsengiyumva.
+Author: BTN TV Rwanda.
+Source: https://commons.wikimedia.org/wiki/File:Justin_Nsengiyumva_in_June_2026_(cropped).jpg
+Licence: CC BY 4.0.
+
+st-head-of-state.jpg: Carlos Vila Nova.
+Author: ITU Pictures.
+Source: https://commons.wikimedia.org/wiki/File:WSIS_FORUM_2015_Day_2_-_Carlos_Vila_Nova_(cropped).jpg
+Licence: CC BY 2.0.
+
+st.jpg: Américo Ramos.
+Author: 首相官邸.
+Source: https://commons.wikimedia.org/wiki/File:Am%C3%A9rico_Ramos_meets_Shigeru_Ishiba_(cropped).jpg
+Licence: CC BY 4.0.
+
+sn-head-of-state.jpg: Bassirou Diomaye Faye.
+Author: The White House (Official White House Photo by Molly Riley); cropped by Brühl.
+Source: https://commons.wikimedia.org/wiki/File:Bassirou_Diomaye_Faye_9_juillet_2025_Washington_DC_(cropped).jpg
+Licence: Public domain.
+
+sn.jpg: Ahmadou Al Aminou Lo.
+Author: DAKARACTU TV HD.
+Source: https://commons.wikimedia.org/wiki/File:Ahmadou_Al_Aminou_Lo_in_February_2020.jpg
+Licence: CC BY 3.0.
+
+sc.jpg: Patrick Herminie.
+Author: State House.
+Source: https://commons.wikimedia.org/wiki/File:Patrick_Herminie_-_President_of_Seychelles_(cropped2).jpg
+Licence: CC BY 4.0.
+
+sl.jpg: Julius Maada Bio.
+Author: European Commission.
+Source: https://commons.wikimedia.org/wiki/File:Julius_Maada_Bio_-_2023_(cropped).jpg
+Licence: CC BY 4.0.
+
+so-head-of-state.jpg: Hassan Sheikh Mohamud.
+Author: Villa Somalia.
+Source: https://commons.wikimedia.org/wiki/File:His_Excellency_President_Hassan_Sheikh_Mohamud_(3x4_cropped).jpg
+Licence: Public domain.
+
+so.jpg: Hamza Abdi Barre.
+Author: Government of Somalia.
+Source: https://commons.wikimedia.org/wiki/File:Hamza_Abdi_Barre_2025_official_portrait.jpg
+Licence: Public domain.
+
+za.jpg: Cyril Ramaphosa.
+Author: Cesar Itiberê/PR.
+Source: https://commons.wikimedia.org/wiki/File:Cyril_Ramaphosa_e_Michel_Temer_2_(cropped).jpg
+Licence: CC BY 2.0.
+
+ss.jpg: Salva Kiir.
+Author: Presidential Press and Information Office of Russia.
+Source: https://commons.wikimedia.org/wiki/File:Salva_Kiir_at_the_Kremlin_(2026-10-30)_(cropped).jpg
+Licence: CC BY 4.0.
+
+sd-head-of-state.jpg: Abdel Fattah al-Burhan.
+Author: Press Service of the President of the Republic of Azerbaijan.
+Source: https://commons.wikimedia.org/wiki/File:Abdel_Fattah_al-Burhan_in_April_2025_(cropped).jpg
+Licence: CC BY 4.0.
+
+sd.jpg: Kamil Idris.
+Author: Press Information Department.
+Source: https://commons.wikimedia.org/wiki/File:Sudanese_Prime_Minister_Idris_at_the_Hilton_Hotel_London,_2026-05-16_(cropped).jpg
+Licence: Public domain.
+
+tz.jpg: Samia Suluhu Hassan.
+Author: Kremlin.ru.
+Source: https://commons.wikimedia.org/wiki/File:Samia_Suluhu_at_the_XXIX_St_Petersburg_International_Economic_Forum_-_2026_(cropped).jpg
+Licence: CC BY 4.0.
+
+tg-head-of-state.jpg: Jean-Lucien Savi de Tové.
+Author: Magnussen, Friedrich (1914-1987).
+Source: https://commons.wikimedia.org/wiki/File:Amtseinf%C3%BChrung_Konsul_von_Togo_(cropped).jpg
+Licence: CC BY-SA 3.0 de.
+
+tg.jpg: Faure Gnassingbé.
+Author: 内閣官房内閣広報室.
+Source: https://commons.wikimedia.org/wiki/File:Fumio_Kishida_and_Faure_Gnassingb%C3%A9_before_the_funeral_of_Shinzo_Abe_(1)_(cropped).jpg
+Licence: CC BY 4.0.
+
+tn-head-of-state.jpg: Kais Saied.
+Author: Quirinale.
+Source: https://commons.wikimedia.org/wiki/File:Kais_Saied_2023.jpg
+Licence: free to reuse with credit to the author, as the source page says.
+
+tn.jpg: Sara Zaafarani.
+Author: Cabinet Public Relations Office of the Cabinet Secretariat.
+Source: https://commons.wikimedia.org/wiki/File:Sara_Zaafarani_(cropped).jpg
+Licence: CC BY 4.0.
+
+ug.jpg: Yoweri Museveni.
+Author: DFID - UK Department for International Development.
+Source: https://commons.wikimedia.org/wiki/File:Museveni_July_2012_(3x4_cropped).jpg
+Licence: CC BY-SA 2.0.
+
+zm.jpg: Hakainde Hichilema.
+Author: Presidenza della Repubblica.
+Source: https://commons.wikimedia.org/wiki/File:Hakainde_Hichilema_2022_(cropped).jpg
+Licence: free to reuse with credit to the author, as the source page says.
+
+zw.jpg: Emmerson Mnangagwa.
+Author: Mqondisi Dube / VOA.
+Source: https://commons.wikimedia.org/wiki/File:Emmerson_Mnangagwa_at_US-Africa_Business_Summit,_2023_(3x4).jpg
+Licence: Public domain.

@@ -108,6 +108,49 @@ religions: {
 | United States | Christianity | 65% | Gallup, 2025, [as cited by Wikipedia](https://en.wikipedia.org/wiki/United_States) |
 | Uruguay | Christianity | 48% | survey, 2018, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Uruguay): 38% Catholic and 10% other Christians |
 | Venezuela | Catholicism | 72% | Latinobarómetro, 2024, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Venezuela) |
+| Algeria | Islam | 98.2% | 2025 estimate, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Algeria) |
+| Botswana | Christianity | 86.5% | 2022 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Botswana) |
+| Burundi | Catholicism | 63.7% | 2020 estimate, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Burundi) |
+| Cameroon | Christianity | 69.2% | 2005 census, [as cited by the US Department of State](https://common.usembassy.gov/wp-content/uploads/sites/46/2023/07/CAMEROON-IRF-2022-FRE-FINAL.pdf). Its report gives only the largest religion of each region, so the country isn't split |
+| Cape Verde | Catholicism | 72.5% | 2021 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Cape_Verde) |
+| Central African Republic | Christianity | 73.2% | 2020 estimate, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Central_African_Republic). The shares by prefecture found aren't from a census |
+| Chad | Islam | 58.4% | 2009 census, [as cited by the CIA World Factbook](https://worldfactbookarchive.org/archive/field/TD/Religions). No figures by region were found |
+| Comoros | Islam | 99.6% | estimate, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Comoros) |
+| Democratic Republic of the Congo | Christianity | 95.9% | 2026 estimate, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Democratic_Republic_of_the_Congo) |
+| Djibouti | Islam | 94% | estimate, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Djibouti) |
+| Egypt | Islam | 90% | CIA World Factbook, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Egypt). The estimates go from 85% to 95% |
+| Equatorial Guinea | Christianity | 88.7% | 2020 estimate, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Equatorial_Guinea) |
+| Eritrea | Christianity | 61.4% | Eritrea Population and Health Survey, 2010, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Eritrea). Other estimates go from 47% to 63% |
+| Eswatini | Protestantism | 84.2% | 2017 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Eswatini) |
+| Gabon | Christianity | 80.2% | 2021 survey, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Gabon) |
+| Gambia | Islam | 95.7% | 2024 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/The_Gambia) |
+| Ivory Coast | Islam | 42.5% | 2021 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Ivory_Coast): 39.8% are Christians. No figures by region were found |
+| Lesotho | Christianity | 92.1% | 2020 estimate, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Lesotho) |
+| Liberia | Protestantism | 76.3% | 2018 survey, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Liberia). The 2022 census gives 84.9% for all the Christians, without branches |
+| Libya | Islam | 96.6% | 2020 estimate, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Libya) |
+| Madagascar | Christianity | 85% | Pew Research Center, 2020, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Madagascar) |
+| Mali | Islam | 96.4% | 2022 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Mali). No other religion reaches 20% in any region: the highest is Christianity, 17% in San |
+| Mauritania | Islam | 100% | government census and CIA World Factbook, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Mauritania) |
+| Mauritius | Hinduism | 47.9% | 2022 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Mauritius). The figures are by village and town, too small for this map |
+| Morocco | Islam | 99.7% | 2020 estimate, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Morocco) |
+| Namibia | Christianity | 87.9% | 2023 estimate, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Namibia) |
+| Niger | Islam | 99.3% | 2012 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Niger) |
+| Nigeria | Islam | 53.5% | CIA World Factbook, 2018, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Nigeria): 45.9% are Christians. The last census with this question is from 1963, so the country isn't split |
+| Republic of the Congo | Christianity | 87.2% | Demographic and Health Survey, 2025, aged 15 to 49, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_the_Republic_of_the_Congo) |
+| Rwanda | Christianity | 92.8% | 2022 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Rwanda) |
+| São Tomé and Príncipe | Christianity | 81.1% | 2020 estimate, [as cited by Wikipedia](https://en.wikipedia.org/wiki/São_Tomé_and_Príncipe) |
+| Senegal | Islam | 91% | 2025 estimate, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Senegal) |
+| Seychelles | Catholicism | 61.3% | 2022 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Seychelles) |
+| Somalia | Islam | 99.9% | estimate, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Somalia) |
+| South Africa | Christianity | 85.3% | 2022 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_South_Africa). No other religion reaches 20% in any province: the highest is the traditional ones, 13.6% in KwaZulu-Natal |
+| South Sudan | Christianity | 60.5% | Pew-Templeton, 2020, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_South_Sudan): 32.9% follow traditional religions |
+| Sudan | Islam | 97% | 2022 estimate, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Sudan) |
+| Tanzania | Christianity | 57% | 2022 estimate, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Tanzania): 37% are Muslims. The censuses don't ask about religion, so Zanzibar isn't split |
+| Togo | Christianity | 49.2% | 2022 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Togo). No figures by region were found |
+| Tunisia | Islam | 99% | estimate, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Tunisia) |
+| Uganda | Christianity | 81.7% | 2024 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Uganda). No other religion reached 20% in any region in the 2002 census |
+| Zambia | Protestantism | 74.5% | 2022 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Zambia) |
+| Zimbabwe | Protestantism | 69.2% | 2017 survey, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Zimbabwe) |
 
 Their regions were checked where an official source has them, and no second religion reaches 20% in any region that Natural Earth has:
 
@@ -198,6 +241,39 @@ In the order of the key. An entry without a name in the key has "–". The regio
 | Trinidad and Tobago | – | – | Christianity 63.9% | the rest, with Tobago |
 | Trinidad and Tobago | – | – | Christianity 45.4%, Hinduism 28.1% | Chaguanas, Couva-Tabaquite-Talparo, Princes Town, Rio Claro-Mayaro, Siparia |
 | Trinidad and Tobago | Penal-Debe | Penal-Debe | Hinduism 43%, Christianity 34.6% | Penal-Debe |
+| Angola | – | – | Catholicism 52.9%, Protestantism 31.8% | the rest |
+| Angola | – | – | Protestantism 40.3%, Catholicism 34.8% | Bengo, Luanda, Lunda Sul, Moxico, Uíge |
+| Angola | Cunene | Cunene | Catholicism 72% | Cunene |
+| Angola | Lunda Norte | Lunda Norte | Protestantism 45% | Lunda Norte |
+| Benin | – | – | Christianity 65.3% | the rest |
+| Benin | Atlantique and Zou | Atlántico y Zou | Christianity 52.3%, Traditional religions 34.2% | Atlantique, Zou |
+| Benin | Atakora, Kouffo and Mono | Atakora, Kouffo y Mono | Traditional religions 52.8%, Christianity 26.7% | Atakora, Kouffo, Mono |
+| Benin | Alibori, Borgou and Donga | Alibori, Borgou y Donga | Islam 71.2% | Alibori, Borgou, Donga |
+| Burkina Faso | – | – | Islam 79.1% | the rest |
+| Burkina Faso | – | – | Islam 61.7%, Christianity 33% | Boucle du Mouhoun, Centre, Centre-Est, Centre-Ouest, Centre-Sud, Plateau-Central |
+| Burkina Faso | Est | Este | Christianity 43.3%, Islam 34.6% | Est |
+| Burkina Faso | Sud-Ouest | Suroeste | Traditional religions 48.1%, Christianity 30.1% | Sud-Ouest |
+| Ethiopia | – | – | Christianity 82.4% | the rest |
+| Ethiopia | Oromia and Benishangul-Gumuz | Oromía y Benishangul-Gumuz | Christianity 48.2%, Islam 47.4% | Oromiya, Benshangul-Gumaz |
+| Ethiopia | Dire Dawa and Harari | Dire Dawa y Harari | Islam 70.2%, Christianity 29.5% | Dire Dawa, Harari People |
+| Ethiopia | Afar and Somali | Afar y Somalí | Islam 97.6% | Afar, Somali |
+| Guinea | – | – | Islam 96.5% | the rest |
+| Guinea | Nzérékoré | Nzérékoré | Islam 46.7%, Christianity 28.1% | Nzérékoré |
+| Guinea-Bissau | – | – | Islam 77.2% | the rest |
+| Guinea-Bissau | Oio and Tombali | Oio y Tombali | Islam 42.4%, Traditional religions 21.8% | Oio, Tombali |
+| Guinea-Bissau | Biombo and Cacheu | Biombo y Cacheu | Traditional religions 36%, Christianity 30.5% | Biombo, Cacheu |
+| Guinea-Bissau | Bissau | Bisáu | Christianity 40.2%, Islam 34.2% | Bissau |
+| Guinea-Bissau | Bolama | Bolama | Christianity 30.7%, Traditional religions 24.6% | Bolama |
+| Kenya | – | – | Christianity 93.9% | the rest |
+| Kenya | Coast | Costa | Christianity 56.8%, Islam 36.9% | Coast |
+| Kenya | North Eastern | Nororiental | Islam 98.7% | North-Eastern |
+| Malawi | – | – | Christianity 82.8% | the rest |
+| Malawi | Southern Region | Región Sur | Christianity 70.3%, Islam 24.2% | Southern, Machinga |
+| Mozambique | – | – | Christianity 72.9% | the rest |
+| Mozambique | Cabo Delgado and Niassa | Cabo Delgado y Niassa | Islam 55.3%, Christianity 38.1% | Cabo Delgado, Niassa |
+| Mozambique | Nampula | Nampula | Christianity 46.8%, Islam 39.7% | Nampula |
+| Sierra Leone | – | – | Islam 83.2% | the rest |
+| Sierra Leone | Eastern and Western | Este y Oeste | Islam 69.3%, Christianity 29.5% | Eastern, Western |
 
 | Country | Source |
 |---|---|
@@ -222,6 +298,16 @@ In the order of the key. An entry without a name in the key has "–". The regio
 | Peru | 2017 census, aged 12 and over, [as cited by City Population](https://www.citypopulation.de/en/peru/admin/) |
 | Suriname | 2004 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Suriname), because no figures by district were found for 2012. Joined districts are weighted by their population |
 | Trinidad and Tobago | [2011 census, CSO, table 8](https://cso.gov.tt/wp-content/uploads/2020/01/2011-Demographic-Report.pdf). "Other" and "Not stated" aren't counted as Christians |
+| Angola | 2024 census, [as cited by City Population](https://www.citypopulation.de/en/angola/admin/). The 21 provinces of today are joined into the 18 of Natural Earth |
+| Benin | 2002 census, [INSAE, Principaux indicateurs socio-démographiques](https://ireda.ceped.org/inventaire/ressources/INDIC.pdf), the last one found with every department. Vodun and "Autre traditionnelle" are added together, and so are the Christian churches |
+| Burkina Faso | 2019 census, [INSD, table I.22](https://www.insd.bf/sites/default/files/2024-06/Volume%20des%20tableaux%20statistiques_%205e%20RGPH.pdf). Catholics and Protestants are added together |
+| Ethiopia | 2007 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Ethiopia). Orthodox, Protestants and Catholics are added together |
+| Guinea | 2014 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Guinea) |
+| Guinea-Bissau | 2009 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Guinea-Bissau). In the country, 15.9% didn't answer |
+| Kenya | 2019 census, [as cited by City Population](https://www.citypopulation.de/en/kenya/admin/). Catholics, Protestants, Evangelicals and other Christians are added together |
+| Malawi | 2018 census, [as cited by City Population](https://www.citypopulation.de/en/malawi/admin/) |
+| Mozambique | 2017 census, INE, table 11 of each province, as cited by Wikipedia for [Cabo Delgado](https://en.wikipedia.org/wiki/Cabo_Delgado_Province), [Nampula](https://en.wikipedia.org/wiki/Nampula_Province) and [Niassa](https://en.wikipedia.org/wiki/Niassa_Province). The rest is worked out from the [national total](https://en.wikipedia.org/wiki/Religion_in_Mozambique) |
+| Sierra Leone | [2015 census, Statistics Sierra Leone, table 5.3](https://sierraleone.unfpa.org/sites/default/files/pub-pdf/Population%20structure%20Report_1.pdf) |
 
 Choices in the split countries:
 
@@ -239,10 +325,14 @@ Choices in the split countries:
 | Guyana | Natural Earth has the names of its regions mixed up. The striped ones are really Pomeroon-Supenaam, Essequibo Islands-West Demerara, Demerara-Mahaica, Mahaica-Berbice and East Berbice-Corentyne. |
 | Suriname | The map uses the 2004 census, and the front of the card the 2012 one, which has no figures by district. |
 | Trinidad and Tobago | "The rest" includes Tobago and the towns of the north. |
+| African countries | Where Christianity and another religion share a country, all the Christian churches are counted together. Only Angola is split between two of them. |
+| Benin | Vodun is counted with the other traditional religions. |
+| Figures of several regions together | They are worked out with the population of each region. |
+| Cameroon, Chad, Ivory Coast, Liberia, Nigeria, Tanzania, Togo | They have one colour, although their north and south, or coast and inland, differ, because no census figures by region were found. |
 
 ### Spanish (`js/spanish.js`)
 
-`area` has only the names in the table of split countries. `religion` gets "Protestantismo", "Calvinismo" and "Hinduismo".
+`area` has only the names in the table of split countries. `religion` gets "Protestantismo", "Calvinismo", "Hinduismo" and "Religiones tradicionales".
 
 ### Interface texts (`js/texts.js`)
 
@@ -326,6 +416,7 @@ Choices in the split countries:
 | `--religion-eastern-orthodoxy` | `#667ad0` | `#6d86ea` | medium |
 | `--religion-protestantism` | `#9a5fc0` | `#b76bda` | medium |
 | `--religion-hinduism` | `#ba601c` | `#bf631d` | medium |
+| `--religion-traditional-religions` | `#d63c70` | `#d94276` | medium |
 | `--religion-islam` | `#0a361b` | `#043a1a` | dark |
 | `--religion-calvinism` | `#4d1a52` | `#741174` | dark |
 
@@ -334,7 +425,7 @@ The key uses `.map-key` and `.swatch`, which don't change. `#religions-key .swat
 ## 7. Accessibility
 
 - The map has `role="img"` and a label with every line of its key.
-- The two colours of every stripe have 3:1 contrast with each other in both themes: Catholicism with Protestantism, Calvinism, Eastern Orthodoxy and Islam; Eastern Orthodoxy with Calvinism and Islam; Christianity with Islam and Hinduism; Hinduism with Islam.
+- The two colours of every stripe have 3:1 contrast with each other in both themes: Catholicism with Protestantism, Calvinism, Eastern Orthodoxy and Islam; Eastern Orthodoxy with Calvinism and Islam; Christianity with Islam, Hinduism and traditional religions; Islam with Hinduism and traditional religions.
 - Borders in `--map-line` separate every area.
 
 ## 8. Project instructions (`AGENTS.md`)

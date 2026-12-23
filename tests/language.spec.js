@@ -37,7 +37,7 @@ async function learn(page, name) {
 /** Moves forward to the country with this name, from the card shown in Learn. */
 async function moveTo(page, name) {
   const countryName = page.locator("#country-name");
-  for (let i = 0; i < 81 && (await countryName.textContent()) !== name; i++) {
+  for (let i = 0; i < 134 && (await countryName.textContent()) !== name; i++) {
     await page.keyboard.press("ArrowRight");
   }
   await expect(countryName).toHaveText(name);

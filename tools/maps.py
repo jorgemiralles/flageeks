@@ -33,7 +33,7 @@ CACHE = Path(tempfile.gettempdir()) / "flageeks-natural-earth"
 # A fixed commit, so the same script always draws the same maps.
 SOURCE = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/"
 COUNTRIES_FILE = "ne_10m_admin_0_countries_ukr.geojson"  # Crimea in Ukraine, Kosovo in Serbia.
-KOSOVO_FILE = "ne_10m_admin_0_countries.geojson"  # Only for the Kosovo line.
+STANDARD_FILE = "ne_10m_admin_0_countries.geojson"  # Only for the Kosovo line, and for Abyei in Sudan.
 PROVINCES_FILE = "ne_10m_admin_1_states_provinces.geojson"  # Only for the maps of peoples and religions.
 
 # Names in js/countries.js that are different in Natural Earth.
@@ -42,6 +42,10 @@ NATURAL_EARTH_NAMES = {
     "Vatican City": "Vatican",
     "Bahamas": "The Bahamas",
     "United States": "United States of America",
+    "Cape Verde": "Cabo Verde",
+    "Eswatini": "eSwatini",
+    "São Tomé and Príncipe": "São Tomé and Principe",
+    "Tanzania": "United Republic of Tanzania",
 }
 
 # Long names that take two lines.
@@ -64,6 +68,26 @@ TWO_LINES = {
     "San Vicente y las Granadinas": ["San Vicente y", "las Granadinas"],
     "Trinidad y Tobago": ["Trinidad", "y Tobago"],
     "Estados Unidos": ["Estados", "Unidos"],
+    "Central African Republic": ["Central African", "Republic"],
+    "Democratic Republic of the Congo": ["Democratic Republic", "of the Congo"],
+    "Republic of the Congo": ["Republic of", "the Congo"],
+    "Equatorial Guinea": ["Equatorial", "Guinea"],
+    "Guinea-Bissau": ["Guinea-", "Bissau"],
+    "Burkina Faso": ["Burkina", "Faso"],
+    "South Sudan": ["South", "Sudan"],
+    "Sierra Leone": ["Sierra", "Leone"],
+    "Western Sahara": ["Western", "Sahara"],
+    "São Tomé and Príncipe": ["São Tomé", "and Príncipe"],
+    "República Centroafricana": ["República", "Centroafricana"],
+    "República Democrática del Congo": ["República Democrática", "del Congo"],
+    "República del Congo": ["República", "del Congo"],
+    "Guinea Ecuatorial": ["Guinea", "Ecuatorial"],
+    "Guinea-Bisáu": ["Guinea-", "Bisáu"],
+    "Costa de Marfil": ["Costa de", "Marfil"],
+    "Sudán del Sur": ["Sudán", "del Sur"],
+    "Sierra Leona": ["Sierra", "Leona"],
+    "Sáhara Occidental": ["Sáhara", "Occidental"],
+    "Santo Tomé y Príncipe": ["Santo Tomé", "y Príncipe"],
 }
 
 # Adjustments for each country. All are optional. Positions are in map units (300 x 200).
@@ -105,6 +129,13 @@ SETTINGS = {
     "Saint Vincent and the Grenadines": {"near": 2.5, "at": {"Saint Vincent and the Grenadines": [226, 70]}},
     "Trinidad and Tobago": {"at": {"Trinidad and Tobago": [215, 110]}},
     "United States": {"near": 0.9, "fill": 0.94},
+    "Cape Verde": {"near": 6, "fill": 0.8, "at": {"Cape Verde": [128, 104]}},
+    "Comoros": {"near": 3, "at": {"Comoros": [170, 62]}},
+    "Democratic Republic of the Congo": {"at": {"Democratic Republic of the Congo": [160, 100], "Republic of the Congo": [66, 84]}, "at_es": {"Republic of the Congo": [54, 74]}},
+    "Equatorial Guinea": {"near": 1.2, "fill": 0.7},
+    "Mauritius": {"min": 200},
+    "São Tomé and Príncipe": {"near": 5, "fill": 0.6, "at": {"São Tomé and Príncipe": [182, 128]}},
+    "Seychelles": {"near": 2, "fill": 0.7, "at": {"Seychelles": [190, 140]}},
 }
 
 FRAME_WIDTH, FRAME_HEIGHT = 300, 200
@@ -483,9 +514,10 @@ LANGUAGE_AREAS = {
     "Chile": [((0, 1), ["La Araucanía"])],
     "Nicaragua": [((0, 1), ["Atlántico Norte", "Atlántico Sur"])],
     "United States": [((1,), ["Hawaii"]), ((2,), ["Alaska"]), ((3,), ["South Dakota"])],
+    "Ethiopia": [((1,), ["Oromiya"]), ((2,), ["Somali"]), ((3,), ["Tigray"]), ((4,), ["Afar"]), ((1, 5), ["Harari People"]), ((0, 1), ["Dire Dawa"])],
 }
 # Names of countries in Natural Earth admin 1, where they are different.
-PROVINCE_COUNTRIES = {"North Macedonia": "Macedonia"}
+PROVINCE_COUNTRIES = {"Guinea-Bissau": "Guinea Bissau", "North Macedonia": "Macedonia"}
 # The frame of each map: the country map's, but the country fills more of it. Changes per country.
 PEOPLES_SETTINGS = {
     "Spain": {"fill": 0.9, "shift": [4, 0]},
@@ -803,6 +835,59 @@ RELIGION_AREAS = {
         ["Chaguanas", "Couva-Tabaquite-Talparo", "Princes Town", "Rio Claro-Mayaro", "Siparia"],
         ["Penal-Debe"],
     ],
+    "Angola": [
+        None,
+        ["Bengo", "Luanda", "Lunda Sul", "Moxico", "Uíge"],
+        ["Cunene"],
+        ["Lunda Norte"],
+    ],
+    "Benin": [
+        None,
+        ["Atlantique", "Zou"],
+        ["Atakora", "Kouffo", "Mono"],
+        ["Alibori", "Borgou", "Donga"],
+    ],
+    "Burkina Faso": [
+        None,
+        ["region:Boucle du Mouhoun", "region:Centre", "region:Centre-Est", "region:Centre-Ouest", "region:Centre-Sud", "region:Plateau-Central"],
+        ["region:Est"],
+        ["region:Sud-Ouest"],
+    ],
+    "Ethiopia": [
+        None,
+        ["Oromiya", "Benshangul-Gumaz"],
+        ["Dire Dawa", "Harari People"],
+        ["Afar", "Somali"],
+    ],
+    "Guinea": [
+        None,
+        ["region:Nzérékoré"],
+    ],
+    "Guinea-Bissau": [
+        None,
+        ["Oio", "Tombali"],
+        ["Biombo", "Cacheu"],
+        ["Bissau"],
+        ["Bolama"],
+    ],
+    "Kenya": [
+        None,
+        ["Coast"],
+        ["North-Eastern"],
+    ],
+    "Malawi": [
+        None,
+        ["region:Southern", "Machinga"],
+    ],
+    "Mozambique": [
+        None,
+        ["Cabo Delgado", "Niassa"],
+        ["Nampula"],
+    ],
+    "Sierra Leone": [
+        None,
+        ["Eastern", "Western"],
+    ],
 }
 
 
@@ -838,7 +923,9 @@ def main():
 
     world = read_shapes(COUNTRIES_FILE)
     world["Brazil"] = world["Brazil"].union(world.pop("Brazilian Island"))  # Disputed with Uruguay.
-    kosovo = read_shapes(KOSOVO_FILE)["Kosovo"]
+    standard = read_shapes(STANDARD_FILE)
+    world["Sudan"] = standard["Sudan"]  # With Abyei, which the other edition leaves empty.
+    kosovo = standard["Kosovo"]
     kosovo_line = kosovo.boundary.intersection(world["Republic of Serbia"].buffer(-0.01))
     if kosovo_line.geom_type != "LineString":
         kosovo_line = linemerge(kosovo_line)

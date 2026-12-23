@@ -9,7 +9,7 @@
 The back of every card shows, below the map, a **Government** section with the people who govern the country: their title, a small photo and their name.
 
 - **Head of government:** in every country. Where two people share the office, both are shown.
-- **Head of state:** a president in 34 countries and a monarch in 21, above the head of government. Andorra has two, its co-princes, and the Vatican's is the Pope. In Argentina, Ghana and Cyprus the president leads the government too, so there is only one person, and San Marino and Switzerland show the people who hold both offices.
+- **Head of state:** a president in 61 countries and a monarch in 24, above the head of government. Andorra has two, its co-princes, and the Vatican's is the Pope. In countries such as Argentina, Ghana and Cyprus the president leads the government too, so there is only one person, and San Marino and Switzerland show the people who hold both offices.
 
 ### Out of scope
 
@@ -92,6 +92,33 @@ As on 22 December 2026. The English title is "President" and the Spanish one "Pr
 | Cuba | Miguel Díaz-Canel | Presidente |
 | Dominica | Sylvanie Burton | Presidenta |
 | Trinidad and Tobago | Christine Kangaloo | Presidenta |
+| Algeria | Abdelmadjid Tebboune | Presidente |
+| Burkina Faso | Ibrahim Traoré | Presidente interino |
+| Burundi | Évariste Ndayishimiye | Presidente |
+| Cameroon | Paul Biya | Presidente |
+| Cape Verde | José Maria Neves | Presidente |
+| Central African Republic | Faustin-Archange Touadéra | Presidente |
+| Chad | Mahamat Déby | Presidente |
+| Democratic Republic of the Congo | Félix Tshisekedi | Presidente |
+| Egypt | Abdel Fattah el-Sisi | Presidente |
+| Equatorial Guinea | Teodoro Obiang | Presidente |
+| Ethiopia | Taye Atske Selassie | Presidente |
+| Guinea | Mamady Doumbouya | Presidente |
+| Guinea-Bissau | Horta Inta-A Na Man | Presidente de transición |
+| Ivory Coast | Alassane Ouattara | Presidente |
+| Libya | Mohamed al-Menfi | Presidente del Consejo Presidencial |
+| Madagascar | Michael Randrianirina | Presidente |
+| Mauritania | Mohamed Ould Ghazouani | Presidente |
+| Mauritius | Dharam Gokhool | Presidente |
+| Niger | Abdourahamane Tiani | Presidente de transición |
+| Republic of the Congo | Denis Sassou Nguesso | Presidente |
+| Rwanda | Paul Kagame | Presidente |
+| São Tomé and Príncipe | Carlos Vila Nova | Presidente |
+| Senegal | Bassirou Diomaye Faye | Presidente |
+| Somalia | Hassan Sheikh Mohamud | Presidente |
+| Sudan | Abdel Fattah al-Burhan | Presidente del Consejo Soberano |
+| Togo | Jean-Lucien Savi de Tové | Presidente |
+| Tunisia | Kais Saied | Presidente |
 
 #### Heads of state: monarchs
 
@@ -120,6 +147,9 @@ As on 22 December 2026.
 | Saint Kitts and Nevis | King | Rey | Charles III | Carlos III |
 | Saint Lucia | King | Rey | Charles III | Carlos III |
 | Saint Vincent and the Grenadines | King | Rey | Charles III | Carlos III |
+| Eswatini | King | Rey | Mswati III | the same |
+| Lesotho | King | Rey | Letsie III | the same |
+| Morocco | King | Rey | Mohammed VI | Mohamed VI |
 
 #### Heads of government
 
@@ -208,6 +238,59 @@ As on 20 December 2026.
 | United States | President | Presidente | Donald Trump |
 | Uruguay | President | Presidente | Yamandú Orsi |
 | Venezuela | Acting President | Presidenta interina | Delcy Rodríguez |
+| Algeria | Prime Minister | Primer ministro | Sifi Ghrieb |
+| Angola | President | Presidente | João Lourenço |
+| Benin | President | Presidente | Romuald Wadagni |
+| Botswana | President | Presidente | Duma Boko |
+| Burkina Faso | Interim Prime Minister | Primer ministro interino | Jean Emmanuel Ouédraogo |
+| Burundi | Prime Minister | Primer ministro | Nestor Ntahontuye |
+| Cameroon | Prime Minister | Primer ministro | Joseph Ngute |
+| Cape Verde | Prime Minister | Primer ministro | Francisco Carvalho |
+| Central African Republic | Prime Minister | Primer ministro | Félix Moloua |
+| Chad | Prime Minister | Primer ministro | Allamaye Halina |
+| Comoros | President | Presidente | Azali Assoumani |
+| Democratic Republic of the Congo | Prime Minister | Primera ministra | Judith Suminwa |
+| Djibouti | President | Presidente | Ismaïl Omar Guelleh |
+| Egypt | Prime Minister | Primer ministro | Mostafa Madbouly |
+| Equatorial Guinea | Prime Minister | Primer ministro | Manuel Osa Nsue Nsua |
+| Eritrea | President | Presidente | Isaias Afwerki |
+| Eswatini | Prime Minister | Primer ministro | Russell Dlamini |
+| Ethiopia | Prime Minister | Primer ministro | Abiy Ahmed |
+| Gabon | President | Presidente | Brice Oligui Nguema |
+| Gambia | President | Presidente | Adama Barrow |
+| Guinea | Prime Minister | Primer ministro | Bah Oury |
+| Guinea-Bissau | Prime Minister | Primer ministro | Ilídio Vieira Té |
+| Ivory Coast | Prime Minister | Primer ministro | Robert Beugré Mambé |
+| Kenya | President | Presidente | William Ruto |
+| Lesotho | Prime Minister | Primer ministro | Sam Matekane |
+| Liberia | President | Presidente | Joseph Boakai |
+| Libya | Prime Minister | Primer ministro | Abdul Hamid Dbeibeh |
+| Madagascar | Prime Minister | Primer ministro | Mamitiana Rajaonarison |
+| Malawi | President | Presidente | Peter Mutharika |
+| Mali | President | Presidente | Assimi Goïta |
+| Mauritania | Prime Minister | Primer ministro | Mokhtar Ould Djay |
+| Mauritius | Prime Minister | Primer ministro | Navin Ramgoolam |
+| Morocco | Prime Minister | Primera ministra | Fatima Ezzahra El Mansouri |
+| Mozambique | President | Presidente | Daniel Chapo |
+| Namibia | President | Presidenta | Netumbo Nandi-Ndaitwah |
+| Niger | Prime Minister | Primer ministro | Ali Lamine Zeine |
+| Nigeria | President | Presidente | Bola Tinubu |
+| Republic of the Congo | Prime Minister | Primer ministro | Anatole Collinet Makosso |
+| Rwanda | Prime Minister | Primer ministro | Justin Nsengiyumva |
+| São Tomé and Príncipe | Prime Minister | Primer ministro | Américo Ramos |
+| Senegal | Prime Minister | Primer ministro | Ahmadou Al Aminou Lo |
+| Seychelles | President | Presidente | Patrick Herminie |
+| Sierra Leone | President | Presidente | Julius Maada Bio |
+| Somalia | Prime Minister | Primer ministro | Hamza Abdi Barre |
+| South Africa | President | Presidente | Cyril Ramaphosa |
+| South Sudan | President | Presidente | Salva Kiir |
+| Sudan | Prime Minister | Primer ministro | Kamil Idris |
+| Tanzania | President | Presidenta | Samia Suluhu Hassan |
+| Togo | President of the Council of Ministers | Presidente del Consejo de Ministros | Faure Gnassingbé |
+| Tunisia | Prime Minister | Primera ministra | Sara Zaafarani |
+| Uganda | President | Presidente | Yoweri Museveni |
+| Zambia | President | Presidente | Hakainde Hichilema |
+| Zimbabwe | President | Presidente | Emmerson Mnangagwa |
 
 ### Choices in the data
 
@@ -224,6 +307,11 @@ As on 20 December 2026.
 | American countries | Their leaders are those of 23 December 2026. |
 | Haiti | The presidency is vacant. The acting prime minister is shown. |
 | Venezuela | Delcy Rodríguez is shown as acting president, and leads the government. |
+| African countries | Their leaders are those of 23 December 2026. Both people are shown where the country has a president and a prime minister, even if the president leads the government. |
+| Burkina Faso, Guinea-Bissau, Libya, Niger, Sudan | The English titles of the heads of state are "Interim President", "Transitional President", "Chairman of the Presidential Council", "Transitional President", "Chairman of the Sovereignty Council", in this order, because they came to power without an election or share the office. |
+| Togo | Since 2025, the President of the Council of Ministers governs, and the president has no power. |
+| Libya | The government in Tripoli is shown, which the United Nations recognises. Another one governs the east. |
+| Somalia | Hassan Sheikh Mohamud is shown, although the opposition says that his term ended on 15 May 2026. |
 
 ### Sources
 

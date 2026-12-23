@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200">
+  <g id="map">
+    <path class="country" fill="var(--map-country)" stroke="var(--map-line)" stroke-width=".7" stroke-linejoin="round" d="M185.6 40.8L181.6 40L180.3 40.5L179.3 41.6L178.8 45L178.2 45.7L176.3 46.1L176.5 49.6L179.4 50.4L180 51.6L180.9 51.1L181.4 52.1L181.8 50.3L183.2 49.8L183.5 49.1L184.1 45.4L185.8 44.9L184.5 43.9L183.4 43.7L183.8 42.9L185.8 41.8zM127.1 132.3L122.5 135.6L119.3 136.8L116.8 139.3L116.2 140.9L114.8 142.5L114.2 145.8L117.1 154.7L117.9 155.4L118.1 156.7L117.6 158L118.8 160L119.6 159.8L120.1 158.6L121 159.7L121.8 158.7L122.5 156.1L125.2 156.1L126.5 154.7L128.4 154L127.9 152.8L129.4 152.2L131.5 148.8L134.1 146.1L135.3 143.8L135.6 141.4L135.3 139.5L133.2 135.5L129.9 132.6z"/>
+  </g>
+  <g id="names-en">
+    <text x="182.0" y="125.8" text-anchor="middle" fill="var(--text)" stroke="var(--map-sea)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" font-weight="700">São Tomé <tspan x="182.0" dy="1em">and Príncipe</tspan></text>
+  </g>
+  <g id="names-es">
+    <text x="182.0" y="125.8" text-anchor="middle" fill="var(--text)" stroke="var(--map-sea)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" font-weight="700">Santo Tomé <tspan x="182.0" dy="1em">y Príncipe</tspan></text>
+  </g>
+</svg>

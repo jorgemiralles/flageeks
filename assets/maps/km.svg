@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200">
+  <g id="map">
+    <path class="land" fill="var(--map-land)" stroke="var(--map-line)" stroke-width=".7" stroke-linejoin="round" d="M302 200.6L295.2 199.7L290 194.3L288.9 194.1L290.4 193.3L289.7 191.7L284.2 197.7L284.4 200.8L285 202L302 202z"/>
+    <path class="country" fill="var(--map-country)" stroke="var(--map-line)" stroke-width=".7" stroke-linejoin="round" d="M225.3 141L220.5 125.4L218.5 122.9L217.7 122.8L212.2 125.3L212.5 129.3L210.8 133.7L207.7 136.4L204.3 135.7L201.9 137.3L194.9 135.7L190.4 134L188.5 134.1L190.1 135.8L195.6 139.3L202.8 143L207.3 144L209 144.8L210.7 148.2L219.1 154L220.3 157.4L222.5 159.6L223.5 160L224.8 159.1L225.4 157zM139.5 150L133.5 146L126.5 144.4L123 142.9L122.3 144.6L122.8 150.4L125.6 152.5L125.9 155.6L126.4 156.5L128.2 157.1L136.3 157.4L144 159L148.5 158.7L148.9 157.8L147.6 155.8L140.5 151.3zM103.3 92.9L101.3 90.5L101.3 85.6L99.4 80.8L94.3 73.4L93.3 68.6L95.9 46.7L95.4 44.6L93 40.9L90.8 40L81.7 42.2L78.3 49.3L79.2 52L77.6 72.7L78 76.6L74.8 81.7L74.4 82.8L75 85.7L79.2 90.5L80.2 93.7L81.1 94.9L84.6 97.4L90.8 98L92.5 98.7L98.9 104.7L100.3 107L103.2 106.9L105.1 106L105.9 103.3L107.2 101.2L107.3 100.2L103.9 95.3z"/>
+  </g>
+  <g id="names-en">
+    <text x="170.0" y="66.3" text-anchor="middle" fill="var(--text)" stroke="var(--map-sea)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" font-weight="700">Comoros</text>
+  </g>
+  <g id="names-es">
+    <text x="170.0" y="66.3" text-anchor="middle" fill="var(--text)" stroke="var(--map-sea)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" font-weight="700">Comoras</text>
+  </g>
+</svg>

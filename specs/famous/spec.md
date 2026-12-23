@@ -158,6 +158,59 @@ The other countries, in the order of `COUNTRIES` (— means the role is left out
 | United States | Serena Williams | Tom Hanks | Abraham Lincoln |
 | Uruguay | Luis Suárez | Natalia Oreiro | Eduardo Galeano |
 | Venezuela | Miguel Cabrera | Édgar Ramírez | Simón Bolívar |
+| Algeria | Riyad Mahrez | Sofia Boutella | Assia Djebar |
+| Angola | Akwá | — | Agostinho Neto |
+| Benin | Stéphane Sessègnon | Djimon Hounsou | Angélique Kidjo |
+| Botswana | Letsile Tebogo | — | Seretse Khama |
+| Burkina Faso | Hugues Fabrice Zango | — | Thomas Sankara |
+| Burundi | Francine Niyonsaba | — | Khadja Nin |
+| Cameroon | Samuel Eto'o | — | Manu Dibango |
+| Cape Verde | Edy Tavares | — | Cesária Évora |
+| Central African Republic | Geoffrey Kondogbia | — | Barthélemy Boganda |
+| Chad | Marius Mouandilmadji | — | Mahamat-Saleh Haroun |
+| Comoros | El Fardou Ben Nabouhane | — | Ahmed Abdallah Mohamed Sambi |
+| Democratic Republic of the Congo | Dikembe Mutombo | — | Patrice Lumumba |
+| Djibouti | Ayanleh Souleiman | — | Hassan Gouled Aptidon |
+| Egypt | Mohamed Salah | Omar Sharif | Cleopatra |
+| Equatorial Guinea | Emilio Nsue | — | Donato Ndongo-Bidyogo |
+| Eritrea | Biniam Girmay | — | Abraham Afewerki |
+| Eswatini | — | Richard E. Grant | Sobhuza II |
+| Ethiopia | Haile Gebrselassie | — | Haile Selassie |
+| Gabon | Pierre-Emerick Aubameyang | — | Omar Bongo |
+| Gambia | Musa Barrow | — | Dawda Jawara |
+| Guinea | Naby Keïta | — | Ahmed Sékou Touré |
+| Guinea-Bissau | Mama Baldé | — | Amílcar Cabral |
+| Ivory Coast | Didier Drogba | Isaach de Bankolé | Alpha Blondy |
+| Kenya | Eliud Kipchoge | Lupita Nyong'o | Wangari Maathai |
+| Lesotho | Tebello Ramakongoana | — | Moshoeshoe I |
+| Liberia | George Weah | — | Ellen Johnson Sirleaf |
+| Libya | Moatasem Al-Musrati | — | Omar al-Mukhtar |
+| Madagascar | Carolus Andriamatsinoro | — | Ranavalona III |
+| Malawi | Tabitha Chawinga | — | William Kamkwamba |
+| Mali | Seydou Keita | — | Mansa Musa |
+| Mauritania | Aboubakar Kamara | — | Abderrahmane Sissako |
+| Mauritius | Stéphan Buckland | — | Seewoosagur Ramgoolam |
+| Morocco | Achraf Hakimi | Gad Elmaleh | Ibn Battuta |
+| Mozambique | Maria Mutola | — | Samora Machel |
+| Namibia | Frankie Fredericks | — | Sam Nujoma |
+| Niger | Abdoul Razak Issoufou | — | Bombino |
+| Nigeria | Victor Osimhen | Genevieve Nnaji | Chinua Achebe |
+| Republic of the Congo | Serge Ibaka | — | Alain Mabanckou |
+| Rwanda | Adrien Niyonshuti | Sonia Rolland | Paul Rusesabagina |
+| São Tomé and Príncipe | Luís Leal | — | Manuel Pinto da Costa |
+| Senegal | Sadio Mané | — | Léopold Sédar Senghor |
+| Seychelles | Lissa Labiche | — | James Michel |
+| Sierra Leone | Kei Kamara | — | Ishmael Beah |
+| Somalia | Abdi Bile | Barkhad Abdi | Waris Dirie |
+| South Africa | Siya Kolisi | Charlize Theron | Nelson Mandela |
+| South Sudan | Luol Deng | Ger Duany | Alek Wek |
+| Sudan | Abubaker Kaki | — | Tayeb Salih |
+| Tanzania | Mbwana Samatta | — | Julius Nyerere |
+| Togo | Emmanuel Adebayor | — | Sylvanus Olympio |
+| Tunisia | Ons Jabeur | Hend Sabry | Habib Bourguiba |
+| Uganda | Joshua Cheptegei | — | Bobi Wine |
+| Zambia | Barbra Banda | — | Kenneth Kaunda |
+| Zimbabwe | Kirsty Coventry | Danai Gurira | Tsitsi Dangarembga |
 
 ### Sources
 
@@ -225,7 +278,7 @@ The names of the famous people are links to their Wikipedia articles, in the sam
 
 - `famous[]` entries get the optional `wikipedia` field. Only Joan Verdú needs it, with `Joan_Verdú_(alpine_skier)`, because `Joan_Verdú` is a disambiguation page. Henry Dunant is stored under the name of his English article.
 - `SPANISH.wikipedia` gets the Spanish titles that differ from the English: `Francisco_(papa)`, `Abédi_Pelé`, `Zenón_de_Citio`, `Napoleón_Bonaparte`, `Aristóteles`, `Dan_Bălan`, `Teresa_de_Calcuta`, `María_Sharápova` and `Tarás_Shevchenko`.
-- `SPANISH.noSpanishArticle` gets the people with no Spanish article: Joan Verdú, Jaromír Jágr, Donatas Banionis, Viv Richards, Arlen Escarpeta and Clive Lloyd.
+- `SPANISH.noSpanishArticle` gets the people with no Spanish article: Joan Verdú, Jaromír Jágr, Donatas Banionis, Viv Richards, Arlen Escarpeta, Clive Lloyd, Marius Mouandilmadji, Abraham Afewerki, Tebello Ramakongoana, Stéphan Buckland, Bombino, Lissa Labiche and Ger Duany.
 - The name `<span>` of each famous person (`#sportsperson-name`, `#movie-star-name`, `#famous-person-name`) gets the link inside it.
 - `renderFamous()` sets the link, like `renderLeader()`.
 - There are no automated tests for these scenarios, as for the leaders' links.

@@ -40,6 +40,7 @@
   --religion-calvinism: light-dark(#4d1a52, #741174);
   --religion-islam: light-dark(#0a361b, #043a1a);
   --religion-hinduism: light-dark(#ba601c, #bf631d);
+  --religion-traditional-religions: light-dark(#d63c70, #d94276);
 }
 
 :root[data-theme="light"] {

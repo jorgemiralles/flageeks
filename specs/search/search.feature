@@ -4,19 +4,28 @@ Feature: Search for a country
   So that I can go straight to its card instead of passing all the others
 
   Background:
-    Given there are 81 available countries
+    Given there are 134 available countries
     And the app is in English
 
   Scenario: Searching for a country opens its card
     Given I am learning "Argentina"
     When I press the "Search" button
     And I type "ma"
-    Then I see "5 countries"
+    Then I see "14 countries"
     And I see these countries, each with its flag, in this order:
       | name            | capital            |
+      | Madagascar      | Antananarivo       |
+      | Malawi          | Lilongwe           |
+      | Mali            | Bamako             |
       | Malta           | Valletta           |
+      | Mauritania      | Nouakchott         |
+      | Mauritius       | Port Louis         |
       | North Macedonia | Skopje             |
       | San Marino      | City of San Marino |
+      | Ivory Coast     | Yamoussoukro       |
+      | Lesotho         | Maseru             |
+      | Morocco         | Rabat              |
+      | Mozambique      | Maputo             |
       | Nicaragua       | Managua            |
       | Spain           | Madrid             |
     When I choose "Spain"
@@ -29,9 +38,9 @@ Feature: Search for a country
     Given I am learning "Argentina"
     When I press the "Search" button
     Then I see an empty search box, ready to type in
-    And I see "81 countries"
-    And the first countries are "Albania", "Andorra" and "Antigua and Barbuda"
-    And the last country is "Venezuela"
+    And I see "134 countries"
+    And the first countries are "Albania", "Algeria" and "Andorra"
+    And the last country is "Zimbabwe"
 
   Scenario Outline: Names and capitals are found in both languages, with or without accents
     Given the search is open
@@ -59,12 +68,12 @@ Feature: Search for a country
     When I press Enter
     Then the search is still open
     When I delete the text
-    Then I see "81 countries"
+    Then I see "134 countries"
 
   Scenario: Enter opens the first country found
     Given the search is open
     When I type "ma" and press Enter
-    Then I see the front of the "Malta" card
+    Then I see the front of the "Madagascar" card
 
   Scenario: Enter does nothing before I type
     Given the search is open
@@ -87,7 +96,7 @@ Feature: Search for a country
     Given I searched for "ma" and closed the search
     When I press the "Search" button
     Then the search box is empty
-    And I see "81 countries"
+    And I see "134 countries"
 
   Scenario: The arrow keys don't change the country while I search
     Given I am learning "Argentina"
@@ -106,7 +115,7 @@ Feature: Search for a country
     Given the app is in Spanish
     And I am learning "Argentina"
     When I press the "Buscar" button
-    Then I see "81 países"
+    Then I see "134 países"
     And the first countries are "Albania", "Alemania" and "Andorra"
     When I type "Spain"
     Then I see "1 país"
@@ -134,10 +143,10 @@ Feature: Search for a country
     Then the box is announced as "Country or capital"
     And each country is announced with its name and its capital
     When I type "ma"
-    Then "4 countries" is announced
+    Then "14 countries" is announced
 
   Scenario: The search works without a connection
     Given I have opened the app before
     And I have no connection
     When I search for "ma"
-    Then I see "5 countries", each with its flag
+    Then I see "14 countries", each with its flag
