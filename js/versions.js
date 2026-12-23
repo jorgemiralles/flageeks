@@ -3,6 +3,14 @@
 // Only data, without imports: js/version.js loads the published copy again to look for a new version.
 export const VERSIONS = [
   {
+    version: "0.19.0",
+    date: "2026-12-23",
+    news: {
+      en: ["Save your progress in a link, in the menu, to restore it after deleting the app or on another device"],
+      es: ["Guarda tu progreso en un enlace, en el menú, para recuperarlo si borras la aplicación o en otro dispositivo"],
+    },
+  },
+  {
     version: "0.18.0",
     date: "2026-12-23",
     news: {
