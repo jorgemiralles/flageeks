@@ -1,32 +1,36 @@
-# Technical Specification: Main religion of each country
+# Technical Specification: Religions of each country
 
 **User story:** [`religions.feature`](./religions.feature)
 
-**Builds on:** [`specs/peoples/spec.md`](../peoples/spec.md), whose map and styling this feature reuses, and [`specs/map/spec.md`](../map/spec.md), [`specs/pwa/spec.md`](../pwa/spec.md) and [`specs/language/spec.md`](../language/spec.md). Only the changes are described here.
+**Builds on:** [`specs/peoples/spec.md`](../peoples/spec.md), whose map, stripes, key and styling this feature reuses, and [`specs/map/spec.md`](../map/spec.md), [`specs/pwa/spec.md`](../pwa/spec.md) and [`specs/language/spec.md`](../language/spec.md). Only the changes are described here.
 
 ## 1. Overview
 
-Every card gets a map of its main religion, at the end of its back, below the map of peoples. The country has the colour of the religion, with its name, the religion and the share of the population that follows it written on it. Other land has no names, and there is no text below the map.
+Every card has a map of its religions at the end of its back, below the map of peoples. It works like that map: each region has a colour, or stripes, and a key below the map says what they mean, with the share of the population that follows each religion. There is no text on the map.
 
-- **Main religion:** the one with the most followers, as in the `religion` field: a branch, such as Catholicism, is named only when the country's own `religion` names branches. People with no religion aren't a religion, so they don't count, even where they are more.
-- **Split countries:** a country is split only when an official census gives the religion of its parts and the main one isn't the same in all of them. The parts are its first-level divisions, or its municipalities where those are the first level. Parts with the same main religion are joined into one area, with their combined share. There are eight, besides the United Kingdom, which keeps its four nations although they share a religion.
-- **Shares:** from the census where it asks about religion. Elsewhere, from a survey, a church register or an estimate. Section 2 names the source of each one, because the app doesn't.
+- **Main religion:** the one with the most followers. People with no religion aren't a religion, so they don't count, even where they are more.
+- **Second religion:** a region is striped when at least 20% of its population follows a second religion. The stripes of the main religion are twice as wide, so that regions with the same two religions in a different order look different.
+- **Regions:** those of Natural Earth, which are the first-level divisions of most countries. Regions with the same religions, in the same order, are joined into one line of the key, with their combined shares.
+- **Names in the key:** a line names its regions when they are four or fewer, and isn't the rest of the country. The other lines have only religions, and the colours show where they are.
+- **Sources:** a country is split only with a census, a church register or the figures of its official statistics office. Where there are only surveys by other organisations, as in Russia, Ukraine and Spain, it has one colour. Section 2 names the source of every figure, because the app doesn't.
+- **Branches:** the religions are those that each source counts. A split country can name branches, such as Catholicism and Protestantism, although its `religion` field says Christianity.
 
 ### Out of scope
 
-The other religions of each place, the people with no religion, the year and the source of each figure in the app, and the parts of countries where only surveys, not a census, give figures, such as Russia, Ukraine and Greece.
+Third religions, the people with no religion, the year and the source of each figure in the app, and changes to the `religion` field on the front of the card.
 
 ## 2. Data model (`js/countries.js`)
 
-`religions` is now in every country, and `nations` becomes `areas`:
+`areas` becomes `key`, with one entry per line of the key:
 
 ```js
 religions: {
-  map: "assets/maps/rs-religions.svg",
-  areas: [
-    { name: "North Bačka", religion: "Catholicism", share: 46.8 },
-    { name: "Kosovo", religion: "Islam", share: 93.5 },
-    { name: "Rest of Serbia", religion: "Eastern Orthodoxy", share: 82.3 },
+  map: "assets/maps/al-religions.svg",
+  key: [
+    { religions: [{ name: "Islam", share: 52.9 }] },
+    { place: "Lezhë", religions: [{ name: "Catholicism", share: 74.4 }] },
+    { place: "Shkodër", religions: [{ name: "Islam", share: 47.3 }, { name: "Catholicism", share: 43.5 }] },
+    { place: "Gjirokastër", religions: [{ name: "Islam", share: 35.4 }, { name: "Eastern Orthodoxy", share: 25.3 }] },
   ],
 },
 ```
@@ -34,14 +38,13 @@ religions: {
 | Field | Type | Notes |
 |---|---|---|
 | `religions.map` | string | Path to the SVG of the map. |
-| `religions.areas` | array | One area, with the name of the country, where it isn't split. |
-| `name` | string | English name. The Spanish one is in `SPANISH.area`, or in `SPANISH.name` for a whole country. |
-| `religion` | string | As in the `religion` field of a country. The Spanish one is in `SPANISH.religion`. |
-| `share` | number, optional | Percentage of the population, with one decimal at most. It replaces `population` and `followers`, because surveys give no counts. Left out in Vatican City. |
+| `religions.key` | array | One entry per colour or stripe pattern, in the order of the key. The United Kingdom has one per nation. |
+| `key[].place` | string, optional | English names of the regions. The Spanish ones are in `SPANISH.area`. |
+| `key[].religions` | array | The main religion, and the second one where the area is striped. |
+| `religions[].name` | string | The Spanish one is in `SPANISH.religion`. |
+| `religions[].share` | number, optional | Percentage of the population, with one decimal at most. Left out in Vatican City. |
 
-The `religion` field of each country doesn't change, and is the same as the one on its map, except in the split countries.
-
-### Countries with one area
+### Countries with one colour
 
 | Country | Main religion | Share | Source |
 |---|---|---|---|
@@ -55,12 +58,9 @@ The `religion` field of each country doesn't change, and is the same as the one 
 | Cyprus | Eastern Orthodoxy | 74.5% | 2021 census, only the area controlled by the government, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Cyprus) |
 | Czechia | Christianity | 11.7% | 2021 census: 9.3% Catholic and 2.4% other Christians. 30.1% didn't answer, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_the_Czech_Republic) |
 | Denmark | Lutheranism | 69.8% | Statistics Denmark, second quarter of 2026: members of the Church of Denmark, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Denmark) |
-| Estonia | Christianity | 26.7% | 2021 census: 16.3% Orthodox, 7.7% Lutheran and 2.7% other Christians, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Estonia) |
 | Finland | Lutheranism | 62.2% | Statistics Finland, 2024: members of the Evangelical Lutheran Church, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Finland) |
 | France | Christianity | 38% | [INSEE survey, 2019–2020](https://www.insee.fr/en/statistiques/7342918): 29% Catholic and 9% other Christians, aged 18 to 59, in metropolitan France |
-| Germany | Christianity | 46.3% | estimate, 2025, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Germany) |
 | Greece | Eastern Orthodoxy | 81.4% | Kapa Research survey, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Greece). The US Department of State gives 81% to 90% |
-| Hungary | Christianity | 42.5% | 2022 census. 40.1% didn't answer, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Hungary) |
 | Iceland | Lutheranism | 61.6% | Statistics Iceland, 2026: 56.30% Church of Iceland, and 2.52%, 2.01% and 0.74% in the three free Lutheran churches, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Iceland) |
 | Ireland | Catholicism | 69.1% | [2022 census, CSO, table F5051](https://data.cso.ie/table/F5051): 3,515,861 of 5,084,879 |
 | Italy | Catholicism | 79.2% | Eurobarometer, 2021, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Italy), as in [`specs/europe/spec.md`](../europe/spec.md) |
@@ -71,7 +71,6 @@ The `religion` field of each country doesn't change, and is the same as the one 
 | Malta | Catholicism | 82.6% | 2021 census, aged 15 and over, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Malta) |
 | Moldova | Eastern Orthodoxy | 94.3% | 2024 census, without Transnistria, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Moldova) |
 | Monaco | Catholicism | 82.3% | Pew Research Center, 2010, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Monaco) |
-| Netherlands | Christianity | 28% | Statistics Netherlands, 2025, aged 15 and over: 16% Catholic and 12% Protestant, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_the_Netherlands) |
 | Norway | Lutheranism | 61.7% | members of the Church of Norway, 2024, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Norway) |
 | Poland | Catholicism | 71.4% | 2021 census. 20.6% didn't answer, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Poland) |
 | Portugal | Catholicism | 80.2% | 2021 census, aged 15 and over, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Portugal) |
@@ -80,93 +79,157 @@ The `religion` field of each country doesn't change, and is the same as the one 
 | Slovakia | Catholicism | 59.8% | 2021 census: 55.8% Roman and 4.0% Greek Catholic, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Slovakia) |
 | Slovenia | Catholicism | 53.8% | Slovenian Public Opinion survey, 2022, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Slovenia) |
 | Sweden | Lutheranism | 50.7% | members of the Church of Sweden, 2025, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Sweden), as in `specs/europe/spec.md` |
-| Switzerland | Christianity | 54.7% | Federal Statistical Office, 2024, aged 15 and over: 30% Catholic, 18.7% Protestant and 6% other Christians, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Switzerland) |
 | Ukraine | Eastern Orthodoxy | 72% | KIIS survey, 2022, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Ukraine), as in `specs/europe/spec.md` |
 | Vatican City | Catholicism | none | No figure is published |
 
+Their regions were checked where an official source has them, and no second religion reaches 20% in any region that Natural Earth has:
+
+| Country | Highest second religion in a region | Source |
+|---|---|---|
+| Austria | Islam, 14.8% in Vienna | Statistics Austria, 2021, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Austria) |
+| Croatia | Eastern Orthodoxy, 13.5% in Vukovar-Srijem | 2021 census, [as cited by City Population](https://www.citypopulation.de/en/croatia/admin/) |
+| Lithuania | Eastern Orthodoxy, under 10% in every county. It is the main religion in Visaginas, but Natural Earth only has counties | 2021 census, [as cited by City Population](https://www.citypopulation.de/en/lithuania/admin/) |
+| Poland | Eastern Orthodoxy, 8.3% in Podlaskie | [2021 census, GUS, table 5](https://stat.gov.pl/spisy-powszechne/nsp-2021/nsp-2021-wyniki-ostateczne/tablice-z-ostatecznymi-danymi-w-zakresie-przynaleznosci-narodowo-etnicznej-jezyka-uzywanego-w-domu-oraz-przynaleznosci-do-wyznania-religijnego,10,1.html) |
+| Portugal | None: other Christians are 10.3% in the Algarve | 2021 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Portugal) |
+| Slovakia | Lutheranism, under 10% in every region | 2021 census, [as cited by City Population](https://www.citypopulation.de/en/slovakia/admin/) |
+
+The regions of the other countries weren't checked one by one. Argentina, Belarus, Belgium, France, Greece, Italy, Russia, Spain and Ukraine have national figures from surveys or estimates only.
+
 ### Split countries
 
-| Country | Area | Spanish | Main religion | Share | Source |
-|---|---|---|---|---|---|
-| Albania | Lezhë | Lezhë | Catholicism | 74.4% | 2023 census by county, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Albania) |
-| Albania | Rest of Albania | Resto de Albania | Islam | 52.1% | 2023 census by county, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Albania): 50.67% of 2,402,113, Bektashis included, minus 18.10% of the 99,384 in Lezhë |
-| Bosnia and Herzegovina | Federation of B&H | Federación de ByH | Islam | 71.3% | [2013 census, table 4.1](https://www.popis.gov.ba/popis2013/doc/RezultatiPopisa_BS.pdf): 1,581,868 of 2,219,220 |
-| Bosnia and Herzegovina | Republika Srpska | República Srpska | Eastern Orthodoxy | 81.4% | [2013 census, table 4.1](https://www.popis.gov.ba/popis2013/doc/RezultatiPopisa_BS.pdf): 999,802 of 1,228,423 |
-| Bosnia and Herzegovina | Brčko District | Distrito de Brčko | Islam | 42.9% | [2013 census, table 4.1](https://www.popis.gov.ba/popis2013/doc/RezultatiPopisa_BS.pdf): 35,844 of 83,516 |
-| Bulgaria | Kardzhali, Razgrad and Smolyan | Kardzhali, Razgrad y Smolyan | Islam | 53.1% | [2021 census, NSI](https://www.nsi.bg/file/24016/Census2021-ethnos.pdf), with the counts by province [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Bulgaria): 181,043 of 340,684 |
-| Bulgaria | Rest of Bulgaria | Resto de Bulgaria | Eastern Orthodoxy | 65% | [2021 census, NSI](https://www.nsi.bg/file/24016/Census2021-ethnos.pdf), with the counts by province [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Bulgaria): 4,091,780 Orthodox in the country, minus those in the three provinces, of 6,179,105. NSI gives the Orthodox of Smolyan; for the other two only Christians are published, which leaves the result between 64.98% and 65.03% |
-| Ghana | Northern, Savannah and North East | Norte, Sabana y Noreste | Islam | 65.1% | [2021 census, volume 3C, table 5.7](https://census2021.statsghana.gov.gh/gssmain/fileUpload/reportthemelist/2021%20PHC%20General%20Report%20Vol%203C_Background%20Characteristics_181121.pdf): 2,353,681 of 3,617,213 |
-| Ghana | Rest of Ghana | Resto de Ghana | Christianity | 77.9% | [2021 census, volume 3C, table 5.7](https://census2021.statsghana.gov.gh/gssmain/fileUpload/reportthemelist/2021%20PHC%20General%20Report%20Vol%203C_Background%20Characteristics_181121.pdf): 21,127,013 of 27,136,114 |
-| Montenegro | Gusinje, Plav, Rožaje and Ulcinj | Gusinje, Plav, Rožaje y Ulcinj | Islam | 86.4% | [2023 census, MONSTAT, table 2](https://monstat.org/uploads/files/popis%202021/saopstenja/SAOPSTENJE_Popis%20stanovnistva%202023%20II_ENG.pdf): 48,951 of 56,674 |
-| Montenegro | Rest of Montenegro | Resto de Montenegro | Eastern Orthodoxy | 77.3% | [2023 census, MONSTAT, table 2](https://monstat.org/uploads/files/popis%202021/saopstenja/SAOPSTENJE_Popis%20stanovnistva%202023%20II_ENG.pdf): 438,392 of 566,959 |
-| North Macedonia | 21 municipalities | 21 municipios | Islam | 78.3% | [2021 census, MakStat, table T1012P21](https://makstat.stat.gov.mk/PXWeb/pxweb/en/MakStat/MakStat__Popisi__Popis2021__NaselenieVkupno__NaseleniePopis2021__EtnoKulturniKarakteristiki/T1012P21.px): 439,779 of 561,393 |
-| North Macedonia | Rest of North Macedonia | Resto de Macedonia del Norte | Christianity | 79.6% | [2021 census, MakStat, table T1012P21](https://makstat.stat.gov.mk/PXWeb/pxweb/en/MakStat/MakStat__Popisi__Popis2021__NaselenieVkupno__NaseleniePopis2021__EtnoKulturniKarakteristiki/T1012P21.px): 1,015,214 of 1,275,320, all the Christian answers together |
-| Romania | Covasna and Harghita | Covasna y Harghita | Catholicism | 49.2% | [2021 census, INS, table 2.4.1](https://www.recensamantromania.ro/wp-content/uploads/2023/06/Tabel-2.04.1-si-Tabel-2.04.2.xlsx): 242,134 of 491,992 |
-| Romania | Rest of Romania | Resto de Rumanía | Eastern Orthodoxy | 75.2% | [2021 census, INS, table 2.4.1](https://www.recensamantromania.ro/wp-content/uploads/2023/06/Tabel-2.04.1-si-Tabel-2.04.2.xlsx): 13,954,120 of 18,561,823 |
-| Serbia | North Bačka | Bačka del Norte | Catholicism | 46.8% | [2022 census, religion by municipality](https://popis2022.stat.gov.rs/media/31365/6_stanovnistvo-prema-veroispovesti.xlsx): 75,010 of 160,163 |
-| Serbia | Kosovo | Kosovo | Islam | 93.5% | 2024 census of the Kosovo Agency of Statistics, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Kosovo). Part of the Serbs in the north didn't take part |
-| Serbia | Rest of Serbia | Resto de Serbia | Eastern Orthodoxy | 82.3% | [2022 census, religion by municipality](https://popis2022.stat.gov.rs/media/31365/6_stanovnistvo-prema-veroispovesti.xlsx): 5,338,026 of 6,486,840 |
-| United Kingdom | England | Inglaterra | Christianity | 46.3% | [2021 census, ONS, table TS030](https://www.nomisweb.co.uk/sources/census_2021_bulk): 26,167,899 of 56,490,048 |
-| United Kingdom | Northern Ireland | Irlanda del Norte | Christianity | 79.7% | [2021 census, NISRA, table MS-B21](https://www.nisra.gov.uk/publications/census-2021-main-statistics-religion-tables): 1,516,152 of 1,903,188 |
-| United Kingdom | Scotland | Escocia | Christianity | 38.8% | 2022 census, National Records of Scotland, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Scotland): 2,110,405 of 5,439,842 |
-| United Kingdom | Wales | Gales | Christianity | 43.6% | ONS, as England: 1,354,773 of 3,107,494 |
+In the order of the key. An entry without a name in the key has "–". The regions are named as in Natural Earth.
+
+| Country | Name in the key | Spanish | Religions | Regions |
+|---|---|---|---|---|
+| Albania | – | – | Islam 52.9% | the rest |
+| Albania | Lezhë | Lezhë | Catholicism 74.4% | Lezhë |
+| Albania | Shkodër | Shkodër | Islam 47.3%, Catholicism 43.5% | Shkodër |
+| Albania | Gjirokastër | Gjirokastër | Islam 35.4%, Eastern Orthodoxy 25.3% | Gjirokastër |
+| Bosnia and Herzegovina | – | – | Islam 87.2% | the rest: Una-Sana, Tuzla, Zenica-Doboj, Bosnian Podrinje and Sarajevo |
+| Bosnia and Herzegovina | Republika Srpska | República Srpska | Eastern Orthodoxy 81.4% | its seven Natural Earth regions |
+| Bosnia and Herzegovina | Central Bosnia | Bosnia Central | Islam 58%, Catholicism 37.7% | Central Bosnia |
+| Bosnia and Herzegovina | Posavina, West Herzegovina and Canton 10 | Posavina, Herzegovina Occidental y Cantón 10 | Catholicism 85.7% | Posavina, West Herzegovina, West Bosnia |
+| Bosnia and Herzegovina | Herzegovina-Neretva | Herzegovina-Neretva | Catholicism 52.7%, Islam 41.2% | Herzegovina-Neretva |
+| Bosnia and Herzegovina | Brčko District | Distrito de Brčko | Islam 42.9%, Eastern Orthodoxy 34.5% | Brčko Distrikt |
+| Bulgaria | – | – | Eastern Orthodoxy 66.2% | the rest |
+| Bulgaria | Shumen, Silistra and Targovishte | Shumen, Silistra y Targovishte | Eastern Orthodoxy 44.5%, Islam 35.4% | Shumen, Silistra, Targovishte |
+| Bulgaria | Razgrad and Smolyan | Razgrad y Smolyan | Islam 46.3%, Eastern Orthodoxy 28.2% | Razgrad, Smolyan |
+| Bulgaria | Kardzhali | Kardzhali | Islam 62.8% | Kardzhali |
+| Estonia | Harju and Ida-Viru | Harju e Ida-Viru | Eastern Orthodoxy 24.8% | Harju, Ida-Viru |
+| Estonia | – | – | Lutheranism 10.1% | the rest |
+| Germany | – | – | Protestantism 25.4% | the rest |
+| Germany | Baden-Württemberg, North Rhine-Westphalia and Rhineland-Palatinate | Baden-Wurtemberg, Renania del Norte-Westfalia y Renania-Palatinado | Catholicism 32.9%, Protestantism 23.5% | Baden-Württemberg, Nordrhein-Westfalen, Rheinland-Pfalz |
+| Germany | Bavaria and Saarland | Baviera y Sarre | Catholicism 44.6% | Bayern, Saarland |
+| Ghana | – | – | Christianity 80.5% | the rest |
+| Ghana | Northern, Savannah and North East | Norte, Sabana y Noreste | Islam 65.1%, Christianity 22.3% | Northern |
+| Ghana | Upper East and Upper West | Alto Oriental y Alto Occidental | Christianity 48%, Islam 36% | Upper East, Upper West |
+| Hungary | – | – | Catholicism 31.4% | the rest |
+| Hungary | Szabolcs-Szatmár-Bereg | Szabolcs-Szatmár-Bereg | Calvinism 29.7%, Catholicism 25.8% | Szabolcs-Szatmár-Bereg, Nyíregyháza |
+| Hungary | Hajdú-Bihar | Hajdú-Bihar | Calvinism 23.7% | Hajdú-Bihar, Debrecen |
+| Montenegro | – | – | Eastern Orthodoxy 82.1% | the rest |
+| Montenegro | Bar, Berane, Bijelo Polje and Petnjica | Bar, Berane, Bijelo Polje y Petnjica | Eastern Orthodoxy 58.4%, Islam 35.4% | Bar, Berane, Bijelo Polje |
+| Montenegro | Gusinje, Plav, Rožaje and Ulcinj | Gusinje, Plav, Rožaje y Ulcinj | Islam 86.4% | Plav, Rožaje, Ulcinj |
+| Netherlands | – | – | Protestantism 17.8% | the rest |
+| Netherlands | Limburg, North Brabant and North Holland | Limburgo, Brabante Septentrional y Holanda Septentrional | Catholicism 26% | Limburg, Noord-Brabant, Noord-Holland |
+| North Macedonia | – | – | Christianity 84.2% | the rest |
+| North Macedonia | – | – | Islam 85.6% | 15 municipalities, listed below |
+| North Macedonia | – | – | Christianity 61.9%, Islam 30.4% | 11 municipalities, listed below |
+| North Macedonia | – | – | Islam 63.6%, Christianity 30.6% | 6 municipalities, listed below |
+| Romania | – | – | Eastern Orthodoxy 76.6% | the rest |
+| Romania | Mureș | Mureș | Eastern Orthodoxy 48.4%, Calvinism 22.1% | Mures |
+| Romania | Satu Mare | Satu Mare | Eastern Orthodoxy 46.2%, Catholicism 20.9% | Satu Mare |
+| Romania | Harghita | Harghita | Catholicism 61.3% | Harghita |
+| Romania | Covasna | Covasna | Catholicism 32.2%, Calvinism 30.3% | Covasna |
+| Serbia | – | – | Eastern Orthodoxy 85.2% | the rest |
+| Serbia | Kosovo | Kosovo | Islam 93.5% | Kosovo |
+| Serbia | Raška and Pčinja | Raška y Pčinja | Eastern Orthodoxy 56.6%, Islam 36.7% | Raški, Pcinjski |
+| Serbia | North Bačka | Bačka del Norte | Catholicism 46.8%, Eastern Orthodoxy 30.8% | Severno-Backi |
+| Serbia | North Banat | Banato del Norte | Eastern Orthodoxy 45.3%, Catholicism 43.5% | Severno-Banatski |
+| Switzerland | – | – | Catholicism 39.3% | the rest |
+| Switzerland | – | – | Protestantism 25.1%, Catholicism 23.5% | Zürich, Basel-Landschaft, Thurgau, Appenzell Ausserrhoden, Glarus |
+| Switzerland | Bern and Schaffhausen | Berna y Schaffhausen | Protestantism 43.5% | Bern, Schaffhausen |
+| Switzerland | Grisons | Grisones | Catholicism 38.9%, Protestantism 28.5% | Graubünden |
+| United Kingdom | England | Inglaterra | Christianity 46.3% | the rest |
+| United Kingdom | Northern Ireland | Irlanda del Norte | Catholicism 42.3%, Protestantism 37.4% | region:Northern Ireland |
+| United Kingdom | Scotland | Escocia | Christianity 38.8% | its four regions, as now |
+| United Kingdom | Wales | Gales | Christianity 43.6% | its two regions, as now |
+
+| Country | Source |
+|---|---|
+| Albania | 2023 census by county, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Albania), weighted with the [population of each county](https://en.wikipedia.org/wiki/Counties_of_Albania). Bektashis are counted in Islam |
+| Bosnia and Herzegovina | [2013 census, tables 4.1 and 4.2](https://www.popis.gov.ba/popis2013/doc/RezultatiPopisa_BS.pdf) |
+| Bulgaria | [2021 census, NSI](https://www.nsi.bg/file/24016/Census2021-ethnos.pdf), with the counts by province [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Bulgaria), and the Orthodox of [Shumen](https://www.nsi.bg/tsb/wp-content/uploads/2022/12/44_Census2021_ethnos_OSI_Shumen-1.pdf), [Smolyan](https://www.nsi.bg/tsb/wp-content/uploads/2022/12/Census2021_ethnos_Smolyan.pdf) and [Kardzhali](https://www.nsi.bg/tsb/wp-content/uploads/2022/12/etnos-TSB_YUG_KARDZHALI.pdf) |
+| Estonia | [2021 census, Statistics Estonia, table RL21452](https://andmed.stat.ee/en/stat/RL21452), aged 15 and over |
+| Germany | [2022 census, Destatis, religion by municipality](https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Zensus2022/Publikationen/publikationen-akkordeon-sonderauswertungen.html), added up by state: members of the two churches in the registers |
+| Ghana | [2021 census, volume 3C, table 5.7](https://census2021.statsghana.gov.gh/gssmain/fileUpload/reportthemelist/2021%20PHC%20General%20Report%20Vol%203C_Background%20Characteristics_181121.pdf) |
+| Hungary | 2022 census by county, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Hungary) |
+| Montenegro | [2023 census, MONSTAT, table 2](https://monstat.org/uploads/files/popis%202021/saopstenja/SAOPSTENJE_Popis%20stanovnistva%202023%20II_ENG.pdf) |
+| Netherlands | [Statistics Netherlands, average of 2021–2025 by province](https://www.cbs.nl/en-gb/news/2026/11/limburg-is-the-only-province-where-most-people-still-identify-as-religious), aged 15 and over, weighted with the population of each province in 2023 |
+| North Macedonia | [2021 census, MakStat, table T1012P21](https://makstat.stat.gov.mk/PXWeb/pxweb/en/MakStat/MakStat__Popisi__Popis2021__NaselenieVkupno__NaseleniePopis2021__EtnoKulturniKarakteristiki/T1012P21.px) |
+| Romania | [2021 census, INS, table 2.4.1](https://www.recensamantromania.ro/wp-content/uploads/2023/06/Tabel-2.04.1-si-Tabel-2.04.2.xlsx) |
+| Serbia | [2022 census, religion by municipality](https://popis2022.stat.gov.rs/media/31365/6_stanovnistvo-prema-veroispovesti.xlsx). Kosovo: 2024 census of the Kosovo Agency of Statistics, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Kosovo); part of the Serbs in the north didn't take part |
+| Switzerland | [Federal Statistical Office, religion by canton, 2022](https://www.bfs.admin.ch/asset/en/30166046), aged 15 and over |
+| United Kingdom | 2021 census: [ONS, table TS030](https://www.nomisweb.co.uk/sources/census_2021_bulk), and [NISRA, table MS-B19](https://www.nisra.gov.uk/publications/census-2021-main-statistics-religion-tables). Scotland: 2022 census, National Records of Scotland, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Scotland) |
 
 Choices in the split countries:
 
 | Country | Choice |
 |---|---|
-| Bosnia and Herzegovina | "B&H" is short for the name of the country, so that the name fits. In Brčko, the Orthodox (28,838) and the Catholics (17,000) are counted apart, as everywhere in the country, so Islam (35,844) is the main religion. |
-| Bulgaria | In Targovishte, Christians (39,836) are slightly more than Muslims (39,481), so it stays with the rest. |
-| Ghana | Natural Earth has the ten regions from before 2019. Its Northern Region is today's Northern, Savannah and North East, and Islam is the main religion of the three. In Upper West, Christians (413,400) are slightly more than Muslims (406,731). |
-| Montenegro | Natural Earth has no shapes for Petnjica and Tuzi, where Islam is also the main religion: they are drawn, and counted, with the rest. Gusinje is inside its shape of Plav. |
-| North Macedonia | The 21 municipalities with more Muslims than Christians: Arachinovo, Bogovinje, Brvenica, Centar Zhupa, Chair, Chashka, Debar, Dolneni, Gostivar, Kichevo, Lipkovo, Mavrovo i Rostushe, Plasnica, Saraj, Struga, Studenichani, Shuto Orizari, Tearce, Tetovo, Vrapchishte and Zhelino. |
-| Romania | In Covasna, Roman Catholics (64,008) are slightly more than the Reformed (60,625). |
+| Bosnia and Herzegovina | The Federation is now split into its ten cantons, which shows its Catholic areas. Natural Earth calls Canton 10 "West Bosnia". Republika Srpska stays in one piece, because its Natural Earth regions aren't divisions of the census, which goes from the entity straight to the municipalities. |
+| Bulgaria | The census office publishes the Orthodox of Shumen, Smolyan and Kardzhali, but only all the Christians of Razgrad, Silistra and Targovishte. There, 97.6% of the Christians are taken as Orthodox, as in Shumen. The true shares can differ by up to 0.3 points. |
+| Germany | "Protestantism" is membership of the Evangelical Church. In the eastern states most people have no religion, so a small share is enough to be the main one. |
+| Ghana | Natural Earth has the ten regions from before 2019. Its Northern Region is today's Northern, Savannah and North East. |
+| Hungary, Romania | The censuses count Calvinists (Reformed) apart from other Protestants, so the maps do too. In Romania, Catholics are the Roman and the Greek Catholics, and the Orthodox include the Serbian Orthodox. Nyíregyháza and Debrecen are separate shapes in Natural Earth, and are joined to their counties. |
+| Montenegro | In Natural Earth, Petnjica is inside Berane, Gusinje inside Plav, and Tuzi and Zeta inside Podgorica: they are drawn, and counted, together. Islam is the main religion in Petnjica and Tuzi. |
+| North Macedonia | All the Christian answers are counted together, because many people answered only "Christian". Islam: Arachinovo, Bogovinje, Centar Zhupa, Chair, Debar, Lipkovo, Mavrovo i Rostushe, Plasnica, Saraj, Studenichani, Shuto Orizari, Tearce, Tetovo, Vrapchishte and Zhelino. Christianity and Islam: Butel, Gazi Baba, Gradsko, Jegunovce, Karbinci, Konche, Krushevo, Kumanovo, Resen, Sopishte and Vasilevo. Islam and Christianity: Brvenica, Chashka, Dolneni, Gostivar, Kichevo and Struga. Natural Earth has no shape for Petrovec (Christianity 54.1%, Islam 39.2%): it is drawn, and counted, with the rest. |
 | Serbia | Kosovo is drawn inside Serbia, as in the country maps, but its figure comes from its own census, because Serbia's doesn't cover it. |
+| United Kingdom | The census of England and Wales doesn't ask for the branch, so they show Christianity, and so does Scotland, where only one branch, the Church of Scotland (20.4%), reaches 20%. In Northern Ireland, "Protestantism" includes the other Christians (6.9%). |
 
 ### Spanish (`js/spanish.js`)
 
-`area` gets the names in the table above. The religions are already in `religion`.
+`area` has only the names in the table of split countries. `religion` gets "Protestantismo" and "Calvinismo".
 
 ### Interface texts (`js/texts.js`)
 
 | Key | English | Spanish |
 |---|---|---|
-| `religionsMapOf(name, areas)` | Map of the main religion of Serbia: North Bačka, Catholicism, 46.8%; … | Mapa de la religión principal de Serbia: Bačka del Norte, catolicismo, 46,8 %; … |
+| `religionsLine(place, religions)` | Lezhë: Catholicism 74.4% | Lezhë: catolicismo 74,4 % |
+| `religionsMapOf(name, key)` | Map of the main religion of Albania: Islam 52.9%; Lezhë: Catholicism 74.4%; … | Mapa de la religión principal de Albania: Islam 52,9 %; Lezhë: catolicismo 74,4 %; … |
 
-It replaces `nationsMap(nations)`, and takes the areas already translated and formatted. The title uses the key `religion`, "Main religion" and "Religión principal", which the front already has. `religionByNation` and `religionsNote` go.
+`religionsLine()` takes values that are already translated and formatted. In Spanish, a religion is in lower case, except at the start of a line. `religionsMapOf()` takes the finished lines.
 
 ## 3. The map files
 
-`assets/maps/<code>-religions.svg`, one per country, drawn by `tools/maps.py` when it draws the country. `draw_religions()` takes any country, not only the United Kingdom.
+`assets/maps/<code>-religions.svg`, one per country, drawn by `tools/maps.py`, with the same structure as `<code>-peoples.svg`:
 
 ```html
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200">
   <g id="religions">
     <path class="land" fill="var(--map-land)" …/>
-    <path class="islam" fill="var(--religion-islam)" stroke="var(--map-line)" d="…"/>  <!-- one path per religion -->
+    <path fill="var(--religion-islam)" stroke="var(--map-line)" d="…"/>  <!-- one path per main religion -->
+    <path fill="var(--religion-catholicism)" d="…"/>                     <!-- the stripes, cut to their areas -->
+    <path fill="none" stroke="var(--map-line)" d="…"/>                  <!-- the borders of the striped areas -->
   </g>
-  <g id="religions-names-en"><text …>Kosovo <tspan …>Islam 93.5%</tspan></text> …</g>
-  <g id="religions-names-es"><text …>Kosovo <tspan …>Islam 93,5 %</tspan></text> …</g>
 </svg>
 ```
 
-- **Shape and frame:** those of the map of peoples of the country, so Crimea, Kosovo and Northern Cyprus follow the same choices.
-- **Areas:** `RELIGION_AREAS` in `tools/maps.py` lists the Natural Earth regions of each area of a split country. What is left is the "Rest of …" area.
-- **Data:** the script reads `religions.areas` from `js/countries.js` and the Spanish from `js/spanish.js`, so the figures are written in one place only.
-- **Names:** two lines, as now. An area made of several pieces has its name once, on the largest. `RELIGIONS_AT` fixes the place of a name, per country, where the automatic one isn't good.
+- **Drawing:** `draw_peoples()` and `draw_religions()` share `draw_areas()`, which fills the areas and draws the stripes.
+- **Stripes:** 4 units wide for the main religion and 2 for the second one. On the map of peoples, they are still equal.
+- **Areas:** `RELIGION_AREAS` lists, for each split country, the Natural Earth regions of each entry of its key, in the same order. One entry has `None`, and takes the rest. The script reads the religions from `js/countries.js`, and stops if the number of entries is different.
+- **Removed:** the `religions-names-en` and `religions-names-es` groups, `RELIGIONS_AT`, `RELIGIONS_FONT`, and the code that places those names.
 - **Size:** under 60 KB each.
 
 ## 4. HTML structure (`index.html`)
 
-`#religions-note` goes, and `#religions` is never hidden:
+`#religions-map-names` goes, and `#religions-key` is new:
 
 ```html
 <section id="religions" class="peoples">
   <h3 id="religions-title" data-text="religion">Main religion</h3>
   <svg id="religions-map" class="map" viewBox="0 0 300 200" role="img" aria-label="">
     <use id="religions-map-shape"></use>
-    <use id="religions-map-names"></use>
   </svg>
+  <ul id="religions-key" class="map-key" aria-hidden="true"></ul>
 </section>
 ```
 
@@ -174,44 +237,50 @@ It replaces `nationsMap(nations)`, and takes the areas already translated and fo
 
 ### `js/app.js`
 
-`renderReligions(country)` always sets the `href` of `#religions-map-shape` to `{map}#religions`, the one of `#religions-map-names` to `{map}#religions-names-{language}`, and the `aria-label` of `#religions-map` to `religionsMapOf()`. The share is formatted with `Intl.NumberFormat`, as a percentage with one decimal at most, and left out where there is none.
-
-### `js/pwa.js`
-
-`saveImages()` saves `religions.map` for every country.
+- The part of `renderPeoples()` that fills the key becomes a function, `renderKey(list, lines)`, which takes the CSS colours and the text of each line. Both maps use it.
+- `renderReligions(country)` sets the `href` of `#religions-map-shape` to `{map}#religions`, fills `#religions-key` with the lines from `religionsLine()` and the colours `var(--religion-<name>)`, and sets the `aria-label` of `#religions-map` to `religionsMapOf()`. The share is formatted with `Intl.NumberFormat`, as now.
 
 ### Scenario mapping
 
 | Scenario in `religions.feature` | Satisfied by |
 |---|---|
-| The back of every card shows a map of the main religion | `religions` in every country, `renderReligions()`, no `#religions-note` |
-| A country is split where its main religion changes | `areas`, `RELIGION_AREAS`, the SVG files |
-| The United Kingdom keeps its four nations | its four `areas` |
-| A country without a published figure shows only its religion | no `share` in Vatican City |
+| The back of every card shows a map of the main religion | `religions.key` in every country, `renderReligions()`, no names in the SVG |
+| A country is split where its religions change | the table of split countries, `RELIGION_AREAS`, the stripes in the SVG |
+| A small group of regions is named in the key | `place` |
+| The United Kingdom keeps its four nations | its four entries |
+| A country with only surveys has one colour | one entry in `key` |
 | A screen reader describes the map | `religionsMapOf()` set as `aria-label` |
-| The map of religions is in Spanish | `SPANISH.area`, `SPANISH.religion`, `#religions-names-es` |
+| The map of religions is in Spanish | `SPANISH.area`, `SPANISH.religion`, `religionsLine()` |
 | The map of religions follows the theme | `<use>` and the `--religion-*` variables, with `light-dark()` |
-| The map of religions fits on a small phone | `.card .map` reused |
-| The map of religions is shown without a connection | `saveImages()` |
+| The map of religions fits on a small phone | `.card .map`, `.map-key` wraps |
+| The map of religions is shown without a connection | `saveImages()`, which doesn't change |
 
 ### Tests
 
-In `tests/religions.spec.js`, two tests: "The back of every card shows a map of the main religion" and "A country is split where its main religion changes", with a step for each example. In `tests/pwa.spec.js`, `EXTRA_MAP_COUNT` becomes 94: a map of peoples and a map of religions per country.
+`tests/religions.spec.js` keeps its two tests, "The back of every card shows a map of the main religion" and "A country is split where its religions change", with a step for each example. The number of maps doesn't change, so `tests/pwa.spec.js` doesn't either.
 
 ## 6. Styling (`css/styles.css`)
 
-| Variable | Light | Dark | Used for |
-|---|---|---|---|
-| `--religion-christianity` | `#f0c878` | `#6e5524` | Christianity |
-| `--religion-catholicism` | `#f2b8a0` | `#7a4632` | Catholicism |
-| `--religion-eastern-orthodoxy` | `#b9c4f0` | `#414f8c` | Eastern Orthodoxy |
-| `--religion-lutheranism` | `#d9c2ea` | `#5e4478` | Lutheranism |
-| `--religion-islam` | `#a5d8b0` | `#2f6440` | Islam |
+`--religion-protestantism` and `--religion-calvinism` are new, and the other colours change, because the old ones were too alike for stripes. Each colour is light, medium or dark, and the two of a stripe are never of the same kind:
 
-`.card .note` goes, because nothing else uses it.
+| Variable | Light theme | Dark theme | Kind |
+|---|---|---|---|
+| `--religion-christianity` | `#f2d58a` | `#f6db8f` | light |
+| `--religion-catholicism` | `#fbd9c8` | `#fef1eb` | light |
+| `--religion-lutheranism` | `#e3cdf2` | `#ebd5f9` | light |
+| `--religion-eastern-orthodoxy` | `#667ad0` | `#6d86ea` | medium |
+| `--religion-protestantism` | `#9a5fc0` | `#b76bda` | medium |
+| `--religion-islam` | `#0c3a1e` | `#064c23` | dark |
+| `--religion-calvinism` | `#4d1a52` | `#741174` | dark |
+
+The key uses `.map-key` and `.swatch`, which don't change. `#religions-key .swatch.colours-2` has the first stripe twice as wide, as on the map.
 
 ## 7. Accessibility
 
-- The map has `role="img"` and a label that says the religion and the share of each area.
-- The colour is never the only sign: each area says its religion.
-- `--text` has at least 5.9:1 contrast on every `--religion-*` colour, in both themes.
+- The map has `role="img"` and a label with every line of its key.
+- The two colours of every stripe have 3:1 contrast with each other in both themes: Catholicism with Protestantism, Calvinism, Eastern Orthodoxy and Islam; Eastern Orthodoxy with Calvinism and Islam; Christianity with Islam.
+- Borders in `--map-line` separate every area.
+
+## 8. Project instructions (`AGENTS.md`)
+
+The section "Country maps" changes: `RELIGIONS_AT` goes, `religions.areas` becomes `religions.key`, and the rule for splitting a country is the one in section 1.

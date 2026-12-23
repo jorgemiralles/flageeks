@@ -187,7 +187,7 @@ Neighbours that aren't in the app: Azerbaiyán, Bolivia, Brasil, Burkina Faso, C
 |---|---|
 | Continents | África, América del Sur, Europa |
 | Languages | albanés, alemán, bielorruso, bosnio, búlgaro, catalán, checo, croata, danés, eslovaco, esloveno, español, estonio, finés, francés, griego, húngaro, inglés, irlandés, islandés, italiano, letón, lituano, luxemburgués, macedonio, maltés, montenegrino, neerlandés, noruego, polaco, portugués, romanche, rumano, ruso, serbio, sueco, turco, ucraniano |
-| Religions | Catolicismo, Cristianismo, Cristianismo ortodoxo (Eastern Orthodoxy), Islam, Luteranismo |
+| Religions | Catolicismo, Cristianismo, Cristianismo ortodoxo (Eastern Orthodoxy), Islam, Luteranismo. Only on the maps of religions: Calvinismo, Protestantismo |
 | Currencies | Cedi ghanés, Corona checa, Corona danesa, Corona islandesa, Corona noruega, Corona sueca, Dinar macedonio, Dinar serbio, Esloti polaco, Euro, Forinto húngaro, Franco suizo, Grivna ucraniana, Lek albanés, Leu moldavo, Leu rumano, Libra esterlina, Marco convertible, Peso argentino, Rublo bielorruso, Rublo ruso |
 
 Spanish writes these in lowercase, so only the first letter of the whole value is a capital: `Neerlandés, francés, alemán`.

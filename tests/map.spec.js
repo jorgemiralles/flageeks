@@ -111,7 +111,7 @@ test("Each side of the card is as tall as its contents", async ({ page }) => {
   await learn(page, "Spain");
   await expectFits("#gdp-year");
   await tapCard(page);
-  await expectFits("#religions-map");
+  await expectFits("#religions-key");
   await tapCard(page);
   await expectFits("#gdp-year");
 });

@@ -63,9 +63,9 @@ A new module, imported by `js/app.js`. It knows nothing about countries.
 
 **The place on the back**
 
-The backs have the same blocks, but not the same height: the government, the famous people and the key of the languages can take more or fewer lines. So the page doesn't keep its scroll distance, but the block that is being looked at:
+The backs have the same blocks, but not the same height: the government, the famous people and the keys of the languages and the religions can take more or fewer lines. So the page doesn't keep its scroll distance, but the block that is being looked at:
 
-1. Before `update()`, take the children of `#card-back` and choose the last one that starts above the middle of the window: the name, the map, the government, the famous people, the languages or the religion. At the end of the page, choose the last one in the window instead: on a tall screen, the religion starts below the middle.
+1. Before `update()`, take the children of `#card-back` and choose the last one that starts above the middle of the window: the name, the map, the government, the famous people, the languages or the religion, but not the button to turn the card, which is below the last key. At the end of the page, choose the last one in the window instead: on a tall screen, the religion starts below the middle.
 2. After `update()`, scroll the page at once, without animation, by the difference between the old and the new top of that block.
 
 At the top of the page nothing scrolls, so the name and the map stay in view. The browser stops at the end of a shorter card. On the front, the page doesn't scroll, as before.
