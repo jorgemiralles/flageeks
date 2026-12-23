@@ -1,5 +1,15 @@
 import { expect, test } from "@playwright/test";
 
+const NAMES = {
+  ad: "Andorra", al: "Albania", ar: "Argentina", at: "Austria", ba: "Bosnia and Herzegovina", be: "Belgium",
+  bg: "Bulgaria", by: "Belarus", ch: "Switzerland", cy: "Cyprus", cz: "Czechia", de: "Germany", dk: "Denmark",
+  ee: "Estonia", es: "Spain", fi: "Finland", fr: "France", gb: "United Kingdom", gh: "Ghana", gr: "Greece",
+  hr: "Croatia", hu: "Hungary", ie: "Ireland", is: "Iceland", it: "Italy", li: "Liechtenstein", lt: "Lithuania",
+  lu: "Luxembourg", lv: "Latvia", mc: "Monaco", md: "Moldova", me: "Montenegro", mk: "North Macedonia",
+  mt: "Malta", nl: "Netherlands", no: "Norway", pl: "Poland", pt: "Portugal", ro: "Romania", rs: "Serbia",
+  ru: "Russia", se: "Sweden", si: "Slovenia", sk: "Slovakia", sm: "San Marino", ua: "Ukraine", va: "Vatican City",
+};
+
 /** Opens the menu screen from the home screen. */
 export async function openMenu(page) {
   await page.locator("#menu-button").click();
@@ -22,4 +32,13 @@ export async function tapCard(page) {
   const position = { x: 16, y: 16 };
   if (test.info().project.use.isMobile) await side.tap({ position });
   else await side.click({ position });
+}
+
+/** Returns the country of a flag, from the path of its file. */
+export const countryOf = (src) => NAMES[src.match(/^assets\/flags\/(\w+)\.svg$/)[1]];
+
+/** Returns the country of the flag shown, and the names on the buttons. */
+export async function readQuestion(page) {
+  const src = await page.locator("#quiz-flag").getAttribute("src");
+  return { country: countryOf(src), options: await page.locator(".quiz-option").allTextContents() };
 }

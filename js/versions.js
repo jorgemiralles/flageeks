@@ -3,6 +3,22 @@
 // Only data, without imports: js/version.js loads the published copy again to look for a new version.
 export const VERSIONS = [
   {
+    version: "0.14.0",
+    date: "2026-12-23",
+    news: {
+      en: [
+        "Points in the quiz: 10 for each right answer, and 15 from the third in a row",
+        "Each quiz has 10 questions, with 10 seconds for each one, and shows your result at the end",
+        "You can turn the timer off in the menu",
+      ],
+      es: [
+        "Puntos en el test: 10 por cada acierto, y 15 a partir del tercero seguido",
+        "Cada test tiene 10 preguntas, con 10 segundos para cada una, y al final muestra tu resultado",
+        "Puedes desactivar el cronómetro en el menú",
+      ],
+    },
+  },
+  {
     version: "0.13.1",
     date: "2026-12-23",
     news: {

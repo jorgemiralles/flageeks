@@ -45,6 +45,7 @@ js/countries.js       # module exporting COUNTRIES
 js/flip.js            # flip animation between the two sides of the card
 js/images.js          # shows flags and photos without the previous one, and loads them early
 js/language.js        # language picker, and the functions that give texts and values in that language
+js/points.js          # points of the quiz: those of each test and the total
 js/pwa.js             # registers sw.js and saves the flags, maps and photos for offline use
 js/quiz.js            # quiz: guess the country of a random flag, or the flag of a random country, from four options
 js/search.js          # search dialog: finds a country by its name or its capital
@@ -53,6 +54,7 @@ js/sound.js           # sounds of the quiz answers, and the picker that turns th
 js/spanish.js         # module exporting SPANISH: the Spanish for the values in countries.js
 js/texts.js           # module exporting TEXTS: the interface texts in English and Spanish
 js/theme.js           # theme picker: system, light or dark
+js/timer.js           # timer of each question of the quiz, and its picker
 js/version.js         # bottom of the home screen: the version, the message of a new one, and What's new
 js/versions.js        # module exporting VERSIONS: the number, the date and the changes of each version
 assets/flags/<code>.svg

@@ -6,7 +6,7 @@ Feature: Menu screen
   Scenario Outline: The menu button is in the corner
     Given I am on the home page on a <device>
     Then I see a button with three horizontal lines in the top right corner of the window
-    And I do not see the "Language" picker, the "Theme" picker or the "Sound" picker
+    And I do not see the "Language", "Theme", "Sound" and "Timer" pickers
 
     Examples:
       | device   |
@@ -17,14 +17,14 @@ Feature: Menu screen
     Given I am on the home page in English
     When I press the menu button
     Then I see a screen with the title "Menu"
-    And I see the "Settings" section with a "Language" picker, a "Theme" picker and a "Sound" picker
+    And I see the "Settings" section with a "Language" picker, a "Theme" picker, a "Sound" picker and a "Timer" picker
     And I do not see the "Learn" button
 
   Scenario: The settings change the menu screen at once
     Given I am on the menu screen in English
     When I choose the language "Español"
     Then I see the title "Menú"
-    And I see the "Ajustes" section with an "Idioma" picker, a "Tema" picker and a "Sonido" picker
+    And I see the "Ajustes" section with an "Idioma" picker, a "Tema" picker, a "Sonido" picker and a "Cronómetro" picker
     When I choose the "Oscuro" theme
     Then I see the dark theme
     And I am still on the menu screen
@@ -65,5 +65,5 @@ Feature: Menu screen
   Scenario: The menu screen fits on a small phone
     Given the app is in Spanish on a phone 320 pixels wide
     When I open the menu screen
-    Then I see the three pickers whole
+    Then I see the four pickers whole
     And the page doesn't scroll sideways
