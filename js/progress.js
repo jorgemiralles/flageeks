@@ -40,6 +40,23 @@ export function recordAnswer(code, isRight) {
   saveLevels();
 }
 
+export function getLevels() {
+  loadLevels();
+  return levels;
+}
+
+export function replaceLevels(newLevels) {
+  levels = newLevels;
+  saveLevels();
+}
+
+/** Counts the flags that are known, and those that are being learnt. Countries that the app doesn't have are left out. */
+export function countFlags(someLevels) {
+  const answered = COUNTRIES.map(({ code }) => someLevels[code]).filter((level) => level !== undefined);
+  const known = answered.filter((level) => level === TOP_LEVEL).length;
+  return { known, learning: answered.length - known };
+}
+
 /** Returns the countries whose flags the user doesn't know yet: the ones that the quiz uses. */
 export function getUnknown() {
   loadLevels();

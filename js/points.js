@@ -21,6 +21,23 @@ function loadTotal() {
   } catch {}
 }
 
+function saveTotal() {
+  try {
+    localStorage.setItem(STORAGE_KEY, total);
+  } catch {}
+}
+
+export function getTotal() {
+  loadTotal();
+  return total;
+}
+
+/** Changes the total, even for a lower one. */
+export function replaceTotal(newTotal) {
+  total = newTotal;
+  saveTotal();
+}
+
 /** Shows the points of the test and the total, without the points won. */
 export function showPoints() {
   loadTotal();
@@ -50,9 +67,7 @@ export function scoreAnswer(isRight) {
   loadTotal();
   total += won;
   points += won;
-  try {
-    localStorage.setItem(STORAGE_KEY, total);
-  } catch {}
+  saveTotal();
   showPoints();
   wonLabel.textContent = isLongRow ? getTexts().pointsWonRow(won, row) : getTexts().pointsWon(won);
 }

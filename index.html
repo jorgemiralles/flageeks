@@ -90,6 +90,12 @@
           </select>
         </div>
       </section>
+      <section id="backup" aria-labelledby="backup-title">
+        <h2 id="backup-title" data-text="yourProgress">Your progress</h2>
+        <p data-text="backupReason">Keep a link with your flags and points, in case you delete the app or change devices.</p>
+        <button id="save-button" type="button" data-text="saveProgress">Save my progress</button>
+        <button id="restore-button" type="button" data-text="restoreProgress">Restore my progress</button>
+      </section>
     </section>
 
     <section id="flags" aria-labelledby="flags-title" hidden>
@@ -315,6 +321,46 @@
         <button class="level-option" type="button" data-level="3">
           <span data-text="level3">Level 3: I know it</span>
         </button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="save" aria-labelledby="save-title" aria-describedby="save-text">
+    <div class="window">
+      <h2 id="save-title" data-text="saveProgress">Save my progress</h2>
+      <button class="window-close" type="button" data-text="close">Close</button>
+      <p id="save-text"></p>
+      <input id="save-link" type="text" readonly aria-label="Link with your progress" data-label="backupLink">
+      <div id="save-buttons">
+        <button id="copy-button" type="button" aria-live="polite"></button>
+        <button id="share-button" type="button" data-text="share">Share</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="restore" aria-labelledby="restore-title">
+    <div class="window">
+      <h2 id="restore-title" data-text="restoreProgress">Restore my progress</h2>
+      <button class="window-close" type="button" data-text="close">Close</button>
+      <form id="restore-form">
+        <label for="restore-box" data-text="pasteLink">Paste the link that you saved.</label>
+        <input id="restore-box" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="restore-error">
+        <p id="restore-error" role="alert"></p>
+        <button id="restore-continue" type="submit" data-text="continue">Continue</button>
+      </form>
+      <div id="restore-check" tabindex="-1" hidden>
+        <table>
+          <thead>
+            <tr><td></td><th scope="col" data-text="inLink">Link</th><th scope="col" data-text="onDevice">Here now</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row" data-text="known">Known</th><td id="link-known"></td><td id="device-known"></td></tr>
+            <tr><th scope="row" data-text="learning">Learning</th><td id="link-learning"></td><td id="device-learning"></td></tr>
+            <tr><th scope="row" data-text="totalPoints">Total points</th><td id="link-points"></td><td id="device-points"></td></tr>
+          </tbody>
+        </table>
+        <p data-text="restoreWarning">The progress on this device will be replaced.</p>
+        <button id="restore-confirm" type="button" data-text="restore">Restore</button>
       </div>
     </div>
   </dialog>

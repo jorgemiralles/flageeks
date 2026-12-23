@@ -1,3 +1,4 @@
+import { onRestore } from "./backup.js";
 import { COUNTRIES } from "./countries.js";
 import { flip, showSide } from "./flip.js";
 import { preload, showImage } from "./images.js";
@@ -440,6 +441,7 @@ document.getElementById("next").addEventListener("click", () => move(1));
 onSwipe(card, move);
 
 showProgress();
+onRestore(showHome);
 
 document.addEventListener("keydown", (event) => {
   if (learn.hidden || isSearchOpen() || isLevelOpen()) return;
