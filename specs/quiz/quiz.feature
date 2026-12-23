@@ -43,13 +43,13 @@ Feature: Guess the country of a flag
   Scenario: A right answer has a cheerful sound
     Given the quiz shows the flag of "Spain"
     When I press "Spain"
-    Then I hear two short notes at once, the second higher than the first
+    Then I hear three short wooden notes at once, each one higher than the one before
 
   Scenario: A wrong answer has a different sound
     Given the quiz shows the flag of "Spain"
     When I press "Italy"
-    Then I hear two short notes at once, the second lower than the first
-    And they are lower than the notes of a right answer
+    Then I hear two short wooden notes at once, the second lower than the first
+    And they are lower than the last note of a right answer
 
   Scenario: Only the answers have a sound
     Given I am on the home page

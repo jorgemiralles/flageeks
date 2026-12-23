@@ -100,14 +100,15 @@ The browser makes the sounds with the Web Audio API, so there are no audio files
 | Function | Responsibility |
 |---|---|
 | `playRight()`, `playWrong()` | Exported. Play the notes of that answer. |
-| `play(notes)` | Do nothing if the picker shows `off`. Otherwise, create the only `AudioContext` the first time, resume it if the browser has paused it, and play the notes one after another, `0.12` s apart. |
+| `play(notes)` | Do nothing if the picker shows `off`. Otherwise, create the only `AudioContext` the first time, resume it if the browser has paused it, and play the notes one after another. |
+| `playTone(frequency, start, length, loudness)` | Play one tone that fades out. |
 
-| Answer | First note | Second note |
+| Answer | Notes | Time between notes |
 |---|---|---|
-| Right | 523.25 Hz (C5) | 783.99 Hz (G5) |
-| Wrong | 311.13 Hz (E♭4) | 233.08 Hz (B♭3) |
+| Right | 523.25 Hz (C5), 659.26 Hz (E5), 783.99 Hz (G5) | 0.09 s |
+| Wrong | 392 Hz (G4), 311.13 Hz (E♭4) | 0.14 s |
 
-Each note is an oscillator with a `triangle` wave, which small phone speakers play better than a plain low tone. Its volume rises to `0.25` in 10 ms and fades out in 0.3 s, so that it doesn't click.
+The notes sound like a marimba. Each one is two `sine` oscillators: the note itself, at a volume of `0.32` for 0.28 s, and a much shorter tone two octaves higher, at 35% of that volume for 0.07 s, which is the knock of the wood. The volume of both rises in 8 ms and fades out, so that they don't click.
 
 Browsers allow sound only after the user has pressed something. The context is therefore created in the first answer, not when the page loads. If sound isn't available, `play()` does nothing and the quiz goes on.
 
