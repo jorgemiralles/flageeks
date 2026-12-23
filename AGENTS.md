@@ -164,6 +164,7 @@ Several Claude Code sessions can work on this repo at the same time. Each one th
 - Don't use `git stash`: all worktrees share one stash. Make a temporary commit on your branch instead.
 - Don't run `npm ci` in a worktree: it uses the `node_modules/` of the main checkout. Only when the branch changes `package-lock.json`, run it in the worktree, so that the other sessions keep their packages.
 - In a Linux sandbox, `npm test` can say `playwright: not found`, because `node_modules/` has no command links there. From a worktree, run `node ../../../node_modules/@playwright/test/cli.js test` instead, with the same options.
+- In a Linux sandbox, add `--output="$(mktemp -d)"` to the test command, so that the results go to the disk of the sandbox. The repo is on a slow mount there, and saving the traces to `test-results/` makes the longest tests time out.
 - When several sessions test at the same time, a test can time out only because the computer is busy. Run `npm test -- --workers=2` then, and repeat a test that timed out before looking for a bug.
 - `node tests/server.js` serves the worktree and prints its address. With Live Server open on the main checkout, a worktree is at `http://127.0.0.1:5500/.claude/worktrees/<name>/`.
 
