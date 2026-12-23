@@ -2,7 +2,7 @@ import { COUNTRIES } from "./countries.js";
 import { flip, showSide } from "./flip.js";
 import { preload, showImage } from "./images.js";
 import { getLanguage, getTexts, translate } from "./language.js";
-import { newQuestion } from "./quiz.js";
+import { startQuiz } from "./quiz.js";
 import { isSearchOpen, onChoose, openSearch } from "./search.js";
 import { SPANISH } from "./spanish.js";
 import { onSwipe, slide } from "./slide.js";
@@ -13,6 +13,8 @@ import "./version.js";
 
 const home = document.getElementById("home");
 const learn = document.getElementById("learn");
+const quizTypes = document.getElementById("quiz-types");
+const quizTypesTitle = document.getElementById("quiz-types-title");
 const quiz = document.getElementById("quiz");
 const quizButton = document.getElementById("quiz-button");
 const version = document.getElementById("version");
@@ -276,11 +278,18 @@ function showLearn() {
   render();
 }
 
-function showQuiz() {
+/** Shows the types of test to choose from. */
+function showQuizTypes() {
   home.hidden = true;
   version.hidden = true;
+  quizTypes.hidden = false;
+  quizTypesTitle.focus();
+}
+
+function showQuiz(type) {
+  quizTypes.hidden = true;
   quiz.hidden = false;
-  newQuestion();
+  startQuiz(type);
 }
 
 function showMenu() {
@@ -293,6 +302,7 @@ function showMenu() {
 function showHome() {
   learn.hidden = true;
   menu.hidden = true;
+  quizTypes.hidden = true;
   quiz.hidden = true;
   home.hidden = false;
   version.hidden = false;
@@ -338,11 +348,15 @@ function showCountry(code) {
 
 document.getElementById("learn-button").addEventListener("click", showLearn);
 document.getElementById("home-button").addEventListener("click", showHome);
-quizButton.addEventListener("click", showQuiz);
-document.getElementById("quiz-home-button").addEventListener("click", () => {
-  showHome();
-  quizButton.focus();
-});
+quizButton.addEventListener("click", showQuizTypes);
+document.getElementById("quiz-country-button").addEventListener("click", () => showQuiz("country"));
+document.getElementById("quiz-flag-button").addEventListener("click", () => showQuiz("flag"));
+for (const id of ["quiz-types-home-button", "quiz-home-button"]) {
+  document.getElementById(id).addEventListener("click", () => {
+    showHome();
+    quizButton.focus();
+  });
+}
 document.getElementById("search-button").addEventListener("click", openSearch);
 onChoose(showCountry);
 menuButton.addEventListener("click", showMenu);

@@ -186,6 +186,17 @@
       </p>
     </section>
 
+    <section id="quiz-types" aria-labelledby="quiz-types-title" hidden>
+      <button id="quiz-types-home-button" class="home-button" type="button" aria-label="Home" data-label="home">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-6h4v6"/>
+        </svg>
+      </button>
+      <h1 id="quiz-types-title" tabindex="-1" data-text="quiz">Quiz</h1>
+      <button id="quiz-country-button" class="quiz-type" type="button" data-text="quizTypeCountry">Guess the country</button>
+      <button id="quiz-flag-button" class="quiz-type" type="button" data-text="quizTypeFlag">Guess the flag</button>
+    </section>
+
     <section id="quiz" aria-labelledby="quiz-question" hidden>
       <button id="quiz-home-button" class="home-button" type="button" aria-label="Home" data-label="home">
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -193,7 +204,7 @@
         </svg>
       </button>
       <div id="quiz-card">
-        <h2 id="quiz-question" tabindex="-1" data-text="quizQuestion">Which country has this flag?</h2>
+        <h2 id="quiz-question" tabindex="-1"></h2>
         <img id="quiz-flag" alt="">
         <div id="quiz-options">
           <button class="quiz-option" type="button"></button>
@@ -203,7 +214,7 @@
         </div>
         <p id="quiz-result" role="status"></p>
         <div id="quiz-next-place">
-          <button id="quiz-next" type="button" data-text="quizNext" hidden>Next flag</button>
+          <button id="quiz-next" type="button" hidden></button>
         </div>
       </div>
     </section>

@@ -628,6 +628,35 @@ img.loading {
   }
 }
 
+/* Types of test */
+
+#quiz-types {
+  text-align: center;
+}
+
+#quiz-types h1 {
+  margin: 0 0 1.5rem;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.quiz-type {
+  display: block;
+  width: min(16rem, 100vw - 2rem);
+  margin: 1rem auto 0;
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  background: var(--quiz);
+  color: var(--on-accent);
+  box-shadow: 0 2px 6px var(--shadow);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.quiz-type:hover {
+  background: var(--quiz-hover);
+}
+
 /* Quiz screen */
 
 #quiz-card {
@@ -705,6 +734,38 @@ img.loading {
 
 .quiz-option[data-mark="wrong"]::before {
   content: "✗" / "";
+}
+
+/* Flags as options. The question always takes two lines, so they are in the same place for every country. */
+#quiz-card:has(.flags) #quiz-question {
+  display: grid;
+  align-items: center;
+  min-height: 2.4em;
+}
+
+.flags .quiz-option {
+  padding: 0.375rem;
+}
+
+.flags img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border: 1px solid var(--border);
+}
+
+/* The mark is in a circle on the corner, so it is clear on any flag. */
+.flags .quiz-option[data-mark]::before {
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: inherit;
+  translate: -25% -25%;
 }
 
 /* The result and the button keep their space, so nothing moves after an answer. */
