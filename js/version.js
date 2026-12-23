@@ -1,8 +1,11 @@
 import { getLanguage, getTexts } from "./language.js";
 import { VERSIONS } from "./versions.js";
 
-const HOUR = 60 * 60 * 1000;
-const SHORTEST_WAIT = 10 * 60 * 1000; // Coming back to the app often doesn't look for a new version each time.
+const SECOND = 1000;
+const MINUTE = 60 * SECOND;
+const WAIT_ON_RETURN = MINUTE; // Coming back to the app often doesn't look for a new version each time.
+const WAIT_ON_SCREEN = 10 * MINUTE;
+const TIMER = 30 * SECOND; // Also the wait after a failed request.
 
 const [current] = VERSIONS;
 
@@ -20,6 +23,7 @@ const list = document.getElementById("news-list");
 
 let newer = []; // The published versions that are newer than the open one, from the newest.
 let lastLook = Date.now(); // The app has just been opened, so it is the latest version.
+let failed = false; // The last request failed, so the app looks again soon.
 
 const formatDate = (date) => FORMATS[getLanguage()].format(new Date(date));
 
@@ -38,10 +42,13 @@ async function findUpdate() {
     // With another address each time, because the browser never loads the same module twice.
     const { VERSIONS: published } = await import(`./versions.js?latest=${Date.now()}`);
     lastLook = Date.now();
+    failed = false;
     // If the open version isn't in the list, nothing is newer.
     newer = published.slice(0, Math.max(0, published.findIndex(({ version }) => version === current.version)));
     renderVersion();
-  } catch {} // There is no connection: the app looks again the next time.
+  } catch {
+    failed = true; // There is no connection, which is common when a phone has just woken up.
+  }
 }
 
 function createVersion({ version, date, news }) {
@@ -76,11 +83,12 @@ function renderNews() {
 document.getElementById("language-select").addEventListener("change", renderVersion);
 
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden && Date.now() - lastLook >= SHORTEST_WAIT) findUpdate();
+  if (!document.hidden && Date.now() - lastLook >= WAIT_ON_RETURN) findUpdate();
 });
+// It compares the time instead of waiting 10 minutes, because phones pause timers in the background.
 setInterval(() => {
-  if (!document.hidden) findUpdate();
-}, HOUR);
+  if (!document.hidden && (failed || Date.now() - lastLook >= WAIT_ON_SCREEN)) findUpdate();
+}, TIMER);
 
 updateButton.addEventListener("click", () => location.reload());
 newsButton.addEventListener("click", () => {
