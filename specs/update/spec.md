@@ -119,14 +119,16 @@ The app imports the published list again, with a different address each time so 
 
 - The versions before the open one in that list are newer. If the open one isn't in the list, nothing is shown.
 - There is a message when at least one of the newer versions has `news`. It names the newest version, which is the one that will be installed.
-- If the request fails, nothing changes, and the app looks again the next time.
+- If the request fails, nothing changes, and the app looks again in 30 seconds. A phone often has no connection yet when it wakes up.
 
 The `updatefound` event of the service worker isn't used, because it needs a change in `sw.js`, and most versions don't change that file.
 
 | When | Condition |
 |---|---|
-| The app comes back to the screen (`visibilitychange`) | At least 10 minutes after it was opened or last looked |
-| Every hour (`setInterval`) | The app is on the screen |
+| The app comes back to the screen (`visibilitychange`) | At least 1 minute after it was opened or last looked |
+| The app stays on the screen (`setInterval`, every 30 seconds) | At least 10 minutes after it was opened or last looked, or the last request failed |
+
+Only a request that succeeds counts as a look. The timer compares the time instead of waiting 10 minutes, because phones pause timers while the app is in the background.
 
 ### `js/version.js`
 
@@ -139,7 +141,7 @@ The `updatefound` event of the service worker isn't used, because it needs a cha
 | Trigger | Action |
 |---|---|
 | Module loads, `change` on `#language-select` | `renderVersion()` |
-| `visibilitychange`, every hour | `findUpdate()`, with the conditions above |
+| `visibilitychange`, every 30 seconds | `findUpdate()`, with the conditions above |
 | Click `#update-button` | `location.reload()`. The worker asks the network first, so the page opens with the new files. |
 | Click `#news-button` | `renderNews()`, `showModal()`, and the list at its top |
 | Click `#news-close`, or on the backdrop | Close the dialog |
@@ -163,6 +165,8 @@ In "Versions" in `AGENTS.md`, step 1 changes: instead of setting `VERSION` and `
 | The home page says that a new version is ready | `visibilitychange` → `findUpdate()` → `renderVersion()` |
 | Updating the app | click on `#update-button` |
 | A new version is found while the app stays on the screen | `setInterval` → `findUpdate()` |
+| The connection is slow to return when I come back | a failed request → `setInterval` → `findUpdate()` |
+| Opening the app from the beginning needs no button | the worker asks the network first ([`specs/pwa/spec.md`](../pwa/spec.md)) |
 | The latest version shows no message | no versions before the open one |
 | A version without anything new for me shows no message | a newer version needs `news` |
 | The message never interrupts me | the message is inside `#version`, which only `showHome()` shows |
