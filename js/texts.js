@@ -15,8 +15,12 @@ export const TEXTS = {
     quizFlagOption: (number) => `Flag ${number}`,
     quizFlagWrong: (name) => `Not this one. That is the flag of ${name}.`,
     quizFlagNext: "Next country",
-    quizLimits: (questions) => `${questions} questions.`,
-    quizLimitsTime: (questions, seconds) => `${questions} questions, with ${seconds} seconds for each one.`,
+    quizLimits: (questions) => (questions === 1 ? "1 question." : `${questions} questions.`),
+    quizLimitsTime: (questions, seconds) =>
+      questions === 1
+        ? `1 question, with ${seconds} seconds.`
+        : `${questions} questions, with ${seconds} seconds for each one.`,
+    quizAllKnown: "You know all the flags! To practise one again, lower its level in Your flags.",
     quizNumber: (number, questions) => `${number}/${questions}`,
     quizSeconds: (seconds) => `${seconds} s`,
     quizTimeUp: (name) => `Time's up! This is the flag of ${name}.`,
@@ -33,7 +37,7 @@ export const TEXTS = {
     learning: "Learning",
     newFlags: "New",
     seeAll: "See all",
-    levelRule: "Answer a flag right in the quiz to raise its level. At level 3, you know it. Press a flag to choose its level yourself.",
+    levelRule: "Answer a flag right in the quiz to raise its level. At level 3, you know it, and the quiz leaves it out. Press a flag to choose its level yourself.",
     levelQuestion: "How well do you know this flag?",
     levelNew: "New",
     level0: "Level 0",
@@ -119,8 +123,12 @@ export const TEXTS = {
     quizFlagOption: (number) => `Bandera ${number}`,
     quizFlagWrong: (name) => `No es esa. Esa es la bandera de ${name}.`,
     quizFlagNext: "Siguiente país",
-    quizLimits: (questions) => `${questions} preguntas.`,
-    quizLimitsTime: (questions, seconds) => `${questions} preguntas, con ${seconds} segundos para cada una.`,
+    quizLimits: (questions) => (questions === 1 ? "1 pregunta." : `${questions} preguntas.`),
+    quizLimitsTime: (questions, seconds) =>
+      questions === 1
+        ? `1 pregunta, con ${seconds} segundos.`
+        : `${questions} preguntas, con ${seconds} segundos para cada una.`,
+    quizAllKnown: "¡Ya te sabes todas las banderas! Para volver a practicar una, baja su nivel en Tus banderas.",
     quizNumber: (number, questions) => `${number}/${questions}`,
     quizSeconds: (seconds) => `${seconds} s`,
     quizTimeUp: (name) => `¡Tiempo! Es la bandera de ${name}.`,
@@ -137,7 +145,7 @@ export const TEXTS = {
     learning: "En progreso",
     newFlags: "Nuevas",
     seeAll: "Ver todas",
-    levelRule: "Acierta una bandera en el test para subir su nivel. En el nivel 3, ya te la sabes. Pulsa una bandera para elegir tú su nivel.",
+    levelRule: "Acierta una bandera en el test para subir su nivel. En el nivel 3, ya te la sabes y no sale en el test. Pulsa una bandera para elegir tú su nivel.",
     levelQuestion: "¿Te sabes esta bandera?",
     levelNew: "Nueva",
     level0: "Nivel 0",

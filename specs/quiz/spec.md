@@ -14,10 +14,10 @@ This feature adds:
 - A **sound** with each answer, one for a right answer and another for a wrong one.
 - A **sound picker** in the settings of the menu, to turn the sounds off. The choice is remembered in that browser.
 
-- **Two limits:** a test has 10 questions, with 10 seconds for each one, and ends in a **result screen**.
+- **Two limits:** a test has 10 questions, or fewer when the user has fewer flags left to learn, with 10 seconds for each one, and ends in a **result screen**.
 - A **timer picker** in the settings, to answer without the limit of time. The choice is remembered in that browser.
 
-The questions use every country in `COUNTRIES`, so new countries are included without changes.
+The quiz uses the countries in `COUNTRIES` whose flag the user **doesn't know yet**, so new countries are included without changes. A known flag is one with level 3, as in [`specs/progress/spec.md`](../progress/spec.md). It is never the question. It is a wrong option only when there are fewer than four flags left, to complete the four options. When the user knows all the flags, the types screen says so instead of offering a test.
 
 ### Out of scope
 
@@ -113,7 +113,10 @@ In `#settings`, on the menu screen, after `#theme-picker`:
 | `timerOn` | On | Activado |
 | `timerOff` | Off | Desactivado |
 | `quizLimitsTime(questions, seconds)` | {questions} questions, with {seconds} seconds for each one. | {questions} preguntas, con {seconds} segundos para cada una. |
+| `quizLimitsTime(1, seconds)` | 1 question, with {seconds} seconds. | 1 pregunta, con {seconds} segundos. |
 | `quizLimits(questions)` | {questions} questions. | {questions} preguntas. |
+| `quizLimits(1)` | 1 question. | 1 pregunta. |
+| `quizAllKnown` | You know all the flags! To practise one again, lower its level in Your flags. | ¡Ya te sabes todas las banderas! Para volver a practicar una, baja su nivel en Tus banderas. |
 | `quizNumber(number, questions)` | {number}/{questions} | {number}/{questions} |
 | `quizSeconds(seconds)` | {seconds} s | {seconds} s |
 | `quizTimeUp(name)` | Time's up! This is the flag of {name}. | ¡Tiempo! Es la bandera de {name}. |
@@ -134,14 +137,15 @@ State:
 - `answer`: the country of the question. It is kept when going home, also for the other type, so that the next one is different.
 - `options`: the four countries, in the order of the buttons.
 - `asksFlag`: whether the type of test is **Guess the flag**.
-- `countries`: the 10 countries of the test, in a random order and without repeating any.
+- `countries`: the countries of the test, 10 at most, in a random order and without repeating any. The test has as many questions as countries.
 - `number` and `rightCount`: the number of the question, and the right answers so far.
 
 | Function | Responsibility |
 |---|---|
 | `shuffle(items)` | Return a shuffled copy (Fisher–Yates, with `Math.random()`). |
-| `startQuiz(type)` | Exported. Keep the type, `"country"` or `"flag"`, choose the 10 `countries`, the first one different from the previous `answer`, set the counts to 0, and call `newQuestion()`. |
-| `newQuestion()` | Take the next `answer` from `countries` and three other countries at random, and shuffle the four. Show the flag and the names or, in **Guess the flag**, the question with the name and the four flags. Remove the marks and the result, enable the options, hide `#quiz-next`, move the focus to `#quiz-question`, write the number of the question, and call `startTimer()` with the flags. |
+| `countQuestions()` | Exported. Return the number of questions of the next test: the countries left, up to 10. |
+| `startQuiz(type)` | Exported. Keep the type, `"country"` or `"flag"`, choose up to 10 `countries` from `getUnknown()` in `js/progress.js`, the first one different from the previous `answer` unless it is the only one left, set the counts to 0, and call `newQuestion()`. |
+| `newQuestion()` | Take the next `answer` from `countries` and three other countries at random from `getUnknown()`, completed with known ones when there aren't enough, and shuffle the four. Show the flag and the names or, in **Guess the flag**, the question with the name and the four flags. Remove the marks and the result, enable the options, hide `#quiz-next`, move the focus to `#quiz-question`, write the number of the question, and call `startTimer()` with the flags. |
 | `finish(index)` | End the question, with the chosen option or, when the time runs out, without one. Stop the timer. Play the sound of a right or a wrong answer. Mark the option of `answer` as right and, if it is another one, the chosen option as wrong. Disable the four options, write the result (`quizTimeUp` without an option, in both types), and in **Guess the flag** name the country in the `alt` of each flag. Then show `#quiz-next`, which says `quizSeeEnd` after the last question, and move the focus to it. |
 | `showNext()` | Call `newQuestion()` or, after the last question, the function given to `onEnd()`. |
 | `onEnd(show)` | Exported. Keep the function that shows the result screen. It receives the number of right answers and of questions. |
@@ -188,8 +192,8 @@ The timer is on until the user turns it off. **Off** is saved as `localStorage["
 
 | Function | Responsibility |
 |---|---|
-| `showQuizTypes()` | Write `quizLimitsTime`, or `quizLimits` with the timer off. Hide `#home` and `#version`, show `#quiz-types`, move the focus to `#quiz-types-title`. |
-| `showQuiz(type)` | Hide `#quiz-types` and `#quiz-end`, show `#quiz`, call `startQuiz(type)`. |
+| `showQuizTypes()` | Write `quizLimitsTime`, or `quizLimits` with the timer off, with `countQuestions()`. Without questions, write `quizAllKnown`, and hide `#quiz-points-rule` and the two types. Hide `#home`, `#version` and `#quiz-end`, show `#quiz-types`, move the focus to `#quiz-types-title`. |
+| `showQuiz(type)` | Without questions, call `showQuizTypes()` instead, which happens when **Play again** follows the last flag. Otherwise, hide `#quiz-types` and `#quiz-end`, show `#quiz`, call `startQuiz(type)`. |
 | `showQuizEnd(right, questions)` | Hide `#quiz`, show `#quiz-end`, write `quizEnd` and move the focus to it. |
 | `showHome()` | Also hides `#quiz-types`, `#quiz` and `#quiz-end`, and calls `stopQuiz()`. |
 
@@ -229,6 +233,15 @@ The timer is on until the user turns it off. **Off** is saved as `localStorage["
 | The result of a test | `showNext()` → `showQuizEnd()` |
 | Playing again | `#quiz-again-button` → `showQuiz()` |
 | No country is asked twice in a test | `countries` in `startQuiz()` |
+| The quiz leaves out the flags that I know | `getUnknown()` in `startQuiz()` and `newQuestion()` |
+| A flag that I get to know leaves the next tests | `recordAnswer()` → `getUnknown()` |
+| A flag that I no longer know comes back to the quiz | `chooseLevel()` → `getUnknown()` |
+| The test is shorter when I have few flags left | `countQuestions()`, `countries.length` in `newQuestion()`, `finish()` and `showNext()` |
+| Flags that I know complete the options when there are no others | `newQuestion()` |
+| Only one flag left | `quizLimitsTime`, `quizLimits` |
+| I know all the flags | `showQuizTypes()`, `quizAllKnown` |
+| Playing again after learning the last flag | `showQuiz()` → `showQuizTypes()` |
+| The flags left are in Spanish | section 3 |
 | Leaving a test doesn't keep my place in it | `startQuiz()` sets the counts to 0 |
 | I see the time that I have left | `startTimer()`, `#quiz-time`, `#quiz-time-bar` |
 | The time runs out | `startTimer()` → `finish()`, `quizTimeUp`, `playWrong()` |
