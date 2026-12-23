@@ -13,6 +13,7 @@
   --right: light-dark(#1b7a43, #5fc48c);
   --right-hover: light-dark(#146034, #7fd3a5);
   --on-right: light-dark(#ffffff, #12161f);
+  --learning: light-dark(#8fcaa6, #2f7350); /* A step between --right and --border. */
   --wrong: light-dark(#b3261e, #f08a7e);
   --on-wrong: light-dark(#ffffff, #12161f);
   --shadow: light-dark(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.5));
@@ -246,6 +247,80 @@ select:focus-visible {
   background: var(--quiz-hover);
 }
 
+#progress {
+  width: min(360px, 100vw - 2rem);
+  margin: 2rem auto 1rem;
+  padding: 1rem 1rem 0.5rem;
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: 0 4px 16px var(--shadow);
+}
+
+#progress h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+#progress-bar {
+  display: flex;
+  gap: 2px;
+  height: 12px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+#progress-bar span {
+  flex: 0 1 0;
+  min-width: 4px;
+}
+
+#progress-counts {
+  display: flex;
+  justify-content: space-around;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  list-style: none;
+  white-space: nowrap;
+}
+
+#progress-counts strong {
+  display: block;
+  color: var(--text);
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+#progress-counts span::before,
+#flags h2::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 0.25rem;
+  border-radius: 50%;
+}
+
+#progress-bar .known,
+#progress-counts .known span::before,
+#flags h2.known::before {
+  background: var(--right);
+}
+
+#progress-bar .learning,
+#progress-counts .learning span::before,
+#flags h2.learning::before {
+  background: var(--learning);
+}
+
+#progress-bar .new,
+#progress-counts .new span::before,
+#flags h2.new::before {
+  background: var(--border);
+}
+
 #version {
   display: grid;
   justify-items: center;
@@ -292,6 +367,7 @@ select:focus-visible {
   justify-content: center;
 }
 
+#flags-button,
 #check-button,
 #news-button {
   padding: 0 1rem;
@@ -300,9 +376,100 @@ select:focus-visible {
   text-decoration: underline;
 }
 
+#flags-button:hover,
 #check-button:hover,
 #news-button:hover {
   color: var(--accent-hover);
+}
+
+/* Flags screen */
+
+#flags {
+  width: min(720px, 100vw - 2rem);
+}
+
+#flags h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+#flags-rule {
+  max-width: 24rem;
+  margin: 0 auto;
+  color: var(--muted);
+  text-align: center;
+  text-wrap: balance;
+}
+
+#flags h2 {
+  margin: 1.5rem 0 0.75rem;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+#flags h2::before {
+  margin-right: 0.5rem;
+}
+
+#flags ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#flags li {
+  display: grid;
+}
+
+#flags li button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 2px 6px var(--shadow);
+  font-size: 0.875rem;
+  line-height: 1.3;
+  text-align: center;
+}
+
+#flags li button:hover {
+  background: var(--border);
+}
+
+#flags img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border: 1px solid var(--border);
+}
+
+.level {
+  display: flex;
+  gap: 4px;
+}
+
+/* In a row of cards, all the dots are at the same height. */
+#flags .level {
+  margin-top: auto;
+}
+
+.level span {
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--right);
+  border-radius: 50%;
+}
+
+.level .on {
+  background: var(--right);
 }
 
 /* Learn screen */
@@ -412,6 +579,25 @@ select:focus-visible {
   /* Smaller on narrow phones, so long names such as Liechtenstein fit. */
   font-size: min(1.75rem, 7vw);
   line-height: 1.2;
+}
+
+/* The level of the flag. It has a class because the copy of the card that slides out has no ids. */
+.level-button {
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.875rem;
+}
+
+.level-button:hover {
+  background: var(--border);
 }
 
 .card dl {
@@ -866,8 +1052,8 @@ html:has(#learn:not([hidden])) {
   scrollbar-gutter: stable;
 }
 
-/* The page behind the search doesn't scroll. */
-html:has(#search[open]) {
+/* The page behind the search and the level window doesn't scroll. */
+html:has(#search[open], #level[open]) {
   overflow-y: hidden;
 }
 
@@ -886,6 +1072,100 @@ html:has(#search[open]) {
 #search::backdrop,
 #news::backdrop {
   background: var(--backdrop);
+}
+
+/* Level window */
+
+#level {
+  width: min(360px, 100vw - 2rem);
+  padding: 0;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 4px 16px var(--shadow);
+}
+
+#level::backdrop {
+  background: var(--backdrop);
+}
+
+#level-panel {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+}
+
+#level-title {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+#level-close {
+  padding: 0 1rem;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+#level-close:hover {
+  background: var(--border);
+}
+
+#level-flag,
+#level-question,
+#level-options {
+  grid-column: 1 / -1;
+}
+
+#level-flag {
+  justify-self: center;
+  width: 9rem;
+  aspect-ratio: 3 / 2;
+  border: 1px solid var(--border);
+}
+
+#level-question {
+  margin: 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+#level-options {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.level-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 1rem;
+  border: 2px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.level-option:hover {
+  background: var(--bg);
+}
+
+.level-option .level {
+  margin-left: auto;
+}
+
+.level-option[aria-pressed="true"] {
+  border-color: var(--right);
+  font-weight: 600;
+}
+
+.level-option[aria-pressed="true"]::before {
+  content: "✓" / "";
+  color: var(--right);
 }
 
 #search-panel {

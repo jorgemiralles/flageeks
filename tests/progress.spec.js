@@ -1,0 +1,58 @@
+// The most important scenarios in specs/progress/progress.feature, with the same names and texts.
+import { expect, test } from "@playwright/test";
+import { readQuestion } from "./helpers.js";
+
+/** Checks the number of flags of each group on the home screen. */
+async function expectCounts(page, known, learning, newFlags) {
+  await expect(page.locator("#known-count")).toHaveText(known);
+  await expect(page.locator("#learning-count")).toHaveText(learning);
+  await expect(page.locator("#new-count")).toHaveText(newFlags);
+}
+
+test("The home page is up to date after a test", async ({ page }) => {
+  await page.goto("./");
+  await expectCounts(page, "0", "0", "134");
+  await page.locator("#quiz-button").click();
+  await page.locator("#quiz-country-button").click();
+  const { country, options } = await readQuestion(page);
+  await page.locator(".quiz-option").nth(options.indexOf(country)).click();
+  await page.locator("#quiz-home-button").click();
+  await expectCounts(page, "0", "1", "133");
+
+  // The level is remembered.
+  await page.reload();
+  await expectCounts(page, "0", "1", "133");
+  await page.locator("#flags-button").click();
+  const item = page.locator("#flags-groups li", { has: page.locator(".level") });
+  await expect(item).toHaveText(country);
+  await expect(item.locator(".level")).toHaveAccessibleName("Level 1 of 3");
+});
+
+test("Choosing the level in Learn", async ({ page }) => {
+  await page.addInitScript(() => {
+    if (!localStorage.getItem("flageeks-levels")) localStorage.setItem("flageeks-levels", '{"es":2}');
+  });
+  await page.goto("./");
+  await page.locator("#learn-button").click();
+  await expect(page.locator("#level-button")).toHaveText("New flag");
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator("#country-name")).toHaveText("Spain");
+  await expect(page.locator("#level-button")).toHaveText("Level 2");
+  await page.locator("#level-button").click();
+  await expect(page.locator("#level-title")).toHaveText("Spain");
+  await expect(page.locator('.level-option[aria-pressed="true"]')).toHaveText("Level 2");
+  await page.locator(".level-option", { hasText: "Level 3: I know it" }).click();
+  await expect(page.locator("#level")).toBeHidden();
+  await expect(page.locator("#card-front")).not.toHaveAttribute("inert"); // The card hasn't turned over.
+  await expect(page.locator("#level-button")).toHaveText("Level 3: I know it");
+  await expect(page.locator("#level-button")).toBeFocused();
+  await page.locator("#home-button").click();
+  await expectCounts(page, "1", "0", "133");
+
+  // Making it new again, on the flags screen.
+  await page.locator("#flags-button").click();
+  await page.locator('[data-code="es"]').click();
+  await page.locator(".level-option", { hasText: "New" }).click();
+  await expect(page.locator("#flags-groups h2")).toHaveText(["New · 134"]);
+  await expect(page.locator('[data-code="es"]')).toBeFocused();
+});
