@@ -1,0 +1,118 @@
+// The versions of the app, from the newest to the oldest. The first one is the version of the app.
+// "news" has the changes that people can notice. A version without any has no "news".
+// Only data, without imports: js/version.js loads the published copy again to look for a new version.
+export const VERSIONS = [
+  { version: "0.8.1", date: "2026-12-23" },
+  {
+    version: "0.8.0",
+    date: "2026-12-23",
+    news: {
+      en: ["Continent of each country on the Learn screen"],
+      es: ["Continente de cada país en la pantalla Aprender"],
+    },
+  },
+  {
+    version: "0.7.3",
+    date: "2026-12-22",
+    news: {
+      en: ["The Quiz button on the home screen is violet"],
+      es: ["El botón Test de la pantalla de inicio es violeta"],
+    },
+  },
+  {
+    version: "0.7.2",
+    date: "2026-12-22",
+    news: {
+      en: [
+        "The flag of the previous country is no longer shown while the next one loads, and the next flag is ready sooner",
+      ],
+      es: ["Ya no se ve la bandera del país anterior mientras se carga la siguiente, que además está lista antes"],
+    },
+  },
+  {
+    version: "0.7.1",
+    date: "2026-12-22",
+    news: {
+      en: ["The Home and Search buttons are icons"],
+      es: ["Los botones Inicio y Buscar son iconos"],
+    },
+  },
+  {
+    version: "0.7.0",
+    date: "2026-12-22",
+    news: {
+      en: [
+        "Search on the Learn screen: find a country by its name or its capital, in English or Spanish, and open its card",
+      ],
+      es: [
+        "Búsqueda en la pantalla Aprender: encuentra un país por su nombre o su capital, en inglés o en español, y abre su tarjeta",
+      ],
+    },
+  },
+  {
+    version: "0.6.1",
+    date: "2026-12-22",
+    news: {
+      en: ["After an update, the installed app no longer mixes files of the old and the new version"],
+      es: [
+        "Después de una actualización, la aplicación instalada ya no mezcla archivos de la versión antigua y de la nueva",
+      ],
+    },
+  },
+  {
+    version: "0.6.0",
+    date: "2026-12-22",
+    news: {
+      en: ["Quiz: guess the country of a random flag from four options"],
+      es: ["Test: adivina de qué país es una bandera al azar entre cuatro opciones"],
+    },
+  },
+  {
+    version: "0.5.0",
+    date: "2026-12-22",
+    news: {
+      en: ["Moving to another country from the back of a card shows the back of the next one, at the same section"],
+      es: ["Al cambiar de país desde el reverso de una tarjeta, se ve el reverso de la siguiente, en la misma sección"],
+    },
+  },
+  {
+    version: "0.4.2",
+    date: "2026-12-22",
+    news: {
+      en: ["The front of each card ends at its own contents, instead of being as tall as the back"],
+      es: ["El anverso de cada tarjeta termina donde acaba su contenido, en lugar de ser tan alto como el reverso"],
+    },
+  },
+  {
+    version: "0.4.1",
+    date: "2026-12-22",
+    news: {
+      en: ["The version at the bottom of the home screen is visible on phones without scrolling"],
+      es: ["La versión, al final de la pantalla de inicio, se ve en el móvil sin desplazarse"],
+    },
+  },
+  {
+    version: "0.4.0",
+    date: "2026-12-22",
+    news: {
+      en: ["Map of the main religion on every card, with its share of the population"],
+      es: ["Mapa de la religión principal en cada tarjeta, con su porcentaje de la población"],
+    },
+  },
+  {
+    version: "0.3.0",
+    date: "2026-12-22",
+    news: {
+      en: [
+        "Government section with the head of state and the head of government",
+        "Menu screen with the language and theme settings",
+        "Country name above the flag",
+      ],
+      es: [
+        "Sección Gobierno, con el jefe de Estado y el jefe de Gobierno",
+        "Pantalla de menú con los ajustes de idioma y tema",
+        "Nombre del país encima de la bandera",
+      ],
+    },
+  },
+];

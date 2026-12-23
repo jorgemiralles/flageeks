@@ -11,6 +11,7 @@
   --quiz-hover: light-dark(#652fa8, #d3baff);
   --border: light-dark(#d7dce6, #3a445a);
   --right: light-dark(#1b7a43, #5fc48c);
+  --right-hover: light-dark(#146034, #7fd3a5);
   --on-right: light-dark(#ffffff, #12161f);
   --wrong: light-dark(#b3261e, #f08a7e);
   --on-wrong: light-dark(#ffffff, #12161f);
@@ -237,9 +238,54 @@ select:focus-visible {
 }
 
 #version {
+  display: grid;
+  justify-items: center;
   color: var(--muted);
   font-size: 0.875rem;
   text-align: center;
+}
+
+#version p {
+  margin: 0;
+}
+
+#update {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem 0.75rem;
+}
+
+#update:has(#update-button:not([hidden])) {
+  margin-bottom: 0.75rem;
+}
+
+#update-text {
+  color: var(--text);
+  font-size: 1rem;
+}
+
+#update-button {
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  background: var(--right);
+  color: var(--on-right);
+}
+
+#update-button:hover {
+  background: var(--right-hover);
+}
+
+#news-button {
+  padding: 0 1rem;
+  background: none;
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+#news-button:hover {
+  color: var(--accent-hover);
 }
 
 /* Learn screen */
@@ -675,7 +721,8 @@ html:has(#search[open]) {
   overflow-y: hidden;
 }
 
-#search {
+#search,
+#news {
   width: min(420px, 100vw - 2rem);
   height: min(640px, 100dvh - 2rem);
   padding: 0;
@@ -686,7 +733,8 @@ html:has(#search[open]) {
   box-shadow: 0 4px 16px var(--shadow);
 }
 
-#search::backdrop {
+#search::backdrop,
+#news::backdrop {
   background: var(--backdrop);
 }
 
@@ -704,20 +752,23 @@ html:has(#search[open]) {
   padding: 1rem 1rem 0;
 }
 
-#search-title {
+#search-title,
+#news-title {
   margin: 0;
   font-size: 1.25rem;
   line-height: 1.2;
 }
 
-#search-close {
+#search-close,
+#news-close {
   padding: 0 1rem;
   border-radius: 999px;
   background: var(--bg);
   color: var(--text);
 }
 
-#search-close:hover {
+#search-close:hover,
+#news-close:hover {
   background: var(--border);
 }
 
@@ -792,6 +843,68 @@ html:has(#search[open]) {
 
 /* Small screens: arrows side by side below the card */
 
+/* What's new: the dialog looks like the search */
+
+#news-panel {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+  height: 100%;
+  padding-top: 1rem;
+}
+
+#news-title {
+  padding-left: 1rem;
+}
+
+#news-close {
+  margin-right: 1rem;
+}
+
+#news-list {
+  grid-column: 1 / -1;
+  align-self: stretch;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 1rem 1rem;
+}
+
+#news-list:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+
+#news-list section {
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+}
+
+#news-list h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+#news-list ul {
+  margin: 0.25rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.news-date {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.news-mark {
+  margin-left: 0.25rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.75rem;
+}
+
 @media (max-width: 479px) {
   /* On the learn screen the card is as wide as the phone, below a small home button. */
   body:has(#learn:not([hidden])) {
@@ -803,7 +916,8 @@ html:has(#search[open]) {
     margin-bottom: 0;
   }
 
-  #search {
+  #search,
+  #news {
     width: 100vw;
     max-width: none;
     height: 100dvh;

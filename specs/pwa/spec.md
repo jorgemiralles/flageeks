@@ -11,7 +11,7 @@ This feature turns the app into a progressive web app:
 - A **web app manifest** and **icons**, so browsers can install it and open it in its own window.
 - A **service worker** that keeps a copy of the app's files, so it opens without a connection.
 - All flags and maps are saved on the first visit, including those not seen yet.
-- With a connection, files always come from the network first, so a new version needs no version number, cache name change or "update" message.
+- With a connection, files always come from the network first, so opening the app gives the latest version, without a cache name change. The message for an app that stays open is in [`specs/update/spec.md`](../update/spec.md).
 
 The screens don't change.
 

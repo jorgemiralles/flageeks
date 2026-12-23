@@ -13,8 +13,8 @@ test("The home page shows the version and its date", async ({ page }) => {
       await openMenu(page);
       await page.locator("#language-select").selectOption(language);
       await page.reload();
-      await expect(page.locator("#version")).toHaveText(text);
-      await expect(page.locator("#version")).toBeInViewport({ ratio: 1 });
+      await expect(page.locator("#version-text")).toHaveText(text);
+      await expect(page.locator("#version-text")).toBeInViewport({ ratio: 1 });
       expect(await page.evaluate(() => document.body.scrollHeight - document.body.clientHeight)).toBe(0); // Nothing to scroll.
     });
   }
