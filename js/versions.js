@@ -3,6 +3,14 @@
 // Only data, without imports: js/version.js loads the published copy again to look for a new version.
 export const VERSIONS = [
   {
+    version: "0.11.0",
+    date: "2026-12-23",
+    news: {
+      en: ["Sounds for right and wrong answers in the quiz, which you can turn off in the menu"],
+      es: ["Sonidos al acertar y al fallar en el test, que puedes desactivar en el menú"],
+    },
+  },
+  {
     version: "0.10.3",
     date: "2026-12-23",
     news: {
