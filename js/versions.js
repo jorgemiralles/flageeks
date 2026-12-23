@@ -3,6 +3,14 @@
 // Only data, without imports: js/version.js loads the published copy again to look for a new version.
 export const VERSIONS = [
   {
+    version: "0.13.1",
+    date: "2026-12-23",
+    news: {
+      en: ["Flags and maps appear at once, even on a slow connection"],
+      es: ["Las banderas y los mapas aparecen al momento, incluso con una conexión lenta"],
+    },
+  },
+  {
     version: "0.13.0",
     date: "2026-12-23",
     news: {
