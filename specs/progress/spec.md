@@ -28,7 +28,7 @@ A flag without answers has no level, and its first answer starts from 0. The lev
 The levels are remembered in that browser, and shown in three places:
 
 - A **section on the home screen** with the number of flags in each group, and a bar.
-- A **flags screen**, which opens from that section, with every flag and its level.
+- A **flags screen**, which opens from that section, and from Learn and the quiz when there are no flags left, with every flag and its level.
 - A **button on the front of each card** in Learn, with the level of that flag.
 
 Pressing a flag on the flags screen, or the button in Learn, opens the **level window**, to choose its level.
@@ -151,7 +151,7 @@ In each group, the flags go from the lowest level to the highest, and then by na
 |---|---|
 | `finish(index)` in `js/quiz.js` | Also calls `recordAnswer(answer.code, isRight)`. |
 | `showHome()` in `js/app.js` | Also hides `#flags`, and calls `showProgress()`. |
-| `showFlagsScreen()` in `js/app.js`, new | Hide the home screen and the version, show `#flags` from its top, call `showFlags()`, and move the focus to the title. |
+| `showFlagsScreen()` in `js/app.js`, new | Hide the home screen, the version, `#learn` and `#quiz-types`, show `#flags` from its top, call `showFlags()`, and move the focus to the title. |
 | `render()` in `js/app.js` | Also calls `showLevel(country.code)`. |
 | `turnCard(event)` in `js/app.js` | A press on `.level-button` calls `openLevel()` instead of turning the card. After a swipe or a drag, it does nothing. |
 | `keydown` in `js/app.js` | Does nothing while the window is open. |

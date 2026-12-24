@@ -24,6 +24,7 @@ const quizContinents = document.getElementById("quiz-continents");
 const quizLimits = document.getElementById("quiz-limits");
 const quizPointsRule = document.getElementById("quiz-points-rule");
 const quizTypeButtons = [document.getElementById("quiz-country-button"), document.getElementById("quiz-flag-button")];
+const quizYourFlagsButton = document.getElementById("quiz-your-flags-button");
 const quiz = document.getElementById("quiz");
 const quizEnd = document.getElementById("quiz-end");
 const quizEndTitle = document.getElementById("quiz-end-title");
@@ -39,6 +40,7 @@ const searchButton = document.getElementById("search-button");
 const filterButton = document.getElementById("filter-button");
 const filterName = document.getElementById("filter-name");
 const learnAllKnown = document.getElementById("learn-all-known");
+const learnYourFlagsButton = document.getElementById("learn-your-flags-button");
 const countryBrowser = document.getElementById("country-browser");
 const flipHint = document.getElementById("flip-hint");
 const card = document.querySelector(".card");
@@ -275,11 +277,12 @@ function renderFilter() {
   filterButton.setAttribute("aria-label", getTexts().removeFilter(name));
 }
 
-/** Shows the card, or the text that takes its place when there is no country left to learn. */
+/** Shows the card, or the text and the button that take its place when there is no country left to learn. */
 function showCard(isCard) {
   countryBrowser.hidden = !isCard;
   flipHint.hidden = !isCard;
   learnAllKnown.hidden = isCard;
+  learnYourFlagsButton.hidden = isCard;
 }
 
 function showAllKnown() {
@@ -358,7 +361,7 @@ function showLearn() {
   render();
 }
 
-/** Says how long the next test is and offers its types, or says that there are no flags left to ask for. */
+/** Says how long the next test is and offers its types, or says that there are no flags left to ask for and offers Your flags. */
 function renderQuizLimits() {
   const texts = getTexts();
   const questions = countQuestions(quizContinent);
@@ -366,6 +369,7 @@ function renderQuizLimits() {
   if (questions === 0) quizLimits.textContent = allKnown;
   else quizLimits.textContent = isTimerOn() ? texts.quizLimitsTime(questions, SECONDS) : texts.quizLimits(questions);
   for (const element of [quizPointsRule, ...quizTypeButtons]) element.hidden = questions === 0;
+  quizYourFlagsButton.hidden = questions !== 0;
 }
 
 /** Shows the continents and the types of test to choose from. */
@@ -412,6 +416,8 @@ function showMenu() {
 function showFlagsScreen() {
   home.hidden = true;
   version.hidden = true;
+  learn.hidden = true;
+  quizTypes.hidden = true;
   flags.hidden = false;
   showFlags();
   flagsTitle.focus({ preventScroll: true });
@@ -512,7 +518,9 @@ filterButton.addEventListener("click", () => {
   filterCards("");
   searchButton.focus(); // The filter button is hidden now.
 });
-flagsButton.addEventListener("click", showFlagsScreen);
+for (const button of [flagsButton, learnYourFlagsButton, quizYourFlagsButton]) {
+  button.addEventListener("click", showFlagsScreen);
+}
 document.getElementById("flags-home-button").addEventListener("click", () => {
   showHome();
   flagsButton.focus();
