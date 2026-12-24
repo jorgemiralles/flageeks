@@ -2939,4 +2939,1324 @@ export const COUNTRIES = [
       { role: "famousPerson", name: "Tsitsi Dangarembga", photo: "assets/famous/zw-famous-person.jpg" },
     ],
   },
+  {
+    code: "af", name: "Afghanistan", continent: "Asia", capital: "Kabul", population: 43844111, populationYear: 2025, populationSource: "estimate",
+    language: "Pashto, Dari", religion: "Islam", currency: "Afghan afghani", currencyCode: "AFN",
+    hdi: 0.502, hdiYear: 2025, gdpPerCapita: 416.87, gdpYear: 2024, flag: "assets/flags/af.svg",
+    neighbours: ["China", "Iran", "Pakistan", "Tajikistan", "Turkmenistan", "Uzbekistan"], map: "assets/maps/af.svg",
+    peoples: {
+      map: "assets/maps/af-peoples.svg",
+      key: [{ colours: [0], text: "Pashto and Dari" }],
+    },
+    religions: {
+      map: "assets/maps/af-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 99.9 }] }],
+    },
+    headOfState: { title: "Supreme Leader", people: [{ name: "Hibatullah Akhundzada" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Hasan Akhund", photo: "assets/leaders/af.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Rashid Khan", photo: "assets/famous/af-sportsperson.jpg" },
+      { role: "movieStar", name: "Leena Alam", photo: "assets/famous/af-movie-star.jpg" },
+      { role: "famousPerson", name: "Khaled Hosseini", photo: "assets/famous/af-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "am", name: "Armenia", continent: "Asia", capital: "Yerevan", population: 2932731, populationYear: 2022, populationSource: "census",
+    language: "Armenian", religion: "Oriental Orthodoxy", currency: "Armenian dram", currencyCode: "AMD",
+    hdi: 0.811, hdiYear: 2025, gdpPerCapita: 9495.41, gdpYear: 2025, flag: "assets/flags/am.svg",
+    neighbours: ["Azerbaijan", "Georgia", "Iran", "Turkey"], map: "assets/maps/am.svg",
+    peoples: {
+      map: "assets/maps/am-peoples.svg",
+      key: [{ colours: [0], text: "Armenian" }],
+    },
+    religions: {
+      map: "assets/maps/am-religions.svg",
+      key: [{ religions: [{ name: "Oriental Orthodoxy", share: 95.2 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "Vahagn Khachaturyan", photo: "assets/leaders/am-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Nikol Pashinyan", photo: "assets/leaders/am.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Henrikh Mkhitaryan", photo: "assets/famous/am-sportsperson.jpg" },
+      { role: "movieStar", name: "Frunzik Mkrtchyan", photo: "assets/famous/am-movie-star.jpg" },
+      { role: "famousPerson", name: "Charles Aznavour", photo: "assets/famous/am-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "az", name: "Azerbaijan", continent: "Asia", capital: "Baku", population: 10092753, populationYear: 2019, populationSource: "census",
+    language: "Azerbaijani", religion: "Islam", currency: "Azerbaijani manat", currencyCode: "AZN",
+    hdi: 0.798, hdiYear: 2025, gdpPerCapita: 7413.17, gdpYear: 2025, flag: "assets/flags/az.svg",
+    neighbours: ["Armenia", "Georgia", "Iran", "Russia", "Turkey"], map: "assets/maps/az.svg",
+    peoples: {
+      map: "assets/maps/az-peoples.svg",
+      key: [{ colours: [0], text: "Azerbaijani" }],
+    },
+    religions: {
+      map: "assets/maps/az-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 97.3 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "Ilham Aliyev", photo: "assets/leaders/az-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Ali Asadov", photo: "assets/leaders/az.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Rafael Aghayev", photo: "assets/famous/az-sportsperson.jpg" },
+      { role: "movieStar", name: "Rasim Balayev", photo: "assets/famous/az-movie-star.jpg" },
+      { role: "famousPerson", name: "Lotfi A. Zadeh", photo: "assets/famous/az-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "bh", name: "Bahrain", continent: "Asia", capital: "Manama", population: 1501635, populationYear: 2020, populationSource: "census",
+    language: "Arabic", religion: "Islam", currency: "Bahraini dinar", currencyCode: "BHD",
+    hdi: 0.911, hdiYear: 2025, gdpPerCapita: 30541.35, gdpYear: 2025, flag: "assets/flags/bh.svg",
+    neighbours: [], map: "assets/maps/bh.svg",
+    peoples: {
+      map: "assets/maps/bh-peoples.svg",
+      key: [{ colours: [0], text: "Arabic" }],
+    },
+    religions: {
+      map: "assets/maps/bh-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 74 }] }],
+    },
+    headOfState: { title: "King", people: [{ name: "Hamad bin Isa Al Khalifa", photo: "assets/leaders/bh-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Salman bin Hamad Al Khalifa", photo: "assets/leaders/bh.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Winfred Yavi", photo: "assets/famous/bh-sportsperson.jpg" },
+      { role: "famousPerson", name: "Nabeel Rajab", photo: "assets/famous/bh-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "bd", name: "Bangladesh", continent: "Asia", capital: "Dhaka", population: 169828911, populationYear: 2022, populationSource: "census",
+    language: "Bengali", religion: "Islam", currency: "Bangladeshi taka", currencyCode: "BDT",
+    hdi: 0.681, hdiYear: 2025, gdpPerCapita: 2597.34, gdpYear: 2025, flag: "assets/flags/bd.svg",
+    neighbours: ["India", "Myanmar"], map: "assets/maps/bd.svg",
+    peoples: {
+      map: "assets/maps/bd-peoples.svg",
+      key: [{ colours: [0], text: "Bengali" }],
+    },
+    religions: {
+      map: "assets/maps/bd-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 91 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "Mirza Fakhrul Islam Alamgir", photo: "assets/leaders/bd-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Tarique Rahman", photo: "assets/leaders/bd.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Shakib Al Hasan", photo: "assets/famous/bd-sportsperson.jpg" },
+      { role: "movieStar", name: "Shakib Khan", photo: "assets/famous/bd-movie-star.jpg" },
+      { role: "famousPerson", name: "Muhammad Yunus", photo: "assets/famous/bd-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "bt", name: "Bhutan", continent: "Asia", capital: "Thimphu", population: 727145, populationYear: 2017, populationSource: "census",
+    language: "Dzongkha", religion: "Buddhism", currency: "Bhutanese ngultrum", currencyCode: "BTN",
+    hdi: 0.71, hdiYear: 2025, gdpPerCapita: 4586.59, gdpYear: 2025, flag: "assets/flags/bt.svg",
+    neighbours: ["China", "India"], map: "assets/maps/bt.svg",
+    peoples: {
+      map: "assets/maps/bt-peoples.svg",
+      key: [{ colours: [0], text: "Dzongkha" }],
+    },
+    religions: {
+      map: "assets/maps/bt-religions.svg",
+      key: [{ religions: [{ name: "Buddhism", share: 74.7 }] }],
+    },
+    headOfState: { title: "King", people: [{ name: "Jigme Khesar Namgyel Wangchuck", photo: "assets/leaders/bt-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Tshering Tobgay", photo: "assets/leaders/bt.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Chencho Gyeltshen", photo: "assets/famous/bt-sportsperson.jpg" },
+      { role: "famousPerson", name: "Khyentse Norbu", photo: "assets/famous/bt-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "bn", name: "Brunei", continent: "Asia", capital: "Bandar Seri Begawan", population: 440715, populationYear: 2021, populationSource: "census",
+    language: "Malay", religion: "Islam", currency: "Brunei dollar", currencyCode: "BND",
+    hdi: 0.892, hdiYear: 2025, gdpPerCapita: 32159.79, gdpYear: 2025, flag: "assets/flags/bn.svg",
+    neighbours: ["Malaysia"], map: "assets/maps/bn.svg",
+    peoples: {
+      map: "assets/maps/bn-peoples.svg",
+      key: [{ colours: [0], text: "Malay" }],
+    },
+    religions: {
+      map: "assets/maps/bn-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 82.1 }] }],
+    },
+    leader: { title: "Sultan", people: [{ name: "Hassanal Bolkiah", photo: "assets/leaders/bn.jpg" }] },
+    famous: [
+      { role: "famousPerson", name: "Prince Abdul Mateen", wikipedia: "Prince_Abdul_Mateen_of_Brunei", photo: "assets/famous/bn-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "kh", name: "Cambodia", continent: "Asia", capital: "Phnom Penh", population: 15552211, populationYear: 2019, populationSource: "census",
+    language: "Khmer", religion: "Buddhism", currency: "Cambodian riel", currencyCode: "KHR",
+    hdi: 0.629, hdiYear: 2025, gdpPerCapita: 2872.43, gdpYear: 2025, flag: "assets/flags/kh.svg",
+    neighbours: ["Laos", "Thailand", "Vietnam"], map: "assets/maps/kh.svg",
+    peoples: {
+      map: "assets/maps/kh-peoples.svg",
+      key: [{ colours: [0], text: "Khmer" }],
+    },
+    religions: {
+      map: "assets/maps/kh-religions.svg",
+      key: [{ religions: [{ name: "Buddhism", share: 96.5 }] }],
+    },
+    headOfState: { title: "King", people: [{ name: "Norodom Sihamoni", photo: "assets/leaders/kh-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Hun Manet", photo: "assets/leaders/kh.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Sorn Seavmey", photo: "assets/famous/kh-sportsperson.jpg" },
+      { role: "movieStar", name: "Haing S. Ngor", photo: "assets/famous/kh-movie-star.jpg" },
+      { role: "famousPerson", name: "Rithy Panh", photo: "assets/famous/kh-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "cn", name: "China", continent: "Asia", capital: "Beijing", population: 1411778724, populationYear: 2020, populationSource: "census",
+    language: "Mandarin Chinese", religion: "Buddhism", currency: "Renminbi", currencyCode: "CNY",
+    hdi: 0.813, hdiYear: 2025, gdpPerCapita: 13861.97, gdpYear: 2025, flag: "assets/flags/cn.svg",
+    neighbours: ["Afghanistan", "Bhutan", "India", "Kazakhstan", "Kyrgyzstan", "Laos", "Mongolia", "Myanmar", "Nepal", "North Korea", "Pakistan", "Russia", "Tajikistan", "Vietnam"], map: "assets/maps/cn.svg",
+    peoples: {
+      map: "assets/maps/cn-peoples.svg",
+      key: [
+        { colours: [0], text: "Mandarin Chinese" },
+        { colours: [0, 1], text: "Mandarin Chinese and Uyghur" },
+        { colours: [0, 2], text: "Mandarin Chinese and Tibetan" },
+        { colours: [0, 3], text: "Mandarin Chinese and Mongolian" },
+        { colours: [0, 4], text: "Mandarin Chinese and Zhuang" },
+      ],
+    },
+    religions: {
+      map: "assets/maps/cn-religions.svg",
+      key: [{ religions: [{ name: "Buddhism", share: 3.7 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "Xi Jinping", photo: "assets/leaders/cn-head-of-state.jpg" }] },
+    leader: { title: "Premier", people: [{ name: "Li Qiang", photo: "assets/leaders/cn.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Yao Ming", photo: "assets/famous/cn-sportsperson.jpg" },
+      { role: "movieStar", name: "Jackie Chan", photo: "assets/famous/cn-movie-star.jpg" },
+      { role: "famousPerson", name: "Confucius", photo: "assets/famous/cn-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "tl", name: "East Timor", continent: "Asia", capital: "Dili", population: 1341737, populationYear: 2022, populationSource: "census",
+    language: "Tetum, Portuguese", religion: "Catholicism", currency: "United States dollar", currencyCode: "USD",
+    hdi: 0.664, hdiYear: 2025, gdpPerCapita: 1410.35, gdpYear: 2025, flag: "assets/flags/tl.svg",
+    neighbours: ["Indonesia"], map: "assets/maps/tl.svg",
+    peoples: {
+      map: "assets/maps/tl-peoples.svg",
+      key: [{ colours: [0], text: "Tetum and Portuguese" }],
+    },
+    religions: {
+      map: "assets/maps/tl-religions.svg",
+      key: [{ religions: [{ name: "Catholicism", share: 97.6 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "José Ramos-Horta", photo: "assets/leaders/tl-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Xanana Gusmão", photo: "assets/leaders/tl.jpg" }] },
+    famous: [
+      { role: "famousPerson", name: "Nicolau Lobato", photo: "assets/famous/tl-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "ge", name: "Georgia", continent: "Asia", capital: "Tbilisi", population: 3929581, populationYear: 2024, populationSource: "census",
+    language: "Georgian", religion: "Eastern Orthodoxy", currency: "Georgian lari", currencyCode: "GEL",
+    hdi: 0.854, hdiYear: 2025, gdpPerCapita: 10045.48, gdpYear: 2025, flag: "assets/flags/ge.svg",
+    neighbours: ["Armenia", "Azerbaijan", "Russia", "Turkey"], map: "assets/maps/ge.svg",
+    peoples: {
+      map: "assets/maps/ge-peoples.svg",
+      key: [
+        { colours: [0], text: "Georgian" },
+        { colours: [0, 1], text: "Georgian and Abkhaz" },
+      ],
+    },
+    religions: {
+      map: "assets/maps/ge-religions.svg",
+      key: [
+        { religions: [{ name: "Eastern Orthodoxy", share: 94.9 }] },
+        { place: "Adjara and Kvemo Kartli", religions: [{ name: "Eastern Orthodoxy", share: 53.8 }, { name: "Islam", share: 42.4 }] },
+        { place: "Samtskhe-Javakheti", religions: [{ name: "Eastern Orthodoxy", share: 45.6 }, { name: "Oriental Orthodoxy", share: 40.3 }] },
+      ],
+    },
+    headOfState: { title: "President", people: [{ name: "Mikheil Kavelashvili", photo: "assets/leaders/ge-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Irakli Kobakhidze", photo: "assets/leaders/ge.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Khvicha Kvaratskhelia", photo: "assets/famous/ge-sportsperson.jpg" },
+      { role: "movieStar", name: "Merab Ninidze", photo: "assets/famous/ge-movie-star.jpg" },
+      { role: "famousPerson", name: "Shota Rustaveli", photo: "assets/famous/ge-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "in", name: "India", continent: "Asia", capital: "New Delhi", population: 1210854977, populationYear: 2011, populationSource: "census",
+    language: "Hindi, English", religion: "Hinduism", currency: "Indian rupee", currencyCode: "INR",
+    hdi: 0.7, hdiYear: 2025, gdpPerCapita: 2670.30, gdpYear: 2025, flag: "assets/flags/in.svg",
+    neighbours: ["Bangladesh", "Bhutan", "China", "Myanmar", "Nepal", "Pakistan"], map: "assets/maps/in.svg",
+    peoples: {
+      map: "assets/maps/in-peoples.svg",
+      key: [
+        { colours: [0], text: "Hindi" },
+        { colours: [1], text: "Bengali" },
+        { colours: [2], text: "Telugu" },
+        { colours: [3], text: "Marathi" },
+        { colours: [4], text: "Tamil" },
+        { colours: [5], text: "Kannada" },
+        { colours: [6], text: "Gujarati" },
+        { colours: [7], text: "Other languages, such as Malayalam, Odia, Punjabi, Assamese and English" },
+      ],
+    },
+    religions: {
+      map: "assets/maps/in-religions.svg",
+      key: [
+        { religions: [{ name: "Hinduism", share: 84.5 }] },
+        { place: "Jammu and Kashmir, and Ladakh", religions: [{ name: "Islam", share: 68.3 }, { name: "Hinduism", share: 28.4 }] },
+        { place: "Lakshadweep", religions: [{ name: "Islam", share: 96.6 }] },
+        { place: "Punjab", religions: [{ name: "Sikhism", share: 57.7 }, { name: "Hinduism", share: 38.5 }] },
+        { place: "Assam, Kerala and West Bengal", religions: [{ name: "Hinduism", share: 65.3 }, { name: "Islam", share: 28.4 }] },
+        { place: "Andaman and Nicobar, Goa and Manipur", religions: [{ name: "Hinduism", share: 51.3 }, { name: "Christianity", share: 34.6 }] },
+        { place: "Sikkim", religions: [{ name: "Hinduism", share: 57.8 }, { name: "Buddhism", share: 27.4 }] },
+        { place: "Arunachal Pradesh", religions: [{ name: "Christianity", share: 30.3 }, { name: "Hinduism", share: 29 }] },
+        { place: "Meghalaya, Mizoram and Nagaland", religions: [{ name: "Christianity", share: 81.2 }] },
+      ],
+    },
+    headOfState: { title: "President", people: [{ name: "Droupadi Murmu", photo: "assets/leaders/in-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Narendra Modi", photo: "assets/leaders/in.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Sachin Tendulkar", photo: "assets/famous/in-sportsperson.jpg" },
+      { role: "movieStar", name: "Shah Rukh Khan", photo: "assets/famous/in-movie-star.jpg" },
+      { role: "famousPerson", name: "Mahatma Gandhi", photo: "assets/famous/in-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "id", name: "Indonesia", continent: "Asia", capital: "Jakarta", population: 270203917, populationYear: 2020, populationSource: "census",
+    language: "Indonesian", religion: "Islam", currency: "Indonesian rupiah", currencyCode: "IDR",
+    hdi: 0.756, hdiYear: 2025, gdpPerCapita: 5059.63, gdpYear: 2025, flag: "assets/flags/id.svg",
+    neighbours: ["East Timor", "Malaysia", "Papua New Guinea"], map: "assets/maps/id.svg",
+    peoples: {
+      map: "assets/maps/id-peoples.svg",
+      key: [{ colours: [0], text: "Indonesian" }],
+    },
+    religions: {
+      map: "assets/maps/id-religions.svg",
+      key: [
+        { religions: [{ name: "Islam", share: 95.1 }] },
+        { place: "Bali", religions: [{ name: "Hinduism", share: 86.4 }] },
+        { place: "East Nusa Tenggara and Papua", religions: [{ name: "Christianity", share: 89.4 }] },
+        { place: "North Sulawesi and West Papua", religions: [{ name: "Christianity", share: 65.8 }, { name: "Islam", share: 33.6 }] },
+        { place: "Maluku, North Maluku, North Sumatra and West Kalimantan", religions: [{ name: "Islam", share: 64.6 }, { name: "Christianity", share: 32.4 }] },
+      ],
+    },
+    leader: { title: "President", people: [{ name: "Prabowo Subianto", photo: "assets/leaders/id.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Susi Susanti", photo: "assets/famous/id-sportsperson.jpg" },
+      { role: "movieStar", name: "Iko Uwais", photo: "assets/famous/id-movie-star.jpg" },
+      { role: "famousPerson", name: "Sukarno", photo: "assets/famous/id-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "ir", name: "Iran", continent: "Asia", capital: "Tehran", population: 79926270, populationYear: 2016, populationSource: "census",
+    language: "Persian", religion: "Islam", currency: "Iranian rial", currencyCode: "IRR",
+    hdi: 0.804, hdiYear: 2025, gdpPerCapita: 4795.92, gdpYear: 2025, flag: "assets/flags/ir.svg",
+    neighbours: ["Afghanistan", "Armenia", "Azerbaijan", "Iraq", "Pakistan", "Turkey", "Turkmenistan"], map: "assets/maps/ir.svg",
+    peoples: {
+      map: "assets/maps/ir-peoples.svg",
+      key: [{ colours: [0], text: "Persian" }],
+    },
+    religions: {
+      map: "assets/maps/ir-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 99.4 }] }],
+    },
+    headOfState: { title: "Supreme Leader", people: [{ name: "Mojtaba Khamenei", photo: "assets/leaders/ir-head-of-state.jpg" }] },
+    leader: { title: "President", people: [{ name: "Masoud Pezeshkian", photo: "assets/leaders/ir.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Ali Daei", photo: "assets/famous/ir-sportsperson.jpg" },
+      { role: "movieStar", name: "Golshifteh Farahani", photo: "assets/famous/ir-movie-star.jpg" },
+      { role: "famousPerson", name: "Omar Khayyam", photo: "assets/famous/ir-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "iq", name: "Iraq", continent: "Asia", capital: "Baghdad", population: 46118793, populationYear: 2024, populationSource: "census",
+    language: "Arabic, Kurdish", religion: "Islam", currency: "Iraqi dinar", currencyCode: "IQD",
+    hdi: 0.696, hdiYear: 2025, gdpPerCapita: 4874.98, gdpYear: 2025, flag: "assets/flags/iq.svg",
+    neighbours: ["Iran", "Jordan", "Kuwait", "Saudi Arabia", "Syria", "Turkey"], map: "assets/maps/iq.svg",
+    peoples: {
+      map: "assets/maps/iq-peoples.svg",
+      key: [
+        { colours: [0], text: "Arabic" },
+        { colours: [1, 0], text: "Kurdish and Arabic" },
+      ],
+    },
+    religions: {
+      map: "assets/maps/iq-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 97.4 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "Nizar Amidi", photo: "assets/leaders/iq-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Ali al-Zaidi", photo: "assets/leaders/iq.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Younis Mahmoud", photo: "assets/famous/iq-sportsperson.jpg" },
+      { role: "famousPerson", name: "Zaha Hadid", photo: "assets/famous/iq-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "il", name: "Israel", continent: "Asia", capital: "Jerusalem", population: 9601720, populationYear: 2022, populationSource: "census",
+    language: "Hebrew", religion: "Judaism", currency: "Israeli new shekel", currencyCode: "ILS",
+    hdi: 0.912, hdiYear: 2025, gdpPerCapita: 60911.49, gdpYear: 2025, flag: "assets/flags/il.svg",
+    neighbours: ["Egypt", "Jordan", "Lebanon", "Palestine", "Syria"], map: "assets/maps/il.svg",
+    peoples: {
+      map: "assets/maps/il-peoples.svg",
+      key: [{ colours: [0], text: "Hebrew" }],
+    },
+    religions: {
+      map: "assets/maps/il-religions.svg",
+      key: [
+        { religions: [{ name: "Judaism", share: 73.2 }] },
+        { place: "Haifa, Jerusalem and Northern District", religions: [{ name: "Judaism", share: 56.7 }, { name: "Islam", share: 32 }] },
+      ],
+    },
+    headOfState: { title: "President", people: [{ name: "Isaac Herzog", photo: "assets/leaders/il-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Gadi Eisenkot", photo: "assets/leaders/il.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Deni Avdija", photo: "assets/famous/il-sportsperson.jpg" },
+      { role: "movieStar", name: "Gal Gadot", photo: "assets/famous/il-movie-star.jpg" },
+      { role: "famousPerson", name: "Yitzhak Rabin", photo: "assets/famous/il-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "jp", name: "Japan", continent: "Asia", capital: "Tokyo", population: 123049524, populationYear: 2025, populationSource: "census",
+    language: "Japanese", religion: "Buddhism", currency: "Japanese yen", currencyCode: "JPY",
+    hdi: 0.93, hdiYear: 2025, gdpPerCapita: 35951.04, gdpYear: 2025, flag: "assets/flags/jp.svg",
+    neighbours: [], map: "assets/maps/jp.svg",
+    peoples: {
+      map: "assets/maps/jp-peoples.svg",
+      key: [{ colours: [0], text: "Japanese" }],
+    },
+    religions: {
+      map: "assets/maps/jp-religions.svg",
+      key: [{ religions: [{ name: "Buddhism", share: 46 }] }],
+    },
+    headOfState: { title: "Emperor", people: [{ name: "Naruhito", photo: "assets/leaders/jp-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Sanae Takaichi", photo: "assets/leaders/jp.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Shohei Ohtani", photo: "assets/famous/jp-sportsperson.jpg" },
+      { role: "movieStar", name: "Ken Watanabe", photo: "assets/famous/jp-movie-star.jpg" },
+      { role: "famousPerson", name: "Hayao Miyazaki", photo: "assets/famous/jp-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "jo", name: "Jordan", continent: "Asia", capital: "Amman", population: 9531712, populationYear: 2015, populationSource: "census",
+    language: "Arabic", religion: "Islam", currency: "Jordanian dinar", currencyCode: "JOD",
+    hdi: 0.76, hdiYear: 2025, gdpPerCapita: 5347.78, gdpYear: 2025, flag: "assets/flags/jo.svg",
+    neighbours: ["Iraq", "Israel", "Palestine", "Saudi Arabia", "Syria"], map: "assets/maps/jo.svg",
+    peoples: {
+      map: "assets/maps/jo-peoples.svg",
+      key: [{ colours: [0], text: "Arabic" }],
+    },
+    religions: {
+      map: "assets/maps/jo-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 97.1 }] }],
+    },
+    headOfState: { title: "King", people: [{ name: "Abdullah II", photo: "assets/leaders/jo-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Jafar Hassan", photo: "assets/leaders/jo.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Ahmad Abughaush", photo: "assets/famous/jo-sportsperson.jpg" },
+      { role: "movieStar", name: "Saba Mubarak", photo: "assets/famous/jo-movie-star.jpg" },
+      { role: "famousPerson", name: "Queen Rania", wikipedia: "Queen_Rania_of_Jordan", photo: "assets/famous/jo-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "kz", name: "Kazakhstan", continent: "Asia", capital: "Astana", population: 19186015, populationYear: 2021, populationSource: "census",
+    language: "Kazakh, Russian", religion: "Islam", currency: "Kazakhstani tenge", currencyCode: "KZT",
+    hdi: 0.863, hdiYear: 2025, gdpPerCapita: 14696.48, gdpYear: 2025, flag: "assets/flags/kz.svg",
+    neighbours: ["China", "Kyrgyzstan", "Russia", "Turkmenistan", "Uzbekistan"], map: "assets/maps/kz.svg",
+    peoples: {
+      map: "assets/maps/kz-peoples.svg",
+      key: [{ colours: [0], text: "Kazakh and Russian" }],
+    },
+    religions: {
+      map: "assets/maps/kz-religions.svg",
+      key: [
+        { religions: [{ name: "Islam", share: 76.9 }] },
+        { place: "Akmola, East Kazakhstan, Karaganda and Pavlodar", religions: [{ name: "Islam", share: 55.4 }, { name: "Christianity", share: 34.6 }] },
+        { place: "Kostanay and North Kazakhstan", religions: [{ name: "Christianity", share: 48.4 }, { name: "Islam", share: 37.6 }] },
+      ],
+    },
+    headOfState: { title: "President", people: [{ name: "Kassym-Jomart Tokayev", photo: "assets/leaders/kz-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Oljas Bektenov", photo: "assets/leaders/kz.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Gennady Golovkin", photo: "assets/famous/kz-sportsperson.jpg" },
+      { role: "movieStar", name: "Samal Yeslyamova", photo: "assets/famous/kz-movie-star.jpg" },
+      { role: "famousPerson", name: "Abai Qunanbaiuly", photo: "assets/famous/kz-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "kw", name: "Kuwait", continent: "Asia", capital: "Kuwait City", population: 4385717, populationYear: 2021, populationSource: "census",
+    language: "Arabic", religion: "Islam", currency: "Kuwaiti dinar", currencyCode: "KWD",
+    hdi: 0.857, hdiYear: 2025, gdpPerCapita: 32312.31, gdpYear: 2025, flag: "assets/flags/kw.svg",
+    neighbours: ["Iraq", "Saudi Arabia"], map: "assets/maps/kw.svg",
+    peoples: {
+      map: "assets/maps/kw-peoples.svg",
+      key: [{ colours: [0], text: "Arabic" }],
+    },
+    religions: {
+      map: "assets/maps/kw-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 74.6 }] }],
+    },
+    headOfState: { title: "Emir", people: [{ name: "Mishal Al-Ahmad Al-Sabah", wikipedia: "Mishal_Al-Ahmad_Al-Jaber_Al-Sabah", photo: "assets/leaders/kw-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Ahmad Al-Abdullah Al-Sabah", photo: "assets/leaders/kw.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Fehaid Al-Deehani", photo: "assets/famous/kw-sportsperson.jpg" },
+      { role: "movieStar", name: "Abdulhussain Abdulredha", photo: "assets/famous/kw-movie-star.jpg" },
+      { role: "famousPerson", name: "Sabah Al-Ahmad Al-Sabah", wikipedia: "Sabah_Al-Ahmad_Al-Jaber_Al-Sabah", photo: "assets/famous/kw-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "kg", name: "Kyrgyzstan", continent: "Asia", capital: "Bishkek", population: 6936156, populationYear: 2022, populationSource: "census",
+    language: "Kyrgyz, Russian", religion: "Islam", currency: "Kyrgyz som", currencyCode: "KGS",
+    hdi: 0.745, hdiYear: 2025, gdpPerCapita: 3080.97, gdpYear: 2025, flag: "assets/flags/kg.svg",
+    neighbours: ["China", "Kazakhstan", "Tajikistan", "Uzbekistan"], map: "assets/maps/kg.svg",
+    peoples: {
+      map: "assets/maps/kg-peoples.svg",
+      key: [{ colours: [0], text: "Kyrgyz and Russian" }],
+    },
+    religions: {
+      map: "assets/maps/kg-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 91.7 }] }],
+    },
+    leader: { title: "President", people: [{ name: "Sadyr Japarov", photo: "assets/leaders/kg.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Valentina Shevchenko", photo: "assets/famous/kg-sportsperson.jpg" },
+      { role: "movieStar", name: "Suimenkul Chokmorov", photo: "assets/famous/kg-movie-star.jpg" },
+      { role: "famousPerson", name: "Chinghiz Aitmatov", photo: "assets/famous/kg-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "la", name: "Laos", continent: "Asia", capital: "Vientiane", population: 6744701, populationYear: 2025, populationSource: "census",
+    language: "Lao", religion: "Buddhism", currency: "Lao kip", currencyCode: "LAK",
+    hdi: 0.616, hdiYear: 2025, gdpPerCapita: 2324.76, gdpYear: 2025, flag: "assets/flags/la.svg",
+    neighbours: ["Cambodia", "China", "Myanmar", "Thailand", "Vietnam"], map: "assets/maps/la.svg",
+    peoples: {
+      map: "assets/maps/la-peoples.svg",
+      key: [{ colours: [0], text: "Lao" }],
+    },
+    religions: {
+      map: "assets/maps/la-religions.svg",
+      key: [{ religions: [{ name: "Buddhism", share: 63.7 }, { name: "Traditional religions", share: 33.6 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "Thongloun Sisoulith", photo: "assets/leaders/la-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Saleumxay Kommasith", photo: "assets/leaders/la.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Billy Ketkeophomphone", photo: "assets/famous/la-sportsperson.jpg" },
+      { role: "famousPerson", name: "Souphanouvong", photo: "assets/famous/la-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "lb", name: "Lebanon", continent: "Asia", capital: "Beirut", population: 5849421, populationYear: 2025, populationSource: "estimate",
+    language: "Arabic", religion: "Islam", currency: "Lebanese pound", currencyCode: "LBP",
+    hdi: 0.739, hdiYear: 2025, gdpPerCapita: 6304.62, gdpYear: 2025, flag: "assets/flags/lb.svg",
+    neighbours: ["Israel", "Syria"], map: "assets/maps/lb.svg",
+    peoples: {
+      map: "assets/maps/lb-peoples.svg",
+      key: [{ colours: [0], text: "Arabic" }],
+    },
+    religions: {
+      map: "assets/maps/lb-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 53.3 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "Joseph Aoun", photo: "assets/leaders/lb-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Nawaf Salam", photo: "assets/leaders/lb.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Rony Seikaly", photo: "assets/famous/lb-sportsperson.jpg" },
+      { role: "movieStar", name: "Nadine Labaki", photo: "assets/famous/lb-movie-star.jpg" },
+      { role: "famousPerson", name: "Kahlil Gibran", photo: "assets/famous/lb-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "my", name: "Malaysia", continent: "Asia", capital: "Kuala Lumpur", population: 32447385, populationYear: 2020, populationSource: "census",
+    language: "Malay", religion: "Islam", currency: "Malaysian ringgit", currencyCode: "MYR",
+    hdi: 0.819, hdiYear: 2025, gdpPerCapita: 13139.50, gdpYear: 2025, flag: "assets/flags/my.svg",
+    neighbours: ["Brunei", "Indonesia", "Thailand"], map: "assets/maps/my.svg",
+    peoples: {
+      map: "assets/maps/my-peoples.svg",
+      key: [
+        { colours: [0], text: "Malay" },
+        { colours: [0, 1], text: "Malay and English" },
+      ],
+    },
+    religions: {
+      map: "assets/maps/my-religions.svg",
+      key: [
+        { religions: [{ name: "Islam", share: 81.9 }] },
+        { religions: [{ name: "Islam", share: 57.6 }, { name: "Buddhism", share: 26.8 }] },
+        { place: "Sabah", religions: [{ name: "Islam", share: 69.7 }, { name: "Christianity", share: 24.7 }] },
+        { place: "Sarawak", religions: [{ name: "Christianity", share: 50.5 }, { name: "Islam", share: 34.4 }] },
+      ],
+    },
+    headOfState: { title: "King", people: [{ name: "Ibrahim Iskandar", wikipedia: "Ibrahim_Iskandar_of_Johor", photo: "assets/leaders/my-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Anwar Ibrahim", photo: "assets/leaders/my.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Lee Chong Wei", photo: "assets/famous/my-sportsperson.jpg" },
+      { role: "movieStar", name: "Michelle Yeoh", photo: "assets/famous/my-movie-star.jpg" },
+      { role: "famousPerson", name: "Mahathir Mohamad", photo: "assets/famous/my-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "mv", name: "Maldives", continent: "Asia", capital: "Malé", population: 515132, populationYear: 2022, populationSource: "census",
+    language: "Dhivehi", religion: "Islam", currency: "Maldivian rufiyaa", currencyCode: "MVR",
+    hdi: 0.78, hdiYear: 2025, gdpPerCapita: 14617.00, gdpYear: 2025, flag: "assets/flags/mv.svg",
+    neighbours: [], map: "assets/maps/mv.svg",
+    peoples: {
+      map: "assets/maps/mv-peoples.svg",
+      key: [{ colours: [0], text: "Dhivehi" }],
+    },
+    religions: {
+      map: "assets/maps/mv-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 98.7 }] }],
+    },
+    leader: { title: "President", people: [{ name: "Mohamed Muizzu", photo: "assets/leaders/mv.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Ali Ashfaq", photo: "assets/famous/mv-sportsperson.jpg" },
+      { role: "famousPerson", name: "Mohamed Nasheed", photo: "assets/famous/mv-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "mn", name: "Mongolia", continent: "Asia", capital: "Ulaanbaatar", population: 3296866, populationYear: 2020, populationSource: "census",
+    language: "Mongolian", religion: "Buddhism", currency: "Mongolian tögrög", currencyCode: "MNT",
+    hdi: 0.771, hdiYear: 2025, gdpPerCapita: 7100.55, gdpYear: 2025, flag: "assets/flags/mn.svg",
+    neighbours: ["China", "Russia"], map: "assets/maps/mn.svg",
+    peoples: {
+      map: "assets/maps/mn-peoples.svg",
+      key: [{ colours: [0], text: "Mongolian" }],
+    },
+    religions: {
+      map: "assets/maps/mn-religions.svg",
+      key: [
+        { religions: [{ name: "Buddhism", share: 51.7 }] },
+        { place: "Bayan-Ölgii", religions: [{ name: "Islam", share: 88.7 }] },
+      ],
+    },
+    headOfState: { title: "Acting President", people: [{ name: "Sandagiin Byambatsogt", photo: "assets/leaders/mn-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Nyam-Osoryn Uchral", photo: "assets/leaders/mn.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Hakuhō Shō", photo: "assets/famous/mn-sportsperson.jpg" },
+      { role: "famousPerson", name: "Genghis Khan", photo: "assets/famous/mn-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "mm", name: "Myanmar", continent: "Asia", capital: "Naypyidaw", population: 51316756, populationYear: 2024, populationSource: "census",
+    language: "Burmese", religion: "Buddhism", currency: "Burmese kyat", currencyCode: "MMK",
+    hdi: 0.614, hdiYear: 2025, gdpPerCapita: 1540.58, gdpYear: 2025, flag: "assets/flags/mm.svg",
+    neighbours: ["Bangladesh", "China", "India", "Laos", "Thailand"], map: "assets/maps/mm.svg",
+    peoples: {
+      map: "assets/maps/mm-peoples.svg",
+      key: [{ colours: [0], text: "Burmese" }],
+    },
+    religions: {
+      map: "assets/maps/mm-religions.svg",
+      key: [
+        { religions: [{ name: "Buddhism", share: 91.7 }] },
+        { place: "Kachin and Kayah", religions: [{ name: "Buddhism", share: 60.4 }, { name: "Christianity", share: 34.8 }] },
+        { place: "Chin", religions: [{ name: "Christianity", share: 85.4 }] },
+        { place: "Rakhine", religions: [{ name: "Buddhism", share: 63.3 }, { name: "Islam", share: 35.1 }] },
+      ],
+    },
+    leader: { title: "President", people: [{ name: "Min Aung Hlaing", photo: "assets/leaders/mm.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Aung La Nsang", photo: "assets/famous/mm-sportsperson.jpg" },
+      { role: "famousPerson", name: "Aung San Suu Kyi", photo: "assets/famous/mm-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "np", name: "Nepal", continent: "Asia", capital: "Kathmandu", population: 29164578, populationYear: 2021, populationSource: "census",
+    language: "Nepali", religion: "Hinduism", currency: "Nepalese rupee", currencyCode: "NPR",
+    hdi: 0.633, hdiYear: 2025, gdpPerCapita: 1535.88, gdpYear: 2025, flag: "assets/flags/np.svg",
+    neighbours: ["China", "India"], map: "assets/maps/np.svg",
+    peoples: {
+      map: "assets/maps/np-peoples.svg",
+      key: [{ colours: [0], text: "Nepali" }],
+    },
+    religions: {
+      map: "assets/maps/np-religions.svg",
+      key: [{ religions: [{ name: "Hinduism", share: 81.2 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "Ram Chandra Paudel", photo: "assets/leaders/np-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Balen Shah", photo: "assets/leaders/np.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Paras Khadka", photo: "assets/famous/np-sportsperson.jpg" },
+      { role: "movieStar", name: "Rajesh Hamal", photo: "assets/famous/np-movie-star.jpg" },
+      { role: "famousPerson", name: "Buddha", wikipedia: "The_Buddha", photo: "assets/famous/np-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "kp", name: "North Korea", continent: "Asia", capital: "Pyongyang", population: 24052231, populationYear: 2008, populationSource: "census",
+    language: "Korean", religion: "Chondoism", currency: "North Korean won", currencyCode: "KPW",
+    hdi: null, hdiYear: null, gdpPerCapita: null, gdpYear: null, flag: "assets/flags/kp.svg",
+    neighbours: ["China", "Russia", "South Korea"], map: "assets/maps/kp.svg",
+    peoples: {
+      map: "assets/maps/kp-peoples.svg",
+      key: [{ colours: [0], text: "Korean" }],
+    },
+    religions: {
+      map: "assets/maps/kp-religions.svg",
+      key: [{ religions: [{ name: "Chondoism", share: 13 }] }],
+    },
+    headOfState: { title: "President of the State Affairs", people: [{ name: "Kim Jong Un", photo: "assets/leaders/kp-head-of-state.jpg" }] },
+    leader: { title: "Premier", people: [{ name: "Pak Thae-song", photo: "assets/leaders/kp.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Rim Jong-sim", photo: "assets/famous/kp-sportsperson.jpg" },
+      { role: "famousPerson", name: "Kim Il Sung", photo: "assets/famous/kp-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "om", name: "Oman", continent: "Asia", capital: "Muscat", population: 4471148, populationYear: 2020, populationSource: "census",
+    language: "Arabic", religion: "Islam", currency: "Omani rial", currencyCode: "OMR",
+    hdi: 0.858, hdiYear: 2025, gdpPerCapita: 19969.64, gdpYear: 2025, flag: "assets/flags/om.svg",
+    neighbours: ["Saudi Arabia", "United Arab Emirates", "Yemen"], map: "assets/maps/om.svg",
+    peoples: {
+      map: "assets/maps/om-peoples.svg",
+      key: [{ colours: [0], text: "Arabic" }],
+    },
+    religions: {
+      map: "assets/maps/om-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 95 }] }],
+    },
+    leader: { title: "Sultan", people: [{ name: "Haitham bin Tariq", photo: "assets/leaders/om.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Ali Al-Habsi", photo: "assets/famous/om-sportsperson.jpg" },
+      { role: "famousPerson", name: "Qaboos bin Said", photo: "assets/famous/om-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "pk", name: "Pakistan", continent: "Asia", capital: "Islamabad", population: 241499431, populationYear: 2023, populationSource: "census",
+    language: "Urdu, English", religion: "Islam", currency: "Pakistani rupee", currencyCode: "PKR",
+    hdi: 0.56, hdiYear: 2025, gdpPerCapita: 1601.09, gdpYear: 2025, flag: "assets/flags/pk.svg",
+    neighbours: ["Afghanistan", "China", "India", "Iran"], map: "assets/maps/pk.svg",
+    peoples: {
+      map: "assets/maps/pk-peoples.svg",
+      key: [
+        { colours: [0], text: "Urdu and English" },
+        { colours: [0, 1], text: "Urdu, English and Sindhi" },
+      ],
+    },
+    religions: {
+      map: "assets/maps/pk-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 96.4 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "Asif Ali Zardari", photo: "assets/leaders/pk-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Shehbaz Sharif", photo: "assets/leaders/pk.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Wasim Akram", photo: "assets/famous/pk-sportsperson.jpg" },
+      { role: "movieStar", name: "Fawad Khan", photo: "assets/famous/pk-movie-star.jpg" },
+      { role: "famousPerson", name: "Malala Yousafzai", photo: "assets/famous/pk-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "ps", name: "Palestine", continent: "Asia", capital: "East Jerusalem", population: 4781248, populationYear: 2017, populationSource: "census",
+    language: "Arabic", religion: "Islam", currency: "Israeli new shekel", currencyCode: "ILS",
+    hdi: 0.688, hdiYear: 2025, gdpPerCapita: 3171.11, gdpYear: 2025, flag: "assets/flags/ps.svg",
+    neighbours: ["Egypt", "Israel", "Jordan"], map: "assets/maps/ps.svg",
+    peoples: {
+      map: "assets/maps/ps-peoples.svg",
+      key: [{ colours: [0], text: "Arabic" }],
+    },
+    religions: {
+      map: "assets/maps/ps-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 98.9 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "Mahmoud Abbas", photo: "assets/leaders/ps-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Mohammad Mustafa", wikipedia: "Mohammad_Mustafa_(politician)", photo: "assets/leaders/ps.jpg" }] },
+    famous: [
+      { role: "movieStar", name: "Hiam Abbass", photo: "assets/famous/ps-movie-star.jpg" },
+      { role: "famousPerson", name: "Mahmoud Darwish", photo: "assets/famous/ps-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "ph", name: "Philippines", continent: "Asia", capital: "Manila", population: 112729484, populationYear: 2024, populationSource: "census",
+    language: "Filipino, English", religion: "Catholicism", currency: "Philippine peso", currencyCode: "PHP",
+    hdi: 0.723, hdiYear: 2025, gdpPerCapita: 4170.72, gdpYear: 2025, flag: "assets/flags/ph.svg",
+    neighbours: [], map: "assets/maps/ph.svg",
+    peoples: {
+      map: "assets/maps/ph-peoples.svg",
+      key: [{ colours: [0], text: "Filipino and English" }],
+    },
+    religions: {
+      map: "assets/maps/ph-religions.svg",
+      key: [
+        { religions: [{ name: "Catholicism", share: 78.8 }] },
+        { place: "Bangsamoro", religions: [{ name: "Islam", share: 90.9 }] },
+      ],
+    },
+    leader: { title: "President", people: [{ name: "Bongbong Marcos", photo: "assets/leaders/ph.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Manny Pacquiao", photo: "assets/famous/ph-sportsperson.jpg" },
+      { role: "movieStar", name: "Dolly de Leon", photo: "assets/famous/ph-movie-star.jpg" },
+      { role: "famousPerson", name: "José Rizal", photo: "assets/famous/ph-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "qa", name: "Qatar", continent: "Asia", capital: "Doha", population: 2846118, populationYear: 2020, populationSource: "census",
+    language: "Arabic", religion: "Islam", currency: "Qatari riyal", currencyCode: "QAR",
+    hdi: 0.898, hdiYear: 2025, gdpPerCapita: 75018.97, gdpYear: 2025, flag: "assets/flags/qa.svg",
+    neighbours: ["Saudi Arabia"], map: "assets/maps/qa.svg",
+    peoples: {
+      map: "assets/maps/qa-peoples.svg",
+      key: [{ colours: [0], text: "Arabic" }],
+    },
+    religions: {
+      map: "assets/maps/qa-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 65.2 }] }],
+    },
+    headOfState: { title: "Emir", people: [{ name: "Tamim bin Hamad Al Thani", photo: "assets/leaders/qa-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Mohammed bin Abdulrahman Al Thani", wikipedia: "Mohammed_bin_Abdulrahman_bin_Jassim_Al_Thani", photo: "assets/leaders/qa.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Mutaz Barshim", wikipedia: "Mutaz_Barsham", photo: "assets/famous/qa-sportsperson.jpg" },
+      { role: "famousPerson", name: "Moza bint Nasser", photo: "assets/famous/qa-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "sa", name: "Saudi Arabia", continent: "Asia", capital: "Riyadh", population: 32175224, populationYear: 2022, populationSource: "census",
+    language: "Arabic", religion: "Islam", currency: "Saudi riyal", currencyCode: "SAR",
+    hdi: 0.922, hdiYear: 2025, gdpPerCapita: 34445.02, gdpYear: 2025, flag: "assets/flags/sa.svg",
+    neighbours: ["Iraq", "Jordan", "Kuwait", "Oman", "Qatar", "United Arab Emirates", "Yemen"], map: "assets/maps/sa.svg",
+    peoples: {
+      map: "assets/maps/sa-peoples.svg",
+      key: [{ colours: [0], text: "Arabic" }],
+    },
+    religions: {
+      map: "assets/maps/sa-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 92.7 }] }],
+    },
+    headOfState: { title: "King", people: [{ name: "Salman", wikipedia: "Salman_of_Saudi_Arabia", photo: "assets/leaders/sa-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Mohammed bin Salman", photo: "assets/leaders/sa.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Salem Al-Dawsari", photo: "assets/famous/sa-sportsperson.jpg" },
+      { role: "movieStar", name: "Ahd Kamel", photo: "assets/famous/sa-movie-star.jpg" },
+      { role: "famousPerson", name: "King Faisal", wikipedia: "Faisal_of_Saudi_Arabia", photo: "assets/famous/sa-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "sg", name: "Singapore", continent: "Asia", capital: "Singapore", population: 5685807, populationYear: 2020, populationSource: "census",
+    language: "English, Malay, Mandarin Chinese, Tamil", religion: "Buddhism", currency: "Singapore dollar", currencyCode: "SGD",
+    hdi: 0.949, hdiYear: 2025, gdpPerCapita: 98813.98, gdpYear: 2025, flag: "assets/flags/sg.svg",
+    neighbours: [], map: "assets/maps/sg.svg",
+    peoples: {
+      map: "assets/maps/sg-peoples.svg",
+      key: [{ colours: [0], text: "English, Malay, Mandarin Chinese and Tamil" }],
+    },
+    religions: {
+      map: "assets/maps/sg-religions.svg",
+      key: [{ religions: [{ name: "Buddhism", share: 31.1 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "Tharman Shanmugaratnam", photo: "assets/leaders/sg-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Lawrence Wong", photo: "assets/leaders/sg.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Joseph Schooling", photo: "assets/famous/sg-sportsperson.jpg" },
+      { role: "movieStar", name: "Fann Wong", photo: "assets/famous/sg-movie-star.jpg" },
+      { role: "famousPerson", name: "Lee Kuan Yew", photo: "assets/famous/sg-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "kr", name: "South Korea", continent: "Asia", capital: "Seoul", population: 51817499, populationYear: 2025, populationSource: "census",
+    language: "Korean", religion: "Christianity", currency: "South Korean won", currencyCode: "KRW",
+    hdi: 0.948, hdiYear: 2025, gdpPerCapita: 36408.31, gdpYear: 2025, flag: "assets/flags/kr.svg",
+    neighbours: ["North Korea"], map: "assets/maps/kr.svg",
+    peoples: {
+      map: "assets/maps/kr-peoples.svg",
+      key: [{ colours: [0], text: "Korean" }],
+    },
+    religions: {
+      map: "assets/maps/kr-religions.svg",
+      key: [{ religions: [{ name: "Christianity", share: 23.8 }] }],
+    },
+    leader: { title: "President", people: [{ name: "Lee Jae Myung", photo: "assets/leaders/kr.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Son Heung-min", photo: "assets/famous/kr-sportsperson.jpg" },
+      { role: "movieStar", name: "Lee Jung-jae", photo: "assets/famous/kr-movie-star.jpg" },
+      { role: "famousPerson", name: "Ban Ki-moon", photo: "assets/famous/kr-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "lk", name: "Sri Lanka", continent: "Asia", capital: "Sri Jayawardenepura Kotte", population: 21781800, populationYear: 2024, populationSource: "census",
+    language: "Sinhala, Tamil", religion: "Buddhism", currency: "Sri Lankan rupee", currencyCode: "LKR",
+    hdi: 0.779, hdiYear: 2025, gdpPerCapita: 5002.08, gdpYear: 2025, flag: "assets/flags/lk.svg",
+    neighbours: [], map: "assets/maps/lk.svg",
+    peoples: {
+      map: "assets/maps/lk-peoples.svg",
+      key: [{ colours: [0], text: "Sinhala and Tamil" }],
+    },
+    religions: {
+      map: "assets/maps/lk-religions.svg",
+      key: [
+        { religions: [{ name: "Buddhism", share: 83.3 }] },
+        { place: "Gampaha and Puttalam", religions: [{ name: "Buddhism", share: 64.7 }, { name: "Christianity", share: 22.7 }] },
+        { place: "Nuwara Eliya", religions: [{ name: "Hinduism", share: 52 }, { name: "Buddhism", share: 38.4 }] },
+        { place: "Jaffna, Kilinochchi, Mullaitivu and Vavuniya", religions: [{ name: "Hinduism", share: 78.3 }] },
+        { place: "Batticaloa", religions: [{ name: "Hinduism", share: 62.9 }, { name: "Islam", share: 27.1 }] },
+        { place: "Ampara", religions: [{ name: "Islam", share: 45.7 }, { name: "Buddhism", share: 37.1 }] },
+        { place: "Trincomalee", religions: [{ name: "Islam", share: 46.5 }, { name: "Hinduism", share: 24.4 }] },
+        { place: "Mannar", religions: [{ name: "Christianity", share: 51.1 }, { name: "Islam", share: 27.4 }] },
+      ],
+    },
+    leader: { title: "President", people: [{ name: "Anura Kumara Dissanayake", photo: "assets/leaders/lk.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Kumar Sangakkara", photo: "assets/famous/lk-sportsperson.jpg" },
+      { role: "movieStar", name: "Jacqueline Fernandez", photo: "assets/famous/lk-movie-star.jpg" },
+      { role: "famousPerson", name: "Sirimavo Bandaranaike", photo: "assets/famous/lk-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "sy", name: "Syria", continent: "Asia", capital: "Damascus", population: 17920844, populationYear: 2004, populationSource: "census",
+    language: "Arabic", religion: "Islam", currency: "Syrian pound", currencyCode: "SYP",
+    hdi: 0.563, hdiYear: 2025, gdpPerCapita: 1056.78, gdpYear: 2022, flag: "assets/flags/sy.svg",
+    neighbours: ["Iraq", "Israel", "Jordan", "Lebanon", "Turkey"], map: "assets/maps/sy.svg",
+    peoples: {
+      map: "assets/maps/sy-peoples.svg",
+      key: [{ colours: [0], text: "Arabic" }],
+    },
+    religions: {
+      map: "assets/maps/sy-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 95.6 }] }],
+    },
+    leader: { title: "President", people: [{ name: "Ahmed al-Sharaa", photo: "assets/leaders/sy.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Omar Al Somah", photo: "assets/famous/sy-sportsperson.jpg" },
+      { role: "movieStar", name: "Ghassan Massoud", photo: "assets/famous/sy-movie-star.jpg" },
+      { role: "famousPerson", name: "Nizar Qabbani", photo: "assets/famous/sy-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "tj", name: "Tajikistan", continent: "Asia", capital: "Dushanbe", population: 9657005, populationYear: 2020, populationSource: "census",
+    language: "Tajik", religion: "Islam", currency: "Tajikistani somoni", currencyCode: "TJS",
+    hdi: 0.735, hdiYear: 2025, gdpPerCapita: 1637.25, gdpYear: 2025, flag: "assets/flags/tj.svg",
+    neighbours: ["Afghanistan", "China", "Kyrgyzstan", "Uzbekistan"], map: "assets/maps/tj.svg",
+    peoples: {
+      map: "assets/maps/tj-peoples.svg",
+      key: [{ colours: [0], text: "Tajik" }],
+    },
+    religions: {
+      map: "assets/maps/tj-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 98.9 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "Emomali Rahmon", photo: "assets/leaders/tj-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Qohir Rasulzoda", photo: "assets/leaders/tj.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Dilshod Nazarov", photo: "assets/famous/tj-sportsperson.jpg" },
+      { role: "famousPerson", name: "Rudaki", photo: "assets/famous/tj-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "th", name: "Thailand", continent: "Asia", capital: "Bangkok", population: 65981659, populationYear: 2010, populationSource: "census",
+    language: "Thai", religion: "Buddhism", currency: "Thai baht", currencyCode: "THB",
+    hdi: 0.796, hdiYear: 2025, gdpPerCapita: 8055.73, gdpYear: 2025, flag: "assets/flags/th.svg",
+    neighbours: ["Cambodia", "Laos", "Malaysia", "Myanmar"], map: "assets/maps/th.svg",
+    peoples: {
+      map: "assets/maps/th-peoples.svg",
+      key: [{ colours: [0], text: "Thai" }],
+    },
+    religions: {
+      map: "assets/maps/th-religions.svg",
+      key: [
+        { religions: [{ name: "Buddhism", share: 97 }] },
+        { place: "Krabi, Phang Nga and Songkhla", religions: [{ name: "Buddhism", share: 73.2 }, { name: "Islam", share: 26.5 }] },
+        { place: "Satun and Yala", religions: [{ name: "Islam", share: 72.9 }, { name: "Buddhism", share: 26.9 }] },
+        { place: "Narathiwat and Pattani", religions: [{ name: "Islam", share: 85.2 }] },
+      ],
+    },
+    headOfState: { title: "King", people: [{ name: "Vajiralongkorn", photo: "assets/leaders/th-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Anutin Charnvirakul", photo: "assets/leaders/th.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Ratchanok Intanon", photo: "assets/famous/th-sportsperson.jpg" },
+      { role: "movieStar", name: "Tony Jaa", photo: "assets/famous/th-movie-star.jpg" },
+      { role: "famousPerson", name: "Bhumibol Adulyadej", photo: "assets/famous/th-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "tr", name: "Turkey", continent: "Asia", capital: "Ankara", population: 84680273, populationYear: 2021, populationSource: "census",
+    language: "Turkish", religion: "Islam", currency: "Turkish lira", currencyCode: "TRY",
+    hdi: 0.864, hdiYear: 2025, gdpPerCapita: 18664.26, gdpYear: 2025, flag: "assets/flags/tr.svg",
+    neighbours: ["Armenia", "Azerbaijan", "Bulgaria", "Georgia", "Greece", "Iran", "Iraq", "Syria"], map: "assets/maps/tr.svg",
+    peoples: {
+      map: "assets/maps/tr-peoples.svg",
+      key: [{ colours: [0], text: "Turkish" }],
+    },
+    religions: {
+      map: "assets/maps/tr-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 95 }] }],
+    },
+    leader: { title: "President", people: [{ name: "Recep Tayyip Erdoğan", photo: "assets/leaders/tr.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Arda Güler", photo: "assets/famous/tr-sportsperson.jpg" },
+      { role: "movieStar", name: "Haluk Bilginer", photo: "assets/famous/tr-movie-star.jpg" },
+      { role: "famousPerson", name: "Mustafa Kemal Atatürk", photo: "assets/famous/tr-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "tm", name: "Turkmenistan", continent: "Asia", capital: "Ashgabat", population: 7057841, populationYear: 2022, populationSource: "census",
+    language: "Turkmen", religion: "Islam", currency: "Turkmenistan manat", currencyCode: "TMT",
+    hdi: 0.761, hdiYear: 2025, gdpPerCapita: 6540.18, gdpYear: 2025, flag: "assets/flags/tm.svg",
+    neighbours: ["Afghanistan", "Iran", "Kazakhstan", "Uzbekistan"], map: "assets/maps/tm.svg",
+    peoples: {
+      map: "assets/maps/tm-peoples.svg",
+      key: [{ colours: [0], text: "Turkmen" }],
+    },
+    religions: {
+      map: "assets/maps/tm-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 94.3 }] }],
+    },
+    leader: { title: "President", people: [{ name: "Serdar Berdimuhamedow", photo: "assets/leaders/tm.jpg" }] },
+    famous: [
+      { role: "famousPerson", name: "Magtymguly Pyragy", photo: "assets/famous/tm-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "ae", name: "United Arab Emirates", continent: "Asia", capital: "Abu Dhabi", population: 4106427, populationYear: 2005, populationSource: "census",
+    language: "Arabic", religion: "Islam", currency: "United Arab Emirates dirham", currencyCode: "AED",
+    hdi: 0.95, hdiYear: 2025, gdpPerCapita: 53364.93, gdpYear: 2025, flag: "assets/flags/ae.svg",
+    neighbours: ["Oman", "Saudi Arabia"], map: "assets/maps/ae.svg",
+    peoples: {
+      map: "assets/maps/ae-peoples.svg",
+      key: [{ colours: [0], text: "Arabic" }],
+    },
+    religions: {
+      map: "assets/maps/ae-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 74.5 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "Mohamed bin Zayed Al Nahyan", photo: "assets/leaders/ae-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Mohammed bin Rashid Al Maktoum", photo: "assets/leaders/ae.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Omar Abdulrahman", photo: "assets/famous/ae-sportsperson.jpg" },
+      { role: "famousPerson", name: "Zayed bin Sultan Al Nahyan", photo: "assets/famous/ae-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "uz", name: "Uzbekistan", continent: "Asia", capital: "Tashkent", population: 39047321, populationYear: 2026, populationSource: "census",
+    language: "Uzbek", religion: "Islam", currency: "Uzbekistani sum", currencyCode: "UZS",
+    hdi: 0.766, hdiYear: 2025, gdpPerCapita: 4562.91, gdpYear: 2025, flag: "assets/flags/uz.svg",
+    neighbours: ["Afghanistan", "Kazakhstan", "Kyrgyzstan", "Tajikistan", "Turkmenistan"], map: "assets/maps/uz.svg",
+    peoples: {
+      map: "assets/maps/uz-peoples.svg",
+      key: [
+        { colours: [0], text: "Uzbek" },
+        { colours: [0, 1], text: "Uzbek and Karakalpak" },
+      ],
+    },
+    religions: {
+      map: "assets/maps/uz-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 96.3 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "Shavkat Mirziyoyev", photo: "assets/leaders/uz-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Abdulla Aripov", photo: "assets/leaders/uz.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Abdukodir Khusanov", photo: "assets/famous/uz-sportsperson.jpg" },
+      { role: "famousPerson", name: "Avicenna", photo: "assets/famous/uz-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "vn", name: "Vietnam", continent: "Asia", capital: "Hanoi", population: 96208984, populationYear: 2019, populationSource: "census",
+    language: "Vietnamese", religion: "Buddhism", currency: "Vietnamese dong", currencyCode: "VND",
+    hdi: 0.769, hdiYear: 2025, gdpPerCapita: 5065.99, gdpYear: 2025, flag: "assets/flags/vn.svg",
+    neighbours: ["Cambodia", "China", "Laos"], map: "assets/maps/vn.svg",
+    peoples: {
+      map: "assets/maps/vn-peoples.svg",
+      key: [{ colours: [0], text: "Vietnamese" }],
+    },
+    religions: {
+      map: "assets/maps/vn-religions.svg",
+      key: [{ religions: [{ name: "Buddhism", share: 13.3 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "Tô Lâm", photo: "assets/leaders/vn-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Lê Minh Hưng", photo: "assets/leaders/vn.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Hoàng Xuân Vinh", photo: "assets/famous/vn-sportsperson.jpg" },
+      { role: "movieStar", name: "Veronica Ngo", wikipedia: "Ngô_Thanh_Vân", photo: "assets/famous/vn-movie-star.jpg" },
+      { role: "famousPerson", name: "Ho Chi Minh", photo: "assets/famous/vn-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "ye", name: "Yemen", continent: "Asia", capital: "Sanaa", population: 19685161, populationYear: 2004, populationSource: "census",
+    language: "Arabic", religion: "Islam", currency: "Yemeni rial", currencyCode: "YER",
+    hdi: 0.487, hdiYear: 2025, gdpPerCapita: 633.89, gdpYear: 2018, flag: "assets/flags/ye.svg",
+    neighbours: ["Oman", "Saudi Arabia"], map: "assets/maps/ye.svg",
+    peoples: {
+      map: "assets/maps/ye-peoples.svg",
+      key: [{ colours: [0], text: "Arabic" }],
+    },
+    religions: {
+      map: "assets/maps/ye-religions.svg",
+      key: [{ religions: [{ name: "Islam", share: 99 }] }],
+    },
+    headOfState: { title: "President of the Presidential Leadership Council", people: [{ name: "Rashad al-Alimi", photo: "assets/leaders/ye-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Shaya al-Zindani", photo: "assets/leaders/ye.jpg" }] },
+    famous: [
+      { role: "famousPerson", name: "Tawakkol Karman", photo: "assets/famous/ye-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "au", name: "Australia", continent: "Oceania", capital: "Canberra", population: 25422788, populationYear: 2021, populationSource: "census",
+    language: "English", religion: "Christianity", currency: "Australian dollar", currencyCode: "AUD",
+    hdi: 0.961, hdiYear: 2025, gdpPerCapita: 65368.76, gdpYear: 2025, flag: "assets/flags/au.svg",
+    neighbours: [], map: "assets/maps/au.svg",
+    peoples: {
+      map: "assets/maps/au-peoples.svg",
+      key: [{ colours: [0], text: "English" }],
+    },
+    religions: {
+      map: "assets/maps/au-religions.svg",
+      key: [{ religions: [{ name: "Christianity", share: 43.9 }] }],
+    },
+    headOfState: { title: "King", people: [{ name: "Charles III", photo: "assets/leaders/gb-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Anthony Albanese", photo: "assets/leaders/au.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Cathy Freeman", photo: "assets/famous/au-sportsperson.jpg" },
+      { role: "movieStar", name: "Hugh Jackman", photo: "assets/famous/au-movie-star.jpg" },
+      { role: "famousPerson", name: "Steve Irwin", photo: "assets/famous/au-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "fj", name: "Fiji", continent: "Oceania", capital: "Suva", population: 884887, populationYear: 2017, populationSource: "census",
+    language: "English, Fijian, Hindi", religion: "Christianity", currency: "Fijian dollar", currencyCode: "FJD",
+    hdi: 0.764, hdiYear: 2025, gdpPerCapita: 6617.40, gdpYear: 2025, flag: "assets/flags/fj.svg",
+    neighbours: [], map: "assets/maps/fj.svg",
+    peoples: {
+      map: "assets/maps/fj-peoples.svg",
+      key: [{ colours: [0], text: "English, Fijian and Hindi" }],
+    },
+    religions: {
+      map: "assets/maps/fj-religions.svg",
+      key: [{ religions: [{ name: "Christianity", share: 69.2 }, { name: "Hinduism", share: 24 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "Naiqama Lalabalavu", photo: "assets/leaders/fj-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Sitiveni Rabuka", photo: "assets/leaders/fj.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Waisale Serevi", photo: "assets/famous/fj-sportsperson.jpg" },
+      { role: "famousPerson", name: "Lala Sukuna", photo: "assets/famous/fj-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "ki", name: "Kiribati", continent: "Oceania", capital: "Tarawa", population: 119438, populationYear: 2024, populationSource: "census",
+    language: "English, Gilbertese", religion: "Catholicism", currency: "Australian dollar", currencyCode: "AUD",
+    hdi: 0.672, hdiYear: 2025, gdpPerCapita: 2804.43, gdpYear: 2025, flag: "assets/flags/ki.svg",
+    neighbours: [], map: "assets/maps/ki.svg",
+    peoples: {
+      map: "assets/maps/ki-peoples.svg",
+      key: [{ colours: [0], text: "English and Gilbertese" }],
+    },
+    religions: {
+      map: "assets/maps/ki-religions.svg",
+      key: [{ religions: [{ name: "Catholicism", share: 58.9 }, { name: "Protestantism", share: 21.2 }] }],
+    },
+    leader: { title: "President", people: [{ name: "Taneti Maamau", photo: "assets/leaders/ki.jpg" }] },
+    famous: [
+      { role: "famousPerson", name: "Anote Tong", photo: "assets/famous/ki-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "mh", name: "Marshall Islands", continent: "Oceania", capital: "Majuro", population: 42418, populationYear: 2021, populationSource: "census",
+    language: "Marshallese, English", religion: "Protestantism", currency: "United States dollar", currencyCode: "USD",
+    hdi: 0.72, hdiYear: 2025, gdpPerCapita: 8355.67, gdpYear: 2025, flag: "assets/flags/mh.svg",
+    neighbours: [], map: "assets/maps/mh.svg",
+    peoples: {
+      map: "assets/maps/mh-peoples.svg",
+      key: [{ colours: [0], text: "Marshallese and English" }],
+    },
+    religions: {
+      map: "assets/maps/mh-religions.svg",
+      key: [{ religions: [{ name: "Protestantism", share: 79.9 }] }],
+    },
+    leader: { title: "President", people: [{ name: "Hilda Heine", photo: "assets/leaders/mh.jpg" }] },
+    famous: [
+      { role: "famousPerson", name: "Kathy Jetn̄il-Kijiner", photo: "assets/famous/mh-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "fm", name: "Micronesia", continent: "Oceania", capital: "Palikir", population: 75817, populationYear: 2023, populationSource: "census",
+    language: "English", religion: "Catholicism", currency: "United States dollar", currencyCode: "USD",
+    hdi: 0.619, hdiYear: 2025, gdpPerCapita: 4525.92, gdpYear: 2025, flag: "assets/flags/fm.svg",
+    neighbours: [], map: "assets/maps/fm.svg",
+    peoples: {
+      map: "assets/maps/fm-peoples.svg",
+      key: [
+        { colours: [0], text: "Chuukese and English" },
+        { colours: [1], text: "Kosraean and English" },
+        { colours: [2], text: "Pohnpeian and English" },
+        { colours: [3], text: "Yapese and English" },
+      ],
+    },
+    religions: {
+      map: "assets/maps/fm-religions.svg",
+      key: [{ religions: [{ name: "Catholicism", share: 52.6 }] }],
+    },
+    leader: { title: "President", people: [{ name: "Wesley Simina", photo: "assets/leaders/fm.jpg" }] },
+    famous: [
+      { role: "famousPerson", name: "Tosiwo Nakayama", photo: "assets/famous/fm-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "nr", name: "Nauru", continent: "Oceania", capital: "Yaren", population: 11680, populationYear: 2021, populationSource: "census",
+    language: "Nauruan, English", religion: "Protestantism", currency: "Australian dollar", currencyCode: "AUD",
+    hdi: 0.693, hdiYear: 2025, gdpPerCapita: 14639.50, gdpYear: 2025, flag: "assets/flags/nr.svg",
+    neighbours: [], map: "assets/maps/nr.svg",
+    peoples: {
+      map: "assets/maps/nr-peoples.svg",
+      key: [{ colours: [0], text: "Nauruan and English" }],
+    },
+    religions: {
+      map: "assets/maps/nr-religions.svg",
+      key: [{ religions: [{ name: "Protestantism", share: 55.5 }] }],
+    },
+    leader: { title: "President", people: [{ name: "David Adeang", photo: "assets/leaders/nr.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Marcus Stephen", photo: "assets/famous/nr-sportsperson.jpg" },
+      { role: "famousPerson", name: "Hammer DeRoburt", photo: "assets/famous/nr-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "nz", name: "New Zealand", continent: "Oceania", capital: "Wellington", population: 4993923, populationYear: 2023, populationSource: "census",
+    language: "English, Māori, New Zealand Sign Language", religion: "Christianity", currency: "New Zealand dollar", currencyCode: "NZD",
+    hdi: 0.941, hdiYear: 2025, gdpPerCapita: 49591.04, gdpYear: 2025, flag: "assets/flags/nz.svg",
+    neighbours: [], map: "assets/maps/nz.svg",
+    peoples: {
+      map: "assets/maps/nz-peoples.svg",
+      key: [{ colours: [0], text: "English, Māori and New Zealand Sign Language" }],
+    },
+    religions: {
+      map: "assets/maps/nz-religions.svg",
+      key: [{ religions: [{ name: "Christianity", share: 32.3 }] }],
+    },
+    headOfState: { title: "King", people: [{ name: "Charles III", photo: "assets/leaders/gb-head-of-state.jpg" }] },
+    leader: { title: "Caretaker Prime Minister", people: [{ name: "Christopher Luxon", photo: "assets/leaders/nz.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Jonah Lomu", photo: "assets/famous/nz-sportsperson.jpg" },
+      { role: "movieStar", name: "Russell Crowe", photo: "assets/famous/nz-movie-star.jpg" },
+      { role: "famousPerson", name: "Edmund Hillary", photo: "assets/famous/nz-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "pw", name: "Palau", continent: "Oceania", capital: "Ngerulmud", population: 16766, populationYear: 2021, populationSource: "census",
+    language: "Palauan, English", religion: "Christianity", currency: "United States dollar", currencyCode: "USD",
+    hdi: 0.818, hdiYear: 2025, gdpPerCapita: 19910.38, gdpYear: 2025, flag: "assets/flags/pw.svg",
+    neighbours: [], map: "assets/maps/pw.svg",
+    peoples: {
+      map: "assets/maps/pw-peoples.svg",
+      key: [{ colours: [0], text: "Palauan and English" }],
+    },
+    religions: {
+      map: "assets/maps/pw-religions.svg",
+      key: [{ religions: [{ name: "Christianity", share: 78.7 }] }],
+    },
+    leader: { title: "President", people: [{ name: "Surangel Whipps Jr.", photo: "assets/leaders/pw.jpg" }] },
+    famous: [
+      { role: "famousPerson", name: "Haruo Remeliik", photo: "assets/famous/pw-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "pg", name: "Papua New Guinea", continent: "Oceania", capital: "Port Moresby", population: 10185363, populationYear: 2024, populationSource: "census",
+    language: "English, Tok Pisin, Hiri Motu", religion: "Protestantism", currency: "Papua New Guinean kina", currencyCode: "PGK",
+    hdi: 0.59, hdiYear: 2025, gdpPerCapita: 3075.92, gdpYear: 2025, flag: "assets/flags/pg.svg",
+    neighbours: ["Indonesia"], map: "assets/maps/pg.svg",
+    peoples: {
+      map: "assets/maps/pg-peoples.svg",
+      key: [{ colours: [0], text: "English, Tok Pisin and Hiri Motu" }],
+    },
+    religions: {
+      map: "assets/maps/pg-religions.svg",
+      key: [{ religions: [{ name: "Protestantism", share: 64.3 }, { name: "Catholicism", share: 26 }] }],
+    },
+    headOfState: { title: "King", people: [{ name: "Charles III", photo: "assets/leaders/gb-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "James Marape", photo: "assets/leaders/pg.jpg" }] },
+    famous: [
+      { role: "famousPerson", name: "Michael Somare", photo: "assets/famous/pg-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "ws", name: "Samoa", continent: "Oceania", capital: "Apia", population: 205557, populationYear: 2021, populationSource: "census",
+    language: "Samoan, English", religion: "Protestantism", currency: "Samoan tālā", currencyCode: "WST",
+    hdi: 0.73, hdiYear: 2025, gdpPerCapita: 5872.78, gdpYear: 2025, flag: "assets/flags/ws.svg",
+    neighbours: [], map: "assets/maps/ws.svg",
+    peoples: {
+      map: "assets/maps/ws-peoples.svg",
+      key: [{ colours: [0], text: "Samoan and English" }],
+    },
+    religions: {
+      map: "assets/maps/ws-religions.svg",
+      key: [{ religions: [{ name: "Protestantism", share: 54.9 }] }],
+    },
+    headOfState: { title: "O le Ao o le Malo", people: [{ name: "Tuimalealiʻifano Vaʻaletoʻa Sualauvi II", photo: "assets/leaders/ws-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Laʻauli Leuatea Schmidt", photo: "assets/leaders/ws.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "David Tua", photo: "assets/famous/ws-sportsperson.jpg" },
+      { role: "famousPerson", name: "Albert Wendt", photo: "assets/famous/ws-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "sb", name: "Solomon Islands", continent: "Oceania", capital: "Honiara", population: 720956, populationYear: 2019, populationSource: "census",
+    language: "English", religion: "Protestantism", currency: "Solomon Islands dollar", currencyCode: "SBD",
+    hdi: 0.598, hdiYear: 2025, gdpPerCapita: 2086.19, gdpYear: 2025, flag: "assets/flags/sb.svg",
+    neighbours: [], map: "assets/maps/sb.svg",
+    peoples: {
+      map: "assets/maps/sb-peoples.svg",
+      key: [{ colours: [0], text: "English" }],
+    },
+    religions: {
+      map: "assets/maps/sb-religions.svg",
+      key: [
+        { religions: [{ name: "Protestantism", share: 79.5 }] },
+        { place: "Choiseul, Guadalcanal, Makira-Ulawa and Malaita", religions: [{ name: "Protestantism", share: 63.4 }, { name: "Catholicism", share: 28.1 }] },
+      ],
+    },
+    headOfState: { title: "King", people: [{ name: "Charles III", photo: "assets/leaders/gb-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Matthew Wale", photo: "assets/leaders/sb.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Benjamin Totori", photo: "assets/famous/sb-sportsperson.jpg" },
+      { role: "famousPerson", name: "Jacob C. Vouza", photo: "assets/famous/sb-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "to", name: "Tonga", continent: "Oceania", capital: "Nukuʻalofa", population: 100179, populationYear: 2021, populationSource: "census",
+    language: "Tongan, English", religion: "Protestantism", currency: "Tongan paʻanga", currencyCode: "TOP",
+    hdi: 0.775, hdiYear: 2025, gdpPerCapita: 6593.00, gdpYear: 2025, flag: "assets/flags/to.svg",
+    neighbours: [], map: "assets/maps/to.svg",
+    peoples: {
+      map: "assets/maps/to-peoples.svg",
+      key: [{ colours: [0], text: "Tongan and English" }],
+    },
+    religions: {
+      map: "assets/maps/to-religions.svg",
+      key: [{ religions: [{ name: "Protestantism", share: 52.3 }] }],
+    },
+    headOfState: { title: "King", people: [{ name: "Tupou VI", photo: "assets/leaders/to-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Fatafehi Fakafānua", photo: "assets/leaders/to.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Pita Taufatofua", photo: "assets/famous/to-sportsperson.jpg" },
+      { role: "famousPerson", name: "Sālote Tupou III", photo: "assets/famous/to-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "tv", name: "Tuvalu", continent: "Oceania", capital: "Funafuti", population: 10643, populationYear: 2022, populationSource: "census",
+    language: "Tuvaluan, English", religion: "Protestantism", currency: "Australian dollar", currencyCode: "AUD",
+    hdi: 0.695, hdiYear: 2025, gdpPerCapita: 7399.08, gdpYear: 2025, flag: "assets/flags/tv.svg",
+    neighbours: [], map: "assets/maps/tv.svg",
+    peoples: {
+      map: "assets/maps/tv-peoples.svg",
+      key: [{ colours: [0], text: "Tuvaluan and English" }],
+    },
+    religions: {
+      map: "assets/maps/tv-religions.svg",
+      key: [{ religions: [{ name: "Protestantism", share: 86 }] }],
+    },
+    headOfState: { title: "King", people: [{ name: "Charles III", photo: "assets/leaders/gb-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Feleti Teo", photo: "assets/leaders/tv.jpg" }] },
+    famous: [
+      { role: "sportsperson", name: "Etimoni Timuani", photo: "assets/famous/tv-sportsperson.jpg" },
+      { role: "famousPerson", name: "Enele Sopoaga", photo: "assets/famous/tv-famous-person.jpg" },
+    ],
+  },
+  {
+    code: "vu", name: "Vanuatu", continent: "Oceania", capital: "Port Vila", population: 300019, populationYear: 2020, populationSource: "census",
+    language: "Bislama, English, French", religion: "Protestantism", currency: "Vanuatu vatu", currencyCode: "VUV",
+    hdi: 0.617, hdiYear: 2025, gdpPerCapita: 4008.73, gdpYear: 2025, flag: "assets/flags/vu.svg",
+    neighbours: [], map: "assets/maps/vu.svg",
+    peoples: {
+      map: "assets/maps/vu-peoples.svg",
+      key: [{ colours: [0], text: "Bislama, English and French" }],
+    },
+    religions: {
+      map: "assets/maps/vu-religions.svg",
+      key: [{ religions: [{ name: "Protestantism", share: 75.1 }] }],
+    },
+    headOfState: { title: "President", people: [{ name: "Nikenike Vurobaravu", photo: "assets/leaders/vu-head-of-state.jpg" }] },
+    leader: { title: "Prime Minister", people: [{ name: "Jotham Napat", photo: "assets/leaders/vu.jpg" }] },
+    famous: [
+      { role: "movieStar", name: "Mungau Dain", photo: "assets/famous/vu-movie-star.jpg" },
+      { role: "famousPerson", name: "Ralph Regenvanu", photo: "assets/famous/vu-famous-person.jpg" },
+    ],
+  },
 ];

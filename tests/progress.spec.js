@@ -11,17 +11,17 @@ async function expectCounts(page, known, learning, newFlags) {
 
 test("The home page is up to date after a test", async ({ page }) => {
   await page.goto("./");
-  await expectCounts(page, "0", "0", "134");
+  await expectCounts(page, "0", "0", "195");
   await page.locator("#quiz-button").click();
   await page.locator("#quiz-country-button").click();
   const { country, options } = await readQuestion(page);
   await page.locator(".quiz-option").nth(options.indexOf(country)).click();
   await page.locator("#quiz-home-button").click();
-  await expectCounts(page, "0", "1", "133");
+  await expectCounts(page, "0", "1", "194");
 
   // The level is remembered.
   await page.reload();
-  await expectCounts(page, "0", "1", "133");
+  await expectCounts(page, "0", "1", "194");
   await page.locator("#flags-button").click();
   const item = page.locator("#flags-groups li", { has: page.locator(".level") });
   await expect(item).toHaveText(country);
@@ -47,12 +47,12 @@ test("Choosing the level in Learn", async ({ page }) => {
   await expect(page.locator("#level-button")).toHaveText("Level 3: I know it");
   await expect(page.locator("#level-button")).toBeFocused();
   await page.locator("#home-button").click();
-  await expectCounts(page, "1", "0", "133");
+  await expectCounts(page, "1", "0", "194");
 
   // Making it new again, on the flags screen.
   await page.locator("#flags-button").click();
   await page.locator('[data-code="es"]').click();
   await page.locator(".level-option", { hasText: "New" }).click();
-  await expect(page.locator("#flags-groups h2")).toHaveText(["New · 134"]);
+  await expect(page.locator("#flags-groups h2")).toHaveText(["New · 195"]);
   await expect(page.locator('[data-code="es"]')).toBeFocused();
 });

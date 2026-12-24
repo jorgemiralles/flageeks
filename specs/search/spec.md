@@ -82,7 +82,7 @@ Each result is made in JavaScript, and `data-code` is the country's `code`:
 | `searchBox` | Country or capital | País o capital |
 | `allContinents` | All | Todos |
 | `removeFilter(continent)` | Europe: show all the countries | Europa: mostrar todos los países |
-| `countryCount(count)` | 134 countries / 1 country / No countries found | 134 países / 1 país / No se ha encontrado ningún país |
+| `countryCount(count)` | 195 countries / 1 country / No countries found | 195 países / 1 país / No se ha encontrado ningún país |
 
 The legend uses the existing `continent` text, and the names of the continents are the ones in `js/spanish.js`.
 

@@ -2,10 +2,10 @@
 import { expect, test } from "@playwright/test";
 import { openCountry, pressArrow } from "./helpers.js";
 
-const COUNTRY_COUNT = 134;
+const COUNTRY_COUNT = 195;
 const APP_FILE_COUNT = 28;
-const PHOTO_COUNT = 529;
-const EXTRA_MAP_COUNT = 268; // A map of peoples and a map of religions per country.
+const PHOTO_COUNT = 772;
+const EXTRA_MAP_COUNT = 390; // A map of peoples and a map of religions per country.
 
 test.describe.configure({ timeout: 90_000 }); // Longer than the wait for the saved files.
 
@@ -106,7 +106,7 @@ test("Flags and maps I have never seen are shown without a connection", async ({
   await loseConnection(context);
   await page.locator("#learn-button").click();
   // The last one is also the last to be saved.
-  for (const name of ["Spain", "Switzerland", "Zimbabwe"]) {
+  for (const name of ["Spain", "Switzerland", "Vanuatu"]) {
     await test.step(name, async () => {
       await openCountry(page, name);
       await expectFlag(page, name);

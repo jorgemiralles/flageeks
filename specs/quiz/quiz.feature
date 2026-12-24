@@ -24,7 +24,7 @@ Feature: Guess the country of a flag, or the flag of a country
     Given I have pressed the "Quiz" button
     When I press the "Guess the country" button
     Then I see the question "Which country has this flag?"
-    And I see the flag of one of the 134 countries
+    And I see the flag of one of the 195 countries
     And I see 4 buttons with the names of 4 different countries
     And one of them is the country of the flag
     And I do not see the "Next flag" button
@@ -231,7 +231,7 @@ Feature: Guess the country of a flag, or the flag of a country
   Scenario: The quiz lets me choose a continent
     Given I have never chosen a continent
     When I press the "Quiz" button
-    Then I see the continents "All", "Africa", "Europe", "North America" and "South America", in this order
+    Then I see the continents "All", "Africa", "Asia", "Europe", "North America", "Oceania" and "South America", in this order
     And "All" is chosen
 
   Scenario Outline: The quiz asks only for flags of the chosen continent
@@ -474,7 +474,7 @@ Feature: Guess the country of a flag, or the flag of a country
   Scenario: Guessing the flag of a country
     Given I have pressed the "Quiz" button
     When I press the "Guess the flag" button
-    Then I see a question such as "Which is the flag of Spain?", with one of the 134 countries
+    Then I see a question such as "Which is the flag of Spain?", with one of the 195 countries
     And I see 4 buttons with the flags of 4 different countries, without their names
     And one of them is the flag of the country in the question
     And I do not see the "Next country" button

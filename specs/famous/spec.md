@@ -47,6 +47,19 @@ A new `famousName` map gives the Spanish names that differ, taken from the title
 | Mother Teresa | Teresa de Calcuta |
 | Maria Sharapova | María Sharápova |
 | Taras Shevchenko | Tarás Shevchenko |
+| Prince Abdul Mateen | Príncipe Abdul Mateen |
+| Confucius | Confucio |
+| Omar Khayyam | Omar Jayam |
+| Yitzhak Rabin | Isaac Rabin |
+| Queen Rania | Reina Rania |
+| Gennady Golovkin | Guennadi Golovkin |
+| Chinghiz Aitmatov | Chinguiz Aitmátov |
+| Kahlil Gibran | Yibrán Jalil Yibrán |
+| Genghis Khan | Gengis Kan |
+| Buddha | Buda |
+| King Faisal | Rey Fáisal |
+| Rudaki | Rudakí |
+| Avicenna | Avicena |
 
 Every other name is the same in both languages.
 
@@ -211,6 +224,67 @@ The other countries, in the order of `COUNTRIES` (— means the role is left out
 | Uganda | Joshua Cheptegei | — | Bobi Wine |
 | Zambia | Barbra Banda | — | Kenneth Kaunda |
 | Zimbabwe | Kirsty Coventry | Danai Gurira | Tsitsi Dangarembga |
+| Afghanistan | Rashid Khan | Leena Alam | Khaled Hosseini |
+| Armenia | Henrikh Mkhitaryan | Frunzik Mkrtchyan | Charles Aznavour |
+| Azerbaijan | Rafael Aghayev | Rasim Balayev | Lotfi A. Zadeh |
+| Bahrain | Winfred Yavi | — | Nabeel Rajab |
+| Bangladesh | Shakib Al Hasan | Shakib Khan | Muhammad Yunus |
+| Bhutan | Chencho Gyeltshen | — | Khyentse Norbu |
+| Brunei | — | — | Prince Abdul Mateen |
+| Cambodia | Sorn Seavmey | Haing S. Ngor | Rithy Panh |
+| China | Yao Ming | Jackie Chan | Confucius |
+| East Timor | — | — | Nicolau Lobato |
+| Georgia | Khvicha Kvaratskhelia | Merab Ninidze | Shota Rustaveli |
+| India | Sachin Tendulkar | Shah Rukh Khan | Mahatma Gandhi |
+| Indonesia | Susi Susanti | Iko Uwais | Sukarno |
+| Iran | Ali Daei | Golshifteh Farahani | Omar Khayyam |
+| Iraq | Younis Mahmoud | — | Zaha Hadid |
+| Israel | Deni Avdija | Gal Gadot | Yitzhak Rabin |
+| Japan | Shohei Ohtani | Ken Watanabe | Hayao Miyazaki |
+| Jordan | Ahmad Abughaush | Saba Mubarak | Queen Rania |
+| Kazakhstan | Gennady Golovkin | Samal Yeslyamova | Abai Qunanbaiuly |
+| Kuwait | Fehaid Al-Deehani | Abdulhussain Abdulredha | Sabah Al-Ahmad Al-Sabah |
+| Kyrgyzstan | Valentina Shevchenko | Suimenkul Chokmorov | Chinghiz Aitmatov |
+| Laos | Billy Ketkeophomphone | — | Souphanouvong |
+| Lebanon | Rony Seikaly | Nadine Labaki | Kahlil Gibran |
+| Malaysia | Lee Chong Wei | Michelle Yeoh | Mahathir Mohamad |
+| Maldives | Ali Ashfaq | — | Mohamed Nasheed |
+| Mongolia | Hakuhō Shō | — | Genghis Khan |
+| Myanmar | Aung La Nsang | — | Aung San Suu Kyi |
+| Nepal | Paras Khadka | Rajesh Hamal | Buddha |
+| North Korea | Rim Jong-sim | — | Kim Il Sung |
+| Oman | Ali Al-Habsi | — | Qaboos bin Said |
+| Pakistan | Wasim Akram | Fawad Khan | Malala Yousafzai |
+| Palestine | — | Hiam Abbass | Mahmoud Darwish |
+| Philippines | Manny Pacquiao | Dolly de Leon | José Rizal |
+| Qatar | Mutaz Barshim | — | Moza bint Nasser |
+| Saudi Arabia | Salem Al-Dawsari | Ahd Kamel | King Faisal |
+| Singapore | Joseph Schooling | Fann Wong | Lee Kuan Yew |
+| South Korea | Son Heung-min | Lee Jung-jae | Ban Ki-moon |
+| Sri Lanka | Kumar Sangakkara | Jacqueline Fernandez | Sirimavo Bandaranaike |
+| Syria | Omar Al Somah | Ghassan Massoud | Nizar Qabbani |
+| Tajikistan | Dilshod Nazarov | — | Rudaki |
+| Thailand | Ratchanok Intanon | Tony Jaa | Bhumibol Adulyadej |
+| Turkey | Arda Güler | Haluk Bilginer | Mustafa Kemal Atatürk |
+| Turkmenistan | — | — | Magtymguly Pyragy |
+| United Arab Emirates | Omar Abdulrahman | — | Zayed bin Sultan Al Nahyan |
+| Uzbekistan | Abdukodir Khusanov | — | Avicenna |
+| Vietnam | Hoàng Xuân Vinh | Veronica Ngo | Ho Chi Minh |
+| Yemen | — | — | Tawakkol Karman |
+| Australia | Cathy Freeman | Hugh Jackman | Steve Irwin |
+| Fiji | Waisale Serevi | — | Lala Sukuna |
+| Kiribati | — | — | Anote Tong |
+| Marshall Islands | — | — | Kathy Jetn̄il-Kijiner |
+| Micronesia | — | — | Tosiwo Nakayama |
+| Nauru | Marcus Stephen | — | Hammer DeRoburt |
+| New Zealand | Jonah Lomu | Russell Crowe | Edmund Hillary |
+| Palau | — | — | Haruo Remeliik |
+| Papua New Guinea | — | — | Michael Somare |
+| Samoa | David Tua | — | Albert Wendt |
+| Solomon Islands | Benjamin Totori | — | Jacob C. Vouza |
+| Tonga | Pita Taufatofua | — | Sālote Tupou III |
+| Tuvalu | Etimoni Timuani | — | Enele Sopoaga |
+| Vanuatu | — | Mungau Dain | Ralph Regenvanu |
 
 ### Sources
 

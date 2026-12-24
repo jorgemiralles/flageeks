@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200">
+  <g id="religions">
+    <path fill="var(--religion-protestantism)" stroke="var(--map-line)" stroke-width=".7" stroke-linejoin="round" d="M74.9 110.8L102.3 177.4L168.1 190L204.8 152.8L225.1 89.9L217.2 32.2L168.1 10L93.7 38.6z"/>
+  </g>
+</svg>

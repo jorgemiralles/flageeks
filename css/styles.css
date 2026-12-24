@@ -42,6 +42,11 @@
   --religion-islam: light-dark(#0a361b, #043a1a);
   --religion-hinduism: light-dark(#ba601c, #bf631d);
   --religion-traditional-religions: light-dark(#d63c70, #d94276);
+  --religion-buddhism: light-dark(#a3e6e0, #a9efe8);
+  --religion-judaism: light-dark(#a9cdf7, #bcdcff);
+  --religion-sikhism: light-dark(#14286e, #0e2370);
+  --religion-oriental-orthodoxy: light-dark(#5e1220, #6e1024);
+  --religion-chondoism: light-dark(#4f8f3a, #62a84b);
 }
 
 :root[data-theme="light"] {
@@ -791,6 +796,17 @@ img.loading {
 /* On the maps of religions, the stripe of the main religion is twice as wide as the second one. */
 #religions-key .swatch.colours-2 {
   background: repeating-linear-gradient(-45deg, var(--swatch-1) 0 4px, var(--swatch-2) 4px 6px);
+}
+
+/* Both are light, so there is a line between them, as on the map. */
+#religions-key .swatch.colours-2[style*="buddhism"][style*="christianity"] {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--swatch-1) 0 4px,
+    var(--map-line) 4px 5px,
+    var(--swatch-2) 5px 7px,
+    var(--map-line) 7px 8px
+  );
 }
 
 .card .swatch.colours-3 {

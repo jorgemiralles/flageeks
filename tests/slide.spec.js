@@ -24,7 +24,7 @@ const ghost = (page) => page.locator(".ghost");
 async function startLearning(page, country) {
   await page.locator("#learn-button").click();
   if (country === "Spain") await pressArrow(page, "#next");
-  if (country === "Zimbabwe") await pressArrow(page, "#prev");
+  if (country === "Vanuatu") await pressArrow(page, "#prev");
   await expect(name(page)).toHaveText(country);
   await expect(ghost(page)).toHaveCount(0);
 }
@@ -101,7 +101,7 @@ test("Swiping moves between countries", async ({ page }) => {
   const right = await captureSlide(page, () => swipeRight(page));
   expectSlide(right, { current: "Spain", out: "right", next: "Argentina", from: "left" });
   await swipeRight(page);
-  await expect(name(page)).toHaveText("Zimbabwe");
+  await expect(name(page)).toHaveText("Vanuatu");
   await swipeLeft(page);
   await expect(name(page)).toHaveText("Argentina");
 });

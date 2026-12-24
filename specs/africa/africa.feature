@@ -5,7 +5,7 @@ Feature: Learn the countries of Africa
 
   Scenario: The African countries follow the American ones in alphabetical order
     Given I am learning "Venezuela"
-    When I press the next arrow until I see "Argentina"
+    When I press the next arrow until I see "Afghanistan"
     Then I see these names, in order:
       | Algeria                          |
       | Angola                           |
@@ -60,7 +60,7 @@ Feature: Learn the countries of Africa
       | Uganda                           |
       | Zambia                           |
       | Zimbabwe                         |
-    And I have seen 134 different countries in the whole app, with "Ghana" only once
+    And I have seen "Ghana" only once in the whole app
 
   Scenario: Every African country shows its continent
     Given I am learning "Venezuela"

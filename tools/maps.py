@@ -46,6 +46,7 @@ NATURAL_EARTH_NAMES = {
     "Eswatini": "eSwatini",
     "São Tomé and Príncipe": "São Tomé and Principe",
     "Tanzania": "United Republic of Tanzania",
+    "Micronesia": "Federated States of Micronesia",
 }
 
 # Long names that take two lines.
@@ -88,6 +89,23 @@ TWO_LINES = {
     "Sierra Leona": ["Sierra", "Leona"],
     "Sáhara Occidental": ["Sáhara", "Occidental"],
     "Santo Tomé y Príncipe": ["Santo Tomé", "y Príncipe"],
+    "East Timor": ["East", "Timor"],
+    "North Korea": ["North", "Korea"],
+    "Saudi Arabia": ["Saudi", "Arabia"],
+    "South Korea": ["South", "Korea"],
+    "United Arab Emirates": ["United Arab", "Emirates"],
+    "Marshall Islands": ["Marshall", "Islands"],
+    "New Zealand": ["New", "Zealand"],
+    "Papua New Guinea": ["Papua", "New Guinea"],
+    "Solomon Islands": ["Solomon", "Islands"],
+    "Corea del Norte": ["Corea", "del Norte"],
+    "Arabia Saudí": ["Arabia", "Saudí"],
+    "Corea del Sur": ["Corea", "del Sur"],
+    "Emiratos Árabes Unidos": ["Emiratos", "Árabes Unidos"],
+    "Islas Marshall": ["Islas", "Marshall"],
+    "Nueva Zelanda": ["Nueva", "Zelanda"],
+    "Papúa Nueva Guinea": ["Papúa", "Nueva Guinea"],
+    "Islas Salomón": ["Islas", "Salomón"],
 }
 
 # Adjustments for each country. All are optional. Positions are in map units (300 x 200).
@@ -100,6 +118,8 @@ TWO_LINES = {
 #   font:   size of the names (1)
 #   tol:    simplification of the outlines (0.3)
 #   speck:  smallest island drawn in other countries (0.15)
+#   reach:  degrees of the world around the country that are drawn, across and up (60 and 35)
+#   dots:   radius of the dots that are drawn in the place of the country's smaller islands, so that they can be seen
 SETTINGS = {
     "Argentina": {"fill": 0.85, "shift": [0, 8], "at": {"Argentina": [140, 78], "Bolivia": [142, 11], "Brazil": [226, 34], "Chile": [80, 96], "Paraguay": [171, 31], "Uruguay": [219, 88]}},
     "Spain": {"at": {"Spain": [138, 94], "Andorra": [194, 43], "France": [200, 17], "Morocco": [122, 182], "Portugal": [44, 100]}},
@@ -136,6 +156,19 @@ SETTINGS = {
     "Mauritius": {"min": 200},
     "São Tomé and Príncipe": {"near": 5, "fill": 0.6, "at": {"São Tomé and Príncipe": [182, 128]}},
     "Seychelles": {"near": 2, "fill": 0.7, "at": {"Seychelles": [190, 140]}},
+    "Indonesia": {"near": 1, "fill": 0.9},
+    "Philippines": {"near": 1, "fill": 0.8},
+    "Vanuatu": {"near": 5, "fill": 0.88, "at": {"Vanuatu": [96, 120]}},
+    "Malaysia": {"near": 2, "fill": 0.75, "shift": [0, 10]},
+    "Solomon Islands": {"near": 2.5, "fill": 0.85, "speck": 0.05, "at": {"Solomon Islands": [110, 135]}},
+    "Tonga": {"near": 6, "fill": 0.85, "at": {"Tonga": [185, 110]}},
+    "China": {"reach": (90, 45), "fill": 0.58, "shift": [22, 2], "font": 0.9, "at": {"Kazakhstan": [82, 50], "Kyrgyzstan": [36, 74], "Tajikistan": [33, 88], "Afghanistan": [36, 102], "Pakistan": [30, 118], "Nepal": [56, 158], "India": [84, 142], "Bhutan": [82, 172], "Myanmar": [112, 184]}},
+    "Kiribati": {"near": 100, "fill": 0.86, "dots": 2.2, "tol": 0.2, "at": {"Kiribati": [150, 78]}},
+    "Marshall Islands": {"near": 100, "fill": 0.8, "dots": 2.2, "tol": 0.2, "at": {"Marshall Islands": [215, 82]}},
+    "Micronesia": {"near": 100, "fill": 0.86, "dots": 2.2, "tol": 0.2, "at": {"Micronesia": [95, 126]}},
+    "Tuvalu": {"near": 100, "fill": 0.75, "dots": 2.2, "tol": 0.2, "at": {"Tuvalu": [108, 160]}},
+    "Maldives": {"near": 100, "fill": 0.86, "dots": 1.5, "tol": 0.2, "min": 1200, "at": {"Maldives": [200, 100]}},
+    "Palau": {"near": 100, "fill": 0.8, "dots": 2, "tol": 0.2, "at": {"Palau": [186, 62]}},
 }
 
 FRAME_WIDTH, FRAME_HEIGHT = 300, 200
@@ -319,6 +352,20 @@ def draw_name(name, position, is_country, em, font):
     )
 
 
+def add_dots(area, radius):
+    """Draws a dot in the place of every island that is smaller than it."""
+    smallest = math.pi * radius**2
+    return unary_union([p if p.area > smallest else p.representative_point().buffer(radius, 4) for p in polygons(area)])
+
+
+def nearby(lon, lat, reach=(60, 35)):
+    """The part of the world that can be in a frame, in one or two boxes when it crosses the 180th meridian."""
+    across, up = reach
+    bottom, top = max(-89, lat - up), min(89, lat + up)
+    boxes = [box(max(-180, lon - across + turn), bottom, min(180, lon + across + turn), top) for turn in (-360, 0, 360) if -180 < lon + across + turn and lon - across + turn < 180]
+    return unary_union(boxes)
+
+
 def make_frame(name, world, settings):
     """Chooses the projection and the frame around the main territory of a country."""
     parts = polygons(world[natural_earth_name(name)])
@@ -361,7 +408,7 @@ def draw_map(name, neighbour_names, world, kosovo_line, spanish_names):
     if is_russia:
         region = box(-180, 5, 180, 89)
     else:
-        region = box(lon - 60, max(-89, lat - 35), lon + 60, min(89, lat + 35))
+        region = nearby(lon, lat, settings.get("reach", (60, 35)))
     frame = box(-2, -2, FRAME_WIDTH + 2, FRAME_HEIGHT + 2)  # A little more, to hide the cut edges.
     visible = {}
     for key, area in world.items():
@@ -371,6 +418,8 @@ def draw_map(name, neighbour_names, world, kosovo_line, spanish_names):
         area = to_frame(area).buffer(0)
         if key == own_key and is_russia:
             area = area.buffer(0.15).buffer(-0.15)  # Join the two halves.
+        if key == own_key and "dots" in settings:
+            area = add_dots(area, settings["dots"])
         area = area.intersection(frame)
         if area.is_empty:
             continue
@@ -399,7 +448,7 @@ def draw_map(name, neighbour_names, world, kosovo_line, spanish_names):
     def draw_names(language, translations, fixed):
         positions = place_names({
             n: find_positions(
-                translations.get(n, n), area.intersection(inner), n == name, is_small,
+                translations.get(n, n), area.intersection(inner), n == name, is_small or "dots" in settings,
                 country, neighbours, land, circle, em, fixed.get(n),
             )
             for n, area in areas.items()
@@ -515,6 +564,41 @@ LANGUAGE_AREAS = {
     "Nicaragua": [((0, 1), ["Atlántico Norte", "Atlántico Sur"])],
     "United States": [((1,), ["Hawaii"]), ((2,), ["Alaska"]), ((3,), ["South Dakota"])],
     "Ethiopia": [((1,), ["Oromiya"]), ((2,), ["Somali"]), ((3,), ["Tigray"]), ((4,), ["Afar"]), ((1, 5), ["Harari People"]), ((0, 1), ["Dire Dawa"])],
+    "China": [
+        ((0, 1), ["Xinjiang"]),
+        ((0, 2), ["Xizang"]),
+        ((0, 3), ["Inner Mongol"]),
+        ((0, 4), ["Guangxi"]),
+    ],
+    "Georgia": [
+        ((0, 1), ["Abkhazia"]),
+    ],
+    "India": [
+        ((1,), ["West Bengal", "Tripura"]),
+        ((2,), ["Andhra Pradesh", "Telangana"]),
+        ((3,), ["Maharashtra"]),
+        ((4,), ["Tamil Nadu", "Puducherry"]),
+        ((5,), ["Karnataka"]),
+        ((6,), ["Gujarat", "Dadra and Nagar Haveli and Daman and Diu"]),
+        ((7,), ["Kerala", "Lakshadweep", "Odisha", "Punjab", "Chandigarh", "Assam", "Goa", "Jammu and Kashmir", "Ladakh", "Sikkim", "Arunachal Pradesh", "Nagaland", "Manipur", "Mizoram", "Meghalaya"]),
+    ],
+    "Iraq": [
+        ((1, 0), ["region:Kurdistan"]),
+    ],
+    "Malaysia": [
+        ((0, 1), ["Sarawak"]),
+    ],
+    "Pakistan": [
+        ((0, 1), ["Sind"]),
+    ],
+    "Uzbekistan": [
+        ((0, 1), ["Karakalpakstan"]),
+    ],
+    "Micronesia": [
+        ((1,), ["Kosrae"]),
+        ((2,), ["Pohnpei"]),
+        ((3,), ["Yap"]),
+    ],
 }
 # Names of countries in Natural Earth admin 1, where they are different.
 PROVINCE_COUNTRIES = {"Guinea-Bissau": "Guinea Bissau", "North Macedonia": "Macedonia"}
@@ -627,7 +711,10 @@ def cut_areas(name, world, provinces, kosovo, parts, rest_key):
                 placed = placed.difference(CANARIES).union(inset)
         if is_russia:
             placed = placed.buffer(0.15).buffer(-0.15)  # Join the two halves.
-        return placed.buffer(0).intersection(frame)
+        placed = placed.buffer(0)
+        if "dots" in settings:
+            placed = add_dots(placed, settings["dots"])
+        return placed.intersection(frame)
 
     # The coasts are simplified first, as on the country map; the regions are cut out of that outline,
     # and the last area takes the rest of it.
@@ -649,7 +736,7 @@ def cut_areas(name, world, provinces, kosovo, parts, rest_key):
     if is_russia:
         region = box(-180, 5, 180, 89)
     else:
-        region = box(lon - 60, max(-89, lat - 35), lon + 60, min(89, lat + 35))
+        region = nearby(lon, lat, settings.get("reach", (60, 35)))
     land = []
     for key, area in world.items():
         if key == own_key or (name == "Finland" and key == "Aland"):
@@ -679,6 +766,9 @@ def draw_base(group, land, has_canaries):
     return svg
 
 
+LIGHT_PAIR = {"Buddhism", "Christianity"}  # Two light colours: their stripes have a line between them.
+
+
 def draw_areas(group, areas, land, has_canaries, variable, wide_first=False, borders=False):
     """Draws areas in their colours, with stripes where they have several: [(colours, shape)].
 
@@ -696,15 +786,19 @@ def draw_areas(group, areas, land, has_canaries, variable, wide_first=False, bor
     for colour, shapes in sorted(fills.items()):
         svg.append(f'    <path fill="var({variable(colour)})" {AREA_STYLE} d="{outline(shapes)}"/>')
     # Then the stripes, and the borders again over them.
-    bands, striped = {}, []
+    bands, striped, light = {}, [], []
     for colours, area in areas:
         if len(colours) > 1:
             striped.append(area)
             bands_of_area = stripes(area, (colours[0], *colours), 2) if wide_first else stripes(area, colours)
             for colour, band in bands_of_area.items():
                 bands.setdefault(colour, []).append(band)
+            if LIGHT_PAIR == set(colours):
+                light.extend(bands_of_area.values())
     for colour, shapes in sorted(bands.items()):
         svg.append(f'    <path fill="var({variable(colour)})" d="{path_data(unary_union(shapes))}"/>')
+    if light:
+        svg.append(f'    <path fill="none" stroke="var(--map-line)" stroke-width=".4" d="{path_data(unary_union(light))}"/>')
     if striped:
         svg.append(f'    <path fill="none" {AREA_STYLE} d="{outline(striped)}"/>')
     svg.append("  </g>")
@@ -714,7 +808,10 @@ def draw_areas(group, areas, land, has_canaries, variable, wide_first=False, bor
 def draw_peoples(name, world, provinces, kosovo):
     """Draws assets/maps/<code>-peoples.svg: the official languages of a country, by area."""
     cleaned, land, has_canaries = cut_areas(name, world, provinces, kosovo, LANGUAGE_AREAS.get(name, []), (0,))
-    return draw_areas("languages", cleaned, land, has_canaries, lambda colour: f"--lang-{colour}")
+    svg = draw_areas("languages", cleaned, land, has_canaries, lambda colour: f"--lang-{colour}")
+    if "dots" in SETTINGS.get(name, {}):  # In the dark theme, the first colour is too close to that of the sea.
+        svg = svg.replace('stroke="var(--map-line)"', 'stroke="var(--muted)"')
+    return svg
 
 
 # The regions of each line of the key of the maps of religions, in the order of js/countries.js, as in LANGUAGE_AREAS.
@@ -888,6 +985,78 @@ RELIGION_AREAS = {
         None,
         ["Eastern", "Western"],
     ],
+    "Georgia": [
+        None,
+        ["Ajaria", "Kvemo Kartli"],
+        ["Samtskhe-Javakheti"],
+    ],
+    "India": [
+        None,
+        ["Jammu and Kashmir", "Ladakh"],
+        ["Lakshadweep"],
+        ["Punjab"],
+        ["Assam", "Kerala", "West Bengal"],
+        ["Andaman and Nicobar", "Goa", "Manipur"],
+        ["Sikkim"],
+        ["Arunachal Pradesh"],
+        ["Meghalaya", "Mizoram", "Nagaland"],
+    ],
+    "Indonesia": [
+        None,
+        ["Bali"],
+        ["Nusa Tenggara Timur", "Papua"],
+        ["Sulawesi Utara", "Papua Barat"],
+        ["Maluku", "Maluku Utara", "Sumatera Utara", "Kalimantan Barat"],
+    ],
+    "Israel": [
+        None,
+        ["Haifa", "Jerusalem", "HaZafon"],
+    ],
+    "Kazakhstan": [
+        None,
+        ["Aqmola", "East Kazakhstan", "Qaraghandy", "Pavlodar"],
+        ["Qostanay", "North Kazakhstan"],
+    ],
+    "Malaysia": [
+        None,
+        ["Selangor", "Kuala Lumpur", "Johor", "Perak", "Pulau Pinang"],
+        ["Sabah"],
+        ["Sarawak"],
+    ],
+    "Mongolia": [
+        None,
+        ["Bayan-Ölgiy"],
+    ],
+    "Myanmar": [
+        None,
+        ["Kachin", "Kayah"],
+        ["Chin"],
+        ["Rakhine"],
+    ],
+    "Philippines": [
+        None,
+        ["region:Autonomous Region in Muslim Mindanao (ARMM)"],
+    ],
+    "Sri Lanka": [
+        None,
+        ["Gampaha", "Puttalama"],
+        ["Nuvara Ĕliya"],
+        ["Yāpanaya", "Kilinŏchchi", "Mulativ", "Vavuniyāva"],
+        ["Maḍakalapuva"],
+        ["Ampāra"],
+        ["Trikuṇāmalaya"],
+        ["Mannārama"],
+    ],
+    "Thailand": [
+        None,
+        ["Krabi", "Phangnga", "Songkhla"],
+        ["Satun", "Yala"],
+        ["Narathiwat", "Pattani"],
+    ],
+    "Solomon Islands": [
+        None,
+        ["Choiseul", "Guadalcanal", "Makira", "Malaita"],
+    ],
 }
 
 
@@ -925,6 +1094,9 @@ def main():
     world["Brazil"] = world["Brazil"].union(world.pop("Brazilian Island"))  # Disputed with Uruguay.
     standard = read_shapes(STANDARD_FILE)
     world["Sudan"] = standard["Sudan"]  # With Abyei, which the other edition leaves empty.
+    # The Golan Heights are in Syria for the United Nations. The other edition leaves them empty.
+    golan = standard["Israel"].difference(world["Israel"].buffer(0.001)).intersection(box(35.5, 32.6, 36, 33.4))
+    world["Syria"] = world["Syria"].union(golan.buffer(0.002)).difference(unary_union([world["Israel"], world["Jordan"], world["Lebanon"]]))
     kosovo = standard["Kosovo"]
     kosovo_line = kosovo.boundary.intersection(world["Republic of Serbia"].buffer(-0.01))
     if kosovo_line.geom_type != "LineString":

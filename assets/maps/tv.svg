@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200">
+  <g id="map">
+    <path class="country" fill="var(--map-country)" stroke="var(--map-line)" stroke-width=".7" stroke-linejoin="round" d="M223.4 170.3L222.2 171.5L222.2 173.2L223.3 174.3L223.4 175.4L223.9 176.1L224.6 176.6L226.3 176.6L227.5 175.4L227.5 173.7L226.4 172.6L226.3 171.5L225.8 170.8L225.1 170.3zM197.7 135.9L196.1 136.6L195.5 138.1L196.1 139.7L197.7 140.3L199.3 139.7L199.9 138.1L199.3 136.6zM176.9 94.8L175.4 95.4L174.7 97L175.4 98.5L176.9 99.2L178.5 98.5L179.1 97L178.5 95.4zM165 117.6L163.4 118.3L162.8 119.8L163.4 121.4L165 122L166.5 121.4L167.2 119.8L166.5 118.3zM123.5 40.2L121.9 40.8L121.3 42.4L121.9 43.9L123.5 44.6L125.1 43.9L125.7 42.4L125.1 40.8zM115.8 83.4L114.3 84.1L113.6 85.6L114.3 87.2L115.8 87.8L117.4 87.2L118 85.6L117.4 84.1zM82.3 47.7L80.8 48.4L80.1 49.9L80.8 51.5L82.3 52.1L83.9 51.5L84.5 49.9L83.9 48.4zM75 23.3L73.4 23.9L72.8 25.5L73.4 27.1L75 27.7L76.5 27.1L77.2 25.5L76.5 23.9z"/>
+  </g>
+  <g id="names-en">
+    <text x="108.0" y="164.3" text-anchor="middle" fill="var(--text)" stroke="var(--map-sea)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" font-weight="700">Tuvalu</text>
+  </g>
+  <g id="names-es">
+    <text x="108.0" y="164.3" text-anchor="middle" fill="var(--text)" stroke="var(--map-sea)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" font-weight="700">Tuvalu</text>
+  </g>
+</svg>

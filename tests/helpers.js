@@ -24,6 +24,16 @@ export const NAMES = {
   na: "Namibia", ne: "Niger", ng: "Nigeria", rw: "Rwanda", sc: "Seychelles", sd: "Sudan", sl: "Sierra Leone",
   sn: "Senegal", so: "Somalia", ss: "South Sudan", st: "São Tomé and Príncipe", sz: "Eswatini", td: "Chad",
   tg: "Togo", tn: "Tunisia", tz: "Tanzania", ug: "Uganda", za: "South Africa", zm: "Zambia", zw: "Zimbabwe",
+  ae: "United Arab Emirates", af: "Afghanistan", am: "Armenia", az: "Azerbaijan", bd: "Bangladesh", bh: "Bahrain",
+  bn: "Brunei", bt: "Bhutan", cn: "China", ge: "Georgia", id: "Indonesia", il: "Israel", in: "India", iq: "Iraq",
+  ir: "Iran", jo: "Jordan", jp: "Japan", kg: "Kyrgyzstan", kh: "Cambodia", kp: "North Korea", kr: "South Korea",
+  kw: "Kuwait", kz: "Kazakhstan", la: "Laos", lb: "Lebanon", lk: "Sri Lanka", mm: "Myanmar", mn: "Mongolia",
+  mv: "Maldives", my: "Malaysia", np: "Nepal", om: "Oman", ph: "Philippines", pk: "Pakistan", ps: "Palestine",
+  qa: "Qatar", sa: "Saudi Arabia", sg: "Singapore", sy: "Syria", th: "Thailand", tj: "Tajikistan", tl: "East Timor",
+  tm: "Turkmenistan", tr: "Turkey", uz: "Uzbekistan", vn: "Vietnam", ye: "Yemen",
+  au: "Australia", fj: "Fiji", fm: "Micronesia", ki: "Kiribati", mh: "Marshall Islands", nr: "Nauru",
+  nz: "New Zealand", pg: "Papua New Guinea", pw: "Palau", sb: "Solomon Islands", to: "Tonga", tv: "Tuvalu",
+  vu: "Vanuatu", ws: "Samoa",
 };
 
 /** Opens the menu screen from the home screen. */

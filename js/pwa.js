@@ -25,7 +25,7 @@ async function saveImages() {
       map,
       peoples.map,
       religions.map,
-      ...(headOfState?.people ?? []).map(({ photo }) => photo),
+      ...(headOfState?.people ?? []).flatMap(({ photo }) => photo ?? []),
       ...leader.people.flatMap(({ photo }) => photo ?? []),
       ...famous.map(({ photo }) => photo),
     ]),

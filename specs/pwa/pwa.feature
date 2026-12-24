@@ -37,7 +37,7 @@ Feature: Install the app and use it offline
       | name        |
       | Spain       |
       | Switzerland |
-      | Zimbabwe    |
+      | Vanuatu     |
 
   Scenario: Saved flags don't wait for a slow connection
     Given I have opened the home page once with a connection

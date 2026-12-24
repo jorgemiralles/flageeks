@@ -2,6 +2,14 @@
 // "news" has the changes that people can notice. A version without any has no "news".
 // Only data, without imports: js/version.js loads the published copy again to look for a new version.
 export const VERSIONS = [
+  {
+    version: "0.24.0",
+    date: "2026-12-24",
+    news: {
+      en: ["61 new countries, in Asia and Oceania: now all the 195 countries of the world are here"],
+      es: ["61 países nuevos, de Asia y Oceanía: ya están los 195 países del mundo"],
+    },
+  },
   { version: "0.23.1", date: "2026-12-24" },
   {
     version: "0.23.0",
