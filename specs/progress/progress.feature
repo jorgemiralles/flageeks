@@ -7,7 +7,7 @@ Feature: See how well I know each flag
     Given I have never answered a flag
     When I open the home page
     Then I see the section "Your flags" below the "Quiz" button
-    And I see "0 Known", "0 Learning" and "134 New"
+    And I see "0 Known", "0 Learning" and "195 New"
     And I see a "See all" button
 
   Scenario: A right answer raises the level of the flag
@@ -64,14 +64,14 @@ Feature: See how well I know each flag
     Given I have never answered a flag
     When I answer 1 flag in the quiz
     And I press the "Home" button
-    Then I see "0 Known", "1 Learning" and "133 New"
+    Then I see "0 Known", "1 Learning" and "194 New"
 
   Scenario: Seeing all my flags
     Given I know "Spain", and I am learning "France" at level 2 and "Italy" at level 0
     When I press the "See all" button
     Then I see the title "Your flags"
     And I see the text "Answer a flag right in the quiz to raise its level. At level 3, you know it, and Learn and the quiz leave it out. Press a flag to choose its level yourself."
-    And I see the groups "Learning · 2", "Known · 1" and "New · 131", in that order
+    And I see the groups "Learning · 2", "Known · 1" and "New · 192", in that order
     And "Italy" is before "France", because its level is lower
     And each flag has its name, and the flags that aren't new have their level as 3 dots
     When I press the "Home" button
@@ -81,7 +81,7 @@ Feature: See how well I know each flag
   Scenario: Groups without flags are not shown
     Given I have never answered a flag
     When I press the "See all" button
-    Then I see the group "New · 134"
+    Then I see the group "New · 195"
     And I do not see the groups "Learning" and "Known"
 
   Scenario: Choosing the level of a flag myself
@@ -95,9 +95,9 @@ Feature: See how well I know each flag
     When I press "Level 3: I know it"
     Then the window closes
     And "Spain" is in the group "Known · 1" with 3 full dots
-    And the group "New" has 133 flags
+    And the group "New" has 194 flags
     When I press the "Home" button
-    Then I see "1 Known", "0 Learning" and "133 New"
+    Then I see "1 Known", "0 Learning" and "194 New"
 
   Scenario: Making a flag new again
     Given the flag of "Spain" has level 2 of 3

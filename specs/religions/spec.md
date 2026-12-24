@@ -151,6 +151,55 @@ religions: {
 | Uganda | Christianity | 81.7% | 2024 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Uganda). No other religion reached 20% in any region in the 2002 census |
 | Zambia | Protestantism | 74.5% | 2022 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Zambia) |
 | Zimbabwe | Protestantism | 69.2% | 2017 survey, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Zimbabwe) |
+| Afghanistan | Islam | 99.9% | 2020 estimate, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Afghanistan) |
+| Armenia | Oriental Orthodoxy | 95.2% | 2022 census: the Armenian Apostolic Church, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Armenia) |
+| Azerbaijan | Islam | 97.3% | CIA World Factbook, 2020, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Azerbaijan) |
+| Bahrain | Islam | 74% | 2020 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Bahrain) |
+| Bangladesh | Islam | 91% | 2022 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Bangladesh) |
+| Bhutan | Buddhism | 74.7% | US Department of State report, 2022, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Bhutan) |
+| Brunei | Islam | 82.1% | US Department of State report, 2022, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Brunei) |
+| Cambodia | Buddhism | 96.5% | 2024 intercensal survey, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Cambodia) |
+| China | Buddhism | 3.7% | Pew Research Center, 2023: 93% have no religion, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_China) |
+| East Timor | Catholicism | 97.6% | 2015 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Timor-Leste) |
+| Iran | Islam | 99.4% | 2011 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Iran) |
+| Iraq | Islam | 97.4% | Association of Religion Data Archives, 2025, adding its Shia, Sunni and other Muslims, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Iraq) |
+| Japan | Buddhism | 46% | Pew Research Center, 2023, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Japan) |
+| Jordan | Islam | 97.1% | US Department of State report, 2021, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Jordan) |
+| Kuwait | Islam | 74.6% | all residents, 31 December 2020, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Kuwait) |
+| Kyrgyzstan | Islam | 91.7% | Pew Research Center, 2020, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Kyrgyzstan) |
+| Laos | Buddhism and Traditional religions | 63.7%, 33.6% | 2025 census. "Traditional religions" is the Tai folk religion, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Laos) |
+| Lebanon | Islam | 53.3% | 2024 estimate, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Lebanon) |
+| Maldives | Islam | 98.7% | 2020 estimate, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_the_Maldives) |
+| Nepal | Hinduism | 81.2% | 2021 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Nepal) |
+| North Korea | Chondoism | 13% | 2020 estimate. Most people, 72.9%, have no religion, [as cited by Wikipedia](https://en.wikipedia.org/wiki/North_Korea) |
+| Oman | Islam | 95% | US Department of State report, 2023, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Oman) |
+| Pakistan | Islam | 96.4% | 2023 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Pakistan) |
+| Palestine | Islam | 98.9% | 2017 census, [as cited by City Population](https://www.citypopulation.de/en/palestine/admin/): 98.3% in the West Bank and 99.9% in Gaza, weighted with their population |
+| Qatar | Islam | 65.2% | 2022 estimate, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Qatar) |
+| Saudi Arabia | Islam | 92.7% | Pew Research Center, 2020, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Saudi_Arabia) |
+| Singapore | Buddhism | 31.1% | 2020 census, aged 15 and over, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Singapore) |
+| South Korea | Christianity | 23.8% | 2025 census: 17.1% are Protestants. No religion, 65.2%, [as cited by Wikipedia](https://en.wikipedia.org/wiki/South_Korea) |
+| Syria | Islam | 95.6% | Association of Religion Data Archives, 2025, adding its Sunnis, Shias and other Muslims, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Syria) |
+| Tajikistan | Islam | 98.9% | Pew Research Center, 2020, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Tajikistan) |
+| Turkey | Islam | 95% | Pew Research Center, 2020, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Turkey) |
+| Turkmenistan | Islam | 94.3% | Pew Research Center, 2020, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Turkmenistan) |
+| United Arab Emirates | Islam | 74.5% | 2020 estimate, [as cited by Wikipedia](https://en.wikipedia.org/wiki/United_Arab_Emirates) |
+| Uzbekistan | Islam | 96.3% | Ministry of Foreign Affairs, 2020, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Uzbekistan) |
+| Vietnam | Buddhism | 13.3% | US Department of State report, with the government's figure for 2021, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Vietnam) |
+| Yemen | Islam | 99% | US government estimate, 2024: more than 99%, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Yemen) |
+| Australia | Christianity | 43.9% | 2021 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Australia) |
+| Fiji | Christianity and Hinduism | 69.2%, 24% | 2017 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Fiji) |
+| Kiribati | Catholicism and Protestantism | 58.9%, 21.2% | 2020 census. The Protestants are the Uniting Church, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Kiribati) |
+| Marshall Islands | Protestantism | 79.9% | 2026 estimate, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Marshall_Islands) |
+| Micronesia | Catholicism | 52.6% | Pew Research Center, 2016, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Federated_States_of_Micronesia) |
+| Nauru | Protestantism | 55.5% | 2021 census, adding the Nauru Congregational Church, the Assemblies of God, the Pacific Light House and the Nauru Independent Church, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Nauru) |
+| New Zealand | Christianity | 32.3% | 2023 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/New_Zealand) |
+| Palau | Christianity | 78.7% | 2020 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Palau) |
+| Papua New Guinea | Protestantism and Catholicism | 64.3%, 26% | 2011 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Papua_New_Guinea) |
+| Samoa | Protestantism | 54.9% | 2021 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Samoa) |
+| Tonga | Protestantism | 52.3% | 2021 census, adding the Free Wesleyan Church, the Free Church of Tonga and the Church of Tonga, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Tonga) |
+| Tuvalu | Protestantism | 86% | 2022 census: the Church of Tuvalu, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Tuvalu) |
+| Vanuatu | Protestantism | 75.1% | Association of Religion Data Archives, 2020, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Vanuatu) |
 
 Their regions were checked where an official source has them, and no second religion reaches 20% in any region that Natural Earth has:
 
@@ -274,6 +323,54 @@ In the order of the key. An entry without a name in the key has "–". The regio
 | Mozambique | Nampula | Nampula | Christianity 46.8%, Islam 39.7% | Nampula |
 | Sierra Leone | – | – | Islam 83.2% | the rest |
 | Sierra Leone | Eastern and Western | Este y Oeste | Islam 69.3%, Christianity 29.5% | Eastern, Western |
+| Georgia | – | – | Eastern Orthodoxy 94.9% | the rest |
+| Georgia | Adjara and Kvemo Kartli | Ayaria y Kvemo Kartli | Eastern Orthodoxy 53.8%, Islam 42.4% | Ajaria, Kvemo Kartli |
+| Georgia | Samtskhe-Javakheti | Samtsje-Yavajeti | Eastern Orthodoxy 45.6%, Oriental Orthodoxy 40.3% | Samtskhe-Javakheti |
+| India | – | – | Hinduism 84.5% | the rest |
+| India | Jammu and Kashmir, and Ladakh | Jammu y Cachemira, y Ladakh | Islam 68.3%, Hinduism 28.4% | Jammu and Kashmir, Ladakh |
+| India | Lakshadweep | Laquedivas | Islam 96.6% | Lakshadweep |
+| India | Punjab | Punyab | Sikhism 57.7%, Hinduism 38.5% | Punjab |
+| India | Assam, Kerala and West Bengal | Assam, Kerala y Bengala Occidental | Hinduism 65.3%, Islam 28.4% | Assam, Kerala, West Bengal |
+| India | Andaman and Nicobar, Goa and Manipur | Andamán y Nicobar, Goa y Manipur | Hinduism 51.3%, Christianity 34.6% | Andaman and Nicobar, Goa, Manipur |
+| India | Sikkim | Sikkim | Hinduism 57.8%, Buddhism 27.4% | Sikkim |
+| India | Arunachal Pradesh | Arunachal Pradesh | Christianity 30.3%, Hinduism 29% | Arunachal Pradesh |
+| India | Meghalaya, Mizoram and Nagaland | Meghalaya, Mizoram y Nagaland | Christianity 81.2% | Meghalaya, Mizoram, Nagaland |
+| Indonesia | – | – | Islam 95.1% | the rest |
+| Indonesia | Bali | Bali | Hinduism 86.4% | Bali |
+| Indonesia | East Nusa Tenggara and Papua | Nusa Tenggara Oriental y Papúa | Christianity 89.4% | Nusa Tenggara Timur, Papua |
+| Indonesia | North Sulawesi and West Papua | Célebes Septentrional y Papúa Occidental | Christianity 65.8%, Islam 33.6% | Sulawesi Utara, Papua Barat |
+| Indonesia | Maluku, North Maluku, North Sumatra and West Kalimantan | Molucas, Molucas Septentrionales, Sumatra Septentrional y Kalimantan Occidental | Islam 64.6%, Christianity 32.4% | Maluku, Maluku Utara, Sumatera Utara, Kalimantan Barat |
+| Israel | – | – | Judaism 73.2% | the rest |
+| Israel | Haifa, Jerusalem and Northern District | Haifa, Jerusalén y Distrito Norte | Judaism 56.7%, Islam 32% | Haifa, Jerusalem, HaZafon |
+| Kazakhstan | – | – | Islam 76.9% | the rest |
+| Kazakhstan | Akmola, East Kazakhstan, Karaganda and Pavlodar | Akmola, Kazajistán Oriental, Karagandá y Pavlodar | Islam 55.4%, Christianity 34.6% | Aqmola, East Kazakhstan, Qaraghandy, Pavlodar |
+| Kazakhstan | Kostanay and North Kazakhstan | Kostanái y Kazajistán Septentrional | Christianity 48.4%, Islam 37.6% | Qostanay, North Kazakhstan |
+| Malaysia | – | – | Islam 81.9% | the rest |
+| Malaysia | – | – | Islam 57.6%, Buddhism 26.8% | Selangor, Kuala Lumpur, Johor, Perak, Pulau Pinang |
+| Malaysia | Sabah | Sabah | Islam 69.7%, Christianity 24.7% | Sabah |
+| Malaysia | Sarawak | Sarawak | Christianity 50.5%, Islam 34.4% | Sarawak |
+| Mongolia | – | – | Buddhism 51.7% | the rest |
+| Mongolia | Bayan-Ölgii | Bayan-Ölgii | Islam 88.7% | Bayan-Ölgiy |
+| Myanmar | – | – | Buddhism 91.7% | the rest |
+| Myanmar | Kachin and Kayah | Kachin y Kayah | Buddhism 60.4%, Christianity 34.8% | Kachin, Kayah |
+| Myanmar | Chin | Chin | Christianity 85.4% | Chin |
+| Myanmar | Rakhine | Rakáin | Buddhism 63.3%, Islam 35.1% | Rakhine |
+| Philippines | – | – | Catholicism 78.8% | the rest |
+| Philippines | Bangsamoro | Bangsamoro | Islam 90.9% | Autonomous Region in Muslim Mindanao (ARMM) |
+| Sri Lanka | – | – | Buddhism 83.3% | the rest |
+| Sri Lanka | Gampaha and Puttalam | Gampaha y Puttalam | Buddhism 64.7%, Christianity 22.7% | Gampaha, Puttalama |
+| Sri Lanka | Nuwara Eliya | Nuwara Eliya | Hinduism 52%, Buddhism 38.4% | Nuvara Ĕliya |
+| Sri Lanka | Jaffna, Kilinochchi, Mullaitivu and Vavuniya | Jaffna, Kilinochchi, Mullaitivu y Vavuniya | Hinduism 78.3% | Yāpanaya, Kilinŏchchi, Mulativ, Vavuniyāva |
+| Sri Lanka | Batticaloa | Batticaloa | Hinduism 62.9%, Islam 27.1% | Maḍakalapuva |
+| Sri Lanka | Ampara | Ampara | Islam 45.7%, Buddhism 37.1% | Ampāra |
+| Sri Lanka | Trincomalee | Trincomalee | Islam 46.5%, Hinduism 24.4% | Trikuṇāmalaya |
+| Sri Lanka | Mannar | Mannar | Christianity 51.1%, Islam 27.4% | Mannārama |
+| Thailand | – | – | Buddhism 97% | the rest |
+| Thailand | Krabi, Phang Nga and Songkhla | Krabi, Phang Nga y Songkhla | Buddhism 73.2%, Islam 26.5% | Krabi, Phangnga, Songkhla |
+| Thailand | Satun and Yala | Satun y Yala | Islam 72.9%, Buddhism 26.9% | Satun, Yala |
+| Thailand | Narathiwat and Pattani | Narathiwat y Pattani | Islam 85.2% | Narathiwat, Pattani |
+| Solomon Islands | – | – | Protestantism 79.5% | the rest |
+| Solomon Islands | Choiseul, Guadalcanal, Makira-Ulawa and Malaita | Choiseul, Guadalcanal, Makira-Ulawa y Malaita | Protestantism 63.4%, Catholicism 28.1% | Choiseul, Guadalcanal, Makira, Malaita |
 
 | Country | Source |
 |---|---|
@@ -308,6 +405,18 @@ In the order of the key. An entry without a name in the key has "–". The regio
 | Malawi | 2018 census, [as cited by City Population](https://www.citypopulation.de/en/malawi/admin/) |
 | Mozambique | 2017 census, INE, table 11 of each province, as cited by Wikipedia for [Cabo Delgado](https://en.wikipedia.org/wiki/Cabo_Delgado_Province), [Nampula](https://en.wikipedia.org/wiki/Nampula_Province) and [Niassa](https://en.wikipedia.org/wiki/Niassa_Province). The rest is worked out from the [national total](https://en.wikipedia.org/wiki/Religion_in_Mozambique) |
 | Sierra Leone | [2015 census, Statistics Sierra Leone, table 5.3](https://sierraleone.unfpa.org/sites/default/files/pub-pdf/Population%20structure%20Report_1.pdf) |
+| Georgia | 2014 census, [as cited by City Population](https://www.citypopulation.de/en/georgia/admin/), without Abkhazia and South Ossetia |
+| Malaysia | 2020 census, [as cited by City Population](https://www.citypopulation.de/en/malaysia/admin/) |
+| Sri Lanka | 2024 census, [as cited by City Population](https://www.citypopulation.de/en/srilanka/admin/) |
+| India | 2011 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_India) |
+| Indonesia | Registers of the Ministry of Home Affairs and the Ministry of Religious Affairs, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Indonesia) |
+| Israel | Central Bureau of Statistics, 2022, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Israel) |
+| Kazakhstan | 2021 census, [as cited by Wikipedia](https://en.wikipedia.org/wiki/Religion_in_Kazakhstan) |
+| Mongolia | 2020 census, as cited by Wikipedia for [the country](https://en.wikipedia.org/wiki/Religion_in_Mongolia) and for [Bayan-Ölgii](https://en.wikipedia.org/wiki/Islam_in_Mongolia) |
+| Philippines | 2020 census, as cited by Wikipedia for [the country](https://en.wikipedia.org/wiki/Religion_in_the_Philippines) and for [Bangsamoro](https://en.wikipedia.org/wiki/Islam_in_the_Philippines) |
+| Myanmar | 2014 census, [as cited by City Population](https://www.citypopulation.de/en/myanmar/admin/) |
+| Thailand | 2010 census, [as cited by City Population](https://www.citypopulation.de/en/thailand/admin/) |
+| Solomon Islands | 2019 census, [as cited by City Population](https://www.citypopulation.de/en/solomon/admin/). The Anglican, South Seas Evangelical, Seventh-day Adventist and United Methodist churches are added together |
 
 Choices in the split countries:
 
@@ -329,6 +438,12 @@ Choices in the split countries:
 | Benin | Vodun is counted with the other traditional religions. |
 | Figures of several regions together | They are worked out with the population of each region. |
 | Cameroon, Chad, Ivory Coast, Liberia, Nigeria, Tanzania, Togo | They have one colour, although their north and south, or coast and inland, differ, because no census figures by region were found. |
+| Israel | The three striped districts are drawn from the figures of the statistics office. The rest shows the share of the whole country. |
+| Mongolia, Philippines | The main colour shows the share of the whole country, because no figure without the other region was found. |
+| Indonesia | The registers of the ministries count everybody in one of the six recognised religions. Catholics and Protestants are added together. Natural Earth has the provinces from before 2022, so Papua and West Papua are whole. |
+| India | The states of the 2011 census. Telangana is counted with Andhra Pradesh, and Ladakh with Jammu and Kashmir. |
+| China, Japan, Vietnam, South Korea, Singapore, North Korea | Most people have no religion, or follow folk beliefs that the sources don't count as one. A small share is then enough for the main one. |
+| Afghanistan, Iran | The figures are official, and surveys find fewer believers in Iran. |
 
 ### Spanish (`js/spanish.js`)
 
@@ -419,14 +534,20 @@ Choices in the split countries:
 | `--religion-traditional-religions` | `#d63c70` | `#d94276` | medium |
 | `--religion-islam` | `#0a361b` | `#043a1a` | dark |
 | `--religion-calvinism` | `#4d1a52` | `#741174` | dark |
+| `--religion-buddhism` | `#a3e6e0` | `#a9efe8` | light |
+| `--religion-judaism` | `#a9cdf7` | `#bcdcff` | light |
+| `--religion-chondoism` | `#4f8f3a` | `#62a84b` | medium |
+| `--religion-sikhism` | `#14286e` | `#0e2370` | dark |
+| `--religion-oriental-orthodoxy` | `#5e1220` | `#6e1024` | dark |
 
 The key uses `.map-key` and `.swatch`, which don't change. `#religions-key .swatch.colours-2` has the first stripe twice as wide, as on the map.
 
 ## 7. Accessibility
 
 - The map has `role="img"` and a label with every line of its key.
-- The two colours of every stripe have 3:1 contrast with each other in both themes: Catholicism with Protestantism, Calvinism, Eastern Orthodoxy and Islam; Eastern Orthodoxy with Calvinism and Islam; Christianity with Islam, Hinduism and traditional religions; Islam with Hinduism and traditional religions.
+- The two colours of every stripe have 3:1 contrast with each other in both themes: Catholicism with Protestantism, Calvinism, Eastern Orthodoxy and Islam; Eastern Orthodoxy with Calvinism and Islam; Christianity with Islam, Hinduism and traditional religions; Islam with Hinduism and traditional religions; Buddhism with Islam, Hinduism and traditional religions; Judaism with Islam; Sikhism with Hinduism; Eastern with Oriental Orthodoxy.
 - Borders in `--map-line` separate every area.
+- Buddhism and Christianity are both light. Where they are striped together, in Myanmar and Sri Lanka, each stripe has an outline in `--map-line`, 0.4 units wide (`LIGHT_PAIR` in `tools/maps.py`), and so does its swatch in the key.
 
 ## 8. Project instructions (`AGENTS.md`)
 

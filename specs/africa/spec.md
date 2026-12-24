@@ -6,7 +6,7 @@
 
 ## 1. Overview
 
-This feature adds the **53 African countries** that were missing from Learn, for a total of 134 countries. Each one has everything that the other cards have: flag, facts, three maps, government and famous people, in English and in Spanish. The app gets no new screens or controls, only one new colour.
+This feature adds the **53 African countries** that were missing from Learn, for a total of 134 countries. [`specs/asia/spec.md`](../asia/spec.md) and [`specs/oceania/spec.md`](../oceania/spec.md) add more after them. Each one has everything that the other cards have: flag, facts, three maps, government and famous people, in English and in Spanish. The app gets no new screens or controls, only one new colour.
 
 ### Which countries
 
@@ -103,4 +103,4 @@ The modules in `js/` don't change, only their data. `js/pwa.js` saves the images
 
 ### Tests
 
-There is no test file for this story, as for Europe and America. The tests that count countries, maps and photos get the new numbers: in `tests/pwa.spec.js`, `COUNTRY_COUNT` is 134, `EXTRA_MAP_COUNT` 268 and `PHOTO_COUNT` 529. The tests that go back from Argentina find Zimbabwe, and `tests/helpers.js` gets the names of the new countries. `tests/pwa.spec.js` waits longer for the saved files, because there are more than a thousand.
+There is no test file for this story, as for Europe and America. The tests that count countries, maps and photos get the new numbers, and `tests/helpers.js` gets the names of the new countries. `tests/pwa.spec.js` waits longer for the saved files, because there are more than a thousand.

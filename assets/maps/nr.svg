@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200">
+  <g id="map">
+    <path class="country" fill="var(--map-country)" stroke="var(--map-line)" stroke-width=".7" stroke-linejoin="round" d="M147.3 97.1L146.4 100.5L147.7 103.7L150.9 104.3L152.6 102.5L153.6 99.5L153.2 96.8L150.9 95.7z"/>
+    <circle cx="150" cy="100" r="12" fill="none" stroke="var(--map-country)" stroke-width="2.5"/>
+  </g>
+  <g id="names-en">
+    <text x="171.2" y="122.5" text-anchor="middle" fill="var(--text)" stroke="var(--map-sea)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" font-weight="700">Nauru</text>
+  </g>
+  <g id="names-es">
+    <text x="171.2" y="122.5" text-anchor="middle" fill="var(--text)" stroke="var(--map-sea)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" font-weight="700">Nauru</text>
+  </g>
+</svg>

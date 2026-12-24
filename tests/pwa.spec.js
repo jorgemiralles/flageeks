@@ -2,10 +2,10 @@
 import { expect, test } from "@playwright/test";
 import { pressArrow } from "./helpers.js";
 
-const COUNTRY_COUNT = 134;
+const COUNTRY_COUNT = 195;
 const APP_FILE_COUNT = 28;
-const PHOTO_COUNT = 529;
-const EXTRA_MAP_COUNT = 268; // A map of peoples and a map of religions per country.
+const PHOTO_COUNT = 772;
+const EXTRA_MAP_COUNT = 390; // A map of peoples and a map of religions per country.
 
 test.describe.configure({ timeout: 90_000 }); // Longer than the wait for the saved files.
 
@@ -103,7 +103,7 @@ test("The connection fails while the app updates", async ({ page, context }) => 
 
 test("Flags and maps I have never seen are shown without a connection", async ({ page, context }) => {
   test.slow(); // It visits every country.
-  await page.emulateMedia({ reducedMotion: "reduce" }); // Don't wait for 134 slides.
+  await page.emulateMedia({ reducedMotion: "reduce" }); // Don't wait for 195 slides.
   await openHomeAndSave(page);
   await loseConnection(context);
   await page.locator("#learn-button").click();

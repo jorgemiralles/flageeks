@@ -1596,3 +1596,723 @@ zw-famous-person.jpg: Tsitsi Dangarembga.
 Author: David Clarke, Ayebia Clarke Publishing Ltd.
 Source: https://commons.wikimedia.org/wiki/File:Tsitsi_Dangarembga_2006-11.jpg
 Licence: CC BY-SA 3.0.
+
+af-sportsperson.jpg: Rashid Khan.
+Author: Afghanistan Cricket Board.
+Source: https://commons.wikimedia.org/wiki/File:Rashid_Khan.jpg
+Licence: CC BY 3.0.
+
+af-movie-star.jpg: Leena Alam.
+Author: BLZB.
+Source: https://commons.wikimedia.org/wiki/File:Festival_gpeg2016.jpg
+Licence: CC BY-SA 4.0.
+
+af-famous-person.jpg: Khaled Hosseini.
+Author: Counse.
+Source: https://commons.wikimedia.org/wiki/File:Khaled_Hosseini,_2013_(cropped).jpg
+Licence: CC BY 2.0.
+
+am-sportsperson.jpg: Henrikh Mkhitaryan.
+Author: Дмитрий Голубович.
+Source: https://commons.wikimedia.org/wiki/File:Henrikh_Mkhitaryan_2017.jpg
+Licence: CC BY-SA 3.0.
+
+am-movie-star.jpg: Frunzik Mkrtchyan.
+Author: Post Office of Armenia.
+Source: https://commons.wikimedia.org/wiki/File:Mher_Mkrtchyan_2006_post_card_cropped.jpg
+Licence: public domain.
+
+am-famous-person.jpg: Charles Aznavour.
+Author: Mariusz Kubik.
+Source: https://commons.wikimedia.org/wiki/File:2014.06.23._Charles_Aznavour_Fot_Mariusz_Kubik_01.jpg
+Licence: CC BY 3.0.
+
+az-sportsperson.jpg: Rafael Aghayev.
+Author: Власність Міністерства молоді та спорту України.
+Source: https://commons.wikimedia.org/wiki/File:Rafael_Aghayev_at_the_awarding_ceremony_of_the_2020_Summer_Olympics.jpg
+Licence: CC BY 4.0.
+
+az-movie-star.jpg: Rasim Balayev.
+Author: Dilaver Najafov.
+Source: https://commons.wikimedia.org/wiki/File:Rasim_Balayev_in_2018_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+az-famous-person.jpg: Lotfi A. Zadeh.
+Author: BBR100.
+Source: https://commons.wikimedia.org/wiki/File:Zadeh,_L.A._2005.jpg
+Licence: CC BY-SA 4.0.
+
+bh-sportsperson.jpg: Winfred Yavi.
+Author: Martin Rulsch, Wikimedia Commons.
+Source: https://commons.wikimedia.org/wiki/File:2019-09-01_ISTAF_2019_2000_m_steeplechase_(Martin_Rulsch)_02.jpg
+Licence: CC BY-SA 4.0.
+
+bh-famous-person.jpg: Nabeel Rajab.
+Author: Conor McCabe.
+Source: https://commons.wikimedia.org/wiki/File:Bahrain_Irish_Delegation_meet_with_Nabeel_Rajab_(cropped).jpg
+Licence: CC BY-SA 2.0.
+
+bd-sportsperson.jpg: Shakib Al Hasan.
+Author: Nurunnaby Chowdhury (Hasive).
+Source: https://commons.wikimedia.org/wiki/File:Shakib_Al_Hasan_(4)_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+bd-movie-star.jpg: Shakib Khan.
+Author: Press Information Department.
+Source: https://commons.wikimedia.org/wiki/File:Shakib_Khan,_Sonargaon_Hotel_Dhaka_2019-07-29_(PID-0037568)_(cropped).jpg
+Licence: public domain.
+
+bd-famous-person.jpg: Muhammad Yunus.
+Author: University of Salford Press Office.
+Source: https://commons.wikimedia.org/wiki/File:Muhammad_Yunus_(cropped).jpg
+Licence: CC BY 2.0.
+
+bt-sportsperson.jpg: Chencho Gyeltshen.
+Author: Sonu Shaji01.
+Source: https://commons.wikimedia.org/wiki/File:CHENCHO_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+bt-famous-person.jpg: Khyentse Norbu.
+Author: Pedro Rocha.
+Source: https://commons.wikimedia.org/wiki/File:Dzongsar_Jamyang_Khyentse_Rinpoche.jpg
+Licence: CC BY 2.0.
+
+bn-famous-person.jpg: Prince Abdul Mateen.
+Author: Chin Yu Chu.
+Source: https://commons.wikimedia.org/wiki/File:Prince_Abdul_Mateen_-_53879742303.jpg
+Licence: CC BY-SA 2.0.
+
+kh-sportsperson.jpg: Sorn Seavmey.
+Author: Hun Thnot.
+Source: https://commons.wikimedia.org/wiki/File:%E1%9E%9F%E1%9F%8A%E1%9E%93_%E1%9E%9F%E1%9F%80%E1%9E%9C%E1%9E%98%E1%9F%89%E1%9E%B8_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+kh-movie-star.jpg: Haing S. Ngor.
+Author: Larry Bessel, Los Angeles Times.
+Source: https://commons.wikimedia.org/wiki/File:Haing_S._Ngor,_1986.jpg
+Licence: CC BY 4.0.
+
+kh-famous-person.jpg: Rithy Panh.
+Author: Harald Krichel.
+Source: https://commons.wikimedia.org/wiki/File:Rithy_Panh-3681.jpg
+Licence: CC BY-SA 3.0.
+
+cn-sportsperson.jpg: Yao Ming.
+Author: Keith Allison from Baltimore, USA.
+Source: https://commons.wikimedia.org/wiki/File:YaoMingonoffense2.jpg
+Licence: CC BY-SA 3.0.
+
+cn-movie-star.jpg: Jackie Chan.
+Author: Segolene Liger.
+Source: https://commons.wikimedia.org/wiki/File:Jackie_Chan_-_2025_Locarno_Film_Festival.jpg
+Licence: CC BY-SA 4.0.
+
+cn-famous-person.jpg: Confucius.
+Author: Anonymous Chinese painter of the Western Han period.
+Source: https://commons.wikimedia.org/wiki/File:Confucius,_fresco_from_a_Western_Han_tomb_of_Dongping_County,_Shandong_province,_China.jpg
+Licence: public domain.
+
+tl-famous-person.jpg: Nicolau Lobato.
+Author: Jose Fernando Real.
+Source: https://commons.wikimedia.org/wiki/File:Rotunda_do_Aeroporto.jpg
+Licence: CC BY-SA 4.0.
+
+ge-sportsperson.jpg: Khvicha Kvaratskhelia.
+Author: Paté kroute.
+Source: https://commons.wikimedia.org/wiki/File:Kvaratskhelia_asse_psg_2425.png
+Licence: CC0 1.0.
+
+ge-movie-star.jpg: Merab Ninidze.
+Author: Bernhard Holub.
+Source: https://commons.wikimedia.org/wiki/File:Crossing_Europe_2018_-_Merab_Ninidze_-_1977.jpg
+Licence: CC BY-SA 4.0.
+
+ge-famous-person.jpg: Shota Rustaveli.
+Author: DerFuchs.
+Source: https://commons.wikimedia.org/wiki/File:Shota_Rustaveli_fresco_in_the_Monastery_of_the_Cross_in_Jerusalem.jpg
+Licence: CC BY-SA 4.0.
+
+in-sportsperson.jpg: Sachin Tendulkar.
+Author: Bollywood Hungama.
+Source: https://commons.wikimedia.org/wiki/File:Sachin_at_Castrol_Golden_Spanner_Awards_(crop).jpg
+Licence: CC BY 3.0.
+
+in-movie-star.jpg: Shah Rukh Khan.
+Author: Bollywood Hungama.
+Source: https://commons.wikimedia.org/wiki/File:Shah_Rukh_Khan_graces_the_launch_of_the_new_Santro.jpg
+Licence: CC BY 3.0.
+
+in-famous-person.jpg: Mahatma Gandhi.
+Author: Elliott & Fry.
+Source: https://commons.wikimedia.org/wiki/File:Mahatma-Gandhi,_studio,_1931.jpg
+Licence: public domain.
+
+id-sportsperson.jpg: Susi Susanti.
+Author: Ismar Patrizki.
+Source: https://commons.wikimedia.org/wiki/File:Susi_Susanti.jpg
+Licence: CC BY-SA 4.0.
+
+id-movie-star.jpg: Iko Uwais.
+Author: Sachyn Mital.
+Source: https://commons.wikimedia.org/wiki/File:Iko_Uwais_by_Sachyn_Mital.jpg
+Licence: CC BY-SA 3.0.
+
+id-famous-person.jpg: Sukarno.
+Author: Onbekend/Anonymous.
+Source: https://commons.wikimedia.org/wiki/File:Presiden_Sukarno.jpg
+Licence: public domain.
+
+ir-sportsperson.jpg: Ali Daei.
+Author: Enthekhabat-e Azad.
+Source: https://commons.wikimedia.org/wiki/File:%D8%B9%D9%84%DB%8C_%D8%AF%D8%A7%DB%8C%DB%8C.jpg
+Licence: CC0 1.0.
+
+ir-movie-star.jpg: Golshifteh Farahani.
+Author: John Sears.
+Source: https://commons.wikimedia.org/wiki/File:Golshifteh_Farahani_at_the_2024_Toronto_International_Film_Festival_4_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+ir-famous-person.jpg: Omar Khayyam.
+Author: The original uploader was Atilin at French Wikipedia.
+Source: https://commons.wikimedia.org/wiki/File:Omar_Khayyam2.JPG
+Licence: CC BY-SA 3.0.
+
+iq-sportsperson.jpg: Younis Mahmoud.
+Author: Doha Stadium Plus Qatar.
+Source: https://commons.wikimedia.org/wiki/File:Younis_Mahmoud_2011.jpg
+Licence: CC BY 2.0.
+
+iq-famous-person.jpg: Zaha Hadid.
+Author: Dmitry Ternovoy.
+Source: https://commons.wikimedia.org/wiki/File:Zaha_Hadid_in_Heydar_Aliyev_Cultural_center_in_Baku_nov_2013_(cropped).jpg
+Licence: Free Art License.
+
+il-sportsperson.jpg: Deni Avdija.
+Author: All-Pro Reels.
+Source: https://commons.wikimedia.org/wiki/File:Deni_Avdija_1_(cropped).jpg
+Licence: CC BY-SA 2.0.
+
+il-movie-star.jpg: Gal Gadot.
+Author: Rogue Artists.
+Source: https://commons.wikimedia.org/wiki/File:Gal_Gadot_for_Revlon_(cropped).jpg
+Licence: CC BY 3.0.
+
+il-famous-person.jpg: Yitzhak Rabin.
+Author: Yaakov Saar.
+Source: https://commons.wikimedia.org/wiki/File:Flickr_-_Israel_Defense_Forces_-_Life_of_Lt._Gen._Yitzhak_Rabin,_7th_IDF_Chief_of_Staff_in_photos_(11).jpg
+Licence: CC BY-SA 3.0.
+
+jp-sportsperson.jpg: Shohei Ohtani.
+Author: The White House.
+Source: https://commons.wikimedia.org/wiki/File:2026_Shohei_Ohtani_(cropped).jpg
+Licence: public domain.
+
+jp-movie-star.jpg: Ken Watanabe.
+Author: Eric Ishii Eckhardt from Brooklyn, USA.
+Source: https://commons.wikimedia.org/wiki/File:Ken_Watanabe_2007_(cropped).jpg
+Licence: CC BY 2.0.
+
+jp-famous-person.jpg: Hayao Miyazaki.
+Author: Natasha Baucas at https://www.flickr.com/photos/sdnatasha/.
+Source: https://commons.wikimedia.org/wiki/File:HayaoMiyazakiCCJuly09.jpg
+Licence: CC BY 2.0.
+
+jo-sportsperson.jpg: Ahmad Abughaush.
+Author: Salem Khamis , سالم خميس.
+Source: https://commons.wikimedia.org/wiki/File:Ahmad_Abughaush,_2016_Summer_Olympics_in_Rio_de_Janeiro,_men%27s_72_kg.jpg
+Licence: CC BY-SA 4.0.
+
+jo-movie-star.jpg: Saba Mubarak.
+Author: Zafer.
+Source: https://commons.wikimedia.org/wiki/File:Saba_Mubarak_at_the_2025_Red_Sea_Film_Festival_20251206_(1).jpg
+Licence: CC BY 4.0.
+
+jo-famous-person.jpg: Queen Rania.
+Author: World Economic Forum from Cologny, Switzerland.
+Source: https://commons.wikimedia.org/wiki/File:Rania_of_Jordan_at_Davos.jpg
+Licence: CC BY-SA 2.0.
+
+kz-sportsperson.jpg: Gennady Golovkin.
+Author: Box Azteca.
+Source: https://commons.wikimedia.org/wiki/File:Gennady_Golovkin_(KAZ)_2017.png
+Licence: CC BY 3.0.
+
+kz-movie-star.jpg: Samal Yeslyamova.
+Author: Sergei318.
+Source: https://commons.wikimedia.org/wiki/File:Samal_Yeslyamova_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+kz-famous-person.jpg: Abai Qunanbaiuly.
+Author: unknown.
+Source: https://commons.wikimedia.org/wiki/File:Abai_Kunanbaev.jpg
+Licence: public domain.
+
+kw-sportsperson.jpg: Fehaid Al-Deehani.
+Author: Kuwait National Petroleum Compan.
+Source: https://commons.wikimedia.org/wiki/File:%D9%81%D9%87%D9%8A%D8%AF_%D8%A7%D9%84%D8%AF%D9%8A%D8%AD%D8%A7%D9%86%D9%8A.jpg
+Licence: CC0 1.0.
+
+kw-movie-star.jpg: Abdulhussain Abdulredha.
+Author: Khalid Almasoud.
+Source: https://commons.wikimedia.org/wiki/File:Abdulhussain_Abdulredha_2008.jpg
+Licence: CC BY 2.0.
+
+kw-famous-person.jpg: Sabah Al-Ahmad Al-Sabah.
+Author: The White House from Washington, DC.
+Source: https://commons.wikimedia.org/wiki/File:Sheikh_Sabah_IV_(cropped).jpg
+Licence: public domain.
+
+kg-sportsperson.jpg: Valentina Shevchenko.
+Author: MMAnytt.
+Source: https://commons.wikimedia.org/wiki/File:Valentina_Shevchenko_2020.jpg
+Licence: CC BY 3.0.
+
+kg-movie-star.jpg: Suimenkul Chokmorov.
+Author: Kyrgyz Express Post.
+Source: https://commons.wikimedia.org/wiki/File:Portrait_of_Suimenkul_Chokmorovon_the_stamp_of_Kyrgyzstan_(2014).jpg
+Licence: public domain.
+
+kg-famous-person.jpg: Chinghiz Aitmatov.
+Author: Госсоветник Татарстана.
+Source: https://commons.wikimedia.org/wiki/File:Chinghiz_Aitmatov_(2006-02-21).jpg
+Licence: CC BY 4.0.
+
+la-sportsperson.jpg: Billy Ketkeophomphone.
+Author: Kb25130.
+Source: https://commons.wikimedia.org/wiki/File:BillyKetkeophomphone.jpg
+Licence: CC BY-SA 4.0.
+
+la-famous-person.jpg: Souphanouvong.
+Author: image comes from the Romanian National Archives.
+Source: https://commons.wikimedia.org/wiki/File:Souphanouvong1978.jpg
+Licence: free use with attribution.
+
+lb-sportsperson.jpg: Rony Seikaly.
+Author: Unknown authorUnknown author.
+Source: https://commons.wikimedia.org/wiki/File:Rony_Seikaly_Image_2026-07-27.jpg
+Licence: CC BY 4.0.
+
+lb-movie-star.jpg: Nadine Labaki.
+Author: Nadine Labaki.
+Source: https://commons.wikimedia.org/wiki/File:Nadine_Labaki_by_Matteo_Chinellato_(cropped).jpg
+Licence: CC BY 4.0.
+
+lb-famous-person.jpg: Kahlil Gibran.
+Author: Unknown authorUnknown author.
+Source: https://commons.wikimedia.org/wiki/File:Kahlil_Gibran_1913.jpg
+Licence: public domain.
+
+my-sportsperson.jpg: Lee Chong Wei.
+Author: Mayeres.
+Source: https://commons.wikimedia.org/wiki/File:Badminton-lee_chong_wei.jpg
+Licence: CC BY-SA 3.0.
+
+my-movie-star.jpg: Michelle Yeoh.
+Author: Harald Krichel.
+Source: https://commons.wikimedia.org/wiki/File:Michelle_Yeoh-2268.jpg
+Licence: CC BY-SA 4.0.
+
+my-famous-person.jpg: Mahathir Mohamad.
+Author: kremlin.ru.
+Source: https://commons.wikimedia.org/wiki/File:Mahathir_Mohamad_13112018_(cropped).jpg
+Licence: CC BY 4.0.
+
+mv-sportsperson.jpg: Ali Ashfaq.
+Author: The President's Office, Maldives.
+Source: https://commons.wikimedia.org/wiki/File:Ali_Ashfaq_2021.jpg
+Licence: CC BY 4.0.
+
+mv-famous-person.jpg: Mohamed Nasheed.
+Author: UNDP.
+Source: https://commons.wikimedia.org/wiki/File:Mohamed_Nasheed_by_UNDP.jpg
+Licence: CC BY 2.0.
+
+mn-sportsperson.jpg: Hakuhō Shō.
+Author: Eckhard Pecher (Arcimboldo).
+Source: https://commons.wikimedia.org/wiki/File:Hakuho_May07.jpg
+Licence: CC BY 2.5.
+
+mn-famous-person.jpg: Genghis Khan.
+Author: Unknown authorUnknown author.
+Source: https://commons.wikimedia.org/wiki/File:YuanEmperorAlbumGenghisPortrait.jpg
+Licence: public domain.
+
+mm-sportsperson.jpg: Aung La Nsang.
+Author: Lionslayer.
+Source: https://commons.wikimedia.org/wiki/File:Aung_La_N_Sang.jpg
+Licence: CC BY-SA 4.0.
+
+mm-famous-person.jpg: Aung San Suu Kyi.
+Author: Cabinet Public Relations Office of the Cabinet Secretariat.
+Source: https://commons.wikimedia.org/wiki/File:Aung_San_Suu_Kyi_at_the_Enthronement_of_Naruhito_(1).jpg
+Licence: CC BY 4.0.
+
+np-sportsperson.jpg: Paras Khadka.
+Author: Krish Dulal.
+Source: https://commons.wikimedia.org/wiki/File:Paras_Khadka_NP.JPG
+Licence: CC BY-SA 3.0.
+
+np-movie-star.jpg: Rajesh Hamal.
+Author: Nirmal Dulal.
+Source: https://commons.wikimedia.org/wiki/File:Rajesh_Hamal_in_2022_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+np-famous-person.jpg: Buddha.
+Author: Tevaprapas Makklay.
+Source: https://commons.wikimedia.org/wiki/File:Buddha_in_Sarnath_Museum_(Dhammajak_Mutra).jpg
+Licence: CC BY-SA 3.0.
+
+kp-sportsperson.jpg: Rim Jong-sim.
+Author: World Weightlifting.
+Source: https://commons.wikimedia.org/wiki/File:Rim_jong_sim.png
+Licence: CC BY 3.0.
+
+kp-famous-person.jpg: Kim Il Sung.
+Author: Mark Fahey.
+Source: https://commons.wikimedia.org/wiki/File:Alt_Kim_Il_Sung_portrait.jpeg
+Licence: CC BY 2.0.
+
+om-sportsperson.jpg: Ali Al-Habsi.
+Author: https://www.flickr.com/photos/109430286@N06/.
+Source: https://commons.wikimedia.org/wiki/File:Ali_Al-Habsi_27-02-2016_1.jpg
+Licence: CC BY 2.0.
+
+om-famous-person.jpg: Qaboos bin Said.
+Author: Foreign Ministry of Oman.
+Source: https://commons.wikimedia.org/wiki/File:Official_portrait_of_Sultan_Qaboos_bin_Said.jpg
+Licence: Open Government Licence - Oman 1.0.
+
+pk-sportsperson.jpg: Wasim Akram.
+Author: Fuzheado.
+Source: https://commons.wikimedia.org/wiki/File:Wasim-akram-gesf-2018-7878.jpg
+Licence: CC BY-SA 4.0.
+
+pk-movie-star.jpg: Fawad Khan.
+Author: Bollywood Hungama.
+Source: https://commons.wikimedia.org/wiki/File:Fawad_khan_at_grazia_young_faishon_awards.jpg
+Licence: CC BY 3.0.
+
+pk-famous-person.jpg: Malala Yousafzai.
+Author: DFID - UK Department for International Development.
+Source: https://commons.wikimedia.org/wiki/File:Malala_Yousafzai_2015.jpg
+Licence: CC BY 2.0.
+
+ps-movie-star.jpg: Hiam Abbass.
+Author: Elena Ternovaja.
+Source: https://commons.wikimedia.org/wiki/File:Hiam_Abbass_at_Berlinale_2026-1.jpg
+Licence: CC BY-SA 3.0.
+
+ps-famous-person.jpg: Mahmoud Darwish.
+Author: Syrian photographer working for the Syrian News Agency (SANA).
+Source: https://commons.wikimedia.org/wiki/File:Arafat_Darwish_Habash.jpg
+Licence: public domain.
+
+ph-sportsperson.jpg: Manny Pacquiao.
+Author: SC Ryan A on Picasa Web Albums.
+Source: https://commons.wikimedia.org/wiki/File:Manny_Pacman_Pacquiao_1.jpg
+Licence: CC BY-SA 3.0.
+
+ph-movie-star.jpg: Dolly de Leon.
+Author: Film Development Council of the Philippines.
+Source: https://commons.wikimedia.org/wiki/File:Dolly_de_Leon_2023_(cropped).jpg
+Licence: public domain.
+
+ph-famous-person.jpg: José Rizal.
+Author: unknown author.
+Source: https://commons.wikimedia.org/wiki/File:Jose_Rizal_full.jpg
+Licence: public domain.
+
+qa-sportsperson.jpg: Mutaz Barshim.
+Author: Doha Stadium Plus.
+Source: https://commons.wikimedia.org/wiki/File:Mutaz_essa_barshim.jpg
+Licence: CC BY 2.0.
+
+qa-famous-person.jpg: Moza bint Nasser.
+Author: Wilson Dias/ABr.
+Source: https://commons.wikimedia.org/wiki/File:Alliance_of_Civilizations_Forum_Annual_Meeting_Brazil_2010_-_16_(cropped).jpg
+Licence: CC BY 3.0 Brazil.
+
+sa-sportsperson.jpg: Salem Al-Dawsari.
+Author: Дмитрий Садовников.
+Source: https://commons.wikimedia.org/wiki/File:Salem_Al-Dawsari.jpg
+Licence: CC BY-SA 3.0.
+
+sa-movie-star.jpg: Ahd Kamel.
+Author: Youseftuqan.
+Source: https://commons.wikimedia.org/wiki/File:Ahd_Kamel_DIFF_2018.jpg
+Licence: CC BY-SA 4.0.
+
+sa-famous-person.jpg: King Faisal.
+Author: Robert L. Knudsen.
+Source: https://commons.wikimedia.org/wiki/File:King_Faisal_of_Saudi_Arabia_on_on_arrival_ceremony_welcoming_05-27-1971_(cropped).jpg
+Licence: public domain.
+
+sg-sportsperson.jpg: Joseph Schooling.
+Author: Oleg Bkhambri (Voltmetro).
+Source: https://commons.wikimedia.org/wiki/File:Joseph_Schooling_Kazan_2015.jpg
+Licence: CC BY-SA 4.0.
+
+sg-movie-star.jpg: Fann Wong.
+Author: Ryan-D.
+Source: https://commons.wikimedia.org/wiki/File:Fannwong.jpg
+Licence: CC BY-SA 2.5.
+
+sg-famous-person.jpg: Lee Kuan Yew.
+Author: Robert D. Ward.
+Source: https://commons.wikimedia.org/wiki/File:Lee_Kuan_Yew.jpg
+Licence: public domain.
+
+kr-sportsperson.jpg: Son Heung-min.
+Author: Bryan Berlin.
+Source: https://commons.wikimedia.org/wiki/File:Son_Heung-min_NYCFC_v_LAFC_17_October_2026-057.jpg
+Licence: CC BY-SA 4.0.
+
+kr-movie-star.jpg: Lee Jung-jae.
+Author: 사진기자머길.
+Source: https://commons.wikimedia.org/wiki/File:210305_%EC%9D%B4%EC%A0%95%EC%9E%AC_(cropped).jpg
+Licence: CC BY 3.0.
+
+kr-famous-person.jpg: Ban Ki-moon.
+Author: World Economic Forum.
+Source: https://commons.wikimedia.org/wiki/File:Ban_Ki-moon_1-2.jpg
+Licence: CC BY-SA 2.0.
+
+lk-sportsperson.jpg: Kumar Sangakkara.
+Author: Sangakkara.jpg: TonyPatterson derivative work: Chamal N (talk).
+Source: https://commons.wikimedia.org/wiki/File:Sangakkara_(portrait).jpg
+Licence: CC BY 2.0.
+
+lk-movie-star.jpg: Jacqueline Fernandez.
+Author: Bollywood Hungama.
+Source: https://commons.wikimedia.org/wiki/File:Jacqueline_FBA_2017.jpg
+Licence: CC BY 3.0.
+
+lk-famous-person.jpg: Sirimavo Bandaranaike.
+Author: Centralna Agencja Fotograficzna.
+Source: https://commons.wikimedia.org/wiki/File:S._Bandaranaike_w_Polsce_(Sirimavo_cropped_close).jpg
+Licence: public domain.
+
+sy-sportsperson.jpg: Omar Al Somah.
+Author: Amir Ostovari.
+Source: https://commons.wikimedia.org/wiki/File:Omar_Al_Somah.jpg
+Licence: CC BY 4.0.
+
+sy-movie-star.jpg: Ghassan Massoud.
+Author: Production hired Photographer - Nasib Bitar.
+Source: https://commons.wikimedia.org/wiki/File:Ghassan_Massoud.jpg
+Licence: CC BY-SA 3.0.
+
+sy-famous-person.jpg: Nizar Qabbani.
+Author: Unknown authorUnknown author.
+Source: https://commons.wikimedia.org/wiki/File:Nizar_qabbani_01.jpg
+Licence: public domain.
+
+tj-sportsperson.jpg: Dilshod Nazarov.
+Author: Athletics Federation of India.
+Source: https://commons.wikimedia.org/wiki/File:Gold_Medal_Winner,DILSHOD_NAZAROV_Of_TAJIKISTAN.jpg
+Licence: CC BY-SA 4.0.
+
+tj-famous-person.jpg: Rudaki.
+Author: Hossein Behzad.
+Source: https://commons.wikimedia.org/wiki/File:Miniature_of_Rudaki_by_Hossein_Behzad.jpg
+Licence: public domain.
+
+th-sportsperson.jpg: Ratchanok Intanon.
+Author: Jurnal Bulutangkis.
+Source: https://commons.wikimedia.org/wiki/File:Ratchanok_Intanon_Indonesia_Masters_2025.jpg
+Licence: CC BY 3.0.
+
+th-movie-star.jpg: Tony Jaa.
+Author: Colin Geddes.
+Source: https://commons.wikimedia.org/wiki/File:Tony_Jaa_2005.jpg
+Licence: CC BY 2.0.
+
+th-famous-person.jpg: Bhumibol Adulyadej.
+Author: Harry Pot for Anefo.
+Source: https://commons.wikimedia.org/wiki/File:Aankomst_Koning_Bhumibol_en_Koningin_Sirikit_te_Den_Haag,_Koning_Bhumibol,_Bestanddeelnr_911-6993_(cropped)(2).jpg
+Licence: CC0 1.0.
+
+tr-sportsperson.jpg: Arda Güler.
+Author: LawEnthusiast.
+Source: https://commons.wikimedia.org/wiki/File:Arda_G%C3%BCler_2025_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+tr-movie-star.jpg: Haluk Bilginer.
+Author: Serkan Yakın.
+Source: https://commons.wikimedia.org/wiki/File:Haluk_Bilginer2022.jpg
+Licence: CC BY-SA 3.0.
+
+tr-famous-person.jpg: Mustafa Kemal Atatürk.
+Author: Unknown authorUnknown author.
+Source: https://commons.wikimedia.org/wiki/File:Atat%C3%BCrk_Kemal.jpg
+Licence: public domain.
+
+tm-famous-person.jpg: Magtymguly Pyragy.
+Author: Post of USSR.
+Source: https://commons.wikimedia.org/wiki/File:1959_CPA_2364.jpg
+Licence: public domain.
+
+ae-sportsperson.jpg: Omar Abdulrahman.
+Author: Ali Khodaei.
+Source: https://commons.wikimedia.org/wiki/File:Omar_Abdulrahman_-_Zob_Ahan_vs._Al-Ain.jpg
+Licence: CC BY 4.0.
+
+ae-famous-person.jpg: Zayed bin Sultan Al Nahyan.
+Author: Afrazwarsi derivative work: Sashi Suseshi.
+Source: https://commons.wikimedia.org/wiki/File:Abdula_latif_Galadari_(cropped).jpg
+Licence: CC BY-SA 3.0.
+
+uz-sportsperson.jpg: Abdukodir Khusanov.
+Author: olympic.uz.
+Source: https://commons.wikimedia.org/wiki/File:Abdukodir_Khusanov_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+uz-famous-person.jpg: Avicenna.
+Author: Adam Jones from Kelowna, BC, Canada.
+Source: https://commons.wikimedia.org/wiki/File:Avicenna_Portrait_on_Silver_Vase_-_Museum_at_BuAli_Sina_(Avicenna)_Mausoleum_-_Hamadan_-_Western_Iran_(7423560860).jpg
+Licence: public domain.
+
+vn-sportsperson.jpg: Hoàng Xuân Vinh.
+Author: Danilo Borges/Brasil2016.gov.br.
+Source: https://commons.wikimedia.org/wiki/File:Hoang_Xuan_Vinh.jpg
+Licence: CC BY 3.0 Brazil.
+
+vn-movie-star.jpg: Veronica Ngo.
+Author: YeaH1 Channel.
+Source: https://commons.wikimedia.org/wiki/File:Ng%C3%B4_Thanh_V%C3%A2n.png
+Licence: CC BY 4.0.
+
+vn-famous-person.jpg: Ho Chi Minh.
+Author: Unknown authorUnknown author.
+Source: https://commons.wikimedia.org/wiki/File:Ho_Chi_Minh_1946.jpg
+Licence: public domain.
+
+ye-famous-person.jpg: Tawakkol Karman.
+Author: Jindřich Nosek (NoJin).
+Source: https://commons.wikimedia.org/wiki/File:Tawakkol_Karman_(2019)_II.jpg
+Licence: CC BY-SA 4.0.
+
+au-sportsperson.jpg: Cathy Freeman.
+Author: Jason Pini/AusAID.
+Source: https://commons.wikimedia.org/wiki/File:Cathy_Freeman_(cropped).jpg
+Licence: CC BY 2.0.
+
+au-movie-star.jpg: Hugh Jackman.
+Author: Bryan Berlin.
+Source: https://commons.wikimedia.org/wiki/File:Hugh_Jackman_Is_This_Thing_On-68_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+au-famous-person.jpg: Steve Irwin.
+Author: Richard Giles, aka User rich115 on Flickr.
+Source: https://commons.wikimedia.org/wiki/File:Steve_Irwin.jpg
+Licence: CC BY 2.0.
+
+fj-sportsperson.jpg: Waisale Serevi.
+Author: US Embassy Suva.
+Source: https://commons.wikimedia.org/wiki/File:Waisale_Serevi_2014.jpg
+Licence: public domain.
+
+fj-famous-person.jpg: Lala Sukuna.
+Author: National Archives of Fiji.
+Source: https://commons.wikimedia.org/wiki/File:Ratu_Sir_Lala_Sukuna.jpg
+Licence: public domain.
+
+ki-famous-person.jpg: Anote Tong.
+Author: Sam Beebe.
+Source: https://commons.wikimedia.org/wiki/File:Anote_Tong_(1)_(cropped).jpg
+Licence: CC BY 2.0.
+
+mh-famous-person.jpg: Kathy Jetn̄il-Kijiner.
+Author: Kara Schumacher.
+Source: https://commons.wikimedia.org/wiki/File:Kathy_Jetn%CC%84il-Kijiner,_2018.jpg
+Licence: CC BY-SA 4.0.
+
+fm-famous-person.jpg: Tosiwo Nakayama.
+Author: Government of the Federated States of Micronesia.
+Source: https://commons.wikimedia.org/wiki/File:%D0%A2%D0%BE%D1%81%D0%B8%D0%B2%D0%BE_%D0%9D%D0%B0%D0%BA%D0%B0%D1%8F%D0%BC%D0%B0.jpg
+Licence: public domain.
+
+nr-sportsperson.jpg: Marcus Stephen.
+Author: Official White House Photo by Lawrence Jackson.
+Source: https://commons.wikimedia.org/wiki/File:Marcus_Stephen_with_Obamas_(cropped-2).jpg
+Licence: public domain.
+
+nr-famous-person.jpg: Hammer DeRoburt.
+Author: unknown.
+Source: https://commons.wikimedia.org/wiki/File:NRU-Gadabu-DeRoburt-1968-1_(cropped).jpg
+Licence: CC BY-SA 3.0.
+
+nz-sportsperson.jpg: Jonah Lomu.
+Author: Bjorn Bednarek from Brisbane, Australia.
+Source: https://commons.wikimedia.org/wiki/File:Jonah_Lomu_(cropped).jpg
+Licence: CC BY-SA 2.0.
+
+nz-movie-star.jpg: Russell Crowe.
+Author: Quejaytee.
+Source: https://commons.wikimedia.org/wiki/File:Russell_Crowe_on_the_Green_Carpet_at_the_2025_Zurich_Film_Festival_06_(cropped).jpg
+Licence: CC BY 4.0.
+
+nz-famous-person.jpg: Edmund Hillary.
+Author: Photographer unidentified. Retouched by TimofKingsland.
+Source: https://commons.wikimedia.org/wiki/File:Edmund_Hillary,_c._1953,_autograph_removed.jpg
+Licence: public domain.
+
+pw-famous-person.jpg: Haruo Remeliik.
+Author: TTPI(Trust Territory of the Pacific Islands) Headquarters.
+Source: https://commons.wikimedia.org/wiki/File:Haruo_Ignacio_Remeliik.jpg
+Licence: public domain.
+
+pg-famous-person.jpg: Michael Somare.
+Author: Humans of Vanuatu/ Imagicity.
+Source: https://commons.wikimedia.org/wiki/File:Michael_Somare_2014.jpg
+Licence: CC BY-SA 3.0.
+
+ws-sportsperson.jpg: David Tua.
+Author: New Zealand Government, Office of the Governor-General.
+Source: https://commons.wikimedia.org/wiki/File:David_Tua_ONZM_(cropped).jpg
+Licence: CC BY 4.0.
+
+ws-famous-person.jpg: Albert Wendt.
+Author: New Zealand Government, Office of the Governor-General.
+Source: https://commons.wikimedia.org/wiki/File:Albert_Wendt_ONZ_(cropped).jpg
+Licence: CC BY 4.0.
+
+sb-sportsperson.jpg: Benjamin Totori.
+Author: Rosa Stewart1.
+Source: https://commons.wikimedia.org/wiki/File:Benjamin_Totori_(July_2012)_(cropped).jpg
+Licence: CC BY 2.0.
+
+sb-famous-person.jpg: Jacob C. Vouza.
+Author: United States Marine Corps.
+Source: https://commons.wikimedia.org/wiki/File:Jacob_Vouza%3BUSMC-C-Guadalcanal-27.gif
+Licence: public domain.
+
+to-sportsperson.jpg: Pita Taufatofua.
+Author: Javid Nikpour/Tasnim.
+Source: https://commons.wikimedia.org/wiki/File:Pita_Taufatofua_Rio2016.jpg
+Licence: CC BY 4.0.
+
+to-famous-person.jpg: Sālote Tupou III.
+Author: Tonga_1_Pa'anga_1980_front.jpg: Tonga derivative work: Makakaaaa (talk).
+Source: https://commons.wikimedia.org/wiki/File:Queen_Salote.PNG
+Licence: public domain.
+
+tv-sportsperson.jpg: Etimoni Timuani.
+Author: Dutch Support Tuvalu.
+Source: https://commons.wikimedia.org/wiki/File:Reme_Timuani.jpg
+Licence: CC BY-SA 1.0.
+
+tv-famous-person.jpg: Enele Sopoaga.
+Author: US Embassy Suva.
+Source: https://commons.wikimedia.org/wiki/File:Enele_Sopoaga_2014.jpg
+Licence: public domain.
+
+vu-movie-star.jpg: Mungau Dain.
+Author: Australian High Commission in Vanuatu.
+Source: https://commons.wikimedia.org/wiki/File:Mungau_Dain.jpg
+Licence: CC BY 4.0.
+
+vu-famous-person.jpg: Ralph Regenvanu.
+Author: Estonian Foreign Ministry.
+Source: https://commons.wikimedia.org/wiki/File:Ralph_Regenvanuga_-_2018_(44868746862)_(cropped).jpg
+Licence: CC BY 2.0.

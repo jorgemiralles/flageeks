@@ -156,6 +156,12 @@ Areas are the first-level regions of Natural Earth, named as in its data. Where 
 | Burkina Faso | 0: All the national languages, such as Mooré, Dyula, Fula and Bissa |  |
 | Burundi | 0: Kirundi, French and English |  |
 | Cameroon | 0: French and English |  |
+| China | Standard Chinese is official everywhere. The languages of four autonomous regions are official there by law, and are striped. The autonomous prefectures and counties aren't drawn. |
+| India | Hindi and English are the languages of the union. Each state has its own, and the map shows the main one. The seven with the most speakers have a colour, and the others share one. |
+| Georgia | Abkhaz is official, with Georgian, in Abkhazia. |
+| Pakistan | Sindhi is official in Sindh. The provincial languages without that status aren't drawn. |
+| Micronesia | English is the language of the federation. Each state has its own, too. |
+| Indonesia, Philippines | Their regional languages aren't official in the whole country, so they aren't drawn. |
 | Cape Verde | 0: Portuguese |  |
 | Central African Republic | 0: French and Sango |  |
 | Chad | 0: French and Arabic |  |
@@ -202,6 +208,67 @@ Areas are the first-level regions of Natural Earth, named as in its data. Where 
 | Uganda | 0: English and Swahili |  |
 | Zambia | 0: English |  |
 | Zimbabwe | 0: 16 official languages, such as Shona, Ndebele and English |  |
+| Afghanistan | 0: Pashto and Dari |  |
+| Armenia | 0: Armenian |  |
+| Azerbaijan | 0: Azerbaijani |  |
+| Bahrain | 0: Arabic |  |
+| Bangladesh | 0: Bengali |  |
+| Bhutan | 0: Dzongkha |  |
+| Brunei | 0: Malay |  |
+| Cambodia | 0: Khmer |  |
+| China | 0: Mandarin Chinese · 0+1: Mandarin Chinese and Uyghur · 0+2: Mandarin Chinese and Tibetan · 0+3: Mandarin Chinese and Mongolian · 0+4: Mandarin Chinese and Zhuang | 0+1: Xinjiang · 0+2: Xizang · 0+3: Inner Mongol · 0+4: Guangxi |
+| East Timor | 0: Tetum and Portuguese |  |
+| Georgia | 0: Georgian · 0+1: Georgian and Abkhaz | 0+1: Abkhazia |
+| India | 0: Hindi · 1: Bengali · 2: Telugu · 3: Marathi · 4: Tamil · 5: Kannada · 6: Gujarati · 7: Other languages, such as Malayalam, Odia, Punjabi, Assamese and English | 1: West Bengal, Tripura · 2: Andhra Pradesh, Telangana · 3: Maharashtra · 4: Tamil Nadu, Puducherry · 5: Karnataka · 6: Gujarat, Dadra and Nagar Haveli and Daman and Diu · 7: Kerala, Lakshadweep, Odisha, Punjab, Chandigarh, Assam, Goa, Jammu and Kashmir, Ladakh, Sikkim, Arunachal Pradesh, Nagaland, Manipur, Mizoram, Meghalaya |
+| Indonesia | 0: Indonesian |  |
+| Iran | 0: Persian |  |
+| Iraq | 0: Arabic · 1+0: Kurdish and Arabic | 1+0: Kurdistan |
+| Israel | 0: Hebrew |  |
+| Japan | 0: Japanese |  |
+| Jordan | 0: Arabic |  |
+| Kazakhstan | 0: Kazakh and Russian |  |
+| Kuwait | 0: Arabic |  |
+| Kyrgyzstan | 0: Kyrgyz and Russian |  |
+| Laos | 0: Lao |  |
+| Lebanon | 0: Arabic |  |
+| Malaysia | 0: Malay · 0+1: Malay and English | 0+1: Sarawak |
+| Maldives | 0: Dhivehi |  |
+| Mongolia | 0: Mongolian |  |
+| Myanmar | 0: Burmese |  |
+| Nepal | 0: Nepali |  |
+| North Korea | 0: Korean |  |
+| Oman | 0: Arabic |  |
+| Pakistan | 0: Urdu and English · 0+1: Urdu, English and Sindhi | 0+1: Sind |
+| Palestine | 0: Arabic |  |
+| Philippines | 0: Filipino and English |  |
+| Qatar | 0: Arabic |  |
+| Saudi Arabia | 0: Arabic |  |
+| Singapore | 0: English, Malay, Mandarin Chinese and Tamil |  |
+| South Korea | 0: Korean |  |
+| Sri Lanka | 0: Sinhala and Tamil |  |
+| Syria | 0: Arabic |  |
+| Tajikistan | 0: Tajik |  |
+| Thailand | 0: Thai |  |
+| Turkey | 0: Turkish |  |
+| Turkmenistan | 0: Turkmen |  |
+| United Arab Emirates | 0: Arabic |  |
+| Uzbekistan | 0: Uzbek · 0+1: Uzbek and Karakalpak | 0+1: Karakalpakstan |
+| Vietnam | 0: Vietnamese |  |
+| Yemen | 0: Arabic |  |
+| Australia | 0: English |  |
+| Fiji | 0: English, Fijian and Hindi |  |
+| Kiribati | 0: English and Gilbertese |  |
+| Marshall Islands | 0: Marshallese and English |  |
+| Micronesia | 0: Chuukese and English · 1: Kosraean and English · 2: Pohnpeian and English · 3: Yapese and English | 1: Kosrae · 2: Pohnpei · 3: Yap |
+| Nauru | 0: Nauruan and English |  |
+| New Zealand | 0: English, Māori and New Zealand Sign Language |  |
+| Palau | 0: Palauan and English |  |
+| Papua New Guinea | 0: English, Tok Pisin and Hiri Motu |  |
+| Samoa | 0: Samoan and English |  |
+| Solomon Islands | 0: English |  |
+| Tonga | 0: Tongan and English |  |
+| Tuvalu | 0: Tuvaluan and English |  |
+| Vanuatu | 0: Bislama, English and French |  |
 
 ### Choices in the data
 

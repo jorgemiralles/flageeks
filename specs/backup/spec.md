@@ -29,7 +29,7 @@ The code has 7 parts, separated by dots:
 | 3 to 6 | `it`, nothing, `fr`, `es` | Countries at level 0, 1, 2 and 3: their codes one after the other, in alphabetical order |
 | 7 | `3` | How many countries there are, to notice a link that isn't whole |
 
-The countries go by code, not by position, so a link works after countries are added. The address is that of the app itself, so it also works locally. With 134 flags it has at most about 340 characters. Browsers don't send the part after `#` to the server.
+The countries go by code, not by position, so a link works after countries are added. The address is that of the app itself, so it also works locally. With 195 flags it has at most about 460 characters. Browsers don't send the part after `#` to the server.
 
 ### Out of scope
 

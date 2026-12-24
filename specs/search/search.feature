@@ -4,30 +4,36 @@ Feature: Search for a country
   So that I can go straight to a card, or learn one continent at a time
 
   Background:
-    Given there are 134 available countries
+    Given there are 195 available countries
     And the app is in English
 
   Scenario: Searching for a country opens its card
     Given I am learning "Argentina"
     When I press the "Search" button
     And I type "ma"
-    Then I see "14 countries"
+    Then I see "20 countries"
     And I see these countries, each with its flag, in this order:
-      | name            | capital            |
-      | Madagascar      | Antananarivo       |
-      | Malawi          | Lilongwe           |
-      | Mali            | Bamako             |
-      | Malta           | Valletta           |
-      | Mauritania      | Nouakchott         |
-      | Mauritius       | Port Louis         |
-      | North Macedonia | Skopje             |
-      | San Marino      | City of San Marino |
-      | Ivory Coast     | Yamoussoukro       |
-      | Lesotho         | Maseru             |
-      | Morocco         | Rabat              |
-      | Mozambique      | Maputo             |
-      | Nicaragua       | Managua            |
-      | Spain           | Madrid             |
+      | name             | capital            |
+      | Madagascar       | Antananarivo       |
+      | Malawi           | Lilongwe           |
+      | Malaysia         | Kuala Lumpur       |
+      | Maldives         | Malé               |
+      | Mali             | Bamako             |
+      | Malta            | Valletta           |
+      | Marshall Islands | Majuro             |
+      | Mauritania       | Nouakchott         |
+      | Mauritius        | Port Louis         |
+      | North Macedonia  | Skopje             |
+      | San Marino       | City of San Marino |
+      | Bahrain          | Manama             |
+      | Ivory Coast      | Yamoussoukro       |
+      | Lesotho          | Maseru             |
+      | Morocco          | Rabat              |
+      | Mozambique       | Maputo             |
+      | Nicaragua        | Managua            |
+      | Oman             | Muscat             |
+      | Philippines      | Manila             |
+      | Spain            | Madrid             |
     When I choose "Spain"
     Then the search closes
     And I see the front of the "Spain" card
@@ -38,8 +44,8 @@ Feature: Search for a country
     Given I am learning "Argentina"
     When I press the "Search" button
     Then I see an empty search box, ready to type in
-    And I see "134 countries"
-    And the first countries are "Albania", "Algeria" and "Andorra"
+    And I see "195 countries"
+    And the first countries are "Afghanistan", "Albania" and "Algeria"
     And the last country is "Zimbabwe"
 
   Scenario Outline: Names and capitals are found in both languages, with or without accents
@@ -62,13 +68,13 @@ Feature: Search for a country
 
   Scenario: Nothing is found
     Given the search is open
-    When I type "japan"
+    When I type "atlantis"
     Then I see "No countries found"
     And I see no countries
     When I press Enter
     Then the search is still open
     When I delete the text
-    Then I see "134 countries"
+    Then I see "195 countries"
 
   Scenario: Enter opens the first country found
     Given the search is open
@@ -82,7 +88,7 @@ Feature: Search for a country
 
   Scenario Outline: Seeing only the countries of a continent
     Given the search is open
-    Then I see the continents "All", "Africa", "Europe", "North America" and "South America", in this order
+    Then I see the continents "All", "Africa", "Asia", "Europe", "North America", "Oceania" and "South America", in this order
     And "All" is chosen
     When I choose the continent "<continent>"
     Then I see "<count>"
@@ -92,10 +98,12 @@ Feature: Search for a country
     Examples:
       | continent     | count         | first               | last          |
       | Africa        | 54 countries  | Algeria             | Zimbabwe      |
+      | Asia          | 47 countries  | Afghanistan         | Yemen         |
       | Europe        | 45 countries  | Albania             | Vatican City  |
       | North America | 23 countries  | Antigua and Barbuda | United States |
+      | Oceania       | 14 countries  | Australia           | Vanuatu       |
       | South America | 12 countries  | Argentina           | Venezuela     |
-      | All           | 134 countries | Albania             | Zimbabwe      |
+      | All           | 195 countries | Afghanistan         | Zimbabwe      |
 
   Scenario: The continent and the text work together
     Given the search is open
@@ -107,7 +115,7 @@ Feature: Search for a country
     Then I see "No countries found"
     And the search box still says "ma"
     When I choose the continent "All"
-    Then I see "14 countries"
+    Then I see "20 countries"
 
   Scenario: Enter opens the first country found in the continent
     Given the search is open
@@ -223,13 +231,13 @@ Feature: Search for a country
     Given the app is in Spanish
     And I am learning "Argentina"
     When I press the "Buscar" button
-    Then I see "134 países"
-    And the first countries are "Albania", "Alemania" and "Andorra"
-    And I see the continents "Todos", "África", "América del Norte", "América del Sur" and "Europa", in this order
-    When I type "Spain"
+    Then I see "195 países"
+    And the first countries are "Afganistán", "Albania" and "Alemania"
+    And I see the continents "Todos", "África", "América del Norte", "América del Sur", "Asia", "Europa" and "Oceanía", in this order
+    When I type "Japan"
     Then I see "1 país"
-    And the only country I see is "España", with the capital "Madrid"
-    When I type "japan"
+    And the only country I see is "Japón", with the capital "Tokio"
+    When I type "atlantis"
     Then I see "No se ha encontrado ningún país"
     When I delete the text
     And I choose the continent "América del Norte" and close the search
@@ -259,7 +267,7 @@ Feature: Search for a country
     And each country is announced with its name and its capital
     And the continents are announced as a group called "Continent", with the one that is chosen
     When I type "ma"
-    Then "14 countries" is announced
+    Then "20 countries" is announced
     When I choose the continent "Europe" and close the search
     Then the filter is announced as the button "Europe: show all the countries"
 
@@ -267,4 +275,4 @@ Feature: Search for a country
     Given I have opened the app before
     And I have no connection
     When I search for "ma"
-    Then I see "14 countries", each with its flag
+    Then I see "20 countries", each with its flag

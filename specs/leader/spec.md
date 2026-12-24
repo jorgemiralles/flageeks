@@ -9,7 +9,7 @@
 The back of every card shows, below the map, a **Government** section with the people who govern the country: their title, a small photo and their name.
 
 - **Head of government:** in every country. Where two people share the office, both are shown.
-- **Head of state:** a president in 61 countries and a monarch in 24, above the head of government. Andorra has two, its co-princes, and the Vatican's is the Pope. In countries such as Argentina, Ghana and Cyprus the president leads the government too, so there is only one person, and San Marino and Switzerland show the people who hold both offices.
+- **Head of state:** a president, or somebody with the same office, in 89 countries and a monarch in 40, above the head of government. Andorra has two, its co-princes, and the Vatican's is the Pope. In countries such as Argentina, Ghana and Cyprus the president leads the government too, so there is only one person, and San Marino and Switzerland show the people who hold both offices.
 
 ### Out of scope
 
@@ -34,7 +34,7 @@ headOfState: { title: "President", people: [{ name: "Emmanuel Macron", photo: "a
 | `headOfState` | object, optional | Left out where the `leader` is the head of state too. |
 | `headOfState.title` | string | The title in English, as on Wikipedia's list. |
 | `headOfState.people` | array | One person, or two for Andorra. |
-| `headOfState.people[].photo` | string | `assets/leaders/<code>-head-of-state.jpg`. All of them have one. Andorra's Emmanuel Macron uses the file of France. |
+| `headOfState.people[].photo` | string | `assets/leaders/<code>-head-of-state.jpg`. Left out when there is no free photo, as for Hibatullah Akhundzada in Afghanistan. Andorra's Emmanuel Macron uses the file of France. |
 | `leader.title` | string | The title in English, as on Wikipedia's list. |
 | `leader.people` | array | One person, or two for San Marino. |
 | `people[].name` | string | The same in both languages, except for monarchs. |
@@ -119,6 +119,34 @@ As on 22 December 2026. The English title is "President" and the Spanish one "Pr
 | Sudan | Abdel Fattah al-Burhan | Presidente del Consejo Soberano |
 | Togo | Jean-Lucien Savi de Tové | Presidente |
 | Tunisia | Kais Saied | Presidente |
+| Afghanistan | Hibatullah Akhundzada | Líder supremo |
+| Armenia | Vahagn Khachaturyan | Presidente |
+| Azerbaijan | Ilham Aliyev | Presidente |
+| Bangladesh | Mirza Fakhrul Islam Alamgir | Presidente |
+| China | Xi Jinping | Presidente |
+| East Timor | José Ramos-Horta | Presidente |
+| Georgia | Mikheil Kavelashvili | Presidente |
+| India | Droupadi Murmu | Presidenta |
+| Iran | Mojtaba Khamenei | Líder supremo |
+| Iraq | Nizar Amidi | Presidente |
+| Israel | Isaac Herzog | Presidente |
+| Kazakhstan | Kassym-Jomart Tokayev | Presidente |
+| Laos | Thongloun Sisoulith | Presidente |
+| Lebanon | Joseph Aoun | Presidente |
+| Mongolia | Sandagiin Byambatsogt | Presidente interino |
+| Nepal | Ram Chandra Paudel | Presidente |
+| North Korea | Kim Jong Un | Presidente de Asuntos de Estado |
+| Pakistan | Asif Ali Zardari | Presidente |
+| Palestine | Mahmoud Abbas | Presidente |
+| Singapore | Tharman Shanmugaratnam | Presidente |
+| Tajikistan | Emomali Rahmon | Presidente |
+| United Arab Emirates | Mohamed bin Zayed Al Nahyan | Presidente |
+| Uzbekistan | Shavkat Mirziyoyev | Presidente |
+| Vietnam | Tô Lâm | Presidente |
+| Yemen | Rashad al-Alimi | Presidente del Consejo de Liderazgo Presidencial |
+| Fiji | Naiqama Lalabalavu | Presidente |
+| Samoa | Tuimalealiʻifano Vaʻaletoʻa Sualauvi II | O le Ao o le Malo |
+| Vanuatu | Nikenike Vurobaravu | Presidente |
 
 #### Heads of state: monarchs
 
@@ -150,6 +178,22 @@ As on 22 December 2026.
 | Eswatini | King | Rey | Mswati III | the same |
 | Lesotho | King | Rey | Letsie III | the same |
 | Morocco | King | Rey | Mohammed VI | Mohamed VI |
+| Bahrain | King | Rey | Hamad bin Isa Al Khalifa | the same |
+| Bhutan | King | Rey | Jigme Khesar Namgyel Wangchuck | the same |
+| Cambodia | King | Rey | Norodom Sihamoni | the same |
+| Japan | Emperor | Emperador | Naruhito | the same |
+| Jordan | King | Rey | Abdullah II | Abdalá II |
+| Kuwait | Emir | Emir | Mishal Al-Ahmad Al-Sabah | the same |
+| Malaysia | King | Rey | Ibrahim Iskandar | the same |
+| Qatar | Emir | Emir | Tamim bin Hamad Al Thani | the same |
+| Saudi Arabia | King | Rey | Salman | Salmán |
+| Thailand | King | Rey | Vajiralongkorn | the same |
+| Australia | King | Rey | Charles III | Carlos III |
+| New Zealand | King | Rey | Charles III | Carlos III |
+| Papua New Guinea | King | Rey | Charles III | Carlos III |
+| Solomon Islands | King | Rey | Charles III | Carlos III |
+| Tonga | King | Rey | Tupou VI | the same |
+| Tuvalu | King | Rey | Charles III | Carlos III |
 
 #### Heads of government
 
@@ -291,6 +335,67 @@ As on 20 December 2026.
 | Uganda | President | Presidente | Yoweri Museveni |
 | Zambia | President | Presidente | Hakainde Hichilema |
 | Zimbabwe | President | Presidente | Emmerson Mnangagwa |
+| Afghanistan | Prime Minister | Primer ministro | Hasan Akhund |
+| Armenia | Prime Minister | Primer ministro | Nikol Pashinyan |
+| Azerbaijan | Prime Minister | Primer ministro | Ali Asadov |
+| Bahrain | Prime Minister | Primer ministro | Salman bin Hamad Al Khalifa |
+| Bangladesh | Prime Minister | Primer ministro | Tarique Rahman |
+| Bhutan | Prime Minister | Primer ministro | Tshering Tobgay |
+| Brunei | Sultan | Sultán | Hassanal Bolkiah |
+| Cambodia | Prime Minister | Primer ministro | Hun Manet |
+| China | Premier | Primer ministro | Li Qiang |
+| East Timor | Prime Minister | Primer ministro | Xanana Gusmão |
+| Georgia | Prime Minister | Primer ministro | Irakli Kobakhidze |
+| India | Prime Minister | Primer ministro | Narendra Modi |
+| Indonesia | President | Presidente | Prabowo Subianto |
+| Iran | President | Presidente | Masoud Pezeshkian |
+| Iraq | Prime Minister | Primer ministro | Ali al-Zaidi |
+| Israel | Prime Minister | Primer ministro | Gadi Eisenkot |
+| Japan | Prime Minister | Primera ministra | Sanae Takaichi |
+| Jordan | Prime Minister | Primer ministro | Jafar Hassan |
+| Kazakhstan | Prime Minister | Primer ministro | Oljas Bektenov |
+| Kuwait | Prime Minister | Primer ministro | Ahmad Al-Abdullah Al-Sabah |
+| Kyrgyzstan | President | Presidente | Sadyr Japarov |
+| Laos | Prime Minister | Primer ministro | Saleumxay Kommasith |
+| Lebanon | Prime Minister | Primer ministro | Nawaf Salam |
+| Malaysia | Prime Minister | Primer ministro | Anwar Ibrahim |
+| Maldives | President | Presidente | Mohamed Muizzu |
+| Mongolia | Prime Minister | Primer ministro | Nyam-Osoryn Uchral |
+| Myanmar | President | Presidente | Min Aung Hlaing |
+| Nepal | Prime Minister | Primer ministro | Balen Shah |
+| North Korea | Premier | Primer ministro | Pak Thae-song |
+| Oman | Sultan | Sultán | Haitham bin Tariq |
+| Pakistan | Prime Minister | Primer ministro | Shehbaz Sharif |
+| Palestine | Prime Minister | Primer ministro | Mohammad Mustafa |
+| Philippines | President | Presidente | Bongbong Marcos |
+| Qatar | Prime Minister | Primer ministro | Mohammed bin Abdulrahman Al Thani |
+| Saudi Arabia | Prime Minister | Primer ministro | Mohammed bin Salman |
+| Singapore | Prime Minister | Primer ministro | Lawrence Wong |
+| South Korea | President | Presidente | Lee Jae Myung |
+| Sri Lanka | President | Presidente | Anura Kumara Dissanayake |
+| Syria | President | Presidente | Ahmed al-Sharaa |
+| Tajikistan | Prime Minister | Primer ministro | Qohir Rasulzoda |
+| Thailand | Prime Minister | Primer ministro | Anutin Charnvirakul |
+| Turkey | President | Presidente | Recep Tayyip Erdoğan |
+| Turkmenistan | President | Presidente | Serdar Berdimuhamedow |
+| United Arab Emirates | Prime Minister | Primer ministro | Mohammed bin Rashid Al Maktoum |
+| Uzbekistan | Prime Minister | Primer ministro | Abdulla Aripov |
+| Vietnam | Prime Minister | Primer ministro | Lê Minh Hưng |
+| Yemen | Prime Minister | Primer ministro | Shaya al-Zindani |
+| Australia | Prime Minister | Primer ministro | Anthony Albanese |
+| Fiji | Prime Minister | Primer ministro | Sitiveni Rabuka |
+| Kiribati | President | Presidente | Taneti Maamau |
+| Marshall Islands | President | Presidenta | Hilda Heine |
+| Micronesia | President | Presidente | Wesley Simina |
+| Nauru | President | Presidente | David Adeang |
+| New Zealand | Caretaker Prime Minister | Primer ministro en funciones | Christopher Luxon |
+| Palau | President | Presidente | Surangel Whipps Jr. |
+| Papua New Guinea | Prime Minister | Primer ministro | James Marape |
+| Samoa | Prime Minister | Primer ministro | Laʻauli Leuatea Schmidt |
+| Solomon Islands | Prime Minister | Primer ministro | Matthew Wale |
+| Tonga | Prime Minister | Primer ministro | Fatafehi Fakafānua |
+| Tuvalu | Prime Minister | Primer ministro | Feleti Teo |
+| Vanuatu | Prime Minister | Primer ministro | Jotham Napat |
 
 ### Choices in the data
 
@@ -312,6 +417,12 @@ As on 20 December 2026.
 | Togo | Since 2025, the President of the Council of Ministers governs, and the president has no power. |
 | Libya | The government in Tripoli is shown, which the United Nations recognises. Another one governs the east. |
 | Somalia | Hassan Sheikh Mohamud is shown, although the opposition says that his term ended on 15 May 2026. |
+| Asian and Oceanian countries | Their leaders are those of 24 December 2026. |
+| Afghanistan, Iran, Mongolia, North Korea, Yemen, Samoa | The English titles of the heads of state are "Supreme Leader", "Supreme Leader", "Acting President", "President of the State Affairs", "President of the Presidential Leadership Council", "O le Ao o le Malo", in this order. |
+| Afghanistan | The Taliban are shown, because they govern the country, although few states recognise them. There is no free photo of Hibatullah Akhundzada, so an empty space keeps the names aligned. |
+| Australia, New Zealand, Papua New Guinea, Solomon Islands, Tuvalu | Charles III is their king, with the photo of the United Kingdom. |
+| Palestine | The president and the prime minister of the Palestinian Authority. |
+| Yemen | The government that the United Nations recognises. The Houthis govern the capital, Sanaa. |
 
 ### Sources
 
@@ -327,7 +438,7 @@ As on 20 December 2026.
 ## 3. Photos
 
 - `assets/leaders/<code>.jpg`: a square crop of the head and shoulders, 192 × 192 px, under 30 KB. `assets/presidents/ar.jpg` moves here.
-- `assets/leaders/<code>-head-of-state.jpg`: the same, for the presidents and the monarchs, except Emmanuel Macron in Andorra, whose photo is France's, and Charles III in nine American countries, whose photo is the United Kingdom's.
+- `assets/leaders/<code>-head-of-state.jpg`: the same, for the presidents and the monarchs, except Emmanuel Macron in Andorra, whose photo is France's, and Charles III in nine American countries and five of Oceania, whose photo is the United Kingdom's.
 - `assets/leaders/license.txt`: for each photo, the person, author, source, licence and changes. Only free licences are used: public domain, CC0, CC BY, CC BY-SA, the UK Open Government Licence, and the attribution-only terms of the EU institutions and governments.
 - Photos are chosen from Wikidata (`P18`), or the photo in the person's Wikipedia article. San Marino's Captains Regent have none on Wikimedia Commons.
 
@@ -342,6 +453,7 @@ The ids of the first version stay: `#president-label`, `#country-president` and 
     <dt id="head-of-state-label" hidden></dt>
     <dd id="head-of-state" class="president" hidden>
       <img id="head-of-state-photo" alt="">
+      <span id="head-of-state-photo-space" class="photo-space" hidden></span>
       <span id="head-of-state-name"></span>
     </dd>
     <dd id="second-head-of-state" class="president" hidden>
@@ -374,7 +486,7 @@ The ids of the first version stay: `#president-label`, `#country-president` and 
 
 ### `js/pwa.js`
 
-`saveImages()` saves the photo of every person in `leader.people` who has one, and in `headOfState.people`, where there is one.
+`saveImages()` saves the photo of every person in `leader.people` who has one, and in `headOfState.people`.
 
 ### Scenario mapping
 

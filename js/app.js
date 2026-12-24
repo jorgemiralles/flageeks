@@ -65,7 +65,7 @@ function personSlot(prefix, item = prefix) {
   return {
     item: document.getElementById(item),
     photo: document.getElementById(`${prefix}-photo`),
-    space: document.getElementById(`${prefix}-photo-space`), // Only for the heads of government.
+    space: document.getElementById(`${prefix}-photo-space`), // Not for the second head of state.
     name: document.getElementById(`${prefix}-name`),
   };
 }

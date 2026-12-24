@@ -265,17 +265,78 @@ Values that are the same in Spanish, such as `Portugal` and `Madrid`, are left o
 | Uganda | Uganda | Kampala |
 | Zambia | Zambia | Lusaka |
 | Zimbabwe | Zimbabue | Harare |
+| Afghanistan | Afganistán | Kabul |
+| Armenia | Armenia | Ereván |
+| Azerbaijan | Azerbaiyán | Bakú |
+| Bahrain | Baréin | Manama |
+| Bangladesh | Bangladés | Daca |
+| Bhutan | Bután | Timbu |
+| Brunei | Brunéi | Bandar Seri Begawan |
+| Cambodia | Camboya | Nom Pen |
+| China | China | Pekín |
+| East Timor | Timor-Leste | Dili |
+| Georgia | Georgia | Tiflis |
+| India | India | Nueva Delhi |
+| Indonesia | Indonesia | Yakarta |
+| Iran | Irán | Teherán |
+| Iraq | Irak | Bagdad |
+| Israel | Israel | Jerusalén |
+| Japan | Japón | Tokio |
+| Jordan | Jordania | Amán |
+| Kazakhstan | Kazajistán | Astaná |
+| Kuwait | Kuwait | Kuwait |
+| Kyrgyzstan | Kirguistán | Biskek |
+| Laos | Laos | Vientián |
+| Lebanon | Líbano | Beirut |
+| Malaysia | Malasia | Kuala Lumpur |
+| Maldives | Maldivas | Malé |
+| Mongolia | Mongolia | Ulán Bator |
+| Myanmar | Myanmar | Naipyidó |
+| Nepal | Nepal | Katmandú |
+| North Korea | Corea del Norte | Pionyang |
+| Oman | Omán | Mascate |
+| Pakistan | Pakistán | Islamabad |
+| Palestine | Palestina | Jerusalén Este |
+| Philippines | Filipinas | Manila |
+| Qatar | Catar | Doha |
+| Saudi Arabia | Arabia Saudí | Riad |
+| Singapore | Singapur | Singapur |
+| South Korea | Corea del Sur | Seúl |
+| Sri Lanka | Sri Lanka | Sri Jayawardenapura Kotte |
+| Syria | Siria | Damasco |
+| Tajikistan | Tayikistán | Dusambé |
+| Thailand | Tailandia | Bangkok |
+| Turkey | Turquía | Ankara |
+| Turkmenistan | Turkmenistán | Asjabad |
+| United Arab Emirates | Emiratos Árabes Unidos | Abu Dabi |
+| Uzbekistan | Uzbekistán | Taskent |
+| Vietnam | Vietnam | Hanói |
+| Yemen | Yemen | Saná |
+| Australia | Australia | Camberra |
+| Fiji | Fiyi | Suva |
+| Kiribati | Kiribati | Tarawa |
+| Marshall Islands | Islas Marshall | Majuro |
+| Micronesia | Micronesia | Palikir |
+| Nauru | Nauru | Yaren |
+| New Zealand | Nueva Zelanda | Wellington |
+| Palau | Palaos | Ngerulmud |
+| Papua New Guinea | Papúa Nueva Guinea | Puerto Moresby |
+| Samoa | Samoa | Apia |
+| Solomon Islands | Islas Salomón | Honiara |
+| Tonga | Tonga | Nukualofa |
+| Tuvalu | Tuvalu | Funafuti |
+| Vanuatu | Vanuatu | Port Vila |
 
-Neighbours that aren't in the app: Azerbaiyán, China, Corea del Norte, Georgia, Israel, Kazajistán, Mongolia, Palestina, Sáhara Occidental, Turquía.
+Neighbours that aren't in the app: Sáhara Occidental.
 
 ### Continents, languages, religions and currencies
 
 | Field | Values |
 |---|---|
-| Continents | África, América del Norte, América del Sur, Europa |
-| Languages | afar, afrikáans, aimara, albanés, alemán, amárico, amazig, árabe, bambara, bielorruso, bisa, bosnio, búlgaro, catalán, checo, comorense, criollo haitiano, criollo seychelense, croata, danés, diula, eslovaco, esloveno, español, estonio, finés, francés, fula, griego, guaraní, harari, hausa, húngaro, inglés, irlandés, islandés, italiano, kinyarwanda, kirundi, letón, lituano, luxemburgués, macedonio, malgache, maltés, montenegrino, mossi, ndebele, neerlandés, noruego, oromo, phuthi, polaco, portugués, quechua, romanche, rumano, ruso, sango, serbio, sesoto, shona, somalí, suajili, suazi, sueco, tigriña, turco, ucraniano, xhosa, zulú |
-| Religions | Catolicismo, Cristianismo, Cristianismo ortodoxo (Eastern Orthodoxy), Islam, Luteranismo. Also Hinduismo and Protestantismo. Only on the maps of religions: Calvinismo, Religiones tradicionales |
-| Currencies | Cedi ghanés, Corona checa, Corona danesa, Corona islandesa, Corona noruega, Corona sueca, Dinar macedonio, Dinar serbio, Esloti polaco, Euro, Forinto húngaro, Franco suizo, Grivna ucraniana, Lek albanés, Leu moldavo, Leu rumano, Libra esterlina, Marco convertible, Peso argentino, Rublo bielorruso, Rublo ruso. In America: Balboa panameño, Boliviano, Bolívar venezolano, Colón costarricense, Córdoba nicaragüense, Dólar bahameño, Dólar barbadense, Dólar beliceño, Dólar canadiense, Dólar de Trinidad y Tobago, Dólar del Caribe Oriental, Dólar estadounidense, Dólar guyanés, Dólar jamaicano, Dólar surinamés, Guaraní paraguayo, Gurde haitiano, Lempira hondureño, Peso chileno, Peso colombiano, Peso cubano, Peso dominicano, Peso mexicano, Peso uruguayo, Quetzal guatemalteco, Real brasileño, Sol peruano. In Africa: Ariari malgache, Bir etíope, Chelín keniano, Chelín somalí, Chelín tanzano, Chelín ugandés, Dalasi gambiano, Dinar argelino, Dinar libio, Dinar tunecino, Dírham marroquí, Dobra santotomense, Dólar liberiano, Dólar namibio, Escudo de Cabo Verde, Franco burundés, Franco CFA de África Central, Franco CFA de África Occidental, Franco comorense, Franco congoleño, Franco guineano, Franco ruandés, Franco yibutiano, Kuacha malauí, Kuacha zambiano, Kuanza angoleño, Leona sierraleonesa, Libra egipcia, Libra sudanesa, Libra sursudanesa, Lilangeni esuatiní, Loti lesotense, Metical mozambiqueño, Naira nigeriano, Nakfa eritreo, Oro zimbabuense, Pula botsuano, Rand sudafricano, Rupia mauriciana, Rupia seychellense, Uguiya mauritano |
+| Continents | África, América del Norte, América del Sur, Asia, Europa, Oceanía |
+| Languages | afar, afrikáans, aimara, albanés, alemán, amárico, amazig, árabe, bambara, bielorruso, bisa, bosnio, búlgaro, catalán, checo, comorense, criollo haitiano, criollo seychelense, croata, danés, diula, eslovaco, esloveno, español, estonio, finés, francés, fula, griego, guaraní, harari, hausa, húngaro, inglés, irlandés, islandés, italiano, kinyarwanda, kirundi, letón, lituano, luxemburgués, macedonio, malgache, maltés, montenegrino, mossi, ndebele, neerlandés, noruego, oromo, phuthi, polaco, portugués, quechua, romanche, rumano, ruso, sango, serbio, sesoto, shona, somalí, suajili, suazi, sueco, tigriña, turco, ucraniano, xhosa, zulú. In Asia and Oceania: armenio, azerí, bengalí, birmano, bislama, chino mandarín, cingalés, coreano, dari, dzongkha, filipino, fiyiano, georgiano, gilbertés, hebreo, hindi, hiri motu, indonesio, japonés, jemer, kazajo, kirguís, kurdo, lao, lengua de señas neozelandesa, malayo, maldivo, maorí, marshalés, mongol, nauruano, nepalí, palauano, pastún, persa, samoano, tailandés, tamil, tayiko, tetun, tok pisin, tongano, turcomano, tuvaluano, urdu, uzbeko, vietnamita |
+| Religions | Catolicismo, Cristianismo, Cristianismo ortodoxo (Eastern Orthodoxy), Islam, Luteranismo. Also Hinduismo and Protestantismo. Only on the maps of religions: Calvinismo, Religiones tradicionales. In Asia: Budismo, Judaísmo, Cheondoísmo, Cristianismo ortodoxo oriental (Oriental Orthodoxy). Only on the maps: Sijismo |
+| Currencies | Cedi ghanés, Corona checa, Corona danesa, Corona islandesa, Corona noruega, Corona sueca, Dinar macedonio, Dinar serbio, Esloti polaco, Euro, Forinto húngaro, Franco suizo, Grivna ucraniana, Lek albanés, Leu moldavo, Leu rumano, Libra esterlina, Marco convertible, Peso argentino, Rublo bielorruso, Rublo ruso. In America: Balboa panameño, Boliviano, Bolívar venezolano, Colón costarricense, Córdoba nicaragüense, Dólar bahameño, Dólar barbadense, Dólar beliceño, Dólar canadiense, Dólar de Trinidad y Tobago, Dólar del Caribe Oriental, Dólar estadounidense, Dólar guyanés, Dólar jamaicano, Dólar surinamés, Guaraní paraguayo, Gurde haitiano, Lempira hondureño, Peso chileno, Peso colombiano, Peso cubano, Peso dominicano, Peso mexicano, Peso uruguayo, Quetzal guatemalteco, Real brasileño, Sol peruano. In Africa: Ariari malgache, Bir etíope, Chelín keniano, Chelín somalí, Chelín tanzano, Chelín ugandés, Dalasi gambiano, Dinar argelino, Dinar libio, Dinar tunecino, Dírham marroquí, Dobra santotomense, Dólar liberiano, Dólar namibio, Escudo de Cabo Verde, Franco burundés, Franco CFA de África Central, Franco CFA de África Occidental, Franco comorense, Franco congoleño, Franco guineano, Franco ruandés, Franco yibutiano, Kuacha malauí, Kuacha zambiano, Kuanza angoleño, Leona sierraleonesa, Libra egipcia, Libra sudanesa, Libra sursudanesa, Lilangeni esuatiní, Loti lesotense, Metical mozambiqueño, Naira nigeriano, Nakfa eritreo, Oro zimbabuense, Pula botsuano, Rand sudafricano, Rupia mauriciana, Rupia seychellense, Uguiya mauritano. In Asia and Oceania: Afgani afgano, Bat tailandés, Dinar bareiní, Dinar iraquí, Dinar jordano, Dinar kuwaití, Dírham de los Emiratos Árabes Unidos, Dólar australiano, Dólar de Brunéi, Dólar de las Islas Salomón, Dólar de Singapur, Dólar fiyiano, Dólar neozelandés, Dong vietnamita, Dram armenio, Gultrum butanés, Kina de Papúa Nueva Guinea, Kip laosiano, Kyat birmano, Lari georgiano, Libra libanesa, Libra siria, Lira turca, Manat azerí, Manat turcomano, Nuevo séquel israelí, Paʻanga tongano, Peso filipino, Renminbi, Rial iraní, Rial omaní, Rial yemení, Riel camboyano, Ringgit malasio, Riyal catarí, Riyal saudí, Rupia de Maldivas, Rupia de Sri Lanka, Rupia india, Rupia indonesia, Rupia nepalí, Rupia pakistaní, Som kirguís, Som uzbeko, Somoni tayiko, Taka bangladesí, Tala samoano, Tenge kazajo, Tugrik mongol, Vatu de Vanuatu, Won norcoreano, Won surcoreano, Yen japonés |
 
 Spanish writes these in lowercase, so only the first letter of the whole value is a capital: `Neerlandés, francés, alemán`.
 

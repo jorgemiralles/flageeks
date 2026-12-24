@@ -1050,3 +1050,498 @@ zw.jpg: Emmerson Mnangagwa.
 Author: Mqondisi Dube / VOA.
 Source: https://commons.wikimedia.org/wiki/File:Emmerson_Mnangagwa_at_US-Africa_Business_Summit,_2023_(3x4).jpg
 Licence: Public domain.
+
+af.jpg: Hasan Akhund.
+Author: Uranus TV Kunduz.
+Source: https://commons.wikimedia.org/wiki/File:Hasan_Akhund.png
+Licence: CC BY 3.0.
+
+am.jpg: Nikol Pashinyan.
+Author: kremlin.ru.
+Source: https://commons.wikimedia.org/wiki/File:Nikol_Pashinyan_2026-04-01.png
+Licence: CC BY 4.0.
+
+am-head-of-state.jpg: Vahagn Khachaturyan.
+Author: Пресс-служба Президента Армении.
+Source: https://commons.wikimedia.org/wiki/File:President_of_the_Republic_of_Armenia_Vahagn_Khachaturyan_2_(alt-crop).jpg
+Licence: CC BY-SA 3.0.
+
+az.jpg: Ali Asadov.
+Author: Қазақстан премьер-министрі.
+Source: https://commons.wikimedia.org/wiki/File:Ali_Asadov_at_the_2026_Moscow_CIS_meeting_(cropped).jpg
+Licence: CC BY 4.0.
+
+az-head-of-state.jpg: Ilham Aliyev.
+Author: Press Service of the President of the Republic of Azerbaijan.
+Source: https://commons.wikimedia.org/wiki/File:Ilham_Aliyev,_December_2025_(cropped).jpg
+Licence: CC BY 4.0.
+
+bh.jpg: Salman bin Hamad Al Khalifa.
+Author: council.gov.ru.
+Source: https://commons.wikimedia.org/wiki/File:2021_Crown_Prince_of_Bahrain.jpg
+Licence: CC BY 4.0.
+
+bh-head-of-state.jpg: Hamad bin Isa Al Khalifa.
+Author: DHSgov.
+Source: https://commons.wikimedia.org/wiki/File:Hamad_bin_Isa_Al_Khalifa_May_2025.jpg
+Licence: public domain.
+
+bd.jpg: Tarique Rahman.
+Author: Press Information Department.
+Source: https://commons.wikimedia.org/wiki/File:Prime_Minister_Tarique_Rahman_addressing_13th_National_Parliament,_Dhaka,_2026-03-12_(cropped).jpg
+Licence: public domain.
+
+bd-head-of-state.jpg: Mirza Fakhrul Islam Alamgir.
+Author: Press Information Department.
+Source: https://commons.wikimedia.org/wiki/File:Mirza_Fakhrul_Islam_Alamgir_at_Hazrat_Shahjalal_International_Airport,_2026-08-26_(cropped).jpg
+Licence: public domain.
+
+bt.jpg: Tshering Tobgay.
+Author: Tshering Tobgay.
+Source: https://commons.wikimedia.org/wiki/File:Tshering_Tobgay.jpg
+Licence: CC BY 3.0.
+
+bt-head-of-state.jpg: Jigme Khesar Namgyel Wangchuck.
+Author: Prime Minister's Office.
+Source: https://commons.wikimedia.org/wiki/File:Prime_Minister_of_Bharat_Shri_Narendra_Damodardas_Modi_with_Jigme_Khesar_Namgyel_Wangchuck_and_Jetsun_Pema_(cropped).jpg
+Licence: Government Open Data License - India.
+
+bn.jpg: Hassanal Bolkiah.
+Author: Cancillería del Perú.
+Source: https://commons.wikimedia.org/wiki/File:Visita_de_Estado_del_Sult%C3%A1n_de_Brun%C3%A9i_Darussalam,_Hassanal_Bolkiah_(cropped).jpg
+Licence: CC BY-SA 2.0.
+
+kh.jpg: Hun Manet.
+Author: BPMI Setpres/Muchlis Jr.
+Source: https://commons.wikimedia.org/wiki/File:Hun_Manet_in_Australia_on_March_5,_2024.jpg
+Licence: public domain.
+
+kh-head-of-state.jpg: Norodom Sihamoni.
+Author: Reinaldo Albeiro Rodas Torres from Sihanoukville, Cambodia.
+Source: https://commons.wikimedia.org/wiki/File:Norodom_Sihamoni_(2007)_(crop).jpg
+Licence: CC BY 3.0.
+
+cn.jpg: Li Qiang.
+Author: European Union.
+Source: https://commons.wikimedia.org/wiki/File:Li_Qiang,_Premier_of_the_People%27s_Republic_of_China_on_October_27,_2025_(cropped).jpg
+Licence: free use with attribution.
+
+cn-head-of-state.jpg: Xi Jinping.
+Author: Presidencia de la República del Ecuador.
+Source: https://commons.wikimedia.org/wiki/File:Xi_Jinping_on_August_18,_2026_(cropped).jpg
+Licence: public domain.
+
+tl.jpg: Xanana Gusmão.
+Author: Antonio Cruz/ABr.
+Source: https://commons.wikimedia.org/wiki/File:Xanana_2011.jpg
+Licence: CC BY 3.0.
+
+tl-head-of-state.jpg: José Ramos-Horta.
+Author: Ministro da Defesa Dr. Filomeno da Paixão de Jesus.
+Source: https://commons.wikimedia.org/wiki/File:2022-05-20_Jos%C3%A9_Ramos-Horta.jpg
+Licence: public domain.
+
+ge.jpg: Irakli Kobakhidze.
+Author: Jennifer Jacquemart / European Union.
+Source: https://commons.wikimedia.org/wiki/File:Irakli_Kobakhidze,_Georgian_Prime_Minister,_at_the_European_Commission.jpg
+Licence: CC BY 4.0.
+
+ge-head-of-state.jpg: Mikheil Kavelashvili.
+Author: Giorgi Abdaladze.
+Source: https://commons.wikimedia.org/wiki/File:Mikheil_Kavelashvili_-_President_of_Georgia.jpg
+Licence: CC BY 4.0.
+
+in.jpg: Narendra Modi.
+Author: Prime Minister's Office.
+Source: https://commons.wikimedia.org/wiki/File:Official_Photograph_of_Prime_Minister_Narendra_Modi_Portrait.png
+Licence: Government Open Data License - India.
+
+in-head-of-state.jpg: Droupadi Murmu.
+Author: President's Secretariat.
+Source: https://commons.wikimedia.org/wiki/File:President_of_India_Droupadi_Murmu_official_portrait_(cropped).jpg
+Licence: Government Open Data License - India.
+
+id.jpg: Prabowo Subianto.
+Author: Darwis Triadi & Ministry of State Secretariat.
+Source: https://commons.wikimedia.org/wiki/File:Prabowo_Subianto_2024_official_portrait.jpg
+Licence: public domain.
+
+ir.jpg: Masoud Pezeshkian.
+Author: Autor: Sergey Bobylev/RIA Novosti.
+Source: https://commons.wikimedia.org/wiki/File:Masoud_Pezeshkian_Moscow_2026.jpg
+Licence: CC BY-SA 3.0.
+
+ir-head-of-state.jpg: Mojtaba Khamenei.
+Author: Khamenei.ir.
+Source: https://commons.wikimedia.org/wiki/File:Portrait_of_Mojtaba_Khamenei.jpg
+Licence: CC BY 4.0.
+
+iq.jpg: Ali al-Zaidi.
+Author: White House https://x.com/WhiteHouse%7CThe White House.
+Source: https://commons.wikimedia.org/wiki/File:President_Donald_J._Trump_and_Iraqi_Prime_Minister_Ali_al-Zaidi_(cropped).jpg
+Licence: public domain.
+
+iq-head-of-state.jpg: Nizar Amidi.
+Author: المكتب الإعلامي لرئيس الوزراء (يوتيوب).
+Source: https://commons.wikimedia.org/wiki/File:%D9%86%D8%B2%D8%A7%D8%B1_%D8%A2%D9%85%D9%8A%D8%AF%D9%8A_2026.jpg
+Licence: CC BY 4.0.
+
+il.jpg: Gadi Eisenkot.
+Author: יהב טרודלר (Yahav Trudler - Yahav Studio‬‏).
+Source: https://commons.wikimedia.org/wiki/File:Gadi_Eisenkot_2_(cropped2).jpg
+Licence: CC BY-SA 3.0.
+
+il-head-of-state.jpg: Isaac Herzog.
+Author: Avi Ohayon.
+Source: https://commons.wikimedia.org/wiki/File:Isaac_Herzog,_July_2021_(D1233-049).JPG
+Licence: CC BY-SA 3.0.
+
+jp.jpg: Sanae Takaichi.
+Author: Cabinet Public Affairs Office of Japan.
+Source: https://commons.wikimedia.org/wiki/File:Official_portrait_of_Sanae_Takaichi,_Prime_Minister_of_Japan_(HD).jpg
+Licence: CC BY 4.0.
+
+jp-head-of-state.jpg: Naruhito.
+Author: Presidencia de Guatemala.
+Source: https://commons.wikimedia.org/wiki/File:Emperor_Naruhito_20250611_(54582524056,_cropped).jpg
+Licence: public domain.
+
+jo.jpg: Jafar Hassan.
+Author: رئاسة الوزراء.
+Source: https://commons.wikimedia.org/wiki/File:HE_Jafar_Hassan_(cropped).jpg
+Licence: CC BY 4.0.
+
+jo-head-of-state.jpg: Abdullah II.
+Author: Number 10.
+Source: https://commons.wikimedia.org/wiki/File:Abdullah_II_portrait_at_10_Downing_Street_February_2026_(cropped).jpg
+Licence: Open Government Licence 3.0.
+
+kz.jpg: Oljas Bektenov.
+Author: Шахай Шүкірәлі Өмірұлы.
+Source: https://commons.wikimedia.org/wiki/File:Olzhas_Bektenov_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+kz-head-of-state.jpg: Kassym-Jomart Tokayev.
+Author: Қазақстан премьер-министрі.
+Source: https://commons.wikimedia.org/wiki/File:2025_Tokayev_Address_to_the_Nation_(cropped).jpg
+Licence: CC BY 4.0.
+
+kw.jpg: Ahmad Al-Abdullah Al-Sabah.
+Author: Ministry of Information and Broadcasting.
+Source: https://commons.wikimedia.org/wiki/File:Ahmad_Al_Abdullah_Al_Sabah.png
+Licence: Government Open Data License - India.
+
+kw-head-of-state.jpg: Mishal Al-Ahmad Al-Sabah.
+Author: Prime Minister's Office.
+Source: https://commons.wikimedia.org/wiki/File:Emir_of_Kuwait_Sheikh_Mishal_Al-Ahmad_Al-Jaber_Al-Sabah_in_2024.jpg
+Licence: Government Open Data License - India.
+
+kg.jpg: Sadyr Japarov.
+Author: Ermek Sydykovhttps://president.kg/president/biography.
+Source: https://commons.wikimedia.org/wiki/File:Official_Photo_of_the_President_of_the_Kyrgyz_Republic_H.E._Mr._Sadyr_Zhaparov.jpg
+Licence: CC BY-SA 4.0.
+
+la.jpg: Saleumxay Kommasith.
+Author: Bundesministerium für Europa, Integration und Äußeres.
+Source: https://commons.wikimedia.org/wiki/File:Saleumxay_Kommasith_May_2017_(34969105705)_(cropped).jpg
+Licence: CC BY 2.0.
+
+la-head-of-state.jpg: Thongloun Sisoulith.
+Author: Press Service of the President of the Republic of Azerbaijan.
+Source: https://commons.wikimedia.org/wiki/File:Thongloun_Sisoulith_in_Kazan_-_2024_(cropped_2).jpg
+Licence: CC BY 4.0.
+
+lb.jpg: Nawaf Salam.
+Author: ALGÉRIE PRESSE SERVICE.
+Source: https://commons.wikimedia.org/wiki/File:Nawaf_Salam.jpg
+Licence: CC BY 3.0.
+
+lb-head-of-state.jpg: Joseph Aoun.
+Author: Stavros Ioannides.
+Source: https://commons.wikimedia.org/wiki/File:Nikos_Christodoulides_meets_with_Joseph_Aoun_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+my.jpg: Anwar Ibrahim.
+Author: Cabinet Public Relations Office of the Cabinet Secretariat.
+Source: https://commons.wikimedia.org/wiki/File:Anwar_Ibrahim_in_June_2026.jpg
+Licence: CC BY 4.0.
+
+my-head-of-state.jpg: Ibrahim Iskandar.
+Author: Mikhail Tereshchenko.
+Source: https://commons.wikimedia.org/wiki/File:King_Ibrahim_of_Malaysia_August_2025.jpg
+Licence: CC BY 4.0.
+
+mv.jpg: Mohamed Muizzu.
+Author: The President's Office, Maldives.
+Source: https://commons.wikimedia.org/wiki/File:Dr_Muizzu_in_December_2023.jpg
+Licence: CC BY 4.0.
+
+mn.jpg: Nyam-Osoryn Uchral.
+Author: The Government of Mongolia.
+Source: https://commons.wikimedia.org/wiki/File:Prime_Minister_Nyam-Osoryn_Uchral,_Official_Portrait_2026_(cropped).png
+Licence: CC BY 4.0.
+
+mn-head-of-state.jpg: Sandagiin Byambatsogt.
+Author: Munkh777.
+Source: https://commons.wikimedia.org/wiki/File:Byambatsogt.jpg
+Licence: CC BY-SA 4.0.
+
+mm.jpg: Min Aung Hlaing.
+Author: Zawzawaungthwin.
+Source: https://commons.wikimedia.org/wiki/File:President_Min_Aung_Hlaing_2026_(cropped).jpg
+Licence: CC BY-SA 4.0.
+
+np.jpg: Balen Shah.
+Author: Prime Minister's Office.
+Source: https://commons.wikimedia.org/wiki/File:The_Prime_Minister,_Shri_Narendra_Modi_meets_the_Prime_Minister_of_Nepal,_Mr._Balendra_Shah_at_Hyderabad_House,_in_New_Delhi_on_November_23,_2026_(1)_(cropped).jpg
+Licence: Government Open Data License - India.
+
+np-head-of-state.jpg: Ram Chandra Paudel.
+Author: Houses of the Oireachtas.
+Source: https://commons.wikimedia.org/wiki/File:President_Ram_Chandra_Poudel,_Official_portrait_(January_2024).jpg
+Licence: CC BY 2.0.
+
+kp.jpg: Pak Thae-song.
+Author: State Duma.
+Source: https://commons.wikimedia.org/wiki/File:Pak_Thae-song_in_Moscow_(cropped).jpg
+Licence: CC BY 4.0.
+
+kp-head-of-state.jpg: Kim Jong Un.
+Author: Владимир Смирнов / ТАСС.
+Source: https://commons.wikimedia.org/wiki/File:Kim_Jong-un_and_Vladimir_Putin_(2023-09-13)_12_(cropped).jpg
+Licence: CC BY 4.0.
+
+om.jpg: Haitham bin Tariq.
+Author: Foreign Ministry of Oman.
+Source: https://commons.wikimedia.org/wiki/File:Official_portrait_of_Sultan_Haitham_bin_Tariq_(2021).jpg
+Licence: Open Government Licence - Oman 1.0.
+
+pk.jpg: Shehbaz Sharif.
+Author: Press Service of the President of the Republic of Azerbaijan.
+Source: https://commons.wikimedia.org/wiki/File:Shehbaz_Sharif_in_2024.jpg
+Licence: CC BY 4.0.
+
+pk-head-of-state.jpg: Asif Ali Zardari.
+Author: Press Service of the President of the Republic of Azerbaijan.
+Source: https://commons.wikimedia.org/wiki/File:Asif_Ali_Zardari_-_2024_(cropped_2).jpg
+Licence: CC BY 4.0.
+
+ps.jpg: Mohammad Mustafa.
+Author: Stemoc.
+Source: https://commons.wikimedia.org/wiki/File:Mohammad_Mustafa_July_2026.jpg
+Licence: CC BY 4.0.
+
+ps-head-of-state.jpg: Mahmoud Abbas.
+Author: Gobierno de Chile.
+Source: https://commons.wikimedia.org/wiki/File:Mahmoud_Abbas_May_2018.jpg
+Licence: CC BY 3.0 Chile.
+
+ph.jpg: Bongbong Marcos.
+Author: Office of the President of the Philippines.
+Source: https://commons.wikimedia.org/wiki/File:Portrait_of_President_Ferdinand_R._Marcos,_Jr_(cropped).jpg
+Licence: public domain.
+
+qa.jpg: Mohammed bin Abdulrahman Al Thani.
+Author: U.S. Department of State from United States.
+Source: https://commons.wikimedia.org/wiki/File:Mohammed_bin_Abdulrahman_Al_Thani,_Prime_Minister_of_Qatar_and_Minister_of_Foreign_Affairs,_in_Doha,_Qatar_on_June_12,_2024_(cropped).jpg
+Licence: public domain.
+
+qa-head-of-state.jpg: Tamim bin Hamad Al Thani.
+Author: Autor: Sergey Bobylev/RIA Novosti.
+Source: https://commons.wikimedia.org/wiki/File:Tamim_bin_Hamad_Al_Thani_Moscow_2026.jpg
+Licence: CC BY-SA 3.0.
+
+sa.jpg: Mohammed bin Salman.
+Author: وكالة الأنباء السعودية.
+Source: https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%B5%D9%88%D8%B1%D8%A9_%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A%D8%A9_%D9%84%D9%84%D8%A3%D9%85%D9%8A%D8%B1_%D9%85%D8%AD%D9%85%D8%AF_%D8%A8%D9%86_%D8%B3%D9%84%D9%85%D8%A7%D9%86_%D8%A8%D9%86_%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B9%D8%B2%D9%8A%D8%B2_%D8%A2%D9%84_%D8%B3%D8%B9%D9%88%D8%AF_(%D9%85%D9%82%D8%B5%D9%88%D8%B5%D8%A9).jpg
+Licence: CC BY-SA 4.0.
+
+sa-head-of-state.jpg: Salman.
+Author: Ron Przysucha / U.S. Department of State.
+Source: https://commons.wikimedia.org/wiki/File:Salman_of_Saudi_Arabia_-_2020_(49563590728)_(cropped).jpg
+Licence: public domain.
+
+sg.jpg: Lawrence Wong.
+Author: Presidencia de la República del Ecuador.
+Source: https://commons.wikimedia.org/wiki/File:Lawrence_Wong,_August_2026_(cropped).jpg
+Licence: public domain.
+
+sg-head-of-state.jpg: Tharman Shanmugaratnam.
+Author: Robin from Singapore.
+Source: https://commons.wikimedia.org/wiki/File:Tharman_Shanmugaratnam_at_the_official_opening_of_Yuan_Ching_Secondary_School%27s_new_building,_Singapore_-_20100716_(cropped).jpg
+Licence: CC BY 2.0.
+
+kr.jpg: Lee Jae Myung.
+Author: Republic of Korea from Seoul, Republic of Korea.
+Source: https://commons.wikimedia.org/wiki/File:President_Lee_Jae-myung_2025_(cropped).jpg
+Licence: CC BY-SA 2.0.
+
+lk.jpg: Anura Kumara Dissanayake.
+Author: Prime Minister's Office.
+Source: https://commons.wikimedia.org/wiki/File:Dissanayake_2026.jpg
+Licence: Government Open Data License - India.
+
+sy.jpg: Ahmed al-Sharaa.
+Author: Foreign, Commonwealth & Development Office. Cropped by HurricaneEdgar.
+Source: https://commons.wikimedia.org/wiki/File:Ahmed_al-Sharaa,_President_of_Syria,_in_March_2026.jpg
+Licence: CC BY 4.0.
+
+tj.jpg: Qohir Rasulzoda.
+Author: Russian Government, Press Service.
+Source: https://commons.wikimedia.org/wiki/File:Kokhir_Rasulzoda.jpg
+Licence: CC BY 4.0.
+
+tj-head-of-state.jpg: Emomali Rahmon.
+Author: Masato Kanda.
+Source: https://commons.wikimedia.org/wiki/File:Emomali_Rahmon_in_2026.jpg
+Licence: CC BY 4.0.
+
+th.jpg: Anutin Charnvirakul.
+Author: Daniel Torok / The White House.
+Source: https://commons.wikimedia.org/wiki/File:2025_Anutin_Charnvirakul_%E0%B8%AD%E0%B8%99%E0%B8%B8%E0%B8%97%E0%B8%B4%E0%B8%99_%E0%B8%8A%E0%B8%B2%E0%B8%8D%E0%B8%A7%E0%B8%B5%E0%B8%A3%E0%B8%81%E0%B8%B9%E0%B8%A5_(2568)_(cropped).jpg
+Licence: public domain.
+
+th-head-of-state.jpg: Vajiralongkorn.
+Author: The Public Relations Department (กรมประชาสัมพันธ์).
+Source: https://commons.wikimedia.org/wiki/File:King_Rama_X_official_(crop).png
+Licence: CC BY 3.0 Thailand.
+
+tr.jpg: Recep Tayyip Erdoğan.
+Author: Lula Oficial.
+Source: https://commons.wikimedia.org/wiki/File:10.11.2026_-_Reuni%C3%A3o_Bilateral_com_o_Presidente_da_Turquia_-_55645239849_(Recep_Tayyip_Erdo%C4%9Fan).jpg
+Licence: CC BY-SA 4.0.
+
+tm.jpg: Serdar Berdimuhamedow.
+Author: Presidential Executive Office of Russia.
+Source: https://commons.wikimedia.org/wiki/File:Serdar_Berdimuhamedow_(2022-06-10).jpg
+Licence: CC BY 4.0.
+
+ae.jpg: Mohammed bin Rashid Al Maktoum.
+Author: http://www.president.gov.ua/.
+Source: https://commons.wikimedia.org/wiki/File:Mohammed_bin_Rashid_Al_Maktoum_(15-02-2021).jpg
+Licence: CC BY 4.0.
+
+ae-head-of-state.jpg: Mohamed bin Zayed Al Nahyan.
+Author: Press Service of the President of the Republic of Azerbaijan.
+Source: https://commons.wikimedia.org/wiki/File:Mohamed_bin_Zayed_Al_Nahyan_-_2024_(cropped).jpg
+Licence: CC BY 4.0.
+
+uz.jpg: Abdulla Aripov.
+Author: government.ru.
+Source: https://commons.wikimedia.org/wiki/File:Abdulla_Aripov_(2019-05-30).jpg
+Licence: CC BY 4.0.
+
+uz-head-of-state.jpg: Shavkat Mirziyoyev.
+Author: Press Service of the President of the Republic of Uzbekistan.
+Source: https://commons.wikimedia.org/wiki/File:Shavkat_Mirziyoyev_official_portrait_(cropped_2).jpg
+Licence: CC BY-SA 4.0.
+
+vn.jpg: Lê Minh Hưng.
+Author: 首相官邸.
+Source: https://commons.wikimedia.org/wiki/File:L%C3%AA_Minh_H%C6%B0ng_02052026.jpg
+Licence: CC BY 4.0.
+
+vn-head-of-state.jpg: Tô Lâm.
+Author: Stanislav Krasilnikov.
+Source: https://commons.wikimedia.org/wiki/File:To_Lam_May_2025.jpg
+Licence: CC BY-SA 3.0.
+
+ye.jpg: Shaya al-Zindani.
+Author: Foreign, Commonwealth & Development Office.
+Source: https://commons.wikimedia.org/wiki/File:Hamish_Falconer_at_the_United_Nations_Two-State_Solution_Conference_-_54684657787_(cropped).jpg
+Licence: CC BY 4.0.
+
+ye-head-of-state.jpg: Rashad al-Alimi.
+Author: Ali mamon.
+Source: https://commons.wikimedia.org/wiki/File:Rashad_al-Alimi_-_2022.jpg
+Licence: CC BY-SA 4.0.
+
+au.jpg: Anthony Albanese.
+Author: Australian Government.
+Source: https://commons.wikimedia.org/wiki/File:Anthony_Albanese_portrait_(re-crop).jpg
+Licence: CC BY 4.0.
+
+fj.jpg: Sitiveni Rabuka.
+Author: Prime Minister's Office.
+Source: https://commons.wikimedia.org/wiki/File:2025_Sitiveni_Rabuka_(cropped).jpg
+Licence: Government Open Data License - India.
+
+fj-head-of-state.jpg: Naiqama Lalabalavu.
+Author: US Embassy Suva.
+Source: https://commons.wikimedia.org/wiki/File:Naiqama_Lalabalavu_January_2026.jpg
+Licence: public domain.
+
+ki.jpg: Taneti Maamau.
+Author: Department of Foreign Affairs and Trade (DFAT)/Sarah Hodges.
+Source: https://commons.wikimedia.org/wiki/File:Taneti_Maamau_Feb_2023.jpg
+Licence: CC BY 4.0.
+
+mh.jpg: Hilda Heine.
+Author: Department of Foreign Affairs and Trade (DFAT)/Nathan Fulton.
+Source: https://commons.wikimedia.org/wiki/File:Hilda_Heine_2022.jpg
+Licence: CC BY 4.0.
+
+fm.jpg: Wesley Simina.
+Author: Government of the Federated States of the Micronesia.
+Source: https://commons.wikimedia.org/wiki/File:T.H._Wesley_W._Simina.jpg
+Licence: public domain.
+
+nr.jpg: David Adeang.
+Author: Naikaku Sōri Daijin Kantei.
+Source: https://commons.wikimedia.org/wiki/File:David_Adeang_in_July_2024_(cropped).jpg
+Licence: CC BY 4.0.
+
+nz.jpg: Christopher Luxon.
+Author: The Office of the Governor-General of New Zealand.
+Source: https://commons.wikimedia.org/wiki/File:Christopher_Luxon_2025_(mid_cropped).jpg
+Licence: CC0 1.0.
+
+pw.jpg: Surangel Whipps Jr..
+Author: Government House, Department of the Prime Minister and Cabinet.
+Source: https://commons.wikimedia.org/wiki/File:Surangel_Whipps_Jr_2026.jpg
+Licence: CC0 1.0.
+
+pg.jpg: James Marape.
+Author: U.S. Department of State.
+Source: https://commons.wikimedia.org/wiki/File:Papua_New_Guinean_Prime_Minister_James_Marape_speaks_to_the_press_in_Port_Moresby,_Papua_New_Guinea_on_May_22,_2023_-_52922397744_(cropped).jpg
+Licence: public domain.
+
+ws.jpg: Laʻauli Leuatea Schmidt.
+Author: US Embassy.
+Source: https://commons.wikimedia.org/wiki/File:La%CA%BBauli_Leuatea_Schmidt_in_2023.jpg
+Licence: public domain.
+
+ws-head-of-state.jpg: Tuimalealiʻifano Vaʻaletoʻa Sualauvi II.
+Author: U.S. Department of State.
+Source: https://commons.wikimedia.org/wiki/File:Va%27aleto%27a_Sualauvi_II_profile_(cropped).png
+Licence: public domain.
+
+sb.jpg: Matthew Wale.
+Author: Cabinet Public Relations Office of the Cabinet Secretariat.
+Source: https://commons.wikimedia.org/wiki/File:Matthew_Wale_in_2026_(cropped).jpg
+Licence: CC BY 4.0.
+
+to.jpg: Fatafehi Fakafānua.
+Author: Mass Communication Specialist 2nd Class Carlos M. Vazquez II.
+Source: https://commons.wikimedia.org/wiki/File:Fatafehi_Fakafanua.jpg
+Licence: CC BY-SA 2.0.
+
+to-head-of-state.jpg: Tupou VI.
+Author: Government House, Department of the Prime Minister and Cabinet.
+Source: https://commons.wikimedia.org/wiki/File:Tupou_VI_2025.jpg
+Licence: CC0 1.0.
+
+tv.jpg: Feleti Teo.
+Author: KEAB.
+Source: https://commons.wikimedia.org/wiki/File:Feleti_Teo_2016_taken_in_Nadi,_Fiji_at_the_annual_meeting_of_the_Western_and_Central_Pacific_Fisheries_Commission.jpg
+Licence: CC BY-SA 4.0.
+
+vu.jpg: Jotham Napat.
+Author: The Philippine Embassy of Canberra, Australia.
+Source: https://commons.wikimedia.org/wiki/File:Jotham_Napat_2019_(cropped).jpg
+Licence: public domain.
+
+vu-head-of-state.jpg: Nikenike Vurobaravu.
+Author: Philippine Embassy of Canberra.
+Source: https://commons.wikimedia.org/wiki/File:Vurobaravu_ceremony_(cropped).png
+Licence: public domain.

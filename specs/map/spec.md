@@ -171,6 +171,67 @@ neighbours: ["Andorra", "France", "Morocco", "Portugal"], map: "assets/maps/es.s
 | Uganda | Democratic Republic of the Congo, Kenya, Rwanda, South Sudan, Tanzania |
 | Zambia | Angola, Botswana, Democratic Republic of the Congo, Malawi, Mozambique, Namibia, Tanzania, Zimbabwe |
 | Zimbabwe | Botswana, Mozambique, South Africa, Zambia |
+| Afghanistan | China, Iran, Pakistan, Tajikistan, Turkmenistan, Uzbekistan |
+| Armenia | Azerbaijan, Georgia, Iran, Turkey |
+| Azerbaijan | Armenia, Georgia, Iran, Russia, Turkey |
+| Bahrain | none |
+| Bangladesh | India, Myanmar |
+| Bhutan | China, India |
+| Brunei | Malaysia |
+| Cambodia | Laos, Thailand, Vietnam |
+| China | Afghanistan, Bhutan, India, Kazakhstan, Kyrgyzstan, Laos, Mongolia, Myanmar, Nepal, North Korea, Pakistan, Russia, Tajikistan, Vietnam |
+| East Timor | Indonesia |
+| Georgia | Armenia, Azerbaijan, Russia, Turkey |
+| India | Bangladesh, Bhutan, China, Myanmar, Nepal, Pakistan |
+| Indonesia | East Timor, Malaysia, Papua New Guinea |
+| Iran | Afghanistan, Armenia, Azerbaijan, Iraq, Pakistan, Turkey, Turkmenistan |
+| Iraq | Iran, Jordan, Kuwait, Saudi Arabia, Syria, Turkey |
+| Israel | Egypt, Jordan, Lebanon, Palestine, Syria |
+| Japan | none |
+| Jordan | Iraq, Israel, Palestine, Saudi Arabia, Syria |
+| Kazakhstan | China, Kyrgyzstan, Russia, Turkmenistan, Uzbekistan |
+| Kuwait | Iraq, Saudi Arabia |
+| Kyrgyzstan | China, Kazakhstan, Tajikistan, Uzbekistan |
+| Laos | Cambodia, China, Myanmar, Thailand, Vietnam |
+| Lebanon | Israel, Syria |
+| Malaysia | Brunei, Indonesia, Thailand |
+| Maldives | none |
+| Mongolia | China, Russia |
+| Myanmar | Bangladesh, China, India, Laos, Thailand |
+| Nepal | China, India |
+| North Korea | China, Russia, South Korea |
+| Oman | Saudi Arabia, United Arab Emirates, Yemen |
+| Pakistan | Afghanistan, China, India, Iran |
+| Palestine | Egypt, Israel, Jordan |
+| Philippines | none |
+| Qatar | Saudi Arabia |
+| Saudi Arabia | Iraq, Jordan, Kuwait, Oman, Qatar, United Arab Emirates, Yemen |
+| Singapore | none |
+| South Korea | North Korea |
+| Sri Lanka | none |
+| Syria | Iraq, Israel, Jordan, Lebanon, Turkey |
+| Tajikistan | Afghanistan, China, Kyrgyzstan, Uzbekistan |
+| Thailand | Cambodia, Laos, Malaysia, Myanmar |
+| Turkey | Armenia, Azerbaijan, Bulgaria, Georgia, Greece, Iran, Iraq, Syria |
+| Turkmenistan | Afghanistan, Iran, Kazakhstan, Uzbekistan |
+| United Arab Emirates | Oman, Saudi Arabia |
+| Uzbekistan | Afghanistan, Kazakhstan, Kyrgyzstan, Tajikistan, Turkmenistan |
+| Vietnam | Cambodia, China, Laos |
+| Yemen | Oman, Saudi Arabia |
+| Australia | none |
+| Fiji | none |
+| Kiribati | none |
+| Marshall Islands | none |
+| Micronesia | none |
+| Nauru | none |
+| New Zealand | none |
+| Palau | none |
+| Papua New Guinea | Indonesia |
+| Samoa | none |
+| Solomon Islands | none |
+| Tonga | none |
+| Tuvalu | none |
+| Vanuatu | none |
 
 ### Choices in the data
 
@@ -193,6 +254,15 @@ Borders follow the United Nations, like the list of countries and the population
 | Bir Tawil | Neither Egypt nor Sudan claims it, so it is drawn as other land, without a name. |
 | Halaib | Drawn in Egypt, which governs it. Sudan claims it. |
 | Ilemi | Drawn as in Natural Earth, in Kenya. |
+| Kashmir | Drawn as in Natural Earth, along the lines of control: Jammu and Kashmir and Ladakh in India, Gilgit-Baltistan and Azad Kashmir in Pakistan, and Aksai Chin and the Shaksgam valley in China. The three countries claim parts of what the others govern. |
+| Arunachal Pradesh, Kalapani | In India, which governs them. China claims the first one and Nepal the second one. |
+| Golan Heights | Drawn in Syria, as the United Nations sees them. Israel governs most of them. The edition of Natural Earth used here leaves them empty, so they come from the standard one. |
+| Palestine | The West Bank and Gaza, as in Natural Earth, which draws East Jerusalem in Israel. |
+| Abkhazia, South Ossetia | Part of Georgia. |
+| Nagorno-Karabakh | Part of Azerbaijan. |
+| Taiwan | Drawn as other land, without a name, because it isn't a member of the United Nations and isn't in the app. |
+| Southern Kurils | Drawn in Russia, which governs them. Japan claims them. |
+| Small Pacific and Indian Ocean states | The islands of Kiribati, the Maldives, the Marshall Islands, Micronesia, Palau and Tuvalu are too small to be seen, so each one is drawn as a dot in its place. |
 
 ### Sources
 

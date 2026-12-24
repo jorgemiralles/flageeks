@@ -22,37 +22,49 @@ test.afterEach(() => {
 
 test("Searching for a country opens its card", async ({ page }) => {
   await page.keyboard.type("ma");
-  await expect(page.locator("#search-count")).toHaveText("14 countries");
+  await expect(page.locator("#search-count")).toHaveText("20 countries");
   await expect(page.locator("#search-results .result-name")).toHaveText([
     "Madagascar",
     "Malawi",
+    "Malaysia",
+    "Maldives",
     "Mali",
     "Malta",
+    "Marshall Islands",
     "Mauritania",
     "Mauritius",
     "North Macedonia",
     "San Marino",
+    "Bahrain",
     "Ivory Coast",
     "Lesotho",
     "Morocco",
     "Mozambique",
     "Nicaragua",
+    "Oman",
+    "Philippines",
     "Spain",
   ]);
   await expect(page.locator("#search-results .result-capital")).toHaveText([
     "Antananarivo",
     "Lilongwe",
+    "Kuala Lumpur",
+    "Malé",
     "Bamako",
     "Valletta",
+    "Majuro",
     "Nouakchott",
     "Port Louis",
     "Skopje",
     "City of San Marino",
+    "Manama",
     "Yamoussoukro",
     "Maseru",
     "Rabat",
     "Maputo",
     "Managua",
+    "Muscat",
+    "Manila",
     "Madrid",
   ]);
   const spain = page.locator('#search-results [data-code="es"]');
@@ -76,7 +88,7 @@ test("The continent and the text work together", async ({ page }) => {
   await expect(names).toHaveCount(0);
   await expect(page.locator("#search-box")).toHaveValue("ma");
   await page.locator("#search-continents").getByText("All", { exact: true }).click();
-  await expect(page.locator("#search-count")).toHaveText("14 countries");
+  await expect(page.locator("#search-count")).toHaveText("20 countries");
 });
 
 test("The cards are only those of the chosen continent", async ({ page }) => {
