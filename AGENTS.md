@@ -75,7 +75,8 @@ assets/icons/         # app icons: icon.svg and the PNG files exported from it
 specs/<feature>/      # one folder per feature
 tests/<story>.spec.js # automated tests, one file per tested .feature file
 tests/countries.spec.js # checks the data and the files of every country
-tests/server.js       # static server used by the tests
+tests/server.js       # serves the app for the tests, and to try it by hand
+tests/site.js         # the static server itself, which can also lose the connection or publish another version
 tests/port.js         # port of that server, different in each worktree
 tests/helpers.js      # functions shared by the tests
 tools/maps.py         # draws the files in assets/maps/
@@ -146,12 +147,15 @@ The tests use [Playwright](https://playwright.dev/) and need Node.js LTS.
 
 ```
 npm ci                           # first time, and when package-lock.json changes
-npx playwright install chromium  # first time, and when Playwright is updated
-npm test                         # all tests, in Chromium, on a desktop and on a 320 px wide phone
+npx playwright install chromium webkit  # first time, and when Playwright is updated
+npm test                         # all tests in Chromium, on a desktop and on a 320 px wide phone, and the main ones in WebKit
 npx playwright test --ui         # run and debug tests in a window
 ```
 
 - Test **only the most important scenarios**: one per `.feature` file, its main path, or two when a second one protects something that breaks easily. Name each test after its scenario, with the same steps and values. A Scenario Outline is one test, with a `test.step()` per example. The other scenarios are checked by hand, as in the new feature workflow. `specs/europe/europe.feature`, `specs/americas/americas.feature`, `specs/africa/africa.feature`, `specs/asia/asia.feature` and `specs/oceania/oceania.feature` have no test file: don't add tests for each new country.
+- WebKit, the engine of Safari, runs only the tests of offline use, updates and Learn (`testMatch` in `playwright.config.js`), as an iPhone. On Linux it needs system libraries: `npx playwright install --with-deps webkit`.
+- WebKit in Playwright isn't Safari on an iPhone. After a change to `sw.js`, `js/pwa.js` or `js/version.js`, check by hand on a real iPhone, in Safari and in the app on the home screen, that the app opens in airplane mode and that **Update** installs the new version.
+- To test a lost connection or another version of a file, use `siteTest` from `tests/helpers.js`, which gives the test a server of its own (`site.stop()`, `site.answer()`). Don't use `context.route()` or `context.setOffline()` for this: only in Chromium do they reach the requests of the service worker.
 - Find elements by their ids. Write expected values out instead of importing them from `js/`, so wrong data makes a test fail.
 - `tests/countries.spec.js` has no story: it checks the data and the files of every country at once, without opening their cards. A missing, broken or left over flag, map or photo makes it fail. The other tests visit only a few countries, and never all of them.
 - To look at a country, open its card with `openCountry()`, in `tests/helpers.js`, which uses the search. Moving forward card by card makes a test slow. `openCountry()` shows the front of the card.

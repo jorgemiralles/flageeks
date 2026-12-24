@@ -15,6 +15,8 @@ export default defineConfig({
   projects: [
     { name: "chromium", use: { ...devices["Desktop Chrome"] } },
     { name: "mobile", use: { ...devices["Pixel 7"], viewport: { width: 320, height: 640 } } },
+    // The engine of Safari, only for the tests of what differs most between browsers, and of Learn.
+    { name: "webkit", testMatch: /(learn|pwa|update)\.spec\.js/, use: { ...devices["iPhone 15"] } },
   ],
   webServer: {
     command: "node tests/server.js",
