@@ -5,8 +5,8 @@ import { openMenu } from "./helpers.js";
 
 test("The home page shows the version and its date", async ({ page }) => {
   for (const { language, text } of [
-    { language: "en", text: "Version 0.20.0 · Updated December 24, 2026" },
-    { language: "es", text: "Versión 0.20.0 · Actualizada el 24 de diciembre de 2026" },
+    { language: "en", text: "Version 0.21.0 · Updated December 24, 2026" },
+    { language: "es", text: "Versión 0.21.0 · Actualizada el 24 de diciembre de 2026" },
   ]) {
     await test.step(language, async () => {
       await page.goto("./");
