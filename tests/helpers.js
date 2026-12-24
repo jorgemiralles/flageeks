@@ -1,4 +1,15 @@
 import { expect, test } from "@playwright/test";
+import { startSite } from "./site.js";
+
+/** A test with a server of its own, "site", which can lose the connection or publish another version. */
+export const siteTest = test.extend({
+  site: async ({}, use) => {
+    const site = await startSite();
+    await use(site);
+    await site.stop();
+  },
+  baseURL: ({ site }, use) => use(site.url),
+});
 
 /** The code and the name of every country. */
 export const NAMES = {

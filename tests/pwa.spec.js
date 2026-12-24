@@ -1,6 +1,6 @@
 // The most important scenarios in specs/pwa/pwa.feature, with the same names and values.
-import { expect, test } from "@playwright/test";
-import { openCountry, pressArrow } from "./helpers.js";
+import { expect } from "@playwright/test";
+import { openCountry, pressArrow, siteTest as test } from "./helpers.js";
 
 const COUNTRY_COUNT = 195;
 const APP_FILE_COUNT = 28;
@@ -39,12 +39,6 @@ async function openHomeAndSave(page) {
     .toBe(APP_FILE_COUNT + 2 * COUNTRY_COUNT + PHOTO_COUNT + EXTRA_MAP_COUNT); // A flag and a map per country, the photos and the extra maps.
 }
 
-/** Cuts the connection of the page and of its service worker. */
-async function loseConnection(context) {
-  await context.setOffline(true);
-  await context.route("**", (route) => route.abort("internetdisconnected"));
-}
-
 async function expectFlag(page, name) {
   const flag = page.locator("#flag");
   await expect(flag).toHaveAttribute("alt", `Flag of ${name}`);
@@ -59,9 +53,9 @@ async function expectMap(page, name) {
   await expect.poll(() => shape.evaluate((use) => use.getBBox().width)).toBeGreaterThan(0);
 }
 
-test("The app opens without a connection after one visit", async ({ page, context }) => {
+test("The app opens without a connection after one visit", async ({ page, site }) => {
   await openHomeAndSave(page);
-  await loseConnection(context);
+  await site.stop();
   await page.goto("./");
   await expect(page.locator("#learn-button")).toBeVisible();
   await page.locator("#learn-button").click();
@@ -69,10 +63,9 @@ test("The app opens without a connection after one visit", async ({ page, contex
   await expectFlag(page, "Argentina");
 });
 
-test("Saved flags don't wait for a slow connection", async ({ page, context }) => {
+test("Saved flags don't wait for a slow connection", async ({ page, site }) => {
   await openHomeAndSave(page);
-  // The requests of the worker go through here too. They never get an answer.
-  await context.route("**/assets/flags/**", () => {});
+  site.answer("assets/flags/", () => {}); // The requests never get an answer.
   await page.locator("#learn-button").click();
   await expectFlag(page, "Argentina");
   await pressArrow(page, "#next");
@@ -80,17 +73,17 @@ test("Saved flags don't wait for a slow connection", async ({ page, context }) =
   await expectFlag(page, await page.locator("#country-name").textContent());
 });
 
-test("The connection fails while the app updates", async ({ page, context }) => {
+test("The connection fails while the app updates", async ({ page, site }) => {
   await openHomeAndSave(page);
   const version = await page.locator("#version-text").textContent();
-  // The page can't be downloaded, but the code of a new version can. The requests of the worker go through here too.
-  await context.route(/\/flageeks\/$/, (route) => route.abort("connectionfailed"));
-  await context.route(/\/js\/versions\.js/, (route) =>
-    route.fulfill({
-      contentType: "text/javascript",
-      body: `export const VERSIONS = [{ version: "99.0.0", date: "2027-01-20" }, { version: "${version.split(" ")[1]}" }];`,
-    }),
-  );
+  // The page can't be downloaded, but the code of a new version can.
+  site.answer("", (response) => response.destroy());
+  site.answer("js/versions.js", (response) => {
+    response.setHeader("Content-Type", "text/javascript");
+    response.end(
+      `export const VERSIONS = [{ version: "99.0.0", date: "2027-01-20" }, { version: "${version.split(" ")[1]}" }];`,
+    );
+  });
   await page.locator("#check-button").click();
   await expect(page.locator("#update-text")).toHaveText("Version 99.0.0 is ready");
   await page.locator("#update-button").click();
@@ -101,9 +94,9 @@ test("The connection fails while the app updates", async ({ page, context }) => 
   await expect(page.locator("#country-name")).toHaveText("Argentina");
 });
 
-test("Flags and maps I have never seen are shown without a connection", async ({ page, context }) => {
+test("Flags and maps I have never seen are shown without a connection", async ({ page, site }) => {
   await openHomeAndSave(page); // The number of saved files is that of all the countries.
-  await loseConnection(context);
+  await site.stop();
   await page.locator("#learn-button").click();
   // The last one is also the last to be saved.
   for (const name of ["Spain", "Switzerland", "Vanuatu"]) {

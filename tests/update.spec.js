@@ -1,5 +1,6 @@
 // The most important scenarios in specs/update/update.feature, with the same names and values.
-import { expect, test } from "@playwright/test";
+import { expect } from "@playwright/test";
+import { siteTest as test } from "./helpers.js";
 
 const OLD = [{ version: "0.9.0", date: "2027-01-10", news: { en: ["An old change"], es: ["Un cambio antiguo"] } }];
 const NEW = [{ version: "0.10.0", date: "2027-01-20", news: { en: ["A new change"], es: ["Un cambio nuevo"] } }, ...OLD];
@@ -21,12 +22,12 @@ async function leaveAndComeBack(page) {
 }
 
 /** Opens version 0.9.0, publishes version 0.10.0, and finds it in the given way. */
-async function openAndFindUpdate(page, context, find) {
+async function openAndFindUpdate(page, site, find) {
   let published = OLD;
-  // The requests of the service worker go through here too.
-  await context.route(/\/js\/versions\.js/, (route) =>
-    route.fulfill({ contentType: "text/javascript", body: `export const VERSIONS = ${JSON.stringify(published)};` }),
-  );
+  site.answer("js/versions.js", (response) => {
+    response.setHeader("Content-Type", "text/javascript");
+    response.end(`export const VERSIONS = ${JSON.stringify(published)};`);
+  });
   await page.clock.install();
   await page.goto("./");
   await expect(page.locator("#version-text")).toContainText("Version 0.9.0");
@@ -38,8 +39,8 @@ async function openAndFindUpdate(page, context, find) {
   await expect(page.locator("#update-text")).toHaveText("Version 0.10.0 is ready");
 }
 
-test("Updating the app", async ({ page, context }) => {
-  await openAndFindUpdate(page, context, () => leaveAndComeBack(page));
+test("Updating the app", async ({ page, site }) => {
+  await openAndFindUpdate(page, site, () => leaveAndComeBack(page));
   // Opening the app doesn't update it.
   await page.goto("./");
   await expect(page.locator("#version-text")).toContainText("Version 0.9.0");
@@ -49,15 +50,14 @@ test("Updating the app", async ({ page, context }) => {
   await expect(page.locator("#update-button")).toBeHidden();
 });
 
-test("Looking for a new version doesn't change the saved app", async ({ page, context }) => {
-  await openAndFindUpdate(page, context, () => page.locator("#check-button").click());
+test("Looking for a new version doesn't change the saved app", async ({ page, site }) => {
+  await openAndFindUpdate(page, site, () => page.locator("#check-button").click());
   const saved = await page.evaluate(async () => {
     const both = await Promise.all(["flageeks-app", "flageeks"].map((name) => caches.open(name)));
     return (await Promise.all(both.map((cache) => cache.keys()))).flat().map(({ url }) => url);
   });
   expect(saved.filter((url) => url.includes("latest"))).toEqual([]);
-  await context.setOffline(true);
-  await context.route("**", (route) => route.abort("internetdisconnected"));
+  await site.stop();
   await page.goto("./");
   await expect(page.locator("#version-text")).toContainText("Version 0.9.0");
 });
