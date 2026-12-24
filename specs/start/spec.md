@@ -131,6 +131,7 @@ export const COUNTRIES = [
         </article>
         <button id="next" type="button" aria-label="Next country">→</button>
       </div>
+      <p id="learn-all-known" tabindex="-1" hidden></p>  <!-- instead of the card, when there is no country left to learn -->
     </section>
   </main>
 </body>
@@ -147,9 +148,12 @@ export const COUNTRIES = [
 
 | Function | Responsibility |
 |---|---|
-| `showLearn()` | Hide `#home`, show `#learn`, call `render()`. |
+| `getToLearn()` | Return the countries that the arrows go through: those in the continent of the filter ([`specs/search/spec.md`](../search/spec.md)) whose level isn't 3, from `getUnknown()` ([`specs/progress/spec.md`](../progress/spec.md)). |
+| `showLearn()` | Hide `#home`, show `#learn`. If the country isn't to learn, go to the next one that is. Call `render()`, or `showAllKnown()` if there is none. |
+| `showAllKnown()` | Hide `#country-browser` and `#flip-hint`, and show `#learn-all-known` with the text `quizAllKnown`, or `quizAllKnownIn` with a continent, the ones of the quiz. |
 | `showHome()` | Hide `#learn`, show `#home`. |
-| `move(step)` | `currentIndex = (currentIndex + step + n) % n`, then `render()`. This handles the wrap-around both ways. |
+| `indexAfter(step)` | The index of the next country to learn, or of the previous one, wrapping around at both ends. If there is no other, `-1`. |
+| `move(step)` | Go to `indexAfter(step)`, then `render()`. If there is no other country to learn, do nothing when the one on the screen still is, and call `showAllKnown()` when it isn't. |
 | `render()` | Set the flag's `src`, its `alt` (`Flag of {name}`), the name, and every fact and year formatted as in section 2. |
 
 ### Loading the images (`js/images.js`)
@@ -186,12 +190,23 @@ When the `src` of an `<img>` changes, browsers keep the old picture until the ne
 | The next flag is ready before I move | `render()` → `preload()` |
 | Keyboard arrows move between countries | `keydown` handler |
 | The Home and Search buttons are icons with a name | `aria-label` and `data-label` on both buttons, and section 6 |
-| Going home and coming back to the same country | `#home-button` → `showHome()`; `showLearn()` doesn't change `currentIndex` |
+| Going home and coming back to the same country | `#home-button` → `showHome()`; `showLearn()` doesn't change `currentIndex` while the country is to learn |
+| Learn leaves out the countries that I know | `indexAfter()`, `getToLearn()` |
+| Learn opens at the first country that I don't know | `showLearn()` |
+| A country that I get to know stays until I move | the level window only calls `showLevel()`; `move()` → `indexAfter()` |
+| Coming back to Learn after getting to know the country in the quiz | `showLearn()` |
+| A country that I no longer know comes back to Learn | `getToLearn()` reads the levels each time |
+| Seeing a country that I know with the search | `showCountry()` shows any country; `move()` → `indexAfter()` |
+| The countries of a continent that I know are left out too | `filterCards()`, `getToLearn()` |
+| Only one country left | `move()` |
+| I know all the countries | `showLearn()` → `showAllKnown()` |
+| I know all the countries of a continent | `filterCards()` → `showAllKnown()` |
 
 ## 6. Styling (`css/styles.css`)
 
 - **Layout:** the body is centred with CSS Grid (`place-items: center`). The Learn screen starts at the top of the window instead (`specs/map/spec.md`). There, the **Home** button is centred above `#country-browser`, a Flexbox row: arrow, card, arrow.
 - **Card:** `width: min(360px, 70vw)`, rounded corners and a soft shadow. The country's name is at the top, above the flag. The flag image is full width with a 1px border, so white stripes stay visible.
+- **No countries left:** `#learn-all-known` is a centred text, at most 16rem wide, below the buttons at the top.
 - **Years:** the `.year` class gives smaller, muted text directly under the figure.
 - **Facts:** labels and values are two columns. Long values wrap inside their column, so the card never scrolls sideways at 320px.
 - **Buttons:** the primary **Learn** button is a pill, and the arrows are round. The **Home** button is a house icon: an inline SVG drawn with `currentColor`, like the one of the menu button. It is 44×44px, round and in the surface colour. Under 480px it has no background or shadow, and the icon is in the accent colour. Buttons with text size to their content, never to fixed widths.
@@ -200,4 +215,5 @@ When the `src` of an `<img>` changes, browsers keep the old picture until the ne
 
 ## 7. Accessibility
 
+- `showAllKnown()` moves the focus to `#learn-all-known`, so that it is announced, and because the arrow that had the focus is hidden.
 - `aria-live="polite"` on the card makes screen readers announce each new country.

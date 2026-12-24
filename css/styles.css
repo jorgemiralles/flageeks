@@ -554,6 +554,17 @@ select:focus-visible {
 }
 
 /* The continent that filters the cards. The pill is 36px high, and its tap target 44px. */
+#learn-all-known {
+  width: min(16rem, 100vw - 2rem);
+  margin: 2rem auto 0;
+  font-size: 1.125rem;
+  text-align: center;
+}
+
+#learn-all-known:focus {
+  outline: none; /* It takes the focus to be announced, but it isn't a control. */
+}
+
 #filter-button {
   display: flex;
   align-items: center;

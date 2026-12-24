@@ -5,7 +5,7 @@ import { flip, showSide } from "./flip.js";
 import { preload, showImage } from "./images.js";
 import { getLanguage, getTexts, translate } from "./language.js";
 import { showPoints } from "./points.js";
-import { isLevelOpen, openLevel, showFlags, showLevel, showProgress } from "./progress.js";
+import { getUnknown, isLevelOpen, openLevel, showFlags, showLevel, showProgress } from "./progress.js";
 import { countQuestions, onEnd, startQuiz, stopQuiz } from "./quiz.js";
 import { isSearchOpen, onChoose, onClose, openSearch } from "./search.js";
 import { SPANISH } from "./spanish.js";
@@ -38,6 +38,9 @@ const flagsButton = document.getElementById("flags-button");
 const searchButton = document.getElementById("search-button");
 const filterButton = document.getElementById("filter-button");
 const filterName = document.getElementById("filter-name");
+const learnAllKnown = document.getElementById("learn-all-known");
+const countryBrowser = document.getElementById("country-browser");
+const flipHint = document.getElementById("flip-hint");
 const card = document.querySelector(".card");
 const flag = document.getElementById("flag");
 const countryName = document.getElementById("country-name");
@@ -248,12 +251,20 @@ function renderMap(country) {
 /** Says whether the filter leaves the card of a country. */
 const isShown = (country) => !continent || country.continent === continent;
 
-/** The index of the next country that is shown, or of the previous one with step -1. After the last one comes the first one. */
+/** The countries that the arrows go through: those that the filter leaves and that the user doesn't know. */
+const getToLearn = () => getUnknown().filter(isShown);
+
+/**
+ * The index of the next country to learn, or of the previous one with step -1. After the last one comes the first one.
+ * If there is no other, it is -1.
+ */
 function indexAfter(step) {
-  let index = currentIndex;
-  do index = (index + step + COUNTRIES.length) % COUNTRIES.length;
-  while (!isShown(COUNTRIES[index]));
-  return index;
+  const toLearn = new Set(getToLearn());
+  for (let count = 1; count < COUNTRIES.length; count += 1) {
+    const index = (currentIndex + step * count + COUNTRIES.length * count) % COUNTRIES.length;
+    if (toLearn.has(COUNTRIES[index])) return index;
+  }
+  return -1;
 }
 
 /** Shows the continent that filters the cards, if there is one. */
@@ -264,7 +275,23 @@ function renderFilter() {
   filterButton.setAttribute("aria-label", getTexts().removeFilter(name));
 }
 
+/** Shows the card, or the text that takes its place when there is no country left to learn. */
+function showCard(isCard) {
+  countryBrowser.hidden = !isCard;
+  flipHint.hidden = !isCard;
+  learnAllKnown.hidden = isCard;
+}
+
+function showAllKnown() {
+  const texts = getTexts();
+  learnAllKnown.textContent = continent ? texts.quizAllKnownIn(translate("continent", continent)) : texts.quizAllKnown;
+  showCard(false);
+  renderFilter();
+  learnAllKnown.focus(); // The arrows are hidden now.
+}
+
 function render() {
+  showCard(true);
   const country = COUNTRIES[currentIndex];
   const texts = getTexts();
   const formats = FORMATS[getLanguage()];
@@ -284,7 +311,7 @@ function render() {
   showLevel(country.code);
   renderFilter();
   renderMap(country);
-  preload([1, -1].map((step) => COUNTRIES[indexAfter(step)].flag));
+  preload([1, -1].map(indexAfter).filter((index) => index !== -1).map((index) => COUNTRIES[index].flag));
 }
 
 function showMap() {
@@ -320,6 +347,14 @@ function showLearn() {
   version.hidden = true;
   learn.hidden = false;
   showSide(cardFront, cardBack);
+  if (!getToLearn().includes(COUNTRIES[currentIndex])) {
+    const next = indexAfter(1);
+    if (next === -1) {
+      showAllKnown();
+      return;
+    }
+    currentIndex = next;
+  }
   render();
 }
 
@@ -416,7 +451,13 @@ function keepPlace(update) {
 }
 
 function move(step) {
-  currentIndex = indexAfter(step);
+  const next = indexAfter(step);
+  if (next === -1) {
+    // The last country to learn stays, until the user knows it too.
+    if (getToLearn().length === 0) showAllKnown();
+    return;
+  }
+  currentIndex = next;
   slide(card, step, () => {
     const onFront = cardBack.inert;
     // Stay on the same side, and end a turn that is still running: it would change the measures.
@@ -434,11 +475,17 @@ function showCountry(code) {
   scrollTo({ top: 0, behavior: "instant" });
 }
 
-/** Leaves only the cards of a continent, or all of them if it is empty. A country of another one gives way to the first card. */
+/**
+ * Leaves only the cards of a continent, or all of them if it is empty. A country of another one gives way to the first
+ * one to learn. A known country of the continent stays, because it can be the one that was chosen in the search.
+ */
 function filterCards(value) {
   continent = value;
-  if (isShown(COUNTRIES[currentIndex])) renderFilter();
-  else showCountry(COUNTRIES.find(isShown).code);
+  const isCard = !countryBrowser.hidden;
+  const [first] = getToLearn();
+  if (isCard && isShown(COUNTRIES[currentIndex])) renderFilter();
+  else if (first) showCountry(first.code);
+  else showAllKnown();
 }
 
 document.getElementById("learn-button").addEventListener("click", showLearn);

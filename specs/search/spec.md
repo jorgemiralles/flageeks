@@ -154,8 +154,8 @@ A new module. It is added to `APP_FILES` in `sw.js`, and `APP_FILE_COUNT` in `te
 |---|---|
 | `showCountry(code)` | New, passed to `onChoose()`. Sets `currentIndex`, shows the front with `showSide()`, calls `render()` and scrolls the page to its top. It doesn't slide, because the country isn't the next or the previous one. |
 | `continent` | New variable: the continent that filters the cards, empty for all of them. |
-| `indexAfter(step)` | Skips the countries of the other continents. `move()` and the early loading of the next flags use it. |
-| `filterCards(value)` | New, passed to `onClose()`. Sets `continent` and calls `renderFilter()`. If the country isn't in the continent, it calls `showCountry()` with the first one that is. |
+| `indexAfter(step)` | Skips the countries of the other continents, and those that the person knows ([`specs/start/spec.md`](../start/spec.md)). `move()` and the early loading of the next flags use it. |
+| `filterCards(value)` | New, passed to `onClose()`. Sets `continent` and calls `renderFilter()`. If the country isn't in the continent, it calls `showCountry()` with the first one that is and that the person doesn't know, or `showAllKnown()` if there is none. A country that is in the continent stays, even if the person knows it, because it can be the one just chosen in the search. |
 | `renderFilter()` | New, also called by `render()`. Fills `#filter-button` in the current language, or hides it without a filter. |
 | Click `#filter-button` | `filterCards("")`, and the focus goes to `#search-button`, because the filter button is hidden |
 | Click `#search-button` | `openSearch(continent)` |

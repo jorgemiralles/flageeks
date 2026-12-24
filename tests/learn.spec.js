@@ -41,6 +41,17 @@ test("Opening Learn shows the first country", async ({ page }) => {
   await expect(page.locator("#home")).toBeHidden();
 });
 
+test("Learn leaves out the countries that I know", async ({ page }) => {
+  await page.evaluate(() => localStorage.setItem("flageeks-levels", '{"es":3}'));
+  await page.locator("#learn-button").click();
+  const name = page.locator("#country-name");
+  await expect(name).toHaveText("Argentina");
+  await page.keyboard.press("ArrowRight");
+  await expect(name).toHaveText("Ghana");
+  await page.keyboard.press("ArrowLeft");
+  await expect(name).toHaveText("Argentina");
+});
+
 test.describe(() => {
   test.use({ serviceWorkers: "block" }); // It would show the saved flag at once, without waiting.
 

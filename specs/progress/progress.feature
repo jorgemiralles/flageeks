@@ -70,7 +70,7 @@ Feature: See how well I know each flag
     Given I know "Spain", and I am learning "France" at level 2 and "Italy" at level 0
     When I press the "See all" button
     Then I see the title "Your flags"
-    And I see the text "Answer a flag right in the quiz to raise its level. At level 3, you know it, and the quiz leaves it out. Press a flag to choose its level yourself."
+    And I see the text "Answer a flag right in the quiz to raise its level. At level 3, you know it, and Learn and the quiz leave it out. Press a flag to choose its level yourself."
     And I see the groups "Learning · 2", "Known · 1" and "New · 131", in that order
     And "Italy" is before "France", because its level is lower
     And each flag has its name, and the flags that aren't new have their level as 3 dots
@@ -155,7 +155,7 @@ Feature: See how well I know each flag
     Then I see the section "Tus banderas" with "12 Aprendidas", "8 En progreso" and "114 Nuevas"
     When I press the "Ver todas" button
     Then I see the names of the countries in Spanish
-    And I see the text "Acierta una bandera en el test para subir su nivel. En el nivel 3, ya te la sabes y no sale en el test. Pulsa una bandera para elegir tú su nivel."
+    And I see the text "Acierta una bandera en el test para subir su nivel. En el nivel 3, ya te la sabes y no sale en Aprender ni en el test. Pulsa una bandera para elegir tú su nivel."
 
   Scenario: Screen readers say the level of each flag
     Given the flag of "Spain" has level 2 of 3

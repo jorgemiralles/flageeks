@@ -1,6 +1,6 @@
 Feature: Learn countries
   As a person who wants to learn the flags of the world
-  I want to browse countries one at a time
+  I want to browse the countries that I don't know yet, one at a time
   So that I can see each country's flag, name and key facts, and the year of the facts that change over time
 
   Background:
@@ -107,3 +107,81 @@ Feature: Learn countries
     And I do not see the name "Spain"
     When I press the "Learn" button
     Then I see the name "Spain"
+
+  Scenario: Learn leaves out the countries that I know
+    Given I know the flag of "Spain", because it has level 3 of 3
+    When I press the "Learn" button
+    Then I see the name "Argentina"
+    When I press the next arrow
+    Then I see the name "Ghana"
+    When I press the previous arrow
+    Then I see the name "Argentina"
+
+  Scenario: Learn opens at the first country that I don't know
+    Given I know the flags of "Argentina" and "Spain"
+    When I press the "Learn" button
+    Then I see the name "Ghana"
+
+  Scenario: A country that I get to know stays until I move
+    Given I am learning "Spain"
+    When I choose "Level 3: I know it" for "Spain"
+    Then I still see the card of "Spain"
+    When I press the next arrow
+    Then I see the name "Ghana"
+    When I press the previous arrow
+    Then I see the name "Argentina"
+
+  Scenario: Coming back to Learn after getting to know the country in the quiz
+    Given I am learning "Spain", with level 2 of 3
+    When I go to the home page and answer the flag of "Spain" right in the quiz
+    And I open Learn again
+    Then I see the name "Ghana"
+
+  Scenario: A country that I no longer know comes back to Learn
+    Given I know the flag of "Spain"
+    When I choose "Level 2" for "Spain" on the screen "Your flags"
+    And I press the "Learn" button
+    And I press the next arrow
+    Then I see the name "Spain"
+
+  Scenario: Seeing a country that I know with the search
+    Given I know the flag of "Spain"
+    When I search for "Spain" in Learn and choose it
+    Then I see the card of "Spain", with the button "Level 3: I know it"
+    When I press the next arrow
+    Then I see the name "Ghana"
+
+  Scenario: The countries of a continent that I know are left out too
+    Given I know the flag of "Ghana"
+    And I am learning "Argentina"
+    When I choose the continent "Africa" in the search and close it
+    Then I see the first country of "Africa" that I don't know
+    And the arrows only go through the countries of "Africa" that I don't know
+
+  Scenario: Only one country left
+    Given I know all the flags except that of "Spain"
+    When I press the "Learn" button
+    Then I see the name "Spain"
+    When I press the next arrow
+    Then I still see the name "Spain"
+
+  Scenario Outline: I know all the countries
+    Given the app is in <language>
+    And I know all the flags
+    When I press the "<learn>" button
+    Then I see the text "<text>"
+    And I do not see a card or the arrows
+    And I see the "<search>" button
+
+    Examples:
+      | language | learn    | search | text                                                                                        |
+      | English  | Learn    | Search | You know all the flags! To practise one again, lower its level in Your flags.               |
+      | Spanish  | Aprender | Buscar | ¡Ya te sabes todas las banderas! Para volver a practicar una, baja su nivel en Tus banderas. |
+
+  Scenario: I know all the countries of a continent
+    Given I know all the flags of "South America"
+    And I am learning "Spain"
+    When I choose the continent "South America" in the search and close it
+    Then I see the text "You know all the flags of South America! To practise one again, lower its level in Your flags."
+    When I press the filter "South America" above the text
+    Then I see the card of a country that I don't know
