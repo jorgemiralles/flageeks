@@ -40,6 +40,10 @@ async function openAndFindUpdate(page, context, find) {
 
 test("Updating the app", async ({ page, context }) => {
   await openAndFindUpdate(page, context, () => leaveAndComeBack(page));
+  // Opening the app doesn't update it.
+  await page.goto("./");
+  await expect(page.locator("#version-text")).toContainText("Version 0.9.0");
+  await expect(page.locator("#update-text")).toHaveText("Version 0.10.0 is ready");
   await page.locator("#update-button").click();
   await expect(page.locator("#version-text")).toContainText("Version 0.10.0");
   await expect(page.locator("#update-button")).toBeHidden();
@@ -47,7 +51,10 @@ test("Updating the app", async ({ page, context }) => {
 
 test("Looking for a new version doesn't change the saved app", async ({ page, context }) => {
   await openAndFindUpdate(page, context, () => page.locator("#check-button").click());
-  const saved = await page.evaluate(async () => (await (await caches.open("flageeks")).keys()).map(({ url }) => url));
+  const saved = await page.evaluate(async () => {
+    const both = await Promise.all(["flageeks-app", "flageeks"].map((name) => caches.open(name)));
+    return (await Promise.all(both.map((cache) => cache.keys()))).flat().map(({ url }) => url);
+  });
   expect(saved.filter((url) => url.includes("latest"))).toEqual([]);
   await context.setOffline(true);
   await context.route("**", (route) => route.abort("internetdisconnected"));

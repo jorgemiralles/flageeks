@@ -1,6 +1,6 @@
 import { COUNTRIES } from "./countries.js";
 
-const CACHE = "flageeks"; // The same cache as in sw.js.
+const CACHE = "flageeks"; // The same as PICTURE_CACHE in sw.js.
 const DOWNLOADS = 4; // How many maps and photos are saved at the same time.
 
 /** Saves images a few at a time, so the flag on the screen doesn't share the connection with all of them. */

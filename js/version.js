@@ -7,6 +7,7 @@ const WAIT_ON_RETURN = MINUTE; // Coming back to the app often doesn't look for 
 const WAIT_ON_SCREEN = 10 * MINUTE;
 const TIMER = 30 * SECOND; // Also the wait after a failed request.
 const LONGEST_REQUEST = 10 * SECOND;
+const LONGEST_UPDATE = MINUTE;
 
 const [current] = VERSIONS;
 
@@ -15,6 +16,7 @@ const createFormat = (locale) => new Intl.DateTimeFormat(locale, { dateStyle: "l
 
 const FORMATS = { en: createFormat("en-US"), es: createFormat("es-ES") };
 
+const footer = document.getElementById("version"); // Hidden when the home screen isn't shown.
 const versionText = document.getElementById("version-text");
 const updateText = document.getElementById("update-text");
 const updateButton = document.getElementById("update-button");
@@ -24,10 +26,11 @@ const dialog = document.getElementById("news");
 const list = document.getElementById("news-list");
 
 let newer = []; // The published versions that are newer than the open one, from the newest.
-let lastLook = Date.now(); // The app has just been opened, so it is the latest version.
+let lastLook = Date.now();
 let failed = false; // The last request failed, so the app looks again soon.
 let asked = false; // "Check for updates" has been pressed, so versions without news are offered too.
 let message = ""; // The key of the text that answers "Check for updates", or nothing.
+let updating = ""; // "updating" or "updateFailed" after "Update" is pressed, or nothing.
 
 const formatDate = (date) => FORMATS[getLanguage()].format(new Date(date));
 
@@ -35,14 +38,14 @@ function renderVersion() {
   const texts = getTexts();
   versionText.textContent = texts.version(current.version, formatDate(current.date));
   const ready = message !== "checking" && newer.some(({ news }) => news || asked);
-  updateText.textContent = ready ? texts.versionReady(newer[0].version) : (texts[message] ?? "");
+  updateText.textContent = updating ? texts[updating] : ready ? texts.versionReady(newer[0].version) : (texts[message] ?? "");
   updateText.hidden = !updateText.textContent;
-  updateButton.hidden = !ready;
+  updateButton.hidden = !ready && !updating;
 }
 
 /** Fails when the time for a request has passed. */
-const stopWaiting = () =>
-  new Promise((_, reject) => setTimeout(() => reject(new Error("No answer")), LONGEST_REQUEST));
+const stopWaiting = (time) =>
+  new Promise((_, reject) => setTimeout(() => reject(new Error("No answer")), time));
 
 /** Loads the published versions and compares them with the open one. */
 async function findUpdate() {
@@ -50,7 +53,7 @@ async function findUpdate() {
     // With another address each time, because the browser never loads the same module twice.
     const { VERSIONS: published } = await Promise.race([
       import(`./versions.js?latest=${Date.now()}`),
-      stopWaiting(),
+      stopWaiting(LONGEST_REQUEST),
     ]);
     lastLook = Date.now();
     failed = false;
@@ -65,12 +68,56 @@ async function findUpdate() {
 
 /** Looks for a new version at once, and always says what it found. */
 async function checkNow() {
-  if (message === "checking") return;
+  if (message === "checking" || updating === "updating") return;
   asked = true;
+  updating = "";
   message = "checking";
   renderVersion();
   await findUpdate();
   message = failed ? "checkFailed" : "latest"; // A newer version is shown instead of these.
+  renderVersion();
+}
+
+/** Waits until a worker is installed. It can save files before it is active. */
+const waitForWorker = (worker) =>
+  new Promise((resolve, reject) => {
+    const look = () => {
+      if (worker.state === "redundant") reject(new Error("Not installed"));
+      else if (worker.state !== "installing") resolve();
+    };
+    worker.addEventListener("statechange", look);
+    look();
+  });
+
+/** Asks the worker to save the latest version, and fails if it can't. */
+async function downloadUpdate(registration) {
+  // The worker has the list of files, so the new one goes first.
+  await registration.update();
+  const worker = registration.installing ?? registration.waiting ?? registration.active;
+  await waitForWorker(worker);
+  const saved = await new Promise((resolve) => {
+    const { port1, port2 } = new MessageChannel();
+    port1.onmessage = ({ data }) => resolve(data);
+    worker.postMessage("update", [port2]);
+  });
+  if (!saved) throw new Error("Not saved");
+}
+
+/** Downloads the new version and opens it. */
+async function updateNow() {
+  if (updating === "updating") return;
+  updating = "updating";
+  renderVersion();
+  try {
+    // Without a worker nothing is saved, so loading the page again is enough.
+    const registration = await navigator.serviceWorker?.getRegistration().catch(() => undefined);
+    if (registration) await Promise.race([downloadUpdate(registration), stopWaiting(LONGEST_UPDATE)]);
+    updating = "";
+    // Loading the page would end a quiz. The new version is saved, so it opens the next time.
+    if (!footer.hidden) location.reload();
+  } catch {
+    updating = "updateFailed";
+  }
   renderVersion();
 }
 
@@ -114,7 +161,7 @@ setInterval(() => {
 }, TIMER);
 
 checkButton.addEventListener("click", checkNow);
-updateButton.addEventListener("click", () => location.reload());
+updateButton.addEventListener("click", updateNow);
 newsButton.addEventListener("click", () => {
   renderNews();
   dialog.showModal();
@@ -127,3 +174,4 @@ dialog.addEventListener("click", (event) => {
 });
 
 renderVersion();
+findUpdate(); // The app opens with the saved version, which can be an old one.

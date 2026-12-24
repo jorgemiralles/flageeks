@@ -30,8 +30,9 @@ async function openHomeAndSave(page) {
     .poll(
       () =>
         page.evaluate(async () => {
-          const cache = await caches.open("flageeks");
-          return navigator.serviceWorker.controller ? (await cache.keys()).length : 0;
+          const both = await Promise.all(["flageeks-app", "flageeks"].map((name) => caches.open(name)));
+          const files = (await Promise.all(both.map((cache) => cache.keys()))).flat();
+          return navigator.serviceWorker.controller ? files.length : 0;
         }),
       { timeout: 60_000 }, // The maps and photos are saved a few at a time, and there are more than a thousand files.
     )
@@ -79,7 +80,7 @@ test("Saved flags don't wait for a slow connection", async ({ page, context }) =
   await expectFlag(page, await page.locator("#country-name").textContent());
 });
 
-test("The connection fails while the app opens", async ({ page, context }) => {
+test("The connection fails while the app updates", async ({ page, context }) => {
   await openHomeAndSave(page);
   const version = await page.locator("#version-text").textContent();
   // The page can't be downloaded, but the code of a new version can. The requests of the worker go through here too.
@@ -87,9 +88,13 @@ test("The connection fails while the app opens", async ({ page, context }) => {
   await context.route(/\/js\/versions\.js/, (route) =>
     route.fulfill({
       contentType: "text/javascript",
-      body: 'export const VERSIONS = [{ version: "99.0.0", date: "2027-01-20" }];',
+      body: `export const VERSIONS = [{ version: "99.0.0", date: "2027-01-20" }, { version: "${version.split(" ")[1]}" }];`,
     }),
   );
+  await page.locator("#check-button").click();
+  await expect(page.locator("#update-text")).toHaveText("Version 99.0.0 is ready");
+  await page.locator("#update-button").click();
+  await expect(page.locator("#update-text")).toHaveText("Couldn't update. Try again with a connection");
   await page.goto("./");
   await expect(page.locator("#version-text")).toHaveText(version);
   await page.locator("#learn-button").click();
