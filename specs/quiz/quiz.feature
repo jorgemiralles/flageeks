@@ -228,6 +228,84 @@ Feature: Guess the country of a flag, or the flag of a country
     When I know all the flags and press the "Test" button
     Then I see the text "¡Ya te sabes todas las banderas! Para volver a practicar una, baja su nivel en Tus banderas."
 
+  Scenario: The quiz lets me choose a continent
+    Given I have never chosen a continent
+    When I press the "Quiz" button
+    Then I see the continents "All", "Africa", "Europe", "North America" and "South America", in this order
+    And "All" is chosen
+
+  Scenario Outline: The quiz asks only for flags of the chosen continent
+    Given I have pressed the "Quiz" button
+    When I choose the continent "South America"
+    And I answer all the questions of a "<type>" test
+    Then all the questions are about countries of "South America"
+    And all the options are countries of "South America"
+
+    Examples:
+      | type              |
+      | Guess the country |
+      | Guess the flag    |
+
+  Scenario: Playing again keeps the continent
+    Given I see the result of a test with the continent "South America"
+    When I press the "Play again" button
+    Then the question and the options are about countries of "South America"
+
+  Scenario: The quiz and Learn have their own continents
+    Given I chose the continent "South America" in the search of Learn
+    When I press the "Quiz" button on the home page
+    Then the continent "All" is chosen
+    When I choose the continent "Europe"
+    And I go to Learn
+    Then I see the filter "South America" above the card
+
+  Scenario: The continent of the quiz stays until I open the app again
+    Given I chose the continent "Europe" in the quiz
+    When I go to the home page
+    And I press the "Quiz" button
+    Then the continent "Europe" is chosen
+    When I open the app again
+    And I press the "Quiz" button
+    Then the continent "All" is chosen
+
+  Scenario: The test is shorter when I have few flags left in the continent
+    Given I know all the flags of "South America" except those of "Chile" and "Peru"
+    When I press the "Quiz" button
+    And I choose the continent "South America"
+    Then I see the text "2 questions, with 10 seconds for each one."
+    When I start a "Guess the country" test
+    Then I see 4 different countries of "South America"
+    And "Chile" and "Peru" are two of them
+
+  Scenario: I know all the flags of the continent
+    Given I know all the flags of "South America", but not that of "Spain"
+    When I press the "Quiz" button
+    And I choose the continent "South America"
+    Then I see the text "You know all the flags of South America! To practise one again, lower its level in Your flags."
+    And I do not see the "Guess the country" button or the "Guess the flag" button
+    When I choose the continent "All"
+    Then I see the "Guess the country" button and the "Guess the flag" button
+
+  Scenario: Choosing the continent of the quiz with the keyboard
+    Given I have pressed the "Quiz" button
+    When I press the Tab key
+    And I press the right arrow key
+    Then the continent "Africa" is chosen
+    And the focus is on "Africa"
+
+  Scenario: The continents of the quiz fit on a small phone
+    Given the app is in Spanish on a phone 320 pixels wide
+    When I press the "Test" button
+    Then I see all the continents and the two types of test without scrolling
+
+  Scenario: The continents of the quiz are in Spanish
+    Given the app is in Spanish
+    And I know all the flags of "América del Sur"
+    When I press the "Test" button
+    Then I see the continents "Todos", "África", "América del Norte", "América del Sur" and "Europa", in this order
+    When I choose the continent "América del Sur"
+    Then I see the text "¡Ya te sabes todas las banderas de América del Sur! Para volver a practicar una, baja su nivel en Tus banderas."
+
   Scenario: Leaving a test doesn't keep my place in it
     Given I see "4/10"
     When I press the "Home" button
@@ -355,7 +433,7 @@ Feature: Guess the country of a flag, or the flag of a country
   Scenario: The quiz works with the keyboard
     Given I am on the home page
     When I move to the "Quiz" button with the Tab key and press Enter
-    And I press the Tab key
+    And I press the Tab key 2 times
     Then the focus is on the "Guess the country" button
     When I press Enter
     And I move to a country with the Tab key and press Enter

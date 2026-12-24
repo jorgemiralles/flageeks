@@ -144,6 +144,30 @@ test("The test is shorter when I have few flags left", async ({ page }) => {
   await expect(page.locator("#quiz-end-title")).toHaveText("3 of 4 right");
 });
 
+test("The quiz asks only for flags of the chosen continent", async ({ page }) => {
+  const southAmerica = [
+    "Argentina", "Bolivia", "Brazil", "Chile", "Colombia", "Ecuador",
+    "Guyana", "Paraguay", "Peru", "Suriname", "Uruguay", "Venezuela",
+  ];
+  for (const [type, read] of [["country", readQuestion], ["flag", readFlagQuestion]]) {
+    await test.step(type, async () => {
+      await page.goto("./");
+      await page.locator("#quiz-button").click();
+      await page.locator("#quiz-continents").getByText("South America", { exact: true }).click();
+      await page.locator(`#quiz-${type}-button`).click();
+      for (let number = 1; number <= 10; number += 1) {
+        await expect(page.locator("#quiz-number")).toHaveText(`${number}/10`);
+        const { country, options } = await read(page);
+        expect(southAmerica).toContain(country);
+        expect(southAmerica).toEqual(expect.arrayContaining(options));
+        await page.locator(".quiz-option").first().click();
+        await page.locator("#quiz-next").click();
+      }
+      await expect(page.locator("#quiz-end")).toBeVisible();
+    });
+  }
+});
+
 test("The time runs out", async ({ page }) => {
   await page.clock.install();
   await openQuiz(page, "country");

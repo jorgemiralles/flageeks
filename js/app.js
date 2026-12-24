@@ -1,4 +1,5 @@
 import { onRestore } from "./backup.js";
+import { getContinent, renderContinents } from "./continents.js";
 import { COUNTRIES } from "./countries.js";
 import { flip, showSide } from "./flip.js";
 import { preload, showImage } from "./images.js";
@@ -6,7 +7,7 @@ import { getLanguage, getTexts, translate } from "./language.js";
 import { showPoints } from "./points.js";
 import { isLevelOpen, openLevel, showFlags, showLevel, showProgress } from "./progress.js";
 import { countQuestions, onEnd, startQuiz, stopQuiz } from "./quiz.js";
-import { isSearchOpen, onChoose, openSearch } from "./search.js";
+import { isSearchOpen, onChoose, onClose, openSearch } from "./search.js";
 import { SPANISH } from "./spanish.js";
 import { onSwipe, slide } from "./slide.js";
 import { isTimerOn, SECONDS } from "./timer.js";
@@ -19,6 +20,7 @@ const home = document.getElementById("home");
 const learn = document.getElementById("learn");
 const quizTypes = document.getElementById("quiz-types");
 const quizTypesTitle = document.getElementById("quiz-types-title");
+const quizContinents = document.getElementById("quiz-continents");
 const quizLimits = document.getElementById("quiz-limits");
 const quizPointsRule = document.getElementById("quiz-points-rule");
 const quizTypeButtons = [document.getElementById("quiz-country-button"), document.getElementById("quiz-flag-button")];
@@ -33,6 +35,9 @@ const menuHomeButton = document.getElementById("menu-home-button");
 const flags = document.getElementById("flags");
 const flagsTitle = document.getElementById("flags-title");
 const flagsButton = document.getElementById("flags-button");
+const searchButton = document.getElementById("search-button");
+const filterButton = document.getElementById("filter-button");
+const filterName = document.getElementById("filter-name");
 const card = document.querySelector(".card");
 const flag = document.getElementById("flag");
 const countryName = document.getElementById("country-name");
@@ -102,7 +107,9 @@ const createFormats = (locale) => ({
 const FORMATS = { en: createFormats("en-US"), es: createFormats("es-ES") };
 
 let quizType = "country"; // The type of the last test, to play it again.
+let quizContinent = ""; // The continent of the quiz. It is empty for all of them.
 let currentIndex = 0;
+let continent = ""; // The continent that filters the cards. It is empty for all of them.
 
 const TAP_DISTANCE = 10; // px a press can move and still turn the card
 
@@ -238,8 +245,24 @@ function renderMap(country) {
   renderReligions(country);
 }
 
-/** The index of the country that is some steps away. After the last country comes the first one. */
-const indexAfter = (step) => (currentIndex + step + COUNTRIES.length) % COUNTRIES.length;
+/** Says whether the filter leaves the card of a country. */
+const isShown = (country) => !continent || country.continent === continent;
+
+/** The index of the next country that is shown, or of the previous one with step -1. After the last one comes the first one. */
+function indexAfter(step) {
+  let index = currentIndex;
+  do index = (index + step + COUNTRIES.length) % COUNTRIES.length;
+  while (!isShown(COUNTRIES[index]));
+  return index;
+}
+
+/** Shows the continent that filters the cards, if there is one. */
+function renderFilter() {
+  const name = continent && translate("continent", continent);
+  filterButton.hidden = !continent;
+  filterName.textContent = name;
+  filterButton.setAttribute("aria-label", getTexts().removeFilter(name));
+}
 
 function render() {
   const country = COUNTRIES[currentIndex];
@@ -259,6 +282,7 @@ function render() {
   renderFigure(countryHdi, hdiYear, formats.hdi, country.hdi, country.hdiYear);
   renderFigure(countryGdp, gdpYear, formats.gdp, country.gdpPerCapita, country.gdpYear);
   showLevel(country.code);
+  renderFilter();
   renderMap(country);
   preload([1, -1].map((step) => COUNTRIES[indexAfter(step)].flag));
 }
@@ -299,13 +323,20 @@ function showLearn() {
   render();
 }
 
-/** Shows the types of test to choose from, or says that there are no flags left to ask for. */
-function showQuizTypes() {
+/** Says how long the next test is and offers its types, or says that there are no flags left to ask for. */
+function renderQuizLimits() {
   const texts = getTexts();
-  const questions = countQuestions();
-  if (questions === 0) quizLimits.textContent = texts.quizAllKnown;
+  const questions = countQuestions(quizContinent);
+  const allKnown = quizContinent ? texts.quizAllKnownIn(translate("continent", quizContinent)) : texts.quizAllKnown;
+  if (questions === 0) quizLimits.textContent = allKnown;
   else quizLimits.textContent = isTimerOn() ? texts.quizLimitsTime(questions, SECONDS) : texts.quizLimits(questions);
   for (const element of [quizPointsRule, ...quizTypeButtons]) element.hidden = questions === 0;
+}
+
+/** Shows the continents and the types of test to choose from. */
+function showQuizTypes() {
+  renderContinents(quizContinents, quizContinent);
+  renderQuizLimits();
   showPoints();
   home.hidden = true;
   version.hidden = true;
@@ -316,7 +347,7 @@ function showQuizTypes() {
 
 /** Starts a test. After the last flag, "Play again" has none to ask for. */
 function showQuiz(type) {
-  if (countQuestions() === 0) {
+  if (countQuestions(quizContinent) === 0) {
     showQuizTypes();
     return;
   }
@@ -324,7 +355,7 @@ function showQuiz(type) {
   quizTypes.hidden = true;
   quizEnd.hidden = true;
   quiz.hidden = false;
-  startQuiz(type);
+  startQuiz(type, quizContinent);
 }
 
 /** Shows the result of a test. */
@@ -403,9 +434,20 @@ function showCountry(code) {
   scrollTo({ top: 0, behavior: "instant" });
 }
 
+/** Leaves only the cards of a continent, or all of them if it is empty. A country of another one gives way to the first card. */
+function filterCards(value) {
+  continent = value;
+  if (isShown(COUNTRIES[currentIndex])) renderFilter();
+  else showCountry(COUNTRIES.find(isShown).code);
+}
+
 document.getElementById("learn-button").addEventListener("click", showLearn);
 document.getElementById("home-button").addEventListener("click", showHome);
 quizButton.addEventListener("click", showQuizTypes);
+quizContinents.addEventListener("change", () => {
+  quizContinent = getContinent(quizContinents);
+  renderQuizLimits();
+});
 document.getElementById("quiz-country-button").addEventListener("click", () => showQuiz("country"));
 document.getElementById("quiz-flag-button").addEventListener("click", () => showQuiz("flag"));
 document.getElementById("quiz-again-button").addEventListener("click", () => showQuiz(quizType));
@@ -416,8 +458,13 @@ for (const id of ["quiz-types-home-button", "quiz-home-button", "quiz-end-home-b
     quizButton.focus();
   });
 }
-document.getElementById("search-button").addEventListener("click", openSearch);
+searchButton.addEventListener("click", () => openSearch(continent));
 onChoose(showCountry);
+onClose(filterCards);
+filterButton.addEventListener("click", () => {
+  filterCards("");
+  searchButton.focus(); // The filter button is hidden now.
+});
 flagsButton.addEventListener("click", showFlagsScreen);
 document.getElementById("flags-home-button").addEventListener("click", () => {
   showHome();

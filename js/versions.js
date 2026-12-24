@@ -3,6 +3,20 @@
 // Only data, without imports: js/version.js loads the published copy again to look for a new version.
 export const VERSIONS = [
   {
+    version: "0.21.0",
+    date: "2026-12-24",
+    news: {
+      en: [
+        "The continent that you choose in the search also filters the cards in Learn",
+        "The quiz can ask only for the flags of one continent",
+      ],
+      es: [
+        "El continente que eliges en el buscador también filtra las tarjetas de Aprender",
+        "El test puede preguntar solo por las banderas de un continente",
+      ],
+    },
+  },
+  {
     version: "0.20.0",
     date: "2026-12-24",
     news: {
