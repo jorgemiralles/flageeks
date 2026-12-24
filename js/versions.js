@@ -2,6 +2,7 @@
 // "news" has the changes that people can notice, and every fix that they need. A version without any has no "news".
 // Only data, without imports: js/version.js loads the published copy again to look for a new version.
 export const VERSIONS = [
+  { version: "0.25.1", date: "2026-12-24" },
   {
     version: "0.25.0",
     date: "2026-12-24",
