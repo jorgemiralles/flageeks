@@ -110,7 +110,7 @@ The current level has `aria-pressed="true"`, and the others `"false"`. The optio
 | `learning` | Learning | En progreso |
 | `newFlags` | New | Nuevas |
 | `seeAll` | See all | Ver todas |
-| `levelRule` | Answer a flag right in the quiz to raise its level. At level 3, you know it, and the quiz leaves it out. Press a flag to choose its level yourself. | Acierta una bandera en el test para subir su nivel. En el nivel 3, ya te la sabes y no sale en el test. Pulsa una bandera para elegir tú su nivel. |
+| `levelRule` | Answer a flag right in the quiz to raise its level. At level 3, you know it, and Learn and the quiz leave it out. Press a flag to choose its level yourself. | Acierta una bandera en el test para subir su nivel. En el nivel 3, ya te la sabes y no sale en Aprender ni en el test. Pulsa una bandera para elegir tú su nivel. |
 | `levelQuestion` | How well do you know this flag? | ¿Te sabes esta bandera? |
 | `levelNew` | New | Nueva |
 | `level0`, `level1`, `level2` | Level 0, Level 1, Level 2 | Nivel 0, Nivel 1, Nivel 2 |
@@ -137,7 +137,7 @@ State: `levels`, an object with the level of each answered flag by the code of i
 | `updateFlags(code)` | That function on the flags screen: call `showFlags()`, and leave the screen at the same height, with the focus on the same flag. In Learn, it is `showLevel()`. |
 | `isLevelOpen()` | Exported. Whether the window is open. |
 | `groupFlags()` | Return the countries of each group. |
-| `getUnknown()` | Exported. Call `loadLevels()`, and return the countries without level 3, which are the ones that the quiz uses. |
+| `getUnknown()` | Exported. Call `loadLevels()`, and return the countries without level 3, which are the ones that Learn and the quiz use. |
 | `showProgress()` | Exported. Call `loadLevels()`, and write the counts and the bar of the home screen. |
 | `showFlags()` | Exported. Call `loadLevels()`, and fill `#flags-groups`. |
 
