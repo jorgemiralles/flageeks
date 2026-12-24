@@ -3,6 +3,14 @@
 // Only data, without imports: js/version.js loads the published copy again to look for a new version.
 export const VERSIONS = [
   {
+    version: "0.22.0",
+    date: "2026-12-24",
+    news: {
+      en: ["The app changes to a new version only when you press the Update button"],
+      es: ["La aplicación solo cambia a una versión nueva cuando pulsas el botón Actualizar"],
+    },
+  },
+  {
     version: "0.21.0",
     date: "2026-12-24",
     news: {
