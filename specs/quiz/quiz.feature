@@ -213,6 +213,8 @@ Feature: Guess the country of a flag, or the flag of a country
     When I press the "Quiz" button
     Then I see the text "You know all the flags! To practise one again, lower its level in Your flags."
     And I do not see the "Guess the country" button or the "Guess the flag" button
+    When I press the "Your flags" button below the text
+    Then I see the screen "Your flags"
 
   Scenario: Playing again after learning the last flag
     Given I know all the flags except that of "Spain", which has level 2 of 3
@@ -282,9 +284,11 @@ Feature: Guess the country of a flag, or the flag of a country
     When I press the "Quiz" button
     And I choose the continent "South America"
     Then I see the text "You know all the flags of South America! To practise one again, lower its level in Your flags."
+    And I see the "Your flags" button below the text
     And I do not see the "Guess the country" button or the "Guess the flag" button
     When I choose the continent "All"
     Then I see the "Guess the country" button and the "Guess the flag" button
+    And I do not see the "Your flags" button
 
   Scenario: Choosing the continent of the quiz with the keyboard
     Given I have pressed the "Quiz" button
