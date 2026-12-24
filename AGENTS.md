@@ -214,9 +214,14 @@ The home screen shows the version of the app and the date it was published. The 
 
 **Publish:**
 
-1. On the branch, add the new version at the top of `VERSIONS` in `js/versions.js`: the number, the day it is published, as `YYYY-MM-DD`, and in `news` the changes that people can notice, in English and Spanish. Leave `news` out when there are none: then the app shows no message and doesn't list the version. Put the same number and date in `specs/version/version.feature`, `specs/version/spec.md` and `tests/version.spec.js`. If the merge is on a later day, change the date first.
+1. On the branch, add the new version at the top of `VERSIONS` in `js/versions.js`: the number, the day it is published, as `YYYY-MM-DD`, and in `news` the changes that people can notice, in English and Spanish, as in "News" below. Put the same number and date in `specs/version/version.feature`, `specs/version/spec.md` and `tests/version.spec.js`. If the merge is on a later day, change the date first.
 2. Commit it on its own: `chore(release): version 0.3.0`.
 3. Run `node tools/publish.js`, as in "Merge". It merges the branch into `main`, runs all the tests on the result, pushes it, waits until the site shows the new version and date, and tags the merge commit. The message of the tag has the English texts of `news`.
+
+**News:** the home screen offers a new version by itself only when it has `news`. Without it, people get the version only if they press **Check for updates**, or when a later version has news. So:
+
+- **A fix that people need always has a line in `news`,** even if most of them would not notice the problem: an error, wrong data or security. For example, "The capital of a country was wrong, and is now correct".
+- **Leave `news` out** only when nothing changes for the people who use the app, such as a version with only tests, documentation or tools. For example, `0.24.1` only added the script that publishes a version. Then the app shows no message and doesn't list the version.
 
 **Tags:** always annotated (`-a`), and only on commits of `main` that are published. The script makes them: don't make them by hand. Never move, reuse or delete a tag that is pushed: if a version is wrong, fix it and publish the next PATCH.
 

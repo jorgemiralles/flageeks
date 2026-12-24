@@ -81,7 +81,7 @@ export const VERSIONS = [
 ];
 ```
 
-- `news` has the changes that people can notice, with the same number of texts in both languages. A version without any, such as one with only tests or documentation, has no `news`: it isn't in the list and shows no message.
+- `news` has the changes that people can notice, and every fix that they need, even if most of them would not notice the problem, with the same number of texts in both languages. A version without any, such as one with only tests or documentation, has no `news`: it isn't in the list and shows no message.
 - The module has only data and imports nothing, because the app loads the published one again to compare it.
 
 The changes come from the messages of the git tags. `0.2` had none, so the list starts at `0.3.0`:
