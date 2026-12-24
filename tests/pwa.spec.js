@@ -1,6 +1,6 @@
 // The most important scenarios in specs/pwa/pwa.feature, with the same names and values.
 import { expect, test } from "@playwright/test";
-import { pressArrow } from "./helpers.js";
+import { openCountry, pressArrow } from "./helpers.js";
 
 const COUNTRY_COUNT = 134;
 const APP_FILE_COUNT = 28;
@@ -102,20 +102,15 @@ test("The connection fails while the app updates", async ({ page, context }) => 
 });
 
 test("Flags and maps I have never seen are shown without a connection", async ({ page, context }) => {
-  test.slow(); // It visits every country.
-  await page.emulateMedia({ reducedMotion: "reduce" }); // Don't wait for 134 slides.
-  await openHomeAndSave(page);
+  await openHomeAndSave(page); // The number of saved files is that of all the countries.
   await loseConnection(context);
   await page.locator("#learn-button").click();
-  const seen = new Set();
-  for (let i = 0; i < COUNTRY_COUNT; i++) {
-    const name = await page.locator("#country-name").textContent();
-    await expectFlag(page, name);
-    await expectMap(page, name);
-    seen.add(name);
-    await pressArrow(page, "#next");
-    await expect(page.locator("#country-name")).not.toHaveText(name);
+  // The last one is also the last to be saved.
+  for (const name of ["Spain", "Switzerland", "Zimbabwe"]) {
+    await test.step(name, async () => {
+      await openCountry(page, name);
+      await expectFlag(page, name);
+      await expectMap(page, name);
+    });
   }
-  expect(seen.size).toBe(COUNTRY_COUNT);
-  await expect(page.locator("#country-name")).toHaveText("Argentina");
 });

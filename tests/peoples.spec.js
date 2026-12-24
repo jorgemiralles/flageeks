@@ -1,6 +1,6 @@
 // The most important scenarios in specs/peoples/peoples.feature, with the same names and values.
 import { expect, test } from "@playwright/test";
-import { pressArrow, tapCard } from "./helpers.js";
+import { openCountry, tapCard } from "./helpers.js";
 
 let problems = [];
 
@@ -16,16 +16,10 @@ test.afterEach(() => {
   expect(problems).toEqual([]);
 });
 
-/** Opens Learn and moves forward to a country. */
-async function learn(page, name, presses) {
+test("The back of the Spain card shows the peoples by language", async ({ page }) => {
   await page.goto("./");
   await page.locator("#learn-button").click();
-  for (let i = 0; i < presses; i++) await pressArrow(page, "#next");
-  await expect(page.locator("#country-name")).toHaveText(name);
-}
-
-test("The back of the Spain card shows the peoples by language", async ({ page }) => {
-  await learn(page, "Spain", 1);
+  await openCountry(page, "Spain");
   await tapCard(page);
   await expect(page.locator("#languages-title")).toBeVisible();
   await expect(page.locator("#languages-title")).toHaveText("Peoples by language");
@@ -46,26 +40,23 @@ test("The back of the Spain card shows the peoples by language", async ({ page }
 });
 
 test("Every country shows its map of languages", async ({ page }) => {
-  // In the order of the cards. "presses" counts from the previous example.
   const examples = [
-    { name: "Ghana", code: "gh", presses: 2, key: ["English"] },
-    { name: "Belgium", code: "be", presses: 5, key: ["Dutch", "French", "Dutch and French", "French and German"] },
-    { name: "Malta", code: "mt", presses: 20, key: ["Maltese and English"] },
-    { name: "Portugal", code: "pt", presses: 8, key: ["Portuguese"] },
+    { name: "Ghana", code: "gh", key: ["English"] },
+    { name: "Belgium", code: "be", key: ["Dutch", "French", "Dutch and French", "French and German"] },
+    { name: "Malta", code: "mt", key: ["Maltese and English"] },
+    { name: "Portugal", code: "pt", key: ["Portuguese"] },
     {
       name: "Switzerland",
       code: "ch",
-      presses: 8,
       key: ["German", "French", "Italian", "German and French", "German, Romansh and Italian"],
     },
   ];
   await page.goto("./");
   await page.locator("#learn-button").click();
-  await tapCard(page);
-  for (const { name, code, presses, key } of examples) {
+  for (const { name, code, key } of examples) {
     await test.step(name, async () => {
-      for (let i = 0; i < presses; i++) await pressArrow(page, "#next");
-      await expect(page.locator("#country-name")).toHaveText(name);
+      await openCountry(page, name);
+      await tapCard(page);
       await expect(page.locator("#languages-title")).toBeVisible();
       await expect(page.locator("#languages-title")).toHaveText("Peoples by language");
       await expect(page.locator("#languages-map-shape")).toHaveAttribute("href", `assets/maps/${code}-peoples.svg#languages`);

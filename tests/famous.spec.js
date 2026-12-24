@@ -1,6 +1,6 @@
 // The most important scenarios in specs/famous/famous.feature, with the same names and values.
 import { expect, test } from "@playwright/test";
-import { pressArrow, tapCard } from "./helpers.js";
+import { openCountry, tapCard } from "./helpers.js";
 
 let problems = [];
 
@@ -42,19 +42,17 @@ test("The back of the Argentina card shows three famous people", async ({ page }
 });
 
 test("Every other country shows its famous people too", async ({ page }) => {
-  // In the order of the cards. "presses" counts from the previous example.
   const examples = [
-    { name: "Spain", presses: 1, people: ["Rafael Nadal", "Penélope Cruz", "Pablo Picasso"] },
-    { name: "Ghana", presses: 1, people: ["Abedi Pele", "Majid Michel", "Kofi Annan"] },
-    { name: "United Kingdom", presses: 43, people: ["David Beckham", "Daniel Craig", "William Shakespeare"] },
+    { name: "Spain", people: ["Rafael Nadal", "Penélope Cruz", "Pablo Picasso"] },
+    { name: "Ghana", people: ["Abedi Pele", "Majid Michel", "Kofi Annan"] },
+    { name: "United Kingdom", people: ["David Beckham", "Daniel Craig", "William Shakespeare"] },
   ];
   await page.goto("./");
   await page.locator("#learn-button").click();
-  await tapCard(page);
-  for (const { name, presses, people } of examples) {
+  for (const { name, people } of examples) {
     await test.step(name, async () => {
-      for (let i = 0; i < presses; i++) await pressArrow(page, "#next");
-      await expect(page.locator("#country-name")).toHaveText(name);
+      await openCountry(page, name);
+      await tapCard(page);
       const [sportsperson, movieStar, famousPerson] = people;
       await expectFamous(page, "sportsperson", "Sportsperson", sportsperson, `Photo of ${sportsperson}`);
       await expectFamous(page, "movie-star", "Movie star", movieStar, `Photo of ${movieStar}`);

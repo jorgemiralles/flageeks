@@ -1,6 +1,6 @@
 // The most important scenarios in specs/religions/religions.feature, with the same names and values.
 import { expect, test } from "@playwright/test";
-import { pressArrow, tapCard } from "./helpers.js";
+import { openCountry, tapCard } from "./helpers.js";
 
 let problems = [];
 
@@ -16,17 +16,10 @@ test.afterEach(() => {
   expect(problems).toEqual([]);
 });
 
-/** Presses the next arrow until the card of a country. */
-async function moveTo(page, name) {
-  for (let i = 0; i < 134 && (await page.locator("#country-name").textContent()) !== name; i++) {
-    await pressArrow(page, "#next");
-  }
-  await expect(page.locator("#country-name")).toHaveText(name);
-}
-
-/** With the back showing, checks the map of a country, its key and its file. The lines of the key are as in the story. */
+/** Turns the card of a country over, and checks its map, its key and its file. The lines of the key are as in the story. */
 async function expectReligions(page, code, name, key) {
-  await moveTo(page, name);
+  await openCountry(page, name);
+  await tapCard(page);
   await expect(page.locator("#religions-title")).toHaveText("Main religion");
   await expect(page.locator("#religions-map")).toBeVisible();
   const file = `assets/maps/${code}-religions.svg`;
@@ -50,8 +43,6 @@ async function expectReligions(page, code, name, key) {
 test("The back of every card shows a map of the main religion", async ({ page }) => {
   await page.goto("./");
   await page.locator("#learn-button").click();
-  await tapCard(page); // Once: the next cards stay on their back.
-  // In the order of the cards, to go through them only once.
   for (const [code, name, key] of [
     ["dk", "Denmark", ["Lutheranism 69.8%"]],
     ["ie", "Ireland", ["Catholicism 69.1%"]],
@@ -65,7 +56,6 @@ test("The back of every card shows a map of the main religion", async ({ page })
 test("A country is split where its religions change", async ({ page }) => {
   await page.goto("./");
   await page.locator("#learn-button").click();
-  await tapCard(page); // Once: the next cards stay on their back.
   for (const [code, name, key] of [
     ["gh", "Ghana", [
       "Christianity 80.5%",

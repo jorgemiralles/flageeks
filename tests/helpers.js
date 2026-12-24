@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-const NAMES = {
+/** The code and the name of every country. */
+export const NAMES = {
   ad: "Andorra", al: "Albania", ar: "Argentina", at: "Austria", ba: "Bosnia and Herzegovina", be: "Belgium",
   bg: "Bulgaria", by: "Belarus", ch: "Switzerland", cy: "Cyprus", cz: "Czechia", de: "Germany", dk: "Denmark",
   ee: "Estonia", es: "Spain", fi: "Finland", fr: "France", gb: "United Kingdom", gh: "Ghana", gr: "Greece",
@@ -47,6 +48,15 @@ export async function tapCard(page) {
   const position = { x: 16, y: 16 };
   if (test.info().project.use.isMobile) await side.tap({ position });
   else await side.click({ position });
+}
+
+/** From Learn, opens the front of the card of a country with the search, without going through the others. */
+export async function openCountry(page, name) {
+  await page.locator("#search-button").click();
+  await page.locator("#search-box").fill(name);
+  await page.locator("#search-results button", { has: page.getByText(name, { exact: true }) }).click();
+  await expect(page.locator("#country-name")).toHaveText(name);
+  await expect(page.locator("#card-front")).not.toHaveAttribute("inert");
 }
 
 /** Returns the country of a flag, from the path of its file. */

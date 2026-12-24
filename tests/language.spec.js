@@ -1,7 +1,7 @@
 // The most important scenarios in specs/language/language.feature, with the same names and values.
 // The texts are written out on purpose: importing them from js/ would hide wrong ones.
 import { expect, test } from "@playwright/test";
-import { openMenu, tapCard } from "./helpers.js";
+import { openCountry, openMenu, tapCard } from "./helpers.js";
 
 let problems = [];
 
@@ -28,21 +28,6 @@ async function openInSpanish(page) {
   await page.locator("#menu-home-button").click();
 }
 
-/** Opens Learn and moves to the country with this name. */
-async function learn(page, name) {
-  await page.locator("#learn-button").click();
-  await moveTo(page, name);
-}
-
-/** Moves forward to the country with this name, from the card shown in Learn. */
-async function moveTo(page, name) {
-  const countryName = page.locator("#country-name");
-  for (let i = 0; i < 134 && (await countryName.textContent()) !== name; i++) {
-    await page.keyboard.press("ArrowRight");
-  }
-  await expect(countryName).toHaveText(name);
-}
-
 /** Checks a fact and the label above it. */
 async function expectFact(page, id, label, value) {
   await expect(page.locator(id)).toHaveText(value);
@@ -55,6 +40,8 @@ async function expectFact(page, id, label, value) {
 }
 
 test("Each country shows its facts in Spanish", async ({ page }) => {
+  await openInSpanish(page);
+  await page.locator("#learn-button").click();
   for (const { name, continent, capital, population, source, language, religion, currency, hdi, gdp } of [
     {
       name: "Argentina", continent: "América del Sur", capital: "Buenos Aires", population: "45.892.285",
@@ -70,8 +57,7 @@ test("Each country shows its facts in Spanish", async ({ page }) => {
     },
   ]) {
     await test.step(name, async () => {
-      await openInSpanish(page);
-      await learn(page, name);
+      await openCountry(page, name);
       await expectFact(page, "#country-capital", "Capital", capital);
       await expectFact(page, "#country-continent", "Continente", continent);
       await expectFact(page, "#country-population", "Población", population);
@@ -92,7 +78,6 @@ test("Each country shows its facts in Spanish", async ({ page }) => {
 test("The map is in Spanish", async ({ page }) => {
   await openInSpanish(page);
   await page.locator("#learn-button").click();
-  // In the order of the cards, so that each country is reached from the one before.
   for (const { name, neighbours } of [
     { name: "España", neighbours: ["Andorra", "Francia", "Marruecos", "Portugal"] },
     { name: "Ghana", neighbours: ["Burkina Faso", "Costa de Marfil", "Togo"] },
@@ -100,7 +85,7 @@ test("The map is in Spanish", async ({ page }) => {
     { name: "Suiza", neighbours: ["Alemania", "Austria", "Francia", "Italia", "Liechtenstein"] },
   ]) {
     await test.step(name, async () => {
-      await moveTo(page, name);
+      await openCountry(page, name);
       await tapCard(page);
       const description = `Mapa de ${name} y sus alrededores${neighbours.length ? `: ${neighbours.join(", ")}` : ""}`;
       await expect(page.locator("#country-map")).toHaveAttribute("aria-label", description);
@@ -119,8 +104,6 @@ test("The map is in Spanish", async ({ page }) => {
         return texts.map((text) => text.textContent);
       });
       expect(names.sort()).toEqual([name, ...neighbours].sort());
-      await tapCard(page); // Back to the front, for the next country.
-      await expect(page.locator("#card-front")).not.toHaveAttribute("inert");
     });
   }
 });
