@@ -21,6 +21,8 @@ export const TEXTS = {
         ? `1 question, with ${seconds} seconds.`
         : `${questions} questions, with ${seconds} seconds for each one.`,
     quizAllKnown: "You know all the flags! To practise one again, lower its level in Your flags.",
+    quizAllKnownIn: (continent) =>
+      `You know all the flags of ${continent}! To practise one again, lower its level in Your flags.`,
     quizNumber: (number, questions) => `${number}/${questions}`,
     quizSeconds: (seconds) => `${seconds} s`,
     quizTimeUp: (name) => `Time's up! This is the flag of ${name}.`,
@@ -95,6 +97,7 @@ export const TEXTS = {
     close: "Close",
     searchBox: "Country or capital",
     allContinents: "All",
+    removeFilter: (continent) => `${continent}: show all the countries`,
     countryCount: (count) => (count === 0 ? "No countries found" : count === 1 ? "1 country" : `${count} countries`),
     continent: "Continent",
     capital: "Capital",
@@ -148,6 +151,8 @@ export const TEXTS = {
         ? `1 pregunta, con ${seconds} segundos.`
         : `${questions} preguntas, con ${seconds} segundos para cada una.`,
     quizAllKnown: "¡Ya te sabes todas las banderas! Para volver a practicar una, baja su nivel en Tus banderas.",
+    quizAllKnownIn: (continent) =>
+      `¡Ya te sabes todas las banderas de ${continent}! Para volver a practicar una, baja su nivel en Tus banderas.`,
     quizNumber: (number, questions) => `${number}/${questions}`,
     quizSeconds: (seconds) => `${seconds} s`,
     quizTimeUp: (name) => `¡Tiempo! Es la bandera de ${name}.`,
@@ -222,6 +227,7 @@ export const TEXTS = {
     close: "Cerrar",
     searchBox: "País o capital",
     allContinents: "Todos",
+    removeFilter: (continent) => `${continent}: mostrar todos los países`,
     countryCount: (count) =>
       count === 0 ? "No se ha encontrado ningún país" : count === 1 ? "1 país" : `${count} países`,
     continent: "Continente",

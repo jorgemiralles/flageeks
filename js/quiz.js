@@ -16,6 +16,7 @@ const buttons = [...document.querySelectorAll(".quiz-option")];
 const result = document.getElementById("quiz-result");
 const next = document.getElementById("quiz-next");
 
+let continent = ""; // The continent of the test. It is empty for all of them.
 let asksFlag = false; // Whether the options are flags instead of names.
 let countries = []; // The countries that the test asks for, without repeating any.
 let number = 0; // The number of the question, from 1.
@@ -34,8 +35,11 @@ function shuffle(items) {
   return copy;
 }
 
-/** Returns the number of questions of the next test, which is 0 when the user knows all the flags. */
-export const countQuestions = () => Math.min(getUnknown().length, MAX_QUESTIONS);
+/** Returns the countries of a continent, or all of them if it is empty. */
+const inContinent = (list, chosen) => list.filter((country) => !chosen || country.continent === chosen);
+
+/** Returns the number of questions of the next test, which is 0 when the user knows all the flags of the continent. */
+export const countQuestions = (chosen) => Math.min(inContinent(getUnknown(), chosen).length, MAX_QUESTIONS);
 
 /** Shows the flag of an option, without saying which country it is. */
 function showFlagOption(button, index) {
@@ -45,12 +49,12 @@ function showFlagOption(button, index) {
   button.replaceChildren(image);
 }
 
-/** Asks for the next country of the test, with three others to choose from: known ones only if there aren't enough. */
+/** Asks for the next country of the test, with three others of the continent to choose from: known ones only if there aren't enough. */
 function newQuestion() {
   answer = countries[number];
   number += 1;
-  const unknown = getUnknown();
-  const known = COUNTRIES.filter((country) => !unknown.includes(country));
+  const unknown = inContinent(getUnknown(), continent);
+  const known = inContinent(COUNTRIES, continent).filter((country) => !unknown.includes(country));
   const others = [...shuffle(unknown), ...shuffle(known)].filter((country) => country !== answer);
   options = shuffle([answer, ...others.slice(0, buttons.length - 1)]);
   const texts = getTexts();
@@ -76,10 +80,11 @@ function newQuestion() {
   startTimer(asksFlag ? buttons.map((button) => button.firstChild) : [flag], () => finish());
 }
 
-/** Starts a type of test: "country", to guess the country of a flag, or "flag", to guess the flag of a country. */
-export function startQuiz(type) {
+/** Starts a type of test: "country", to guess the country of a flag, or "flag", to guess the flag of a country. It uses one continent, or all of them if it is empty. */
+export function startQuiz(type, chosen) {
+  continent = chosen;
   asksFlag = type === "flag";
-  countries = shuffle(getUnknown());
+  countries = shuffle(inContinent(getUnknown(), continent));
   if (countries[0] === answer) countries.push(countries.shift()); // The first one is not the last one asked.
   countries = countries.slice(0, MAX_QUESTIONS);
   number = 0;

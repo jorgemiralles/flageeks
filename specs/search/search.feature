@@ -1,7 +1,7 @@
 Feature: Search for a country
   As a person who wants to learn the flags of the world
-  I want to search for a country by its name or its capital, and to see only those of one continent
-  So that I can go straight to its card instead of passing all the others
+  I want to search for a country by its name or its capital, and to see only the cards of one continent
+  So that I can go straight to a card, or learn one continent at a time
 
   Background:
     Given there are 134 available countries
@@ -115,12 +115,70 @@ Feature: Search for a country
     And I type "ma" and press Enter
     Then I see the front of the "Malta" card
 
-  Scenario: The continent doesn't change the order of the cards
-    Given the search is open
-    When I choose the continent "Europe"
+  Scenario: The cards are only those of the chosen continent
+    Given I am learning "Argentina"
+    When I press the "Search" button
+    And I choose the continent "Europe"
     And I choose "Spain"
-    And I move to the next country
+    Then I see the front of the "Spain" card
+    And I see the filter "Europe" above the card
+    When I move to the next country
+    Then I see the name "Albania"
+    When I move to the previous country 2 times
+    Then I see the name "Vatican City"
+
+  Scenario: Closing the search without choosing a country also filters the cards
+    Given I am looking at the back of the "Argentina" card
+    When I press the "Search" button
+    And I choose the continent "Africa"
+    And I press the "Close" button
+    Then I see the front of the "Ghana" card
+    And I see the filter "Africa" above the card
+
+  Scenario: The country stays when it is in the chosen continent
+    Given I am looking at the back of the "Spain" card
+    When I press the "Search" button
+    And I choose the continent "Europe"
+    And I press the "Close" button
+    Then I see the back of the "Spain" card
+    And I see the filter "Europe" above the card
+
+  Scenario: The text doesn't filter the cards
+    Given I am learning "Argentina"
+    When I press the "Search" button
+    And I type "ma"
+    And I press the "Close" button
+    Then I see the name "Argentina"
+    And I see no filter above the card
+    When I move to the next country
+    Then I see the name "Spain"
+
+  Scenario: Removing the filter
+    Given I am learning "Spain", with the cards of "Europe"
+    When I press the filter "Europe" above the card
+    Then I see the name "Spain"
+    And I see no filter above the card
+    When I move to the next country
     Then I see the name "Ghana"
+
+  Scenario: Choosing all the continents again
+    Given I am learning "Spain", with the cards of "Europe"
+    When I press the "Search" button
+    And I choose the continent "All"
+    And I press the "Close" button
+    Then I see the name "Spain"
+    And I see no filter above the card
+
+  Scenario: The filter stays until I open the app again
+    Given I am learning "Spain", with the cards of "Europe"
+    When I go to the home page
+    And I press the "Learn" button
+    Then I see the name "Spain"
+    And I see the filter "Europe" above the card
+    When I open the app again
+    And I press the "Learn" button
+    Then I see the name "Argentina"
+    And I see no filter above the card
 
   Scenario: Choosing a continent with the keyboard
     Given the search is open
@@ -141,12 +199,12 @@ Feature: Search for a country
       | press the Escape key                   |
       | click outside the search on a computer |
 
-  Scenario: A new search starts empty
+  Scenario: A new search starts with an empty box and the same continent
     Given I searched for "ma" in "Europe" and closed the search
     When I press the "Search" button
     Then the search box is empty
-    And the continent "All" is chosen
-    And I see "134 countries"
+    And the continent "Europe" is chosen
+    And I see "45 countries"
 
   Scenario: The arrow keys don't change the country while I search
     Given I am learning "Argentina"
@@ -173,6 +231,9 @@ Feature: Search for a country
     And the only country I see is "España", with the capital "Madrid"
     When I type "japan"
     Then I see "No se ha encontrado ningún país"
+    When I delete the text
+    And I choose the continent "América del Norte" and close the search
+    Then I see the filter "América del Norte" above the card
 
   Scenario: The search is only on the Learn screen
     Given I am on the home page
@@ -184,6 +245,8 @@ Feature: Search for a country
     Then it fills the window
     And I see all the continents without scrolling
     And nothing scrolls sideways
+    When I choose the continent "North America" and close the search
+    Then I see the filter "North America" in the same row as the "Home" and "Search" buttons
 
   Scenario: Scrolling the list on a phone hides the keyboard
     Given the search is open on a phone, with the on-screen keyboard
@@ -197,6 +260,8 @@ Feature: Search for a country
     And the continents are announced as a group called "Continent", with the one that is chosen
     When I type "ma"
     Then "14 countries" is announced
+    When I choose the continent "Europe" and close the search
+    Then the filter is announced as the button "Europe: show all the countries"
 
   Scenario: The search works without a connection
     Given I have opened the app before

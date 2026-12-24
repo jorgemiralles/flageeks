@@ -121,6 +121,12 @@
             <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M16 16l5 5M18 10.5a7.5 7.5 0 1 1-15 0a7.5 7.5 0 0 1 15 0"/>
           </svg>
         </button>
+        <button id="filter-button" type="button" hidden>
+          <span id="filter-name"></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/>
+          </svg>
+        </button>
       </div>
       <div id="country-browser">
         <button id="prev" type="button" aria-label="Previous country" data-label="previous">←</button>
@@ -232,8 +238,11 @@
         </svg>
       </button>
       <h1 id="quiz-types-title" tabindex="-1" data-text="quiz">Quiz</h1>
+      <fieldset id="quiz-continents" class="continents">
+        <legend data-text="continent">Continent</legend>
+      </fieldset>
       <p id="quiz-total"></p>
-      <p id="quiz-limits"></p>
+      <p id="quiz-limits" role="status"></p>
       <p id="quiz-points-rule" data-text="pointsRule">10 points for each right answer, and 15 from the third in a row.</p>
       <button id="quiz-country-button" class="quiz-type" type="button" data-text="quizTypeCountry">Guess the country</button>
       <button id="quiz-flag-button" class="quiz-type" type="button" data-text="quizTypeFlag">Guess the flag</button>
@@ -288,7 +297,7 @@
         <button id="search-close" type="button" data-text="close">Close</button>
         <input id="search-box" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" autofocus aria-label="Country or capital" placeholder="Country or capital" data-label="searchBox" data-placeholder="searchBox">
       </form>
-      <fieldset id="search-continents">
+      <fieldset id="search-continents" class="continents">
         <legend data-text="continent">Continent</legend>
       </fieldset>
       <p id="search-count" role="status"></p>

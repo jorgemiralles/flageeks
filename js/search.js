@@ -1,3 +1,4 @@
+import { getContinent, renderContinents } from "./continents.js";
 import { COUNTRIES } from "./countries.js";
 import { getLanguage, getTexts, translate } from "./language.js";
 import { SPANISH } from "./spanish.js";
@@ -10,6 +11,7 @@ const count = document.getElementById("search-count");
 const results = document.getElementById("search-results");
 
 let choose = () => {};
+let closed = () => {};
 
 /** Takes out the accents, the capital letters and the extra spaces. */
 const simplify = (text) =>
@@ -36,26 +38,6 @@ function findCountries(search, chosen) {
     .map(({ country }) => country);
 }
 
-function createContinent({ value, text }) {
-  const label = document.createElement("label");
-  const input = document.createElement("input");
-  input.type = "radio";
-  input.name = "continent";
-  input.value = value;
-  label.append(input, text);
-  return label;
-}
-
-/** Shows the continents in the current language, with "All" first and chosen. */
-function renderContinents() {
-  const names = [...new Set(COUNTRIES.map(({ continent }) => continent))]
-    .map((value) => ({ value, text: translate("continent", value) }))
-    .sort((a, b) => a.text.localeCompare(b.text, getLanguage()));
-  const all = { value: "", text: getTexts().allContinents };
-  continents.replaceChildren(continents.querySelector("legend"), ...[all, ...names].map(createContinent));
-  continents.querySelector("input").checked = true;
-}
-
 function createResult(country) {
   const name = translate("name", country.name);
   const capital = translate("capital", country.capital);
@@ -79,7 +61,7 @@ function createResult(country) {
 }
 
 function renderResults() {
-  const countries = findCountries(box.value, continents.querySelector(":checked").value);
+  const countries = findCountries(box.value, getContinent(continents));
   count.textContent = getTexts().countryCount(countries.length);
   results.replaceChildren(...countries.map(createResult));
   results.scrollTop = 0;
@@ -90,9 +72,10 @@ function chooseResult(button) {
   choose(button.dataset.code);
 }
 
-export function openSearch() {
+/** Opens the search with a continent chosen, or all of them if it is empty. */
+export function openSearch(continent) {
   box.value = "";
-  renderContinents();
+  renderContinents(continents, continent);
   dialog.showModal();
   renderResults(); // After showModal(), because a hidden list can't scroll to its top.
 }
@@ -102,6 +85,11 @@ export const isSearchOpen = () => dialog.open;
 /** Sets the function that receives the code of the chosen country. */
 export function onChoose(callback) {
   choose = callback;
+}
+
+/** Sets the function that receives the chosen continent, empty for all of them, when the search closes. */
+export function onClose(callback) {
+  closed = callback;
 }
 
 box.addEventListener("input", renderResults);
@@ -118,6 +106,7 @@ results.addEventListener("click", (event) => {
 // The on-screen keyboard covers the end of the list: scrolling hides it.
 results.addEventListener("touchmove", () => box.blur(), { passive: true });
 document.getElementById("search-close").addEventListener("click", () => dialog.close());
+dialog.addEventListener("close", () => closed(getContinent(continents)));
 // The contents cover the whole dialog, so a click on the dialog itself is on the backdrop.
 dialog.addEventListener("click", (event) => {
   if (event.target === dialog) dialog.close();

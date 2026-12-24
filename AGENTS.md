@@ -42,6 +42,7 @@ sw.js                 # service worker: saves the app's files for offline use
 css/styles.css
 js/app.js             # entry module: state, rendering, events
 js/backup.js          # link with the levels and the points: saves and restores them
+js/continents.js      # choice of a continent, in the search and in the quiz
 js/countries.js       # module exporting COUNTRIES
 js/flip.js            # flip animation between the two sides of the card
 js/images.js          # shows flags and photos without the previous one, and loads them early
@@ -50,7 +51,7 @@ js/points.js          # points of the quiz: those of each test and the total
 js/progress.js        # level of each flag in the quiz: the section of the home screen, the flags screen, and the window to choose a level
 js/pwa.js             # registers sw.js and saves the flags, maps and photos for offline use
 js/quiz.js            # quiz: guess the country of a random flag, or the flag of a random country, from four options
-js/search.js          # search dialog: finds a country by its name or its capital
+js/search.js          # search dialog: finds a country by its name or its capital, and filters the cards by continent
 js/slide.js           # slide animation and swipe gesture for the card
 js/sound.js           # sounds of the quiz answers, and the picker that turns them off
 js/spanish.js         # module exporting SPANISH: the Spanish for the values in countries.js
