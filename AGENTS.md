@@ -11,6 +11,7 @@ Flageeks: a web app to learn the flags of the world.
 - The app is always served over HTTP(S). Opening `index.html` from disk (`file://`) is **not** supported.
 - Use **native ES modules**: one entry point, `<script type="module" src="js/app.js">`, which imports everything else. Write imports with `./` and the `.js` extension (`import { COUNTRIES } from "./countries.js"`), because browsers don't resolve bare names. Only two scripts are outside the modules: the small inline one in the `<head>` of `index.html`, which applies the saved theme and language before the first paint, and the service worker, `sw.js`.
 - The app works offline. When you add, rename or remove a stylesheet or a module, update `APP_FILES` in `sw.js` and `APP_FILE_COUNT` in `tests/pwa.spec.js`. Flags and maps need no change: `js/pwa.js` saves those of every country in `COUNTRIES`, and the photos of their leaders and famous people. When you add a photo, update `PHOTO_COUNT` in `tests/pwa.spec.js`.
+- Opening the app gives the saved version: only the **Update** button installs a new one (`specs/pwa/spec.md`). The browser installs a changed `sw.js` by itself, so a new worker must also work with the older versions of the app that people still have.
 - Keep data in JS modules that export constants. They load with the module graph, so no `fetch` or async loading is needed.
 - Target the latest Chrome, Edge, Firefox and Safari, on desktop and mobile.
 
@@ -20,7 +21,7 @@ Use the **Live Server** extension for VS Code (`ritwickdey.LiveServer`):
 
 1. Open the repository root folder in VS Code.
 2. Click **Go Live** in the status bar, or right-click `index.html` → **Open with Live Server**.
-3. The app opens at `http://127.0.0.1:5500/` and reloads on every save.
+3. The app opens at `http://127.0.0.1:5500/` and reloads on every save. On this port, 5500, the service worker leaves every request to the browser, so changes are seen at once. To try the app offline, use `node tests/server.js`.
 
 ## Deployment
 

@@ -12,7 +12,7 @@ This feature adds, to the footer of the home screen:
 - A **Check for updates** button, always there, which looks for a newer version at once and says what it found.
 - A **What's new** button, always there, which opens a dialog with the changes of each version.
 
-Opening the app with a connection already gives the latest version. The message is for an app that stays open, such as an installed one that a phone keeps in memory for days.
+**Update** is the only way to change the version: opening the app gives the saved one ([`specs/pwa/spec.md`](../pwa/spec.md)). So the app also looks for a new version when it opens.
 
 ### Out of scope
 
@@ -111,6 +111,8 @@ The changes come from the messages of the git tags. `0.2` had none, so the list 
 | `update` | Update | Actualizar |
 | `check` | Check for updates | Buscar actualizaciones |
 | `checking` | Checking… | Buscando… |
+| `updating` | Updating… | Actualizando… |
+| `updateFailed` | Couldn't update. Try again with a connection | No se ha podido actualizar. Inténtalo con conexión |
 | `latest` | You have the latest version | Tienes la última versión |
 | `checkFailed` | Couldn't check. Try again with a connection | No se ha podido comprobar. Inténtalo con conexión |
 | `news` | What's new | Novedades |
@@ -133,6 +135,7 @@ The `updatefound` event of the service worker isn't used, because it needs a cha
 
 | When | Condition |
 |---|---|
+| The app opens | Always |
 | The app comes back to the screen (`visibilitychange`) | At least 1 minute after it was opened or last looked |
 | The app stays on the screen (`setInterval`, every 30 seconds) | At least 10 minutes after it was opened or last looked, or the last request failed |
 
@@ -144,6 +147,20 @@ Only a request that succeeds counts as a look. The timer compares the time inste
 
 Someone who has pressed it wants any new version, so from then on a newer version without `news` is offered too, until the app is loaded again. The next automatic look that succeeds removes `latest` and `checkFailed`, which could be out of date by then.
 
+### Updating with the button
+
+**Update** changes the message to `updating` and does this:
+
+1. `registration.update()`, so that the browser looks for a new `sw.js`. If there is one, wait until it is installed: it has the list of files of the new version.
+2. Send `"update"` to that worker, or to the active one if there is no new one. A worker that is installed but not active yet can do it too. It downloads all the files and saves them together, and wait for its answer.
+3. Reload the page, which now opens with the new files.
+
+If something fails, or a minute passes, the message is `updateFailed`, the button stays, and the saved version is the same as before. Pressing the button again while it updates does nothing.
+
+If the person has left the home screen when the download ends, the page isn't reloaded, so a quiz isn't lost. The message on the home screen is `versionReady` again, and the button, or the next time the app opens, gives the new version.
+
+Without a worker, because the browser blocks it, nothing is saved, and **Update** only reloads the page.
+
 ### `js/version.js`
 
 | Function | Responsibility |
@@ -151,19 +168,20 @@ Someone who has pressed it wants any new version, so from then on a newer versio
 | `renderVersion()` | Write the version and its date to `#version-text`, and the message to `#update-text`, in the current language. Show or hide the message and its button. |
 | `findUpdate()` | Look for a new version, keep the newer ones, and call `renderVersion()`. |
 | `checkNow()` | Show `checking`, call `findUpdate()`, and show what it found. |
+| `downloadUpdate()` | Steps 1 and 2 of "Updating with the button". |
+| `updateNow()` | Show `updating`, call `downloadUpdate()`, and reload the page or show `updateFailed`. |
 | `renderNews()` | Fill `#news-list` with the versions that have `news`, the newer ones first, with their mark, and then the ones of the app. |
 
 | Trigger | Action |
 |---|---|
-| Module loads, `change` on `#language-select` | `renderVersion()` |
+| Module loads | `renderVersion()` and `findUpdate()` |
+| `change` on `#language-select` | `renderVersion()` |
 | `visibilitychange`, every 30 seconds | `findUpdate()`, with the conditions above |
 | Click `#check-button` | `checkNow()` |
-| Click `#update-button` | `location.reload()`. The worker downloads the latest version first, so the page opens with the new files. |
+| Click `#update-button` | `updateNow()` |
 | Click `#news-button` | `renderNews()`, `showModal()`, and the list at its top |
 | Click `#news-close`, or on the backdrop | Close the dialog |
 | Escape, or the back gesture on Android | Close the dialog, which the browser does by itself |
-
-Pressing **Update** without a connection opens the saved version again.
 
 ### `sw.js`
 
@@ -179,10 +197,13 @@ In "Versions" in `AGENTS.md`, step 1 changes: instead of setting `VERSION` and `
 | Scenario in `update.feature` | Satisfied by |
 |---|---|
 | The home page says that a new version is ready | `visibilitychange` → `findUpdate()` → `renderVersion()` |
-| Updating the app | click on `#update-button` |
+| Updating the app | click on `#update-button` → `updateNow()` |
 | A new version is found while the app stays on the screen | `setInterval` → `findUpdate()` |
 | The connection is slow to return when I come back | a failed request → `setInterval` → `findUpdate()` |
-| Opening the app from the beginning needs no button | the worker downloads the latest version first ([`specs/pwa/spec.md`](../pwa/spec.md)) |
+| Opening the app doesn't update it | the worker gives the saved version; `findUpdate()` when the module loads |
+| The update takes a while | `updateNow()`, `updating` |
+| The update fails | `updateNow()`, `updateFailed`; the worker saves all the files or none |
+| The update never interrupts me | `updateNow()` doesn't reload the page while `#version` is hidden |
 | Checking for a new version myself | click on `#check-button` → `checkNow()` |
 | I check and I have the latest version | `checkNow()`, `latest` |
 | I check without a connection | `checkNow()`, `checkFailed` |
@@ -202,7 +223,7 @@ In "Versions" in `AGENTS.md`, step 1 changes: instead of setting `VERSION` and `
 
 ### Tests
 
-In `tests/update.spec.js`: "Updating the app", and "Looking for a new version doesn't change the saved app", because the check goes through the same worker that saves the files. The first finds the version by coming back to the app, and the second with **Check for updates**. The tests give the app their own `js/versions.js`, with the versions of the story, so they don't change with each release. In `tests/version.spec.js`, the text is now in `#version-text`.
+In `tests/update.spec.js`: "Updating the app", which first opens the app again to check that this doesn't update it, and "Looking for a new version doesn't change the saved app", because the check goes through the same worker that saves the files. The first finds the version by coming back to the app, and the second with **Check for updates**. The tests give the app their own `js/versions.js`, with the versions of the story, so they don't change with each release. In `tests/version.spec.js`, the text is now in `#version-text`.
 
 ## 5. Styling (`css/styles.css`)
 

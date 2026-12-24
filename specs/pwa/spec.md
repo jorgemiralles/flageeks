@@ -11,7 +11,7 @@ This feature turns the app into a progressive web app:
 - A **web app manifest** and **icons**, so browsers can install it and open it in its own window.
 - A **service worker** that keeps a copy of the app's files, so it opens without a connection.
 - All flags and maps are saved on the first visit, including those not seen yet.
-- With a connection, opening the app downloads its latest version first, without a cache name change. The message for an app that stays open is in [`specs/update/spec.md`](../update/spec.md).
+- Once it is saved, the app keeps its version until the person presses **Update**. Opening it, with or without a connection, always gives the saved version. This is the same in the installed app and in a browser tab, because both use the same worker. The message and the button are in [`specs/update/spec.md`](../update/spec.md).
 
 The screens don't change.
 
@@ -70,7 +70,14 @@ In `<head>`, replacing the empty icon `<link rel="icon" href="data:,">`:
 
 ### Cache
 
-There is one cache, named `flageeks`. Cache storage is shared by every site on `jorgemiralles.github.io`, so the app only opens this cache and never lists or deletes others.
+There are two caches. Cache storage is shared by every site on `jorgemiralles.github.io`, so the app only opens these and never lists or deletes others.
+
+| Cache | Contents |
+|---|---|
+| `flageeks-app` | `APP_FILES`, all of the same version. Only the first visit and **Update** write to it. |
+| `flageeks` | The flags, maps and photos. |
+
+Up to version 0.20.0 everything was in `flageeks`. The first worker with two caches finds `flageeks-app` empty, so it saves the latest version there, and removes the old app files from `flageeks` when it becomes active. Until then, the old worker still updates the app each time it opens.
 
 ### `sw.js`
 
@@ -80,14 +87,16 @@ It starts with `APP_FILES`, the relative paths of everything needed to open the 
 
 | Event | Action |
 |---|---|
-| `install` | Save `APP_FILES` in the cache, asking for them with `cache: "no-cache"`, then `skipWaiting()`. |
-| `activate` | `clients.claim()`, so the page of the first visit also works if the connection is lost. |
-| `fetch`, the page | Download all the `APP_FILES` with `cache: "no-cache"` and save them together, then return the saved page. If one of them fails, none is saved, and the page is the one of the version that was saved before. |
-| `fetch`, another of the `APP_FILES` | Return the saved copy, which is of the same version as the page. Ask the network only if there is none. |
+| `install` | If no version is saved, save `APP_FILES`, asking for them with `cache: "no-cache"`. The browser installs a changed `sw.js` by itself, so a new worker must leave the saved version as it is, and work with it. It becomes active when the app is closed. There is no `skipWaiting()`, because replacing the worker while a page loads makes some of its requests fail. |
+| `activate` | Remove the app files of version 0.20.0 or older from `flageeks`, then `clients.claim()`, so the page of the first visit also works if the connection is lost. |
+| `message`, `"update"` | Download all the `APP_FILES` with `cache: "no-cache"` and save them together. If one of them fails, none is saved. Answer `true` or `false` on the port of the message. |
+| `fetch`, the page | Return the saved page. Ask the network only if there is none. |
+| `fetch`, another file outside `assets/`, or one of the `APP_FILES` | Return the saved copy, which is of the same version as the page. Ask the network only if there is none. It doesn't look at `APP_FILES` only, because the saved version can have a module that a newer worker no longer lists. |
 | `fetch`, a flag or a map | Return the saved copy at once, then ask the network for the file and save it, so a change is shown the next time. If there is no saved copy, do the same as with the rest. |
-| `fetch`, the rest | For other `GET` requests to the app's own scope, such as photos: ask the network, with `cache: "no-cache"` except for `assets/`. If the response is OK, save a copy and return it. If the request fails, return the saved copy, or the network error if there is none. Other requests are left to the browser. |
+| `fetch`, a photo | Ask the network. If the response is OK, save a copy and return it. If it isn't, or the request fails, return the saved copy, or else the response or the network error. A photo that a new version has removed is still shown in the old one. |
+| `fetch`, the rest | Requests that aren't `GET`, are outside the app's scope or open another page, such as a file in `specs/`, are left to the browser. So are all of them on port 5500, the one of Live Server: there, each save must be seen at once. |
 
-A page request with no saved copy of its exact URL, such as `index.html` or `./?x=1`, falls back to the saved `./`.
+`index.html` and `./?x=1` also give the saved `./`.
 
 ### `js/pwa.js`
 
@@ -104,7 +113,9 @@ When the module loads, it registers `sw.js` and calls `saveImages()`. Both run o
 
 Asking the network first made people wait for flags that were already on their device: a weak connection doesn't fail, it only takes seconds to answer. So flags and maps are shown from the saved copy, and a corrected one is seen the second time.
 
-Photos still ask the network first. The photo of a leader keeps its file name when the leader changes, so the saved copy could show the previous person next to the name of the new one.
+Photos still ask the network first. The photo of a leader keeps its file name when the leader changes, so the saved copy could show the previous person next to the name of the new one after an update.
+
+**Update** doesn't touch the pictures: there are more than a thousand, and downloading them again with each version would use too much data. So a corrected flag, map or photo can be seen before the update.
 
 If the browser has no service workers, or blocks them or the cache, the error is ignored: the app works as before, only with a connection.
 
@@ -119,11 +130,11 @@ If the browser has no service workers, or blocks them or the cache, the error is
 | Saved flags don't wait for a slow connection | `showSavedFirst()` |
 | A corrected flag is shown the next time | `updateCopy()` |
 | The first flags don't wait for all the maps and photos | `saveInTurns()` |
-| A new version is shown as soon as I open the app with a connection | `openApp()` downloads the latest version before it returns the page |
-| The files of two versions are never mixed | `cache: "no-cache"` in `saveAppFiles()` and `askNetwork()` |
-| The connection fails while the app opens | `cache.addAll()` saves all the files or none; `findAppFile()` never asks for a newer one |
+| Opening the app doesn't change its version | `findAppFile()` gives the saved copy; `install()` leaves a saved version as it is |
+| The files of two versions are never mixed | `cache: "no-cache"` in `saveAppFiles()`; `findAppFile()` |
+| The connection fails while the app updates | `cache.addAll()` saves all the files or none |
 | The app works when its files cannot be saved | errors ignored in `js/pwa.js` |
 
-A phone that has just woken up often fails its first request and answers the next ones. Asking for each file on its own then gave the old page with the new code, which stopped while it started, so no button worked.
+A phone that has just woken up often fails its first request and answers the next ones. Asking for each file on its own could then give the old page with new code, which would stop while it starts, so no button would work.
 
 GitHub Pages lets browsers reuse a file for 10 minutes. With `no-cache`, the browser asks each time whether the file has changed, and downloads it only if it has. Without the worker, on the first visit or when it is blocked, that limit still applies. It also applies to the files in `assets/`, which hardly ever change and would make the cards slower.

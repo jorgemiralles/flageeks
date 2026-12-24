@@ -1,7 +1,7 @@
 Feature: Update the app and see what's new
   As a person who keeps Flageeks open or installed on my device
-  I want to know when a new version is ready and what has changed
-  So that I can update when it suits me and find the new things
+  I want to know when a new version is ready and what has changed, and to update only with a button
+  So that the app changes when it suits me and I can find the new things
 
   Scenario Outline: The home page says that a new version is ready
     Given the app is in <language>
@@ -36,12 +36,47 @@ Feature: Update the app and see what's new
     When the connection returns
     Then I see "Version 0.10.0 is ready" in less than a minute
 
-  Scenario: Opening the app from the beginning needs no button
+  Scenario: Opening the app doesn't update it
     Given I have closed the app with version 0.9.0
     And version 0.10.0 has been published since then
     When I open the app with a connection
-    Then I see "Version 0.10.0" at the bottom of the home page
-    And I do not see the "Update" button
+    Then I see "Version 0.9.0" at the bottom of the home page
+    And I see "Version 0.10.0 is ready" and an "Update" button
+
+  Scenario Outline: The update takes a while
+    Given the app is in <language>
+    And a new version is ready
+    When I press the "<button>" button with a slow connection
+    Then I see "<message>" above the version
+    And the home page opens again with the new version when it has been downloaded
+
+    Examples:
+      | language | button     | message       |
+      | English  | Update     | Updating…     |
+      | Spanish  | Actualizar | Actualizando… |
+
+  Scenario Outline: The update fails
+    Given the app is in <language>
+    And I have version 0.9.0 open on the home page
+    And version 0.10.0 is ready
+    When I press the "<button>" button without a connection
+    Then I see "<message>" and the "<button>" button
+    And I still have version 0.9.0
+    When the connection returns
+    And I press the "<button>" button
+    Then I see version 0.10.0 at the bottom of the home page
+
+    Examples:
+      | language | button     | message                                            |
+      | English  | Update     | Couldn't update. Try again with a connection       |
+      | Spanish  | Actualizar | No se ha podido actualizar. Inténtalo con conexión |
+
+  Scenario: The update never interrupts me
+    Given I have pressed the "Update" button with a slow connection
+    When I start a quiz before the new version has been downloaded
+    Then the quiz doesn't change when the download ends
+    When I press the "Home" button
+    Then I see "Version 0.10.0 is ready" and an "Update" button
 
   Scenario Outline: Checking for a new version myself
     Given the app is in <language>
