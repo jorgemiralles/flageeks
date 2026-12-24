@@ -7,7 +7,7 @@ Flageeks: a web app to learn the flags of the world.
 ## Tech stack and constraints
 
 - Plain HTML5, CSS3 and JavaScript (ES2020). No frameworks, libraries, dependencies or build step.
-- There are two exceptions, and the app never uses either of them: the test tooling (`@playwright/test`, as a dev dependency) and `tools/maps.py`, a Python script that draws the country maps.
+- There are three exceptions, and the app never uses any of them: the test tooling (`@playwright/test`, as a dev dependency), `tools/maps.py`, a Python script that draws the country maps, and `tools/publish.js`, a Node.js script that publishes a version.
 - The app is always served over HTTP(S). Opening `index.html` from disk (`file://`) is **not** supported.
 - Use **native ES modules**: one entry point, `<script type="module" src="js/app.js">`, which imports everything else. Write imports with `./` and the `.js` extension (`import { COUNTRIES } from "./countries.js"`), because browsers don't resolve bare names. Only two scripts are outside the modules: the small inline one in the `<head>` of `index.html`, which applies the saved theme and language before the first paint, and the service worker, `sw.js`.
 - The app works offline. When you add, rename or remove a stylesheet or a module, update `APP_FILES` in `sw.js` and `APP_FILE_COUNT` in `tests/pwa.spec.js`. Flags and maps need no change: `js/pwa.js` saves those of every country in `COUNTRIES`, and the photos of their leaders and famous people. When you add a photo, update `PHOTO_COUNT` in `tests/pwa.spec.js`.
@@ -80,6 +80,7 @@ tests/site.js         # the static server itself, which can also lose the connec
 tests/port.js         # port of that server, different in each worktree
 tests/helpers.js      # functions shared by the tests
 tools/maps.py         # draws the files in assets/maps/
+tools/publish.js      # publishes a version: merges, tests, pushes and tags it
 playwright.config.js  # browsers and test settings
 .github/workflows/    # runs the tests, then deploys main to Pages
 ```
@@ -182,18 +183,20 @@ Several Claude Code sessions can work on this repo at the same time. Each one th
 - When several sessions test at the same time, a test can time out only because the computer is busy. Run `npm test -- --workers=2` then, and repeat a test that timed out before looking for a bug.
 - `node tests/server.js` serves the worktree and prints its address. With Live Server open on the main checkout, a worktree is at `http://127.0.0.1:5500/.claude/worktrees/<name>/`.
 
-**Merge**, only when the user asks, because every push to `main` publishes the site. Every merge has a new version: set it on the branch first, as in "Versions". Do it from the worktree, with everything committed:
+**Merge**, only when the user asks, because every push to `main` publishes the site. Every merge has a new version: set it on the branch first, as in "Versions". Then, from the worktree, with everything committed:
 
 ```
-git fetch origin
-git switch --detach origin/main
-git merge --no-ff -m "Merge branch '<branch>'" <branch>
-npm test                        # tests the result of the merge, not only the branch
-git push origin HEAD:main
-git switch <branch>
+node tools/publish.js              # merges, tests, pushes, waits for the site and tags
+node tools/publish.js --workers=2  # the options go to the tests
 ```
 
-If the push is rejected, another session merged first: raise the version again on the branch, because that session has used the number, and repeat all the steps from `git fetch`. Never force the push. If the merge has conflicts, keep the changes of both sides, and ask the user when they contradict each other. After a conflict, check that the data of both sides is still in `js/countries.js`, and work out the counts in `tests/pwa.spec.js` again. After the push, wait until GitHub Actions has deployed the commit, and check the live site. Then the user updates the main checkout with `git pull --ff-only`.
+The script stops with a message at the first step that fails, and always goes back to the branch. Before the push, nothing is published: correct the problem on the branch, commit it and run the script again.
+
+- **The number is used, or the push is rejected:** another session merged first. Raise the version on the branch, if that session has used the number. Never force the push.
+- **Conflicts:** run `git merge origin/main` on the branch and solve them there. Keep the changes of both sides, and ask the user when they contradict each other. Then check that the data of both sides is still in `js/countries.js`, and work out the counts in `tests/pwa.spec.js` again.
+- **It stops after the push:** `main` is published, but the version has no tag yet. If the site doesn't show the version, look at the run in GitHub Actions. Run the script again, without new commits on the branch: it does only the steps that are left.
+
+Afterwards, check the change on the live site. Then the user updates the main checkout with `git pull --ff-only`.
 
 **Clean up**, after the merge: remove only your own worktree, with the `ExitWorktree` tool, or with `git worktree remove <path>` and `git branch -d <branch>` from the main checkout. Don't use `--force`: if git refuses, there is work that isn't saved. The exception is `git branch -d` when only the main checkout is behind: run `git branch -u origin/main <branch>` first, so that git compares the branch with the published `main`. Don't run `git worktree prune`: on Windows, git can't find the worktrees that were made in a Linux sandbox, and would forget them.
 
@@ -213,17 +216,9 @@ The home screen shows the version of the app and the date it was published. The 
 
 1. On the branch, add the new version at the top of `VERSIONS` in `js/versions.js`: the number, the day it is published, as `YYYY-MM-DD`, and in `news` the changes that people can notice, in English and Spanish. Leave `news` out when there are none: then the app shows no message and doesn't list the version. Put the same number and date in `specs/version/version.feature`, `specs/version/spec.md` and `tests/version.spec.js`. If the merge is on a later day, change the date first.
 2. Commit it on its own: `chore(release): version 0.3.0`.
-3. Merge as in "Merge", with all the tests passing, and push `main`.
-4. Wait until GitHub Actions has tested and deployed that commit, and check that the site shows the new version and date.
-5. Tag the merge commit on `main`, not the one on the branch, and push only that tag. The message says what is new for the people who use the app, with the English texts of `news`:
+3. Run `node tools/publish.js`, as in "Merge". It merges the branch into `main`, runs all the tests on the result, pushes it, waits until the site shows the new version and date, and tags the merge commit. The message of the tag has the English texts of `news`.
 
-```
-git fetch origin --tags
-git tag -a v0.3.0 -m "Version 0.3.0" -m "- Government section with the head of state and the head of government" origin/main
-git push origin v0.3.0
-```
-
-**Tags:** always annotated (`-a`), and only on commits of `main` that are published. Before tagging, check that `origin/main` is still your merge: if another session merged after it, use the hash of your merge instead. Never move, reuse or delete a tag that is pushed: if a version is wrong, fix it and publish the next PATCH.
+**Tags:** always annotated (`-a`), and only on commits of `main` that are published. The script makes them: don't make them by hand. Never move, reuse or delete a tag that is pushed: if a version is wrong, fix it and publish the next PATCH.
 
 ## Commits
 
