@@ -161,7 +161,7 @@ npx playwright test --ui         # run and debug tests in a window
 - `tests/countries.spec.js` has no story: it checks the data and the files of every country at once, without opening their cards. A missing, broken or left over flag, map or photo makes it fail. The other tests visit only a few countries, and never all of them.
 - To look at a country, open its card with `openCountry()`, in `tests/helpers.js`, which uses the search. Moving forward card by card makes a test slow. `openCountry()` shows the front of the card.
 - `npm test` starts its own server, which serves the repo under `/flageeks/` like Pages does. Live Server isn't needed. The port depends on the folder (`tests/port.js`), so several worktrees can run their tests at the same time. In one folder, run them once at a time, or give each run its own port and results folder, for example to split them in three: `PORT=24101 npm test -- --shard=1/3 --workers=1 --output=test-results/1`.
-- GitHub Actions runs the tests on every push, on any branch. On `main`, a failed test stops the deployment. Pushes that only change `.claude/`, `specs/` or Markdown files start no run. This project doesn't use pull requests.
+- GitHub Actions runs the tests on every push, on any branch. On `main`, a failed test stops the deployment. Pushes that only change `.claude/`, `specs/` or Markdown files start no run, so a pull request with only those changes has no tests to wait for.
 
 ## Working in several sessions
 
@@ -183,20 +183,30 @@ Several Claude Code sessions can work on this repo at the same time. Each one th
 - When several sessions test at the same time, a test can time out only because the computer is busy. Run `npm test -- --workers=2` then, and repeat a test that timed out before looking for a bug.
 - `node tests/server.js` serves the worktree and prints its address. With Live Server open on the main checkout, a worktree is at `http://127.0.0.1:5500/.claude/worktrees/<name>/`.
 
-**Merge**, only when the user asks, because every push to `main` publishes the site. Every merge has a new version: set it on the branch first, as in "Versions". Then, from the worktree, with everything committed:
+**Pull request:** every change reaches `main` through one. When the user asks to commit the work or to open the pull request:
+
+1. Commit it, push the branch with `git push -u origin <branch>`, and open the pull request with `gh pr create --base main --title "<title>" --body-file <file>`, with the file in a temporary folder outside the repo.
+   - **Title:** like a commit message, for example `feat(quiz): choose the continent of the flags`.
+   - **Body:** what changes for the people who use the app, how it was tested, and what wasn't checked. Add `Closes #<number>` if there is an issue. Pull requests are public, so leave out private data.
+2. Wait for the tests with `gh pr checks <number> --watch`. If they fail, correct the problem on the branch and push it again.
+3. Give the user the link and the result of the tests, and wait for their review. Make the changes they ask for as new commits on the same branch.
+
+Never use the merge button of GitHub or `gh pr merge`: they publish the site without the checks and the tag of `tools/publish.js`. That script merges the branch itself, and GitHub then marks the pull request as merged.
+
+**Merge**, only when the user asks, because every push to `main` publishes the site. The tests of the pull request must have passed. Every merge has a new version: set it on the branch first, as in "Versions", and push the branch, so that the pull request has it too. Then, from the worktree, with everything committed:
 
 ```
 node tools/publish.js              # merges, tests, pushes, waits for the site and tags
 node tools/publish.js --workers=2  # the options go to the tests
 ```
 
-The script stops with a message at the first step that fails, and always goes back to the branch. Before the push, nothing is published: correct the problem on the branch, commit it and run the script again.
+The script stops with a message at the first step that fails, and always goes back to the branch. Before the push, nothing is published: correct the problem on the branch, commit it, push the branch and run the script again.
 
 - **The number is used, or the push is rejected:** another session merged first. Raise the version on the branch, if that session has used the number. Never force the push.
 - **Conflicts:** run `git merge origin/main` on the branch and solve them there. Keep the changes of both sides, and ask the user when they contradict each other. Then check that the data of both sides is still in `js/countries.js`, and work out the counts in `tests/pwa.spec.js` again.
 - **It stops after the push:** `main` is published, but the version has no tag yet. If the site doesn't show the version, look at the run in GitHub Actions. Run the script again, without new commits on the branch: it does only the steps that are left.
 
-Afterwards, check the change on the live site. Then the user updates the main checkout with `git pull --ff-only`.
+Afterwards, check the change on the live site, and that the pull request is marked as merged. Then the user updates the main checkout with `git pull --ff-only`.
 
 **Clean up**, after the merge: remove only your own worktree, with the `ExitWorktree` tool, or with `git worktree remove <path>` and `git branch -d <branch>` from the main checkout. Don't use `--force`: if git refuses, there is work that isn't saved. The exception is `git branch -d` when only the main checkout is behind: run `git branch -u origin/main <branch>` first, so that git compares the branch with the published `main`. Don't run `git worktree prune`: on Windows, git can't find the worktrees that were made in a Linux sandbox, and would forget them.
 
