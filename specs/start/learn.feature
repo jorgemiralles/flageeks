@@ -170,18 +170,51 @@ Feature: Learn countries
     And I know all the flags
     When I press the "<learn>" button
     Then I see the text "<text>"
+    And I see the "<flags>" button below the text
     And I do not see a card or the arrows
     And I see the "<search>" button
 
     Examples:
-      | language | learn    | search | text                                                                                        |
-      | English  | Learn    | Search | You know all the flags! To practise one again, lower its level in Your flags.               |
-      | Spanish  | Aprender | Buscar | ¡Ya te sabes todas las banderas! Para volver a practicar una, baja su nivel en Tus banderas. |
+      | language | learn    | search | flags        | text                                                                                        |
+      | English  | Learn    | Search | Your flags   | You know all the flags! To practise one again, lower its level in Your flags.               |
+      | Spanish  | Aprender | Buscar | Tus banderas | ¡Ya te sabes todas las banderas! Para volver a practicar una, baja su nivel en Tus banderas. |
+
+  Scenario: Going to Your flags to practise a flag again
+    Given I know all the flags
+    And I have pressed the "Learn" button
+    When I press the "Your flags" button
+    Then I see the screen "Your flags", from its top
+    When I choose "Level 2" for "Spain"
+    And I press the "Home" button
+    And I press the "Learn" button
+    Then I see the card of "Spain"
+
+  Scenario: Going to Your flags with the keyboard
+    Given I know all the flags
+    And I have pressed the "Learn" button
+    When I press the Tab key
+    Then the focus is on the "Your flags" button
+    When I press Enter
+    Then I see the screen "Your flags"
+    And the focus is on its title
+
+  Scenario: The button to Your flags is only there when no country is left
+    Given I don't know the flag of "Spain"
+    When I press the "Learn" button
+    Then I see a card
+    And I do not see the "Your flags" button
+
+  Scenario: The button to Your flags fits on a small phone
+    Given the app is in Spanish on a phone 320 pixels wide
+    And I know all the flags
+    When I press the "Aprender" button
+    Then I see the whole text and the "Tus banderas" button without scrolling
 
   Scenario: I know all the countries of a continent
     Given I know all the flags of "South America"
     And I am learning "Spain"
     When I choose the continent "South America" in the search and close it
     Then I see the text "You know all the flags of South America! To practise one again, lower its level in Your flags."
+    And I see the "Your flags" button below the text
     When I press the filter "South America" above the text
     Then I see the card of a country that I don't know

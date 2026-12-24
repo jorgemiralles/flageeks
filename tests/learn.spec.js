@@ -1,6 +1,7 @@
 // The most important scenarios in specs/start/learn.feature, with the same names and values.
 // The values are written out on purpose: importing COUNTRIES would hide wrong data.
 import { expect, test } from "@playwright/test";
+import { NAMES } from "./helpers.js";
 
 let problems = [];
 
@@ -50,6 +51,25 @@ test("Learn leaves out the countries that I know", async ({ page }) => {
   await expect(name).toHaveText("Ghana");
   await page.keyboard.press("ArrowLeft");
   await expect(name).toHaveText("Argentina");
+});
+
+test("Going to Your flags to practise a flag again", async ({ page }) => {
+  const levels = Object.fromEntries(Object.keys(NAMES).map((code) => [code, 3]));
+  await page.evaluate((saved) => localStorage.setItem("flageeks-levels", saved), JSON.stringify(levels));
+  await page.locator("#learn-button").click();
+  await expect(page.locator("#learn-all-known")).toBeVisible();
+  await expect(page.locator("#country-browser")).toBeHidden();
+
+  await page.locator("#learn-your-flags-button").click();
+  await expect(page.locator("#flags-title")).toBeInViewport();
+  await expect(page.locator("#learn")).toBeHidden();
+
+  await page.locator('#flags-groups [data-code="es"]').click();
+  await page.locator('.level-option[data-level="2"]').click();
+  await page.locator("#flags-home-button").click();
+  await page.locator("#learn-button").click();
+  await expect(page.locator("#country-name")).toHaveText("Spain");
+  await expect(page.locator("#learn-your-flags-button")).toBeHidden();
 });
 
 test.describe(() => {

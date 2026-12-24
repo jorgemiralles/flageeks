@@ -45,6 +45,7 @@ Three new sections of `<main>`, after `#learn`:
   <p id="quiz-limits" role="status"></p>
   <button id="quiz-country-button" class="quiz-type" type="button" data-text="quizTypeCountry">Guess the country</button>
   <button id="quiz-flag-button" class="quiz-type" type="button" data-text="quizTypeFlag">Guess the flag</button>
+  <button id="quiz-your-flags-button" class="quiz-type" type="button" data-text="yourFlags" hidden>Your flags</button>
 </section>
 
 <section id="quiz" aria-labelledby="quiz-question" hidden>
@@ -200,7 +201,7 @@ The timer is on until the user turns it off. **Off** is saved as `localStorage["
 
 | Function | Responsibility |
 |---|---|
-| `renderQuizLimits()` | Write `quizLimitsTime`, or `quizLimits` with the timer off, with `countQuestions(quizContinent)`. Without questions, write `quizAllKnown`, or `quizAllKnownIn` with a continent, and hide `#quiz-points-rule` and the two types. |
+| `renderQuizLimits()` | Write `quizLimitsTime`, or `quizLimits` with the timer off, with `countQuestions(quizContinent)`. Without questions, write `quizAllKnown`, or `quizAllKnownIn` with a continent, hide `#quiz-points-rule` and the two types, and show `#quiz-your-flags-button`. |
 | `showQuizTypes()` | Fill `#quiz-continents` with `renderContinents()`, and call `renderQuizLimits()`. Hide `#home`, `#version` and `#quiz-end`, show `#quiz-types`, move the focus to `#quiz-types-title`. |
 | `showQuiz(type)` | Without questions, call `showQuizTypes()` instead, which happens when **Play again** follows the last flag. Otherwise, hide `#quiz-types` and `#quiz-end`, show `#quiz`, call `startQuiz(type, quizContinent)`. |
 | `showQuizEnd(right, questions)` | Hide `#quiz`, show `#quiz-end`, write `quizEnd` and move the focus to it. |
@@ -213,6 +214,7 @@ The timer is on until the user turns it off. **Off** is saved as `localStorage["
 | Click `#quiz-country-button` | `showQuiz("country")` |
 | Click `#quiz-flag-button` | `showQuiz("flag")` |
 | Click `#quiz-again-button` | `showQuiz()` with the same type |
+| Click `#quiz-your-flags-button` | `showFlagsScreen()` ([`specs/progress/spec.md`](../progress/spec.md)), which also hides `#quiz-types` |
 | Click `#quiz-types-home-button`, `#quiz-home-button` or `#quiz-end-home-button` | `showHome()`, then move the focus to `#quiz-button` |
 | Click a `.quiz-option` | `finish(index)` |
 | The time runs out | `finish()` |
@@ -249,7 +251,7 @@ The timer is on until the user turns it off. **Off** is saved as `localStorage["
 | The test is shorter when I have few flags left | `countQuestions()`, `countries.length` in `newQuestion()`, `finish()` and `showNext()` |
 | Flags that I know complete the options when there are no others | `newQuestion()` |
 | Only one flag left | `quizLimitsTime`, `quizLimits` |
-| I know all the flags | `renderQuizLimits()`, `quizAllKnown` |
+| I know all the flags | `renderQuizLimits()`, `quizAllKnown`, `#quiz-your-flags-button` → `showFlagsScreen()` |
 | Playing again after learning the last flag | `showQuiz()` → `showQuizTypes()` |
 | The flags left are in Spanish | section 3 |
 | The quiz asks only for flags of the chosen continent | `inContinent()` in `startQuiz()` and `newQuestion()` |
@@ -258,7 +260,7 @@ The timer is on until the user turns it off. **Off** is saved as `localStorage["
 | The quiz and Learn have their own continents | `quizContinent` and `continent` in `js/app.js` |
 | The continent of the quiz stays until I open the app again | `quizContinent` is a variable of the module |
 | The test is shorter when I have few flags left in the continent | `countQuestions(continent)`, `newQuestion()` |
-| I know all the flags of the continent | `renderQuizLimits()`, `quizAllKnownIn` |
+| I know all the flags of the continent | `renderQuizLimits()`, `quizAllKnownIn`, `#quiz-your-flags-button` |
 | Choosing the continent of the quiz with the keyboard | native radio buttons |
 | The continents of the quiz fit on a small phone | section 5 |
 | The continents of the quiz are in Spanish | section 3, `translate()` |
@@ -301,7 +303,7 @@ The timer is on until the user turns it off. **Off** is saved as `localStorage["
 - **Sound picker:** a row in the settings, like the theme picker.
 - **Quiz screen:** centred in the window like the menu, and it scrolls inside when the window is too short. The **Home** button looks as it does on the other screens.
 - **Card:** `min(360px, 100vw - 2rem)` wide, in the `--surface` colour with the same rounded corners and shadow as the country card. The flag is full width, 3:2, with a 1px border.
-- **Types screen:** centred in the window, with the title of the size of the menu's. The two buttons are violet pills like **Quiz**, `min(16rem, 100vw - 2rem)` wide, one above the other, so that the Spanish names fit on one line.
+- **Types screen:** centred in the window, with the title of the size of the menu's. The two buttons are violet pills like **Quiz**, `min(16rem, 100vw - 2rem)` wide, one above the other, so that the Spanish names fit on one line. **Your flags**, which takes their place when there are no flags left, looks the same.
 - **Continents:** the pills of the search, centred below the title of the types screen, in two rows at every width.
 - **Options:** a grid of two columns and two rows of equal height, at least 44px high. Long names wrap inside their button. Under 480px the names are smaller (`0.875rem`), so that the longest words fit beside the mark.
 - **Marks:** new variables `--right`, `--on-right`, `--wrong` and `--on-wrong`, for both themes, with a contrast of at least 4.5:1. The right option also has a ✓ before its name, and the wrong one a ✗. They are drawn with CSS, with an empty alternative text, because the result already says it.
