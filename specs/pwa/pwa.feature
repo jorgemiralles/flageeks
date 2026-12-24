@@ -24,14 +24,20 @@ Feature: Install the app and use it offline
     Then I see the name "Argentina"
     And I see the flag of "Argentina"
 
-  Scenario: Flags and maps I have never seen are shown without a connection
+  Scenario Outline: Flags and maps I have never seen are shown without a connection
     Given I have opened the home page once with a connection
     And the app has finished saving its files
     And I have not opened Learn
     When I lose the connection
     And I press the "Learn" button
-    And I press the next arrow until I have seen every country
-    Then I have seen the flag and the map of each of the 134 countries
+    And I search for "<name>" and open its card
+    Then I see the flag and the map of "<name>"
+
+    Examples:
+      | name        |
+      | Spain       |
+      | Switzerland |
+      | Zimbabwe    |
 
   Scenario: Saved flags don't wait for a slow connection
     Given I have opened the home page once with a connection

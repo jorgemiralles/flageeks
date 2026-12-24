@@ -74,6 +74,7 @@ assets/famous/license.txt # author, source and licence of each photo
 assets/icons/         # app icons: icon.svg and the PNG files exported from it
 specs/<feature>/      # one folder per feature
 tests/<story>.spec.js # automated tests, one file per tested .feature file
+tests/countries.spec.js # checks the data and the files of every country
 tests/server.js       # static server used by the tests
 tests/port.js         # port of that server, different in each worktree
 tests/helpers.js      # functions shared by the tests
@@ -101,7 +102,7 @@ To add a country:
 2. Add its values to `js/spanish.js`, and the names of new neighbours, unless they are the same in Spanish. The script reads the Spanish names from there.
 3. Run the script with its name. If it says that a name isn't in Natural Earth, add the name used there to `NATURAL_EARTH_NAMES`.
 4. Look at the map in the app, on a desktop and on a phone, in both languages. If a name is badly placed or the country is too small, adjust it in `SETTINGS`, and run the script again.
-5. Update `COUNTRY_COUNT` and `EXTRA_MAP_COUNT` (two more per country) in `tests/pwa.spec.js`.
+5. Update `COUNTRY_COUNT` and `EXTRA_MAP_COUNT` (two more per country) in `tests/pwa.spec.js`, and add the code and the name to `NAMES` in `tests/helpers.js`.
 
 For each country, the script also draws `assets/maps/<code>-peoples.svg`, the map of its official languages, from the Natural Earth provinces. Its areas are in `LANGUAGE_AREAS`, with the same colour numbers as the key in `js/countries.js`: change both together. The choices for those maps are in `specs/peoples/spec.md`.
 
@@ -152,7 +153,8 @@ npx playwright test --ui         # run and debug tests in a window
 
 - Test **only the most important scenarios**: one per `.feature` file, its main path, or two when a second one protects something that breaks easily. Name each test after its scenario, with the same steps and values. A Scenario Outline is one test, with a `test.step()` per example. The other scenarios are checked by hand, as in the new feature workflow. `specs/europe/europe.feature`, `specs/americas/americas.feature` and `specs/africa/africa.feature` have no test file: don't add tests for each new country.
 - Find elements by their ids. Write expected values out instead of importing them from `js/`, so wrong data makes a test fail.
-- A test that looks at several countries opens Learn once and visits them in the order of the cards. Going back to the first card for each one makes it time out.
+- `tests/countries.spec.js` has no story: it checks the data and the files of every country at once, without opening their cards. A missing, broken or left over flag, map or photo makes it fail. The other tests visit only a few countries, and never all of them.
+- To look at a country, open its card with `openCountry()`, in `tests/helpers.js`, which uses the search. Moving forward card by card makes a test slow. `openCountry()` shows the front of the card.
 - `npm test` starts its own server, which serves the repo under `/flageeks/` like Pages does. Live Server isn't needed. The port depends on the folder (`tests/port.js`), so several worktrees can run their tests at the same time. In one folder, run them once at a time, or give each run its own port and results folder, for example to split them in three: `PORT=24101 npm test -- --shard=1/3 --workers=1 --output=test-results/1`.
 - GitHub Actions runs the tests on every push, on any branch. On `main`, a failed test stops the deployment. Pushes that only change `.claude/`, `specs/` or Markdown files start no run. This project doesn't use pull requests.
 

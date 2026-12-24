@@ -1,6 +1,6 @@
 // The most important scenarios in specs/leader/leader.feature, with the same names and values.
 import { expect, test } from "@playwright/test";
-import { tapCard } from "./helpers.js";
+import { openCountry, tapCard } from "./helpers.js";
 
 let problems = [];
 
@@ -15,17 +15,6 @@ test.beforeEach(({ page }) => {
 test.afterEach(() => {
   expect(problems).toEqual([]);
 });
-
-/** Opens Learn, moves to the country with this name and turns the card over. */
-async function lookAtBack(page, name) {
-  await page.locator("#learn-button").click();
-  const countryName = page.locator("#country-name");
-  for (let i = 0; i < 134 && (await countryName.textContent()) !== name; i++) {
-    await page.keyboard.press("ArrowRight");
-  }
-  await expect(countryName).toHaveText(name);
-  await tapCard(page);
-}
 
 /** Checks one person in the Government section: the ids of the label and the person, and what they show. */
 async function expectPerson(page, { label, prefix, title, name, alt }) {
@@ -44,14 +33,16 @@ async function expectLeader(page, title, leader, alt) {
 }
 
 test("A country with a president and a prime minister shows both", async ({ page }) => {
+  await page.goto("./");
+  await page.locator("#learn-button").click();
   for (const { name, firstTitle, president, secondTitle, leader } of [
     { name: "France", firstTitle: "President", president: "Emmanuel Macron", secondTitle: "Prime Minister", leader: "Sébastien Lecornu" },
     { name: "Germany", firstTitle: "President", president: "Frank-Walter Steinmeier", secondTitle: "Chancellor", leader: "Friedrich Merz" },
     { name: "Ireland", firstTitle: "President", president: "Catherine Connolly", secondTitle: "Taoiseach", leader: "Micheál Martin" },
   ]) {
     await test.step(name, async () => {
-      await page.goto("./");
-      await lookAtBack(page, name);
+      await openCountry(page, name);
+      await tapCard(page);
       await expect(page.locator("#government-title")).toHaveText("Government");
       await expectPerson(page, {
         label: "#head-of-state-label", prefix: "head-of-state", title: firstTitle, name: president, alt: `Photo of ${president}`,
@@ -66,6 +57,8 @@ test("A country with a president and a prime minister shows both", async ({ page
 
 test("Titles are in Spanish, for women too", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("flageeks-language", "es"));
+  await page.goto("./");
+  await page.locator("#learn-button").click();
   for (const { name, title, leader } of [
     { name: "Argentina", title: "Presidente", leader: "Javier Milei" },
     { name: "España", title: "Presidente del Gobierno", leader: "Pedro Sánchez" },
@@ -73,8 +66,8 @@ test("Titles are in Spanish, for women too", async ({ page }) => {
     { name: "Italia", title: "Presidenta del Consejo de Ministros", leader: "Giorgia Meloni" },
   ]) {
     await test.step(name, async () => {
-      await page.goto("./");
-      await lookAtBack(page, name);
+      await openCountry(page, name);
+      await tapCard(page);
       await expectLeader(page, title, leader, `Foto de ${leader}`);
     });
   }
