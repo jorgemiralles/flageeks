@@ -10,7 +10,7 @@ Feature requested: $ARGUMENTS
 
 If that line is empty, take the feature from the conversation. If it still isn't clear, ask what to build.
 
-Do the steps in order and don't skip any. `AGENTS.md` has the project's rules for code, specs, accessibility and commits: follow them in every step. Commit, push or merge only when the user asks. The issue and its linked branch, in steps 1 and 2, are the exception: create them without asking.
+Do the steps in order and don't skip any. `AGENTS.md` has the project's rules for code, specs, accessibility and commits: follow them in every step. Commit, push or merge only when the user asks. The issue, its linked branch and the comments with its screenshots, in steps 1, 2, 6 and 9, are the exception: create them without asking.
 
 ## 1. Create the issue on GitHub
 
@@ -70,15 +70,16 @@ Show the user what the feature will look like before they approve it. There is n
 1. Copy the app to a temporary folder outside the repo, and build a quick version of the feature there, with real data. Never prototype in the worktree. The prototype is only for the pictures: don't reuse it as the finished code.
 2. Serve the copy and take the screenshots in a real browser, at a phone width (320 px) and a desktop width. Show each new or changed screen or state in the story. Add the dark theme or Spanish when the feature looks different there.
 3. Look at every picture. If something is wrong, fix the prototype and take it again. If the pictures show that the story or the spec is wrong, update them too.
+4. Add the pictures to the issue, saying that they come from a prototype, as in "Screenshots on the issue" in `AGENTS.md`.
 
 Keep the screenshots outside the repo, because every file in it is published. If the feature changes nothing the user can see, skip this step and say so in the review. If no browser is available, say so too, and don't present anything else as a screenshot.
 
 ## 7. Ask the user to review
 
-**Stop here.** Show the screenshots, saying that they come from a prototype. Give the paths of the story and the spec, inside the worktree so the user can open them, a short summary, and any decision you made that the user didn't ask for. Ask them to approve or request changes, then end your turn.
+**Stop here.** Show the screenshots, saying that they come from a prototype, and give the link of the issue, which has them too. Give the paths of the story and the spec, inside the worktree so the user can open them, a short summary, and any decision you made that the user didn't ask for. Ask them to approve or request changes, then end your turn.
 
 - Don't write any app code in the worktree until the user clearly approves.
-- If they ask for changes, update the story, the spec and the screenshots together, then ask for review again.
+- If they ask for changes, update the story, the spec and the screenshots together, add the new screenshots to the issue, and ask for review again.
 
 ## 8. Build
 
@@ -94,6 +95,8 @@ Serve the app from the worktree with `node tests/server.js`, and go through it i
 
 Fix what fails and run it again. If no browser is available, say so. Don't claim that it works. Ask the user to try it with Live Server, at the worktree's address given in "Working in several sessions" in `AGENTS.md`.
 
+When everything works, take the screenshots again, now of the finished app, and add them to the issue, as in "Screenshots on the issue" in `AGENTS.md`.
+
 ## 10. Create tests from the user story
 
 1. Write a test only for the most important scenarios, as "Testing" in `AGENTS.md` says. Name each one after its scenario, with the same steps and values. Find elements by the ids in the spec.
@@ -103,5 +106,7 @@ Fix what fails and run it again. If no browser is available, say so. Don't claim
 ## Finish
 
 Report what was built, the test results, anything not checked, the files changed, and the branch and worktree they are in. Suggest a commit message, with `Closes #<number>` in its body so that the merge closes the issue, and ask whether to commit.
+
+When the user asks to open the pull request, follow "Pull request" in "Working in several sessions" in `AGENTS.md`. Its first line is always the link to the issue.
 
 When the user asks to merge, follow "Merge" in "Working in several sessions" in `AGENTS.md`, then "Clean up". Keep the worktree until the work is merged.
