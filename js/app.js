@@ -102,6 +102,10 @@ const languagesMapShape = document.getElementById("languages-map-shape");
 const religionsMap = document.getElementById("religions-map");
 const religionsMapShape = document.getElementById("religions-map-shape");
 const religionsKey = document.getElementById("religions-key");
+const territoriesSection = document.getElementById("territories");
+const territoriesList = document.getElementById("territories-list");
+const sameFlagTitle = document.getElementById("same-flag-title");
+const sameFlagList = document.getElementById("same-flag-list");
 
 const createFormats = (locale) => ({
   population: new Intl.NumberFormat(locale),
@@ -233,6 +237,42 @@ function renderReligions({ name, religions }) {
   religionsMap.setAttribute("aria-label", getTexts().religionsMapOf(translate("name", name), lines.map(({ text }) => text)));
 }
 
+/** Makes the list item of a territory: its flag, if it has one of its own, and its name. */
+function createTerritory(territory) {
+  const name = translate("name", territory.name);
+  const item = document.createElement("li");
+  if (territory.flag) {
+    const flag = document.createElement("img");
+    flag.src = territory.flag;
+    flag.alt = getTexts().flagOf(name);
+    item.append(flag);
+  }
+  const label = document.createElement("span");
+  setNameLink(label, territory, name);
+  item.append(label);
+  return item;
+}
+
+/** Shows the territories of the country, if it has any: first those with their own flag, and then the others. */
+function renderTerritories({ code, territories = [] }) {
+  const sorted = [...territories].sort((a, b) =>
+    translate("name", a.name).localeCompare(translate("name", b.name), getLanguage()),
+  );
+  const sameFlag = sorted.filter(({ flag }) => !flag);
+  territoriesSection.hidden = territories.length === 0;
+  territoriesList.replaceChildren(...sorted.filter(({ flag }) => flag).map(createTerritory));
+  sameFlagTitle.hidden = sameFlag.length === 0;
+  sameFlagTitle.textContent = getTexts().sameFlag[code] ?? "";
+  sameFlagList.hidden = sameFlag.length === 0;
+  sameFlagList.replaceChildren(...sameFlag.map(createTerritory));
+}
+
+/** The name of a territory with that of its country, as on the maps: "French Guiana (France)". */
+function nameWithCountry(territory) {
+  const country = COUNTRIES.find(({ territories = [] }) => territories.some(({ name }) => name === territory));
+  return `${translate("name", territory)} (${translate("name", country.name)})`;
+}
+
 /** Fills the back of the card. */
 function renderMap(country) {
   const language = getLanguage();
@@ -240,15 +280,17 @@ function renderMap(country) {
   const name = translate("name", country.name);
   const neighbours = country.neighbours.map((neighbour) => translate("name", neighbour));
   neighbours.sort((a, b) => a.localeCompare(b, language));
+  const borderTerritories = (country.borderTerritories ?? []).map(nameWithCountry);
   mapCountryName.textContent = name;
   countryMapShape.setAttribute("href", `${country.map}#map`);
   countryMapNames.setAttribute("href", `${country.map}#names-${language}`);
-  countryMap.setAttribute("aria-label", texts.mapOf(name, neighbours));
+  countryMap.setAttribute("aria-label", texts.mapOf(name, [...neighbours, ...borderTerritories]));
   renderHeadOfState(country);
   renderLeader(country);
   renderFamous(country);
   renderPeoples(country);
   renderReligions(country);
+  renderTerritories(country);
 }
 
 /** Says whether the filter leaves the card of a country. */
@@ -455,8 +497,9 @@ function keepPlace(update) {
   const top = (section) => section.getBoundingClientRect().top;
   const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
   const limit = atEnd ? innerHeight : innerHeight / 2;
-  // Not the button: it is below the last key, whose height changes from card to card.
-  const section = [...cardBack.children].findLast((child) => child !== flagButton && top(child) < limit);
+  // Not the territories, which few countries have, nor the button, below them: the religion, above them, keeps the place.
+  const sections = [...cardBack.children].filter((child) => child !== territoriesSection && child !== flagButton);
+  const section = sections.findLast((child) => top(child) < limit);
   if (scrollY === 0 || !section) {
     update();
     return;

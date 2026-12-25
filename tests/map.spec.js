@@ -4,7 +4,7 @@ import { tapCard } from "./helpers.js";
 
 const EXAMPLES = [
   { name: "Argentina", neighbours: ["Bolivia", "Brazil", "Chile", "Paraguay", "Uruguay"] },
-  { name: "Spain", neighbours: ["Andorra", "France", "Morocco", "Portugal"] },
+  { name: "Spain", neighbours: ["Andorra", "France", "Morocco", "Portugal", "Gibraltar (United Kingdom)"] },
   { name: "Ghana", neighbours: ["Burkina Faso", "Ivory Coast", "Togo"] },
 ];
 

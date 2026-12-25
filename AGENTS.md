@@ -10,7 +10,7 @@ Flageeks: a web app to learn the flags of the world.
 - There are three exceptions, and the app never uses any of them: the test tooling (`@playwright/test`, as a dev dependency), `tools/maps.py`, a Python script that draws the country maps, and `tools/publish.js`, a Node.js script that publishes a version.
 - The app is always served over HTTP(S). Opening `index.html` from disk (`file://`) is **not** supported.
 - Use **native ES modules**: one entry point, `<script type="module" src="js/app.js">`, which imports everything else. Write imports with `./` and the `.js` extension (`import { COUNTRIES } from "./countries.js"`), because browsers don't resolve bare names. Only two scripts are outside the modules: the small inline one in the `<head>` of `index.html`, which applies the saved theme and language before the first paint, and the service worker, `sw.js`.
-- The app works offline. When you add, rename or remove a stylesheet or a module, update `APP_FILES` in `sw.js` and `APP_FILE_COUNT` in `tests/pwa.spec.js`. Flags and maps need no change: `js/pwa.js` saves those of every country in `COUNTRIES`, and the photos of their leaders and famous people. When you add a photo, update `PHOTO_COUNT` in `tests/pwa.spec.js`.
+- The app works offline. When you add, rename or remove a stylesheet or a module, update `APP_FILES` in `sw.js` and `APP_FILE_COUNT` in `tests/pwa.spec.js`. Flags and maps need no change: `js/pwa.js` saves those of every country in `COUNTRIES`, and the photos of their leaders and famous people. When you add a photo, update `PHOTO_COUNT` in `tests/pwa.spec.js`, and when you add the flag of a territory, `TERRITORY_FLAG_COUNT`.
 - Opening the app gives the saved version at once. Then the app downloads a newer one by itself, and opens it on the home screen (`specs/update/spec.md`). The browser installs a changed `sw.js` by itself, so a new worker must also work with the older versions of the app that people still have.
 - Keep data in JS modules that export constants. They load with the module graph, so no `fetch` or async loading is needed.
 - Target the latest Chrome, Edge, Firefox and Safari, on desktop and mobile.
@@ -63,7 +63,7 @@ js/theme.js           # theme picker: system, light or dark
 js/timer.js           # timer of each question of the quiz, and its picker
 js/version.js         # bottom of the home screen: the version, the message of a new one, and What's new
 js/versions.js        # module exporting VERSIONS: the number, the date and the changes of each version
-assets/flags/<code>.svg
+assets/flags/<code>.svg # flag of each country, and of each territory with its own
 assets/flags/license.txt # licence of the flag-icons artwork
 assets/maps/<code>.svg # map of each country, made from Natural Earth (public domain)
 assets/maps/<code>-peoples.svg # map of the official languages of each country, made the same way
@@ -111,6 +111,8 @@ To add a country:
 For each country, the script also draws `assets/maps/<code>-peoples.svg`, the map of its official languages, from the Natural Earth provinces. Its areas are in `LANGUAGE_AREAS`, with the same colour numbers as the key in `js/countries.js`: change both together. The choices for those maps are in `specs/peoples/spec.md`.
 
 It also draws `assets/maps/<code>-religions.svg`, the map of its religions, with stripes where a second religion has at least 20% of the population. The regions of the countries that are split are in `RELIGION_AREAS`, in the same order as `religions.key` in `js/countries.js`: change both together. Split a country only with a census, a church register or the figures of its official statistics office. For a country with one colour, use the census, or else a survey, a register or an estimate. The app shows no sources, so write the source of every figure in `specs/religions/spec.md`, with the choices, and leave `share` out where no figure is published.
+
+The maps of the countries that share a land border with a territory of another one name it, from `borderTerritories` in `js/countries.js`: see `specs/territories/spec.md`.
 
 Don't edit the map files by hand, because the script overwrites them. The choices about borders are in `specs/map/spec.md`.
 

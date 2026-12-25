@@ -120,9 +120,10 @@ TWO_LINES = {
 #   speck:  smallest island drawn in other countries (0.15)
 #   reach:  degrees of the world around the country that are drawn, across and up (60 and 35)
 #   dots:   radius of the dots that are drawn in the place of the country's smaller islands, so that they can be seen
+#   stack:  puts every word of the names of territories on its own line
 SETTINGS = {
     "Argentina": {"fill": 0.85, "shift": [0, 8], "at": {"Argentina": [140, 78], "Bolivia": [142, 11], "Brazil": [226, 34], "Chile": [80, 96], "Paraguay": [171, 31], "Uruguay": [219, 88]}},
-    "Spain": {"at": {"Spain": [138, 94], "Andorra": [194, 43], "France": [200, 17], "Morocco": [122, 182], "Portugal": [44, 100]}},
+    "Spain": {"at": {"Gibraltar": [50, 159], "Spain": [138, 94], "Andorra": [194, 43], "France": [200, 17], "Morocco": [122, 182], "Portugal": [44, 100]}},
     "Ghana": {"at": {"Ghana": [148, 98], "Burkina Faso": [136, 24], "Ivory Coast": [64, 108], "Togo": [187, 82]}},
     "Malta": {"min": 450, "at": {"Malta": [150, 122]}},
     "Iceland": {"min": 1500},
@@ -140,7 +141,9 @@ SETTINGS = {
     "Antigua and Barbuda": {"near": 1.5, "fill": 0.5, "at": {"Antigua and Barbuda": [205, 128]}},
     "Bahamas": {"near": 4, "fill": 0.8, "at": {"Bahamas": [185, 58]}},
     "Barbados": {"min": 420, "at": {"Barbados": [150, 128]}},
-    "Canada": {"fill": 0.85, "at": {"Canada": [112, 112]}},
+    "Brazil": {"at": {"French Guiana": [214, 54]}},
+    "Suriname": {"stack": True},
+    "Canada": {"fill": 0.85, "reach": (100, 45), "at": {"Greenland": [232, 34], "Canada": [112, 112]}},
     "Chile": {"fill": 0.85},
     "Dominica": {"min": 300, "at": {"Dominica": [192, 100]}},
     "Grenada": {"near": 1.5, "fill": 0.45, "at": {"Grenada": [178, 118]}},
@@ -171,6 +174,9 @@ SETTINGS = {
     "Palau": {"near": 100, "fill": 0.8, "dots": 2, "tol": 0.2, "at": {"Palau": [186, 62]}},
 }
 
+# Part of France in Natural Earth, so it is cut out of it.
+FRENCH_GUIANA = box(-55, 1.5, -51, 6.5)
+
 FRAME_WIDTH, FRAME_HEIGHT = 300, 200
 EARTH_RADIUS = 6371  # km
 NAME_SIZE = 13  # The largest size the page uses: .map in css/styles.css, on phones.
@@ -200,6 +206,18 @@ def read_countries():
     source = (ROOT / "js" / "countries.js").read_text(encoding="utf-8")
     entry = r'code: "(\w\w)", name: "([^"]+)".*?neighbours: (\[.*?\])'
     return {name: (code, json.loads(names)) for code, name, names in re.findall(entry, source, re.S)}
+
+
+def read_territories():
+    """Returns {name: {territory: its country}} from js/countries.js, for the maps that name territories."""
+    source = (ROOT / "js" / "countries.js").read_text(encoding="utf-8")
+    entries = re.findall(r'\n    code: "\w\w", name: "([^"]+)"(.*?)\n  \},', source, re.S)
+    owners = {}
+    for country, entry in entries:
+        for territories in re.findall(r"\n    territories: \[(.*?)\n    \]", entry, re.S):
+            owners |= {territory: country for territory in re.findall(r'name: "([^"]+)"', territories)}
+    borders = {country: re.search(r"borderTerritories: (\[.*?\])", entry) for country, entry in entries}
+    return {country: {t: owners[t] for t in json.loads(found[1])} for country, found in borders.items() if found}
 
 
 def read_spanish_names():
@@ -240,8 +258,12 @@ def path_data(shapes):
     return "".join(line_data(ring.coords[:-1]) + "z" for ring in rings)
 
 
+def name_lines(name):
+    return TWO_LINES.get(name) or name.split("\n")
+
+
 def name_size(name, em):
-    lines = TWO_LINES.get(name, [name])
+    lines = name_lines(name)
     return max(FONT.getlength(line) for line in lines) / 100 * em * 1.06, em * (len(lines) - 0.05)
 
 
@@ -330,17 +352,17 @@ def place_names(positions):
     return best
 
 
-def draw_name(name, position, is_country, em, font):
+def draw_name(name, position, is_country, is_territory, em, font):
     _, x, y, _, _, over = position
     on_itself = is_country and over["own"] > 0.35
     if on_itself:
         behind = "country"
     else:
-        neighbour = over["neighbour"] + (0 if is_country else over["own"])
+        neighbour = over["neighbour"] + (0 if is_country or is_territory else over["own"])
         areas = {"neighbour": neighbour, "land": over["land"], "sea": 1 - sum(over.values())}
         behind = max(areas, key=areas.get)
     colour = "--on-accent" if on_itself else "--text"
-    lines = TWO_LINES.get(name, [name])
+    lines = name_lines(name)
     baseline = y + em * 0.33 - em * 0.5 * (len(lines) - 1)
     content = lines[0] + "".join(f' <tspan x="{x:.1f}" dy="1em">{line}</tspan>' for line in lines[1:])
     weight = ' font-weight="700"' if is_country else ""
@@ -390,14 +412,16 @@ def make_frame(name, world, settings):
     return lon, lat, project, to_frame, scale, (width, height), (shift_x, shift_y)
 
 
-def draw_map(name, neighbour_names, world, kosovo_line, spanish_names):
+def draw_map(name, neighbour_names, territories, world, kosovo_line, spanish_names):
     settings = SETTINGS.get(name, {})
+    if "French Guiana" in territories:
+        world = world | {"French Guiana": world["France"].intersection(FRENCH_GUIANA), "France": world["France"].difference(FRENCH_GUIANA)}
     tolerance = settings.get("tol", 0.3)
     font = settings.get("font", 1)
     em = NAME_SIZE * font
     own_key = natural_earth_name(name)
     neighbour_keys = {natural_earth_name(n): n for n in neighbour_names}
-    for key in [own_key, *neighbour_keys]:
+    for key in [own_key, *neighbour_keys, *territories]:
         if key not in world:
             sys.exit(f"{key} isn't in Natural Earth. Add its name there to NATURAL_EARTH_NAMES.")
 
@@ -423,14 +447,14 @@ def draw_map(name, neighbour_names, world, kosovo_line, spanish_names):
         area = area.intersection(frame)
         if area.is_empty:
             continue
-        is_named = key == own_key or key in neighbour_keys
+        is_named = key == own_key or key in neighbour_keys or key in territories
         smallest = 0.15 if is_named else settings.get("speck", 0.15)
         kept = [p for p in polygons(area.simplify(tolerance)) if p.area > smallest]
         if not kept and is_named:
             kept = polygons(area)
         if kept:
             visible[key] = MultiPolygon(kept).buffer(0)
-    missing = [n for key, n in neighbour_keys.items() if key not in visible]
+    missing = [n for key, n in (neighbour_keys | {t: t for t in territories}).items() if key not in visible]
     if missing:
         sys.exit(f"{name}: {', '.join(missing)} can't be seen. Change its SETTINGS.")
 
@@ -443,7 +467,7 @@ def draw_map(name, neighbour_names, world, kosovo_line, spanish_names):
 
     # Place the names, separately in each language.
     inner = box(0, 0, FRAME_WIDTH, FRAME_HEIGHT)
-    areas = {name: country, **{n: visible[key] for key, n in neighbour_keys.items()}}
+    areas = {name: country, **{n: visible[key] for key, n in neighbour_keys.items()}, **{t: visible[t] for t in territories}}
 
     def draw_names(language, translations, fixed):
         positions = place_names({
@@ -459,7 +483,7 @@ def draw_map(name, neighbour_names, world, kosovo_line, spanish_names):
                 (x1, y1), (x2, y2) = position[4].coords
                 data = f"M{x1:.1f} {y1:.1f}L{x2:.1f} {y2:.1f}"
                 group.append(f'    <path stroke="var(--text)" stroke-width=".8" d="{data}"/>')
-        group += [draw_name(translations.get(n, n), p, n == name, em, font) for n, p in positions.items()]
+        group += [draw_name(translations.get(n, n), p, n == name, n in territories, em, font) for n, p in positions.items()]
         return [*group, "  </g>"]
 
     # Write the file.
@@ -486,8 +510,17 @@ def draw_map(name, neighbour_names, world, kosovo_line, spanish_names):
         )
     svg.append("  </g>")
     fixed = settings.get("at", {})
-    svg += draw_names("en", {}, fixed)
-    svg += draw_names("es", spanish_names, fixed | settings.get("at_es", {}))
+
+    def with_country(translations):
+        """Adds the names of the territories, with their country in brackets on the last line."""
+        labels = {}
+        for territory, owner in territories.items():
+            label = translations.get(territory, territory)
+            labels[territory] = f"{label.replace(' ', chr(10)) if settings.get('stack') else label}\n({translations.get(owner, owner)})"
+        return translations | labels
+
+    svg += draw_names("en", with_country({}), fixed)
+    svg += draw_names("es", with_country(spanish_names), fixed | settings.get("at_es", {}))
     return "\n".join([*svg, "</svg>", ""])
 
 
@@ -1084,6 +1117,7 @@ def draw_religions(name, code, world, provinces, kosovo):
 
 def main():
     countries = read_countries()
+    territories = read_territories()
     spanish_names = read_spanish_names()
     chosen = sys.argv[1:] or list(countries)
     unknown = [name for name in chosen if name not in countries]
@@ -1106,7 +1140,7 @@ def main():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     for name in chosen:
         code, neighbours = countries[name]
-        svg = draw_map(name, neighbours, world, kosovo_line, spanish_names)
+        svg = draw_map(name, neighbours, territories.get(name, {}), world, kosovo_line, spanish_names)
         (OUTPUT / f"{code}.svg").write_text(svg, encoding="utf-8", newline="\n")
         print(f"assets/maps/{code}.svg  {name}  {len(svg) / 1024:.0f} KB", flush=True)
         svg = draw_peoples(name, world, provinces, kosovo)

@@ -14,7 +14,7 @@ The 54 African members of the United Nations. Ghana is one of them and is alread
 
 ### Out of scope
 
-- Western Sahara and Somaliland, which aren't members, and territories such as Réunion, Mayotte and Saint Helena.
+- Western Sahara and Somaliland, which aren't members, and territories such as Réunion, Mayotte and Saint Helena. [`specs/territories/spec.md`](../territories/spec.md) shows them on the card of their country.
 - Browsing or filtering by continent.
 
 ## 2. Data model (`js/countries.js`)

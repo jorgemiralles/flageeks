@@ -243,9 +243,9 @@ Borders follow the United Nations, like the list of countries and the population
 | Kosovo | Drawn inside Serbia, separated by a dashed line, and not listed as a neighbour. Albania therefore borders Serbia. |
 | Northern Cyprus, Transnistria | Part of Cyprus and Moldova. |
 | Ceuta and Melilla | Part of Spain, so Morocco is a neighbour. |
-| Overseas territories | Left out, with their borders: French Guiana, Saint Martin, Greenland, Gibraltar, and Akrotiri and Dhekelia. |
+| Overseas territories | Not neighbours: French Guiana, Saint Martin, Greenland, Gibraltar, and Akrotiri and Dhekelia. Some have their name on the map: see [`specs/territories/spec.md`](../territories/spec.md). |
 | French Guiana | Not a neighbour of Brazil and Suriname, because it is a territory of France. |
-| Hans Island | Canada and Greenland share it, but Greenland is a territory of Denmark, so it isn't a border. |
+| Hans Island | Canada and Greenland share it, but Greenland is a territory of Denmark, so it isn't a neighbour. |
 | Guyana | Drawn with the Essequibo region, which it governs and Venezuela claims. |
 | Western Sahara | Drawn apart from Morocco, with its name, as a neighbour of Algeria, Mauritania and Morocco, because the United Nations lists it as a non-self-governing territory. |
 | Somaliland | Drawn as part of Somalia, without a line. |

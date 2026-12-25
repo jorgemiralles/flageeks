@@ -10,13 +10,13 @@ Feature: See each country on a map
     Then I see the map of "<name>"
     And I see the names of "<name>" and its neighbours "<neighbours>" on the map
     And I do not see a list of the neighbours below the map
-    And a screen reader describes the map as "Map of <name> and the surrounding area: <neighbours>"
+    And a screen reader describes the map as "Map of <name> and the surrounding area: <described>"
 
     Examples:
-      | name      | neighbours                                |
-      | Argentina | Bolivia, Brazil, Chile, Paraguay, Uruguay |
-      | Spain     | Andorra, France, Morocco, Portugal        |
-      | Ghana     | Burkina Faso, Ivory Coast, Togo           |
+      | name      | neighbours                                | described                                                      |
+      | Argentina | Bolivia, Brazil, Chile, Paraguay, Uruguay | Bolivia, Brazil, Chile, Paraguay, Uruguay                      |
+      | Spain     | Andorra, France, Morocco, Portugal        | Andorra, France, Morocco, Portugal, Gibraltar (United Kingdom) |
+      | Ghana     | Burkina Faso, Ivory Coast, Togo           | Burkina Faso, Ivory Coast, Togo                                |
 
   Scenario: The card turns over to the map and back to the flag
     Given I am learning "Spain"

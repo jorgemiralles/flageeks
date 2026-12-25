@@ -5,6 +5,7 @@ import { openCountry, pressArrow, siteTest as test } from "./helpers.js";
 const COUNTRY_COUNT = 195;
 const APP_FILE_COUNT = 30;
 const PHOTO_COUNT = 772;
+const TERRITORY_FLAG_COUNT = 29; // The territories with a flag of their own.
 const EXTRA_MAP_COUNT = 390; // A map of peoples and a map of religions per country.
 
 test.describe.configure({ timeout: 90_000 }); // Longer than the wait for the saved files.
@@ -36,7 +37,7 @@ async function openHomeAndSave(page) {
         }),
       { timeout: 60_000 }, // The maps and photos are saved a few at a time, and there are more than a thousand files.
     )
-    .toBe(APP_FILE_COUNT + 2 * COUNTRY_COUNT + PHOTO_COUNT + EXTRA_MAP_COUNT); // A flag and a map per country, the photos and the extra maps.
+    .toBe(APP_FILE_COUNT + 2 * COUNTRY_COUNT + PHOTO_COUNT + TERRITORY_FLAG_COUNT + EXTRA_MAP_COUNT); // A flag and a map per country, the photos, the flags of territories and the extra maps.
 }
 
 async function expectFlag(page, name) {

@@ -21,13 +21,14 @@ async function saveImages() {
   // The flags go first, because they are the first thing people see. One that fails doesn't stop the rest.
   await Promise.allSettled(COUNTRIES.map(({ flag }) => save(flag)));
   await saveInTurns(
-    COUNTRIES.flatMap(({ map, peoples, religions, headOfState, leader, famous = [] }) => [
+    COUNTRIES.flatMap(({ map, peoples, religions, headOfState, leader, famous = [], territories = [] }) => [
       map,
       peoples.map,
       religions.map,
       ...(headOfState?.people ?? []).flatMap(({ photo }) => photo ?? []),
       ...leader.people.flatMap(({ photo }) => photo ?? []),
       ...famous.map(({ photo }) => photo),
+      ...territories.flatMap(({ flag }) => flag ?? []),
     ]),
     save,
   );

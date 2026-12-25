@@ -79,7 +79,7 @@ test("The map is in Spanish", async ({ page }) => {
   await openInSpanish(page);
   await page.locator("#learn-button").click();
   for (const { name, neighbours } of [
-    { name: "España", neighbours: ["Andorra", "Francia", "Marruecos", "Portugal"] },
+    { name: "España", neighbours: ["Andorra", "Francia", "Marruecos", "Portugal", "Gibraltar (Reino Unido)"] },
     { name: "Ghana", neighbours: ["Burkina Faso", "Costa de Marfil", "Togo"] },
     { name: "Malta", neighbours: [] },
     { name: "Suiza", neighbours: ["Alemania", "Austria", "Francia", "Italia", "Liechtenstein"] },

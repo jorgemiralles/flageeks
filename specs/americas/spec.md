@@ -14,7 +14,7 @@ The 35 American members of the United Nations. Argentina is one of them and is a
 
 ### Out of scope
 
-- Territories, such as Puerto Rico, Greenland, French Guiana and Aruba.
+- Territories, such as Puerto Rico, Greenland, French Guiana and Aruba. [`specs/territories/spec.md`](../territories/spec.md) shows them on the card of their country.
 - Browsing or filtering by continent.
 
 ## 2. Data model (`js/countries.js`)

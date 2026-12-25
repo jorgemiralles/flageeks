@@ -3,6 +3,20 @@
 // Only data, without imports: js/version.js loads the published copy again to look for a new version.
 export const VERSIONS = [
   {
+    version: "0.30.0",
+    date: "2026-12-25",
+    news: {
+      en: [
+        "Territories: the cards of seven countries, such as France, show their territories, with their flags and links to Wikipedia",
+        "The maps name territories next to a country, such as French Guiana on the maps of Brazil and Suriname",
+      ],
+      es: [
+        "Territorios: las tarjetas de siete países, como Francia, muestran sus territorios, con sus banderas y enlaces a Wikipedia",
+        "Los mapas nombran los territorios junto a un país, como la Guayana Francesa en los mapas de Brasil y Surinam",
+      ],
+    },
+  },
+  {
     version: "0.29.0",
     date: "2026-12-25",
     news: {
