@@ -1,5 +1,6 @@
 import { getLanguage, getTexts } from "./language.js";
 import { getTotal, replaceTotal } from "./points.js";
+import { getName } from "./profiles.js";
 import { countFlags, getLevels, replaceLevels } from "./progress.js";
 
 const MARK = "#backup=";
@@ -45,7 +46,7 @@ function openSave() {
   const levels = getLevels();
   const points = getTotal();
   const isEmpty = Object.keys(levels).length === 0 && points === 0;
-  saveText.textContent = isEmpty ? texts.saveNothing : texts.saveText;
+  saveText.textContent = isEmpty ? texts.saveNothing : texts.saveText(getName());
   saveLink.hidden = isEmpty;
   saveButtons.hidden = isEmpty;
   saveLink.value = new URL(`./${MARK}${writeCode(levels, points)}`, document.baseURI).href;
@@ -95,6 +96,7 @@ function checkBackup(text) {
   };
   show("link", found.levels, found.points);
   show("device", getLevels(), getTotal());
+  document.getElementById("restore-warning").textContent = getTexts().restoreWarning(getName());
   form.hidden = true;
   check.hidden = false;
   if (!restoreDialog.open) restoreDialog.showModal();

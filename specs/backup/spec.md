@@ -12,7 +12,7 @@ The levels and the points are only in the browser, and can be lost with the app.
 - **Opening the link** offers to restore the progress.
 - **Restore my progress**, in the menu, does the same with a pasted link. The iPhone needs it: there, links open in Safari, which doesn't share its data with the app on the home screen.
 
-The link has the progress of the moment when it was made. Restoring replaces the levels and the total of points of the device, after asking.
+The link has the progress of the moment when it was made. Restoring replaces the levels and the total of points of the profile in use, after asking. `saveText` and `restoreWarning` are functions that receive its name, which isn't in the link: see [`specs/profiles/spec.md`](../profiles/spec.md).
 
 ### The link
 
@@ -63,7 +63,7 @@ After `#level`, two windows, each with a title and a "Close" button like the oth
 | `backupReason` | Keep a link with your flags and points, in case you delete the app or change devices. | Guarda un enlace con tus banderas y tus puntos, por si borras la aplicación o cambias de dispositivo. |
 | `saveProgress` | Save my progress | Guardar mi progreso |
 | `restoreProgress` | Restore my progress | Recuperar mi progreso |
-| `saveText` | Keep this link in a safe place, such as your notes. It has your progress until today: save a new one from time to time. | Guarda este enlace en un lugar seguro, como tus notas. Tiene tu progreso hasta hoy: guarda uno nuevo de vez en cuando. |
+| `saveText` | Keep this link in a safe place, such as your notes. It has the progress of Ana until today: save a new one from time to time. | Guarda este enlace en un lugar seguro, como tus notas. Tiene el progreso de Ana hasta hoy: guarda uno nuevo de vez en cuando. |
 | `saveNothing` | You don't have any progress to save yet. | Todavía no tienes ningún progreso que guardar. |
 | `backupLink` | Link with your progress | Enlace con tu progreso |
 | `copy`, `copied` | Copy, Copied | Copiar, Copiado |
@@ -73,7 +73,7 @@ After `#level`, two windows, each with a title and a "Close" button like the oth
 | `wrongLink` | This link doesn't have your progress. Copy it whole, and try again. | Este enlace no tiene tu progreso. Cópialo entero e inténtalo otra vez. |
 | `inLink`, `onDevice` | Link, Here now | Enlace, Aquí |
 | `totalPoints` | Total points | Puntos totales |
-| `restoreWarning` | The progress on this device will be replaced. | Se sustituirá el progreso de este dispositivo. |
+| `restoreWarning` | The progress of Ana will be replaced. | Se sustituirá el progreso de Ana. |
 | `restore` | Restore | Recuperar |
 
 `known` and `learning` are those of the progress feature.
