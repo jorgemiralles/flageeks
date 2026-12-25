@@ -93,7 +93,10 @@ test("Changing the avatar of a profile", async ({ page }) => {
     await page.locator("#profile-rename").click();
     await expect(page.locator("#profiles-title")).toHaveText("Edit Ana");
     await expect(page.locator("#profile-box")).toHaveValue("Ana");
-    await expect(page.locator("#avatar-options input")).toHaveCount(20);
+    await expect(page.locator("#avatar-options input")).toHaveCount(25);
+    // Every option has its drawing: without one, its box is empty.
+    const widths = await page.locator("#avatar-options use").evaluateAll((uses) => uses.map((use) => use.getBoundingClientRect().width));
+    expect(Math.min(...widths)).toBeGreaterThan(0);
     await page.locator("#avatar-options").getByRole("radio", { name, exact: true }).check();
     await page.locator("#profile-save").click();
     await expect(page.locator("#profiles")).toBeHidden();
