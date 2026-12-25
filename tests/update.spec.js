@@ -29,6 +29,12 @@ async function openAndPublish(page, site, versions = NEW) {
   published = versions;
 }
 
+/** Returns how far from the top of the window the buttons and "Your flags" are. */
+const readPlaces = (page) =>
+  page.evaluate(() =>
+    ["learn-button", "quiz-button", "progress"].map((id) => document.getElementById(id).getBoundingClientRect().top),
+  );
+
 /** Makes the download of the new version wait. Returns a function that lets it end. */
 function holdDownload(site) {
   let release;
@@ -54,10 +60,13 @@ test("The app updates when I come back to it", async ({ page, site }) => {
 test("Checking for a new version myself", async ({ page, site }) => {
   // A version without news, which has nothing that people can notice, is offered too.
   await openAndPublish(page, site, [{ version: "0.10.0", date: "2027-01-20" }, ...OLD]);
+  const places = await readPlaces(page);
   await page.locator("#check-button").click();
   await expect(page.locator("#update-text")).toHaveText("Version 0.10.0 is ready");
   await expect(page.locator("#update-button")).toHaveText("Update");
   await expect(page.locator("#version-text")).toContainText("Version 0.9.0");
+  await page.evaluate(() => document.body.scrollTo(0, 0)); // A click can scroll a small phone.
+  expect(await readPlaces(page)).toEqual(places); // The message doesn't move the home page.
   await page.evaluate(() => {
     const select = document.getElementById("language-select");
     select.value = "es";
