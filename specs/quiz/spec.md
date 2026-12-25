@@ -9,8 +9,8 @@
 This feature adds:
 
 - A **Quiz** button on the home screen, below **Learn**.
-- A **types screen**, which opens from that button and offers two types of test: **Guess the country** and **Guess the flag**.
-- A **quiz screen**. **Guess the country** shows a random flag and four countries. **Guess the flag** asks for a random country and shows four flags. After an answer, it marks the right option, and the chosen one if it was wrong, and offers the next question.
+- A **types screen**, which opens from that button and offers two types of test: **Name the country** and **Find the flag**.
+- A **quiz screen**. **Name the country** shows a random flag and four countries. **Find the flag** asks for a random country and shows four flags. After an answer, it marks the right option, and the chosen one if it was wrong, and offers the next question.
 - A **sound** with each answer, one for a right answer and another for a wrong one.
 - A **sound picker** in the settings of the menu, to turn the sounds off. The choice is remembered in that browser.
 
@@ -43,8 +43,8 @@ Three new sections of `<main>`, after `#learn`:
     <legend data-text="continent">Continent</legend>
   </fieldset>
   <p id="quiz-limits" role="status"></p>
-  <button id="quiz-country-button" class="quiz-type" type="button" data-text="quizTypeCountry">Guess the country</button>
-  <button id="quiz-flag-button" class="quiz-type" type="button" data-text="quizTypeFlag">Guess the flag</button>
+  <button id="quiz-country-button" class="quiz-type" type="button" data-text="quizTypeCountry">Name the country</button>
+  <button id="quiz-flag-button" class="quiz-type" type="button" data-text="quizTypeFlag">Find the flag</button>
   <button id="quiz-your-flags-button" class="quiz-type" type="button" data-text="yourFlags" hidden>Your flags</button>
 </section>
 
@@ -75,7 +75,7 @@ Three new sections of `<main>`, after `#learn`:
 </section>
 ```
 
-`js/quiz.js` writes the question and the text of `#quiz-next`, because they depend on the type of test. In **Guess the flag**, each `.quiz-option` contains an `<img>` instead of a name.
+`js/quiz.js` writes the question and the text of `#quiz-next`, because they depend on the type of test. In **Find the flag**, each `.quiz-option` contains an `<img>` instead of a name.
 
 In `#settings`, on the menu screen, after `#theme-picker`:
 
@@ -106,8 +106,8 @@ In `#settings`, on the menu screen, after `#theme-picker`:
 | `quizRight(name)` | Correct! This is the flag of {name}. | ¡Correcto! Es la bandera de {name}. |
 | `quizWrong(name)` | Not this one. This is the flag of {name}. | No es esa. Es la bandera de {name}. |
 | `quizNext` | Next flag | Siguiente bandera |
-| `quizTypeCountry` | Guess the country | Adivina el país |
-| `quizTypeFlag` | Guess the flag | Adivina la bandera |
+| `quizTypeCountry` | Name the country | Nombra el país |
+| `quizTypeFlag` | Find the flag | Encuentra la bandera |
 | `quizFlagQuestion(name)` | Which is the flag of {name}? | ¿Cuál es la bandera de {name}? |
 | `quizFlagOption(number)` | Flag {number} | Bandera {number} |
 | `quizFlagWrong(name)` | Not this one. That is the flag of {name}. | No es esa. Esa es la bandera de {name}. |
@@ -131,7 +131,7 @@ In `#settings`, on the menu screen, after `#theme-picker`:
 | `quizEnd(right, questions)` | {right} of {questions} right | {right} de {questions} aciertos |
 | `quizAgain` | Play again | Jugar otra vez |
 
-The names of the countries come from `translate("name", name)`. In `quizWrong`, the name is that of the right country. In `quizFlagWrong`, it is that of the chosen flag, because the question already names the right one. **Guess the flag** also uses `quizRight` and the existing `flagOf`.
+The names of the countries come from `translate("name", name)`. In `quizWrong`, the name is that of the right country. In `quizFlagWrong`, it is that of the chosen flag, because the question already names the right one. **Find the flag** also uses `quizRight` and the existing `flagOf`.
 
 ## 4. Behaviour
 
@@ -144,7 +144,7 @@ State:
 - `answer`: the country of the question. It is kept when going home, also for the other type, so that the next one is different.
 - `options`: the four countries, in the order of the buttons.
 - `continent`: the continent of the test, empty for all of them.
-- `asksFlag`: whether the type of test is **Guess the flag**.
+- `asksFlag`: whether the type of test is **Find the flag**.
 - `countries`: the countries of the test, 10 at most, in a random order and without repeating any. The test has as many questions as countries.
 - `number` and `rightCount`: the number of the question, and the right answers so far.
 
@@ -154,8 +154,8 @@ State:
 | `inContinent(countries, continent)` | Return the countries of the continent, or all of them when it is empty. |
 | `countQuestions(continent)` | Exported. Return the number of questions of the next test: the countries left in the continent, up to 10. |
 | `startQuiz(type, continent)` | Exported. Keep the type, `"country"` or `"flag"`, and the continent, choose up to 10 `countries` of it from `getUnknown()` in `js/progress.js`, the first one different from the previous `answer` unless it is the only one left, set the counts to 0, and call `newQuestion()`. |
-| `newQuestion()` | Take the next `answer` from `countries` and three other countries of the continent at random from `getUnknown()`, completed with known ones when there aren't enough, and shuffle the four. Show the flag and the names or, in **Guess the flag**, the question with the name and the four flags. Remove the marks and the result, enable the options, hide `#quiz-next`, move the focus to `#quiz-question`, write the number of the question, and call `startTimer()` with the flags. |
-| `finish(index)` | End the question, with the chosen option or, when the time runs out, without one. Stop the timer. Play the sound of a right or a wrong answer. Mark the option of `answer` as right and, if it is another one, the chosen option as wrong. Disable the four options, write the result (`quizTimeUp` without an option, in both types), and in **Guess the flag** name the country in the `alt` of each flag. Then show `#quiz-next`, which says `quizSeeEnd` after the last question, and move the focus to it. |
+| `newQuestion()` | Take the next `answer` from `countries` and three other countries of the continent at random from `getUnknown()`, completed with known ones when there aren't enough, and shuffle the four. Show the flag and the names or, in **Find the flag**, the question with the name and the four flags. Remove the marks and the result, enable the options, hide `#quiz-next`, move the focus to `#quiz-question`, write the number of the question, and call `startTimer()` with the flags. |
+| `finish(index)` | End the question, with the chosen option or, when the time runs out, without one. Stop the timer. Play the sound of a right or a wrong answer. Mark the option of `answer` as right and, if it is another one, the chosen option as wrong. Disable the four options, write the result (`quizTimeUp` without an option, in both types), and in **Find the flag** name the country in the `alt` of each flag. Then show `#quiz-next`, which says `quizSeeEnd` after the last question, and move the focus to it. |
 | `showNext()` | Call `newQuestion()` or, after the last question, the function given to `onEnd()`. |
 | `onEnd(show)` | Exported. Keep the function that shows the result screen. It receives the number of right answers and of questions. |
 | `stopQuiz()` | Exported. Stop the timer, when the user goes home. |
@@ -315,7 +315,7 @@ The timer is on until the user turns it off. **Off** is saved as `localStorage["
 
 ## 6. Accessibility
 
-- The `alt` of the flag never names the country. In **Guess the flag**, the four flags are numbered, and named only after the answer.
+- The `alt` of the flag never names the country. In **Find the flag**, the four flags are numbered, and named only after the answer.
 - The types screen moves the focus to its title, so a screen reader says where the user is, and the next Tab reaches the continents, and then the first type.
 - `#quiz-limits` is a status, so the new number of questions is announced after choosing a continent.
 - The result is announced through `role="status"`.

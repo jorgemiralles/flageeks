@@ -50,8 +50,8 @@ Feature: See how well I know each flag
 
   Scenario: Both types of test change the same level
     Given the flag of "Spain" is new
-    When I answer "Spain" right in "Guess the country"
-    And I answer "Spain" right in "Guess the flag"
+    When I answer "Spain" right in "Name the country"
+    And I answer "Spain" right in "Find the flag"
     Then the flag of "Spain" has level 2 of 3
 
   Scenario: The home page sums up my flags

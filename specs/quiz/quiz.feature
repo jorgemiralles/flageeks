@@ -11,18 +11,18 @@ Feature: Guess the country of a flag, or the flag of a country
     Given I am on the home page
     When I press the "Quiz" button
     Then I see the title "Quiz"
-    And I see the buttons "Guess the country" and "Guess the flag", one below the other
+    And I see the buttons "Name the country" and "Find the flag", one below the other
     And I do not see a question yet
 
   Scenario: Going home without choosing a type of test
     Given I have pressed the "Quiz" button
     When I press the "Home" button
     Then I see the "Learn" button and the "Quiz" button
-    And I do not see the "Guess the country" button
+    And I do not see the "Name the country" button
 
   Scenario: The quiz shows a flag and four countries
     Given I have pressed the "Quiz" button
-    When I press the "Guess the country" button
+    When I press the "Name the country" button
     Then I see the question "Which country has this flag?"
     And I see the flag of one of the 195 countries
     And I see 4 buttons with the names of 4 different countries
@@ -67,7 +67,7 @@ Feature: Guess the country of a flag, or the flag of a country
   Scenario: Only the answers have a sound
     Given I am on the home page
     When I press the "Quiz" button
-    And I press the "Guess the country" button
+    And I press the "Name the country" button
     Then I hear nothing
     When I press a country
     Then I hear its sound once
@@ -84,7 +84,7 @@ Feature: Guess the country of a flag, or the flag of a country
     Then the "Sound" picker in the menu shows "Off"
     When I press the "Home" button
     And I press the "Quiz" button
-    And I press the "Guess the country" button
+    And I press the "Name the country" button
     And I press a country
     Then I hear nothing
     And I see whether it was right or wrong
@@ -107,7 +107,7 @@ Feature: Guess the country of a flag, or the flag of a country
     When I lose the connection
     And I open the home page again
     And I press the "Quiz" button
-    And I press the "Guess the country" button
+    And I press the "Name the country" button
     And I press a country
     Then I hear the sound of a right or a wrong answer
 
@@ -130,7 +130,7 @@ Feature: Guess the country of a flag, or the flag of a country
   Scenario: Flags and options are random
     Given I am on the home page
     When I press the "Quiz" button
-    And I press the "Guess the country" button
+    And I press the "Name the country" button
     And I answer the 10 flags of the test
     Then the flags don't follow the order of Learn
     And the right country isn't always in the same place
@@ -139,7 +139,7 @@ Feature: Guess the country of a flag, or the flag of a country
     Given there are 10 or more flags that I don't know yet
     When I press the "Quiz" button
     Then I see the text "10 questions, with 10 seconds for each one."
-    When I press the "Guess the country" button
+    When I press the "Name the country" button
     Then I see "1/10" above the question
     When I answer the flag and press the "Next flag" button
     Then I see "2/10"
@@ -155,7 +155,7 @@ Feature: Guess the country of a flag, or the flag of a country
     And I do not see the flag or the countries
 
   Scenario: Playing again
-    Given I see the result of a "Guess the country" test
+    Given I see the result of a "Name the country" test
     When I press the "Play again" button
     Then I see "1/10" and a new flag
 
@@ -171,8 +171,8 @@ Feature: Guess the country of a flag, or the flag of a country
 
     Examples:
       | type              |
-      | Guess the country |
-      | Guess the flag    |
+      | Name the country |
+      | Find the flag    |
 
   Scenario: A flag that I get to know leaves the next tests
     Given the flag of "Spain" has level 2 of 3
@@ -189,7 +189,7 @@ Feature: Guess the country of a flag, or the flag of a country
     Given I know all the flags except those of "Spain", "Italy", "Ghana" and "Norway"
     When I press the "Quiz" button
     Then I see the text "4 questions, with 10 seconds for each one."
-    When I press the "Guess the country" button
+    When I press the "Name the country" button
     Then I see "1/4" above the question
     When I answer the 4 flags, 3 of them right, and press the "See result" button
     Then they were the flags of "Spain", "Italy", "Ghana" and "Norway"
@@ -197,7 +197,7 @@ Feature: Guess the country of a flag, or the flag of a country
 
   Scenario: Flags that I know complete the options when there are no others
     Given I know all the flags except those of "Spain" and "Italy"
-    When I start a "Guess the country" test
+    When I start a "Name the country" test
     Then I see 4 different countries
     And "Spain" and "Italy" are two of them
 
@@ -212,7 +212,7 @@ Feature: Guess the country of a flag, or the flag of a country
     Given I know all the flags
     When I press the "Quiz" button
     Then I see the text "You know all the flags! To practise one again, lower its level in Your flags."
-    And I do not see the "Guess the country" button or the "Guess the flag" button
+    And I do not see the "Name the country" button or the "Find the flag" button
     When I press the "Your flags" button below the text
     Then I see the screen "Your flags"
 
@@ -245,8 +245,8 @@ Feature: Guess the country of a flag, or the flag of a country
 
     Examples:
       | type              |
-      | Guess the country |
-      | Guess the flag    |
+      | Name the country |
+      | Find the flag    |
 
   Scenario: Playing again keeps the continent
     Given I see the result of a test with the continent "South America"
@@ -275,7 +275,7 @@ Feature: Guess the country of a flag, or the flag of a country
     When I press the "Quiz" button
     And I choose the continent "South America"
     Then I see the text "2 questions, with 10 seconds for each one."
-    When I start a "Guess the country" test
+    When I start a "Name the country" test
     Then I see 4 different countries of "South America"
     And "Chile" and "Peru" are two of them
 
@@ -285,9 +285,9 @@ Feature: Guess the country of a flag, or the flag of a country
     And I choose the continent "South America"
     Then I see the text "You know all the flags of South America! To practise one again, lower its level in Your flags."
     And I see the "Your flags" button below the text
-    And I do not see the "Guess the country" button or the "Guess the flag" button
+    And I do not see the "Name the country" button or the "Find the flag" button
     When I choose the continent "All"
-    Then I see the "Guess the country" button and the "Guess the flag" button
+    Then I see the "Name the country" button and the "Find the flag" button
     And I do not see the "Your flags" button
 
   Scenario: Choosing the continent of the quiz with the keyboard
@@ -379,7 +379,7 @@ Feature: Guess the country of a flag, or the flag of a country
     Given the app is in Spanish
     When I press the "Test" button
     Then I see the text "10 preguntas, con 10 segundos para cada una."
-    When I press the "Adivina el país" button
+    When I press the "Nombra el país" button
     And the time runs out with the flag of "España"
     Then I see the text "¡Tiempo! Es la bandera de España."
     When I finish the test with 7 right answers and press the "Ver resultado" button
@@ -400,7 +400,7 @@ Feature: Guess the country of a flag, or the flag of a country
     Then I see the "Learn" button and the "Quiz" button
     And I do not see the quiz
     When I press the "Quiz" button
-    And I press the "Guess the country" button
+    And I press the "Name the country" button
     Then I see the flag of a country other than "Spain"
     And none of the 4 countries is marked
 
@@ -408,7 +408,7 @@ Feature: Guess the country of a flag, or the flag of a country
     Given I am learning "Spain"
     When I press the "Home" button
     And I press the "Quiz" button
-    And I press the "Guess the country" button
+    And I press the "Name the country" button
     And I answer a flag
     And I press the "Home" button
     And I press the "Learn" button
@@ -420,8 +420,8 @@ Feature: Guess the country of a flag, or the flag of a country
     Then I see a "Test" button below the "Aprender" button
     When I press the "Test" button
     Then I see the title "Test"
-    And I see the buttons "Adivina el país" and "Adivina la bandera"
-    When I press the "Adivina el país" button
+    And I see the buttons "Nombra el país" and "Encuentra la bandera"
+    When I press the "Nombra el país" button
     Then I see the question "¿De qué país es esta bandera?"
     And I see the names of 4 countries in Spanish
     When I press the country of the flag, "España"
@@ -438,7 +438,7 @@ Feature: Guess the country of a flag, or the flag of a country
     Given I am on the home page
     When I move to the "Quiz" button with the Tab key and press Enter
     And I press the Tab key 2 times
-    Then the focus is on the "Guess the country" button
+    Then the focus is on the "Name the country" button
     When I press Enter
     And I move to a country with the Tab key and press Enter
     Then the focus is on the "Next flag" button
@@ -461,7 +461,7 @@ Feature: Guess the country of a flag, or the flag of a country
     When I lose the connection
     And I open the home page again
     And I press the "Quiz" button
-    And I press the "Guess the country" button
+    And I press the "Name the country" button
     Then I see a flag and 4 countries
 
   Scenario: The quiz fits on a small phone
@@ -477,7 +477,7 @@ Feature: Guess the country of a flag, or the flag of a country
 
   Scenario: Guessing the flag of a country
     Given I have pressed the "Quiz" button
-    When I press the "Guess the flag" button
+    When I press the "Find the flag" button
     Then I see a question such as "Which is the flag of Spain?", with one of the 195 countries
     And I see 4 buttons with the flags of 4 different countries, without their names
     And one of them is the flag of the country in the question
@@ -521,14 +521,14 @@ Feature: Guess the country of a flag, or the flag of a country
     Given the quiz shows the flag of "Spain"
     When I press the "Home" button
     And I press the "Quiz" button
-    And I press the "Guess the flag" button
+    And I press the "Find the flag" button
     Then the quiz asks for the flag of a country other than "Spain"
     And I see 4 flags, and none of them is marked
 
   Scenario: Guessing the flag in Spanish
     Given the app is in Spanish
     When I press the "Test" button
-    And I press the "Adivina la bandera" button
+    And I press the "Encuentra la bandera" button
     Then I see a question such as "¿Cuál es la bandera de España?"
     When I press the flag of "España"
     Then I see the text "¡Correcto! Es la bandera de España."
@@ -542,7 +542,7 @@ Feature: Guess the country of a flag, or the flag of a country
 
   Scenario: Guessing the flag works with the keyboard
     Given I have pressed the "Quiz" button
-    When I move to the "Guess the flag" button with the Tab key and press Enter
+    When I move to the "Find the flag" button with the Tab key and press Enter
     And I press the Tab key
     Then the focus is on the first flag
     When I press Enter
@@ -561,7 +561,7 @@ Feature: Guess the country of a flag, or the flag of a country
     When I lose the connection
     And I open the home page again
     And I press the "Quiz" button
-    And I press the "Guess the flag" button
+    And I press the "Find the flag" button
     Then I see 4 flags
 
   Scenario: Guessing the flag fits on a small phone

@@ -8,7 +8,7 @@ Feature: Win points in the quiz
     When I press the "Quiz" button
     Then I see "Total points: 0" below the title "Quiz"
     And I see the text "10 points for each right answer, and 15 from the third in a row."
-    When I press the "Guess the country" button
+    When I press the "Name the country" button
     Then I see "Points: 0" above the question
 
   Scenario: A right answer wins 10 points
@@ -64,8 +64,8 @@ Feature: Win points in the quiz
     And I see "Total points: 340"
 
   Scenario: Both types of test add to the same total
-    Given I have won 10 points in "Guess the country"
-    And I have won 10 points in "Guess the flag"
+    Given I have won 10 points in "Name the country"
+    And I have won 10 points in "Find the flag"
     When I press the "Home" button
     And I press the "Quiz" button
     Then I see "Total points: 20"
