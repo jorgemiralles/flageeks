@@ -27,8 +27,8 @@
   <main>
     <section id="home">
       <button id="profile-button" type="button" aria-haspopup="dialog">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 8a4 4 0 1 1-8 0a4 4 0 0 1 8 0M4.5 20.5c0-4 3.5-6 7.5-6s7.5 2 7.5 6"/>
+        <svg class="avatar" aria-hidden="true">
+          <use id="profile-avatar"></use>
         </svg>
         <span id="profile-name"></span>
       </button>
@@ -398,6 +398,9 @@
         <button id="profile-delete" type="button"></button>
       </div>
       <form id="profile-form" hidden>
+        <fieldset id="avatar-options">
+          <legend data-text="avatar">Avatar</legend>
+        </fieldset>
         <label for="profile-box" data-text="profileNameLabel">Name</label>
         <input id="profile-box" type="text" maxlength="20" autocomplete="off" spellcheck="false" aria-describedby="profile-error">
         <p id="profile-error" role="alert"></p>
@@ -422,6 +425,182 @@
       <button id="news-button" type="button" data-text="news">What's new</button>
     </div>
   </footer>
+
+  <!-- The drawings of the avatars. They are here so that they never wait for a download. -->
+  <svg hidden>
+    <symbol id="avatar-person" viewBox="0 0 48 48">
+      <path fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" d="M31 17a7 7 0 1 1-14 0a7 7 0 0 1 14 0M10 39c0-7 6.5-10.5 14-10.500s14 3.5 14 10.5"/>
+    </symbol>
+    <symbol id="avatar-fox" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="24" fill="#9ad0e6"/>
+      <path fill="#d9601a" d="M9 8l11 7h8l11-7v16c0 6-9 15-15 17C18 39 9 30 9 24z"/>
+      <path fill="#5a2a12" d="M12 13l5 3.5-5 5zM36 13l-5 3.5 5 5z"/>
+      <path fill="#fff" d="M9 24c6 0 11 4 15 12c4-8 9-12 15-12c0 6-9 15-15 17C18 39 9 30 9 24z"/>
+      <circle cx="18" cy="24" r="2" fill="#22252e"/><circle cx="30" cy="24" r="2" fill="#22252e"/>
+      <ellipse cx="24" cy="37.5" rx="3" ry="2.3" fill="#22252e"/>
+    </symbol>
+    <symbol id="avatar-cat" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="24" fill="#f2a7bd"/>
+      <path fill="#59627a" d="M10 8l10 6h8l10-6v18c0 8-6 14-14 14s-14-6-14-14z"/>
+      <path fill="#f2a7bd" d="M13 13l4 3-4 4zM35 13l-4 3 4 4z"/>
+      <ellipse cx="18" cy="25" rx="3" ry="3.5" fill="#e9e46a"/><ellipse cx="30" cy="25" rx="3" ry="3.5" fill="#e9e46a"/>
+      <ellipse cx="18" cy="25" rx="1.1" ry="3" fill="#22252e"/><ellipse cx="30" cy="25" rx="1.1" ry="3" fill="#22252e"/>
+      <path fill="#f2a7bd" d="M22 30h4l-2 2.500z"/>
+      <path fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" d="M20 34.500c2 1.5 4 0 4-2c0 2 2 3.5 4 2M14 31l-7-1M14 33.500l-6 2M34 31l7-1M34 33.500l6 2"/>
+    </symbol>
+    <symbol id="avatar-panda" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="24" fill="#8fce9b"/>
+      <circle cx="12.5" cy="13" r="5.5" fill="#22252e"/><circle cx="35.5" cy="13" r="5.5" fill="#22252e"/>
+      <ellipse cx="24" cy="26" rx="15" ry="14" fill="#fff"/>
+      <ellipse cx="17.5" cy="25" rx="4" ry="5" fill="#22252e" transform="rotate(30 17.5 25)"/><ellipse cx="30.5" cy="25" rx="4" ry="5" fill="#22252e" transform="rotate(-30 30.5 25)"/>
+      <circle cx="18.3" cy="24.5" r="1.5" fill="#fff"/><circle cx="29.7" cy="24.5" r="1.5" fill="#fff"/>
+      <ellipse cx="24" cy="31" rx="2.5" ry="1.8" fill="#22252e"/>
+      <path fill="none" stroke="#22252e" stroke-width="1.3" stroke-linecap="round" d="M20.5 34.500c2 1.5 3.5 0 3.5-2c0 2 1.5 3.5 3.5 2"/>
+    </symbol>
+    <symbol id="avatar-lion" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="24" fill="#7fb2ee"/>
+      <path fill="#a34d12" d="M24.0 10.0A5 5 0 0 1 31.5 12.0A5 5 0 0 1 37.0 17.5A5 5 0 0 1 39.0 25.0A5 5 0 0 1 37.0 32.5A5 5 0 0 1 31.5 38.0A5 5 0 0 1 24.0 40.0A5 5 0 0 1 16.5 38.0A5 5 0 0 1 11.0 32.5A5 5 0 0 1 9.0 25.0A5 5 0 0 1 11.0 17.5A5 5 0 0 1 16.5 12.0A5 5 0 0 1 24 10z"/>
+      <circle cx="15" cy="16.5" r="3.5" fill="#f5bd4a"/><circle cx="33" cy="16.5" r="3.5" fill="#f5bd4a"/>
+      <circle cx="24" cy="26" r="11.5" fill="#f5bd4a"/>
+      <circle cx="19.5" cy="24" r="1.8" fill="#22252e"/><circle cx="28.5" cy="24" r="1.8" fill="#22252e"/>
+      <ellipse cx="24" cy="32" rx="5.5" ry="3.8" fill="#fff1cf"/>
+      <path fill="#5a2a12" d="M21.3 28h5.400L24 31z"/>
+      <path fill="none" stroke="#5a2a12" stroke-width="1.3" stroke-linecap="round" d="M21 33c1.5 1.2 3 .2 3-2c0 2.2 1.5 3.2 3 2"/>
+    </symbol>
+    <symbol id="avatar-koala" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="24" fill="#f6c667"/>
+      <circle cx="10.5" cy="18" r="7.5" fill="#7d8798"/><circle cx="37.5" cy="18" r="7.5" fill="#7d8798"/>
+      <circle cx="10.5" cy="18" r="4.3" fill="#f3d3da"/><circle cx="37.5" cy="18" r="4.3" fill="#f3d3da"/>
+      <ellipse cx="24" cy="26" rx="13.5" ry="13" fill="#98a2b3"/>
+      <circle cx="17" cy="24" r="1.9" fill="#22252e"/><circle cx="31" cy="24" r="1.9" fill="#22252e"/>
+      <ellipse cx="24" cy="27.5" rx="3.3" ry="5" fill="#2c303b"/>
+      <path fill="none" stroke="#2c303b" stroke-width="1.3" stroke-linecap="round" d="M20.5 35c2 1.5 5 1.5 7 0"/>
+    </symbol>
+    <symbol id="avatar-frog" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="24" fill="#f5d6e6"/>
+      <circle cx="15" cy="15" r="6.5" fill="#3f9b46"/><circle cx="33" cy="15" r="6.5" fill="#3f9b46"/>
+      <ellipse cx="24" cy="27" rx="17" ry="12.5" fill="#3f9b46"/>
+      <circle cx="15" cy="15" r="4" fill="#fff"/><circle cx="33" cy="15" r="4" fill="#fff"/>
+      <circle cx="15.5" cy="15" r="2.1" fill="#22252e"/><circle cx="32.5" cy="15" r="2.1" fill="#22252e"/>
+      <circle cx="22.5" cy="24" r=".9" fill="#1c5423"/><circle cx="25.5" cy="24" r=".9" fill="#1c5423"/>
+      <path fill="none" stroke="#1c5423" stroke-width="1.8" stroke-linecap="round" d="M13 28.500c5 6.5 17 6.5 22 0"/>
+    </symbol>
+    <symbol id="avatar-penguin" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="24" fill="#a8dcef"/>
+      <path fill="#27324a" d="M24 7c9 0 14 7 14 16v8c0 7-6 10-14 10s-14-3-14-10v-8c0-9 5-16 14-16z"/>
+      <path fill="#fff" d="M24 20c2-4 10-4 10 4v7c0 5-4 8-10 8s-10-3-10-8v-7c0-8 8-8 10-4z"/>
+      <circle cx="19" cy="23.5" r="2" fill="#22252e"/><circle cx="29" cy="23.5" r="2" fill="#22252e"/>
+      <path fill="#f39a1f" d="M19.5 27.500h9L24 33z"/>
+    </symbol>
+    <symbol id="avatar-owl" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="24" fill="#b9a5e8"/>
+      <path fill="#7a4a24" d="M9 8c5 3 9 3.5 15 3.500S34 11 39 8c-1 5 0 9 0 17c0 9-6 16-15 16S9 34 9 25c0-8 1-12 0-17z"/>
+      <path fill="#d9ae7c" d="M24 27c6 0 9 4 8 8c-2 4-5 6-8 6s-6-2-8-6c-1-4 2-8 8-8z"/>
+      <circle cx="17" cy="21" r="6.5" fill="#fff3d9"/><circle cx="31" cy="21" r="6.5" fill="#fff3d9"/>
+      <circle cx="17.5" cy="21" r="3.2" fill="#22252e"/><circle cx="30.5" cy="21" r="3.2" fill="#22252e"/>
+      <circle cx="18.6" cy="19.9" r="1" fill="#fff"/><circle cx="31.6" cy="19.9" r="1" fill="#fff"/>
+      <path fill="#f39a1f" d="M21.5 25h5L24 30z"/>
+    </symbol>
+    <symbol id="avatar-rabbit" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="24" fill="#5fae8b"/>
+      <ellipse cx="17.5" cy="13" rx="4.2" ry="10.5" fill="#fff" transform="rotate(-8 17.5 13)"/><ellipse cx="30.5" cy="13" rx="4.2" ry="10.5" fill="#fff" transform="rotate(8 30.5 13)"/>
+      <ellipse cx="17.5" cy="13" rx="2" ry="7.5" fill="#f2a7bd" transform="rotate(-8 17.5 13)"/><ellipse cx="30.5" cy="13" rx="2" ry="7.5" fill="#f2a7bd" transform="rotate(8 30.5 13)"/>
+      <ellipse cx="24" cy="30" rx="13" ry="11.5" fill="#fff"/>
+      <circle cx="18.5" cy="28" r="1.9" fill="#22252e"/><circle cx="29.5" cy="28" r="1.9" fill="#22252e"/>
+      <path fill="#e0708f" d="M22 31.500h4l-2 2.300z"/>
+      <path fill="none" stroke="#59627a" stroke-width="1.3" stroke-linecap="round" d="M20.8 36.200c1.7 1.3 3.2 0 3.2-2.200c0 2.2 1.5 3.5 3.2 2.2"/>
+    </symbol>
+    <symbol id="avatar-elephant" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="24" fill="#f4a886"/>
+      <ellipse cx="11" cy="22" rx="8.5" ry="10.5" fill="#6f86a6"/><ellipse cx="37" cy="22" rx="8.5" ry="10.5" fill="#6f86a6"/>
+      <ellipse cx="11.5" cy="22" rx="5" ry="7" fill="#e9b8bf"/><ellipse cx="36.5" cy="22" rx="5" ry="7" fill="#e9b8bf"/>
+      <path fill="#8ba1bf" d="M24 9c7 0 11 5 11 12c0 5-3 9-7 10v6c0 2 1 2.5 3 2v3.500c-5 1.5-10 0-10-6V31c-5-1-8-5-8-10c0-7 4-12 11-12z"/>
+      <circle cx="18.5" cy="21" r="1.9" fill="#22252e"/><circle cx="29.5" cy="21" r="1.9" fill="#22252e"/>
+      <path fill="none" stroke="#6f86a6" stroke-width="1.3" stroke-linecap="round" d="M22 29.500h5M22 33h5"/>
+    </symbol>
+    <symbol id="avatar-octopus" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="24" fill="#2f6f9f"/>
+      <path fill="none" stroke="#f07c6c" stroke-width="5" stroke-linecap="round" d="M15 27c0 6-2 8-6 7M20 29c0 7-1 9-4 11M28 29c0 7 1 9 4 11M33 27c0 6 2 8 6 7"/>
+      <path fill="#f07c6c" d="M24 7c8 0 13 6 13 13c0 6-3 12-13 12s-13-6-13-12c0-7 5-13 13-13z"/>
+      <circle cx="19" cy="21" r="3" fill="#fff"/><circle cx="29" cy="21" r="3" fill="#fff"/>
+      <circle cx="19.5" cy="21.3" r="1.6" fill="#22252e"/><circle cx="28.5" cy="21.3" r="1.6" fill="#22252e"/>
+      <path fill="none" stroke="#8c2f2a" stroke-width="1.5" stroke-linecap="round" d="M21 26.500c2 1.5 4 1.5 6 0"/>
+    </symbol>
+    <symbol id="avatar-wizard" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="24" fill="#f7d774"/>
+      <path fill="#c8552b" d="M13 25h22c1 9-4 17-11 20c-7-3-12-11-11-20z"/>
+      <path fill="#f3c9a5" d="M15 21h18v6c0 5-4 8-9 8s-9-3-9-8z"/>
+      <path fill="#c8552b" d="M24 30c3-2.5 7-1 9 1c-2 4-5 6-9 6s-7-2-9-6c2-2 6-3.5 9-1z"/>
+      <circle cx="19.5" cy="26" r="1.7" fill="#22252e"/><circle cx="28.5" cy="26" r="1.7" fill="#22252e"/>
+      <path fill="#157a7a" d="M14 21L27 3c1 3 4 4 7 4c-3 2-3 5-2 8l2 6z"/>
+      <ellipse cx="24" cy="21" rx="16" ry="3" fill="#0f5c5c"/>
+      <circle cx="24" cy="14" r="1.7" fill="#f7d774"/><circle cx="28.5" cy="10" r="1.2" fill="#f7d774"/>
+    </symbol>
+    <symbol id="avatar-witch" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="24" fill="#bfe3a8"/>
+      <path fill="#e0567f" d="M12 21h24c3 7 3 14 1 20c-8 4-18 4-26 0c-2-6-2-13 1-20z"/>
+      <path fill="#a8683f" d="M15.5 21h17v8c0 6-4 9.5-8.5 9.500S15.5 35 15.5 29z"/>
+      <circle cx="19.5" cy="28" r="1.8" fill="#22252e"/><circle cx="28.5" cy="28" r="1.8" fill="#22252e"/>
+      <path fill="none" stroke="#4d2612" stroke-width="1.5" stroke-linecap="round" d="M20.5 33c2 1.8 5 1.8 7 0"/>
+      <path fill="#4a3a8c" d="M14 21l6-13c-1-2-4-3-6-2c4-4 11-4 14 2l6 13z"/>
+      <path fill="#f39a1f" d="M15.6 17.500h16.800L34 21H14z"/>
+      <ellipse cx="24" cy="21.5" rx="17" ry="2.8" fill="#372a6e"/>
+    </symbol>
+    <symbol id="avatar-dragon" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="24" fill="#f9c6a0"/>
+      <path fill="#f2d16b" d="M15 17L10 5c5 1 9 5 10 10zM33 17l5-12c-5 1-9 5-10 10z"/>
+      <path fill="#8d3fae" d="M12 21L4 17c0 6 3 10 8 11zM36 21l8-4c0 6-3 10-8 11z"/>
+      <path fill="#8d3fae" d="M24 12c8 0 13 5 13 12c0 4-2 6-3 9c-1 5-5 9-10 9s-9-4-10-9c-1-3-3-5-3-9c0-7 5-12 13-12z"/>
+      <path fill="#f2d16b" d="M24 9l3 6-3 4-3-4z"/>
+      <ellipse cx="24" cy="34" rx="8.5" ry="6" fill="#b978d3"/>
+      <ellipse cx="18" cy="24" rx="3" ry="3.4" fill="#fff"/><ellipse cx="30" cy="24" rx="3" ry="3.4" fill="#fff"/>
+      <circle cx="18.5" cy="24.5" r="1.7" fill="#22252e"/><circle cx="29.5" cy="24.5" r="1.7" fill="#22252e"/>
+      <circle cx="21" cy="32" r="1.1" fill="#4d1a63"/><circle cx="27" cy="32" r="1.1" fill="#4d1a63"/>
+      <path fill="none" stroke="#4d1a63" stroke-width="1.4" stroke-linecap="round" d="M19.5 36c3 2 6 2 9 0"/>
+    </symbol>
+    <symbol id="avatar-unicorn" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="24" fill="#8c8fe8"/>
+      <path fill="#fff" d="M13 20l-1-10 8 5zM35 20l1-10-8 5z"/>
+      <path fill="#f7d774" d="M24 2l4 14h-8z"/>
+      <path fill="#fff" d="M24 13c7 0 11 5 11 11c0 4-2 6-2 10c0 5-4 8-9 8s-9-3-9-8c0-4-2-6-2-10c0-6 4-11 11-11z"/>
+      <path fill="#f08bb4" d="M24 12c-6-1-12 3-13 10c-1 5 0 9-3 13c5 0 8-4 8-9c0-6 3-9 8-10z"/>
+      <path fill="#69d0c5" d="M24 12c5-1 9 2 10 6c-4-2-7-2-10-1z"/>
+      <ellipse cx="24" cy="36" rx="7.5" ry="5" fill="#fbd3df"/>
+      <circle cx="19.5" cy="26" r="1.9" fill="#22252e"/><circle cx="29.5" cy="26" r="1.9" fill="#22252e"/>
+      <circle cx="21.5" cy="35" r=".9" fill="#a8527a"/><circle cx="26.5" cy="35" r=".9" fill="#a8527a"/>
+      <path fill="none" stroke="#a8527a" stroke-width="1.3" stroke-linecap="round" d="M21.5 38c1.5 1 3.5 1 5 0"/>
+    </symbol>
+    <symbol id="avatar-potion" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="24" fill="#f7b7c9"/>
+      <path fill="#eef7fb" d="M19 12h10v9c6 2 9 6 9 11c0 6-6 9-14 9s-14-3-14-9c0-5 3-9 9-11z"/>
+      <path fill="#22a094" d="M12 29c4-2 8 2 12 0s8-2 12 0c2 7-4 10-12 10s-14-3-12-10z"/>
+      <rect x="17" y="11" width="14" height="4" rx="2" fill="#a9c7d6"/><rect x="20" y="5" width="8" height="7" rx="1.5" fill="#a8683f"/>
+      <circle cx="19" cy="34" r="1.8" fill="#a5ece2"/><circle cx="27" cy="35.5" r="1.3" fill="#a5ece2"/><circle cx="25" cy="24" r="1.5" fill="#22a094"/>
+    </symbol>
+    <symbol id="avatar-cauldron" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="24" fill="#f5a04c"/>
+      <path stroke="#2b3142" stroke-width="4" stroke-linecap="round" d="M15 37l-2 5M33 37l2 5"/>
+      <circle cx="24" cy="29" r="13" fill="#3d4560"/>
+      <ellipse cx="24" cy="19" rx="14" ry="4" fill="#2b3142"/><ellipse cx="24" cy="18.5" rx="11" ry="2.6" fill="#a6e05a"/>
+      <circle cx="19" cy="14" r="3" fill="#a6e05a"/><circle cx="27" cy="11" r="2.2" fill="#a6e05a"/><circle cx="21" cy="7" r="1.5" fill="#a6e05a"/>
+      <path fill="none" stroke="#6d7799" stroke-width="2" stroke-linecap="round" d="M15 28c0 4 2 7 5 9"/>
+    </symbol>
+    <symbol id="avatar-crystal" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="24" fill="#33406b"/>
+      <path fill="#e0a83c" d="M14 34h20l4 8H10z"/>
+      <circle cx="24" cy="22" r="14.5" fill="#9bdcf2"/>
+      <path fill="#c79bea" d="M10 25c5-5 9 2 14-2s9-4 14 0c-1 8-7 13.5-14 13.500S11 33 10 25z"/>
+      <path fill="#fff" d="M24 14l1.7 4.300L30 20l-4.3 1.700L24 26l-1.7-4.300L18 20l4.3-1.700z"/>
+      <path fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" d="M14.5 18c1-3 3-5 5.5-6"/>
+    </symbol>
+    <symbol id="avatar-book" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="24" fill="#a9d8c0"/>
+      <path fill="#fff6df" d="M14 34h22v6H14z"/>
+      <path fill="#b03a5b" d="M14 8h22v27H15c-1.5 0-2 1-2 2s.5 2 2 2h21v3H15c-3 0-5-2-5-5V12c0-2.5 1.5-4 4-4z"/>
+      <path fill="#f7d774" d="M28 14a8 8 0 1 0 3 12a7 7 0 0 1-3-12z"/>
+      <circle cx="30.5" cy="18" r="1.3" fill="#f7d774"/>
+    </symbol>
+  </svg>
 
   <script type="module" src="js/app.js"></script>
 </body>

@@ -74,3 +74,40 @@ test("Each profile has its own progress", async ({ page }) => {
   await expect(page.locator("#learning-count")).toHaveText("1");
   await expectTotal(page, 10);
 });
+
+test("Changing the avatar of a profile", async ({ page }) => {
+  const avatar = page.locator("#profile-avatar");
+  await page.goto("./");
+  // The progress and the profiles of a version without avatars.
+  await page.evaluate(() => {
+    const list = [{ id: 1, name: "Luis" }, { id: 2, name: "Ana" }];
+    localStorage.setItem("flageeks-profiles", JSON.stringify({ current: 2, next: 3, list }));
+    localStorage.setItem("flageeks-levels-2", JSON.stringify({ ar: 3, es: 3, fr: 3 }));
+    localStorage.setItem("flageeks-points-2", "90");
+  });
+  await page.reload();
+  await expect(avatar).toHaveAttribute("href", "#avatar-person");
+
+  for (const [name, value] of [["Fox", "fox"], ["Owl", "owl"]]) {
+    await page.locator("#profile-button").click();
+    await page.locator("#profile-rename").click();
+    await expect(page.locator("#profiles-title")).toHaveText("Edit Ana");
+    await expect(page.locator("#profile-box")).toHaveValue("Ana");
+    await expect(page.locator("#avatar-options input")).toHaveCount(20);
+    await page.locator("#avatar-options").getByRole("radio", { name, exact: true }).check();
+    await page.locator("#profile-save").click();
+    await expect(page.locator("#profiles")).toBeHidden();
+    await expect(avatar).toHaveAttribute("href", `#avatar-${value}`);
+  }
+  await expect(page.locator("#profile-name")).toHaveText("Ana");
+  await expect(page.locator("#known-count")).toHaveText("3");
+  await expectTotal(page, 90);
+
+  await page.reload();
+  await expect(avatar).toHaveAttribute("href", "#avatar-owl");
+  // The drawing is there, and not only its address.
+  await expect.poll(() => avatar.evaluate((use) => use.getBoundingClientRect().width)).toBeGreaterThan(0);
+  await page.locator("#profile-button").click();
+  await expect(page.locator(".profile", { hasText: "Ana" }).locator("use")).toHaveAttribute("href", "#avatar-owl");
+  await expect(page.locator(".profile", { hasText: "Luis" }).locator("use")).toHaveAttribute("href", "#avatar-person");
+});

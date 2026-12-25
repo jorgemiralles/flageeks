@@ -52,10 +52,55 @@ Feature: Profiles for several people on the same device
     When I close the app and open it again
     Then the button on the home page says "Ana"
 
+  Scenario: Choosing an avatar for a new profile
+    Given I am on the home page
+    When I press the button of the profile, and then "Add a profile"
+    Then I see 20 avatars: the icon of a person, which is chosen, 11 animals, a wizard, a witch, a dragon, a unicorn, a potion, a cauldron, a crystal ball and a spell book
+    When I choose the fox, write "Ana" and press "Save"
+    Then the button on the home page shows the fox and "Ana"
+    When I press the button of the profile
+    Then I see the fox beside "Ana" in the window "Profiles"
+
+  Scenario: Changing the avatar of a profile
+    Given I use "Ana", with the fox, 3 known flags and 90 points
+    When I press "Ana" on the home page
+    And I press "Edit Ana"
+    Then I see the name "Ana", and the fox is chosen, marked with a thick border and a tick
+    When I choose the owl and press "Save"
+    Then the button on the home page shows the owl and "Ana"
+    And "Ana" still has 3 known flags and 90 points
+
+  Scenario: A profile without an avatar
+    Given I have the profile "Luis" from before the app had avatars
+    When I use "Luis"
+    Then the button on the home page shows the icon of a person and "Luis"
+    And "Luis" has the same flags and points as before
+
+  Scenario: Going back to the icon of a person
+    Given I use "Ana", with the fox
+    When I press "Edit Ana", choose the icon of a person and press "Save"
+    Then the button on the home page shows the icon of a person and "Ana"
+
+  Scenario: Two profiles can have the same avatar
+    Given there is a profile, "Ana", with the fox
+    When I add the profile "Luis" with the fox
+    Then the window "Profiles" shows the fox beside "Ana" and beside "Luis"
+
+  Scenario: The app remembers the avatar
+    Given I use "Ana", with the fox
+    When I close the app and open it again
+    Then the button on the home page shows the fox and "Ana"
+
+  Scenario: An avatar isn't changed until I save it
+    Given I use "Ana", with the fox
+    When I press "Edit Ana" and choose the owl
+    And I press the "Close" button
+    Then the button on the home page still shows the fox
+
   Scenario: Changing the name of a profile
     Given I use "Profile 1", with 12 known flags
     When I press "Profile 1" on the home page
-    And I press "Rename Profile 1"
+    And I press "Edit Profile 1"
     And I write "Luis" and press "Save"
     Then the button on the home page says "Luis"
     And I see "12 Known"
@@ -107,7 +152,7 @@ Feature: Profiles for several people on the same device
     And I open the link
     Then I see the text "The progress of Luis will be replaced."
     When I press "Restore"
-    Then "Luis" has the flags and the points of the link
+    Then "Luis" has the flags and the points of the link, and keeps its name and its avatar
     And "Ana" doesn't change
 
   Scenario: The app is open twice
@@ -120,7 +165,8 @@ Feature: Profiles for several people on the same device
   Scenario: The profiles work without a connection
     Given the app has finished saving its files
     When I lose the connection and open the app
-    Then I can add a profile and change to another one
+    Then I can add a profile with an avatar and change to another one
+    And I see the avatars of all the profiles
 
   Scenario: The profiles work when nothing can be saved
     Given my browser does not allow the app to save data
@@ -133,7 +179,9 @@ Feature: Profiles for several people on the same device
     When I open the home page
     Then the button in the corner says "Perfil 1"
     When I press it
-    Then I see the title "Perfiles", and "Añadir un perfil" and "Cambiar el nombre de Perfil 1"
+    Then I see the title "Perfiles", and "Añadir un perfil" and "Editar Perfil 1"
+    When I press "Editar Perfil 1"
+    Then I see "Avatar" and "Nombre", and a screen reader calls the fox "Zorro"
 
   Scenario: The profiles work with the keyboard and with a screen reader
     Given I am on the home page
@@ -144,9 +192,24 @@ Feature: Profiles for several people on the same device
     When I press the Escape key
     Then the focus is on the button of the profile
 
+  Scenario: The avatars work with the keyboard and with a screen reader
+    Given I use "Ana", with the fox
+    When I press "Edit Ana"
+    Then the focus is on the fox, and a screen reader says "Avatar" and "Fox"
+    When I press the right arrow key
+    Then the cat is chosen
+    When I press Enter
+    Then the window closes, and the button on the home page shows the cat
+
+  Scenario: The avatars follow the theme
+    Given I use the "Dark" theme
+    When I press "Add a profile"
+    Then I can tell every avatar from the background, and see which one is chosen
+
   Scenario: The profiles fit on a small phone
     Given the app is on a phone 320 pixels wide, and my profile has a name of 20 characters
     When I open the home page
     Then the button of the profile doesn't touch the menu button
     And it doesn't cover the title "Flageeks", even on a phone 568 pixels high
     And neither the page nor the window scrolls sideways
+    And each avatar that I can choose is at least 44 pixels wide and high

@@ -3,6 +3,12 @@ import { getTexts } from "./language.js";
 const STORAGE_KEY = "flageeks-profiles";
 const FIRST_ID = 1; // The progress from before the profiles. It keeps the storage keys that it had.
 
+/** The drawings at the end of index.html, in the order in which they are shown. The first one is for who hasn't chosen. */
+export const AVATARS = [
+  "person", "fox", "cat", "panda", "lion", "koala", "frog", "penguin", "owl", "rabbit",
+  "elephant", "octopus", "wizard", "witch", "dragon", "unicorn", "potion", "cauldron", "crystal", "book",
+];
+
 let list = [{ id: FIRST_ID, name: "" }];
 let next = FIRST_ID + 1; // The id of the next new profile. An id is never used again.
 let currentId = FIRST_ID; // Each tab has its own.
@@ -42,6 +48,12 @@ export function getName(id = currentId) {
   return list.find((profile) => profile.id === id)?.name || getTexts().firstProfile;
 }
 
+/** Returns the avatar of a profile, by default the one in use. A newer version can have saved one that isn't here. */
+export function getAvatar(id = currentId) {
+  const avatar = list.find((profile) => profile.id === id)?.avatar;
+  return AVATARS.includes(avatar) ? avatar : AVATARS[0];
+}
+
 /** Returns the storage key of the data of a profile. */
 export const keyOf = (key, id) => (id === FIRST_ID ? key : `${key}-${id}`);
 
@@ -53,18 +65,18 @@ export function useProfile(id) {
 }
 
 /** Adds a profile and uses it. */
-export function addProfile(name) {
+export function addProfile(name, avatar) {
   loadProfiles();
   currentId = next;
   next += 1;
-  list = [...list, { id: currentId, name }];
+  list = [...list, { id: currentId, name, avatar }];
   saveProfiles();
 }
 
-/** Changes the name of the profile in use. */
-export function renameProfile(name) {
+/** Changes the name and the avatar of the profile in use. */
+export function editProfile(name, avatar) {
   loadProfiles();
-  list = list.map((profile) => (profile.id === currentId ? { ...profile, name } : profile));
+  list = list.map((profile) => (profile.id === currentId ? { ...profile, name, avatar } : profile));
   saveProfiles();
 }
 

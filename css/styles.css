@@ -154,7 +154,7 @@ select:focus-visible {
   gap: 0.5rem;
   max-width: min(20rem, 100% - 2rem - 44px - 0.75rem);
   height: 44px;
-  padding: 0 1rem 0 0.75rem;
+  padding: 0 1rem 0 6px;
   border-radius: 999px;
   background: var(--surface);
   color: var(--text);
@@ -162,10 +162,10 @@ select:focus-visible {
   box-shadow: 0 2px 6px var(--shadow);
 }
 
-#profile-button svg {
+#profile-button .avatar {
   flex: none;
-  width: 24px;
-  height: 24px;
+  width: 32px;
+  height: 32px;
 }
 
 #profile-name {
@@ -1396,10 +1396,13 @@ html:has(#search[open], #level[open]) {
 }
 
 .profile {
+  position: relative;
   display: grid;
-  grid-template-columns: 1.25rem 1fr;
+  grid-template-columns: 40px 1fr;
+  column-gap: 0.75rem;
+  align-items: center;
   width: 100%;
-  padding: 0.5rem 1rem;
+  padding: 0.5rem 0.75rem;
   border: 2px solid var(--border);
   border-radius: 0.75rem;
   background: var(--surface);
@@ -1415,10 +1418,31 @@ html:has(#search[open], #level[open]) {
   border-color: var(--right);
 }
 
-.profile[aria-pressed="true"]::before {
+/* The tick of the profile in use and of the chosen avatar */
+.profile[aria-pressed="true"]::before,
+.avatar-option:has(:checked)::before {
   content: "✓" / "";
-  color: var(--right);
-  font-weight: 600;
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--right);
+  color: var(--on-right);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.profile[aria-pressed="true"]::before {
+  top: calc(50% - 26px);
+  left: 40px;
+}
+
+.profile .avatar {
+  grid-row: 1 / 3;
+  width: 40px;
+  height: 40px;
 }
 
 .profile strong,
@@ -1429,6 +1453,66 @@ html:has(#search[open], #level[open]) {
 .profile span {
   color: var(--muted);
   font-size: 0.875rem;
+}
+
+#avatar-options {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.25rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+#avatar-options legend {
+  margin-bottom: 0.25rem;
+  padding: 0;
+  color: var(--muted);
+}
+
+.window .avatar-option {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 1px;
+  border: 3px solid transparent;
+  border-radius: 0.75rem;
+  color: var(--text);
+}
+
+.avatar-option:hover {
+  background: var(--bg);
+}
+
+.window .avatar-option:has(:checked) {
+  border-color: var(--right);
+}
+
+.avatar-option:has(:checked)::before {
+  top: -6px;
+  right: -6px;
+}
+
+.avatar-option:has(:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.avatar-option .avatar {
+  width: 38px;
+  height: 38px;
+}
+
+/* The radio button covers its avatar, without being seen. */
+.window .avatar-option input {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
 }
 
 #profile-add,
