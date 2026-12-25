@@ -3,6 +3,14 @@
 // Only data, without imports: js/version.js loads the published copy again to look for a new version.
 export const VERSIONS = [
   {
+    version: "0.27.2",
+    date: "2026-12-25",
+    news: {
+      en: ["Clearer names for the two types of quiz: Name the country and Find the flag"],
+      es: ["Nombres más claros para los dos tipos de test: Nombra el país y Encuentra la bandera"],
+    },
+  },
+  {
     version: "0.27.1",
     date: "2026-12-25",
     news: {
