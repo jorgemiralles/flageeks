@@ -11,7 +11,7 @@ Several people can use the app on the same device, each with a **profile**: a na
 - A **button** in the top left corner of the home screen shows the avatar and the name of the profile in use.
 - It opens the **Profiles window**, to change to another profile, add one, or edit or delete the one in use.
 - The progress from before this feature is the first profile, called "Profile 1" until it gets a name.
-- An **avatar** is one of 20 drawings that come with the app: the icon of a person, which is the one of a profile that hasn't chosen, 11 animals, 4 magic characters and 4 magic objects. Two profiles can have the same one.
+- An **avatar** is one of 25 drawings that come with the app: the icon of a person, which is the one of a profile that hasn't chosen, 11 animals, 9 magic characters, of which 6 are wizards, and 4 magic objects. Two profiles can have the same one.
 
 The app opens with the last profile used, without asking.
 
@@ -35,7 +35,7 @@ Accounts, passwords, profiles that go from one device to another by themselves, 
 
 ### The drawings (`index.html`)
 
-A hidden `<svg>` at the end of the page has a `<symbol>` for each avatar, with a `viewBox` of `0 0 48 48` and the id `avatar-<name>`. The names are `person`, `fox`, `cat`, `panda`, `lion`, `koala`, `frog`, `penguin`, `owl`, `rabbit`, `elephant`, `octopus`, `wizard`, `witch`, `dragon`, `unicorn`, `potion`, `cauldron`, `crystal` and `book`. They were drawn for this app, so they need no licence. The magic ones are original designs, not the characters or the objects of a book or a film, because the app is public.
+A hidden `<svg>` at the end of the page has a `<symbol>` for each avatar, with a `viewBox` of `0 0 48 48` and the id `avatar-<name>`. The names are `person`, `fox`, `cat`, `panda`, `lion`, `koala`, `frog`, `penguin`, `owl`, `rabbit`, `elephant`, `octopus`, `wizard`, `wizard-red`, `wizard-purple`, `wizard-orange`, `wizard-green`, `wizard-pink`, `witch`, `dragon`, `unicorn`, `potion`, `cauldron`, `crystal` and `book`. They were drawn for this app, so they need no licence. The magic ones are original designs, not the characters or the objects of a book or a film, because the app is public. The six wizards have the same hat, brim and face, and differ in the colours, the pattern of the hat and the shape of the beard.
 
 - Each drawing, except the person, is on a disc of its own colour, so it looks the same in both themes. The colours are in the drawings, as in the flags. The person uses `currentColor`.
 - The page shows them with `<use href="#avatar-fox">`. They aren't in a file of their own, because on the first visit it would wait for the flags and the maps that are being saved, and the avatars would be blank for seconds.
@@ -83,6 +83,11 @@ The title is that of the step: "Profiles", "Add a profile", "Edit Ana" or "Delet
 | `avatars.elephant` | Elephant | Elefante |
 | `avatars.octopus` | Octopus | Pulpo |
 | `avatars.wizard` | Wizard | Mago |
+| `avatars["wizard-red"]` | Wizard with a red hat | Mago con sombrero rojo |
+| `avatars["wizard-purple"]` | Wizard with a purple hat | Mago con sombrero morado |
+| `avatars["wizard-orange"]` | Wizard with an orange hat | Mago con sombrero naranja |
+| `avatars["wizard-green"]` | Wizard with a green hat | Mago con sombrero verde |
+| `avatars["wizard-pink"]` | Wizard with a pink hat | Mago con sombrero rosa |
 | `avatars.witch` | Witch | Bruja |
 | `avatars.dragon` | Dragon | Dragón |
 | `avatars.unicorn` | Unicorn | Unicornio |
@@ -159,6 +164,7 @@ A name and a figure are written with `textContent`, like everything else.
 | A profile without an avatar | `getAvatar()` |
 | Going back to the icon of a person | `person` in `AVATARS` |
 | Two profiles can have the same avatar | `checkName()` looks only at the names |
+| Each wizard is different | a `<symbol>` for each one |
 | The app remembers the avatar | `avatar` in `flageeks-profiles` |
 | An avatar isn't changed until I save it | only `saveProfile()` changes the profile |
 | Changing the name of a profile | `editProfile()` |

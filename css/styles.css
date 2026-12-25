@@ -1500,7 +1500,7 @@ html:has(#search[open], #level[open]) {
 #avatar-options {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 0.25rem;
+  gap: 0.125rem 0.25rem; /* Any taller, and the window would scroll on a phone 568 pixels high. */
   min-width: 0;
   margin: 0;
   padding: 0;
