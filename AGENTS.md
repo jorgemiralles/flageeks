@@ -11,7 +11,7 @@ Flageeks: a web app to learn the flags of the world.
 - The app is always served over HTTP(S). Opening `index.html` from disk (`file://`) is **not** supported.
 - Use **native ES modules**: one entry point, `<script type="module" src="js/app.js">`, which imports everything else. Write imports with `./` and the `.js` extension (`import { COUNTRIES } from "./countries.js"`), because browsers don't resolve bare names. Only two scripts are outside the modules: the small inline one in the `<head>` of `index.html`, which applies the saved theme and language before the first paint, and the service worker, `sw.js`.
 - The app works offline. When you add, rename or remove a stylesheet or a module, update `APP_FILES` in `sw.js` and `APP_FILE_COUNT` in `tests/pwa.spec.js`. Flags and maps need no change: `js/pwa.js` saves those of every country in `COUNTRIES`, and the photos of their leaders and famous people. When you add a photo, update `PHOTO_COUNT` in `tests/pwa.spec.js`.
-- Opening the app gives the saved version: only the **Update** button installs a new one (`specs/pwa/spec.md`). The browser installs a changed `sw.js` by itself, so a new worker must also work with the older versions of the app that people still have.
+- Opening the app gives the saved version at once. Then the app downloads a newer one by itself, and opens it on the home screen (`specs/update/spec.md`). The browser installs a changed `sw.js` by itself, so a new worker must also work with the older versions of the app that people still have.
 - Keep data in JS modules that export constants. They load with the module graph, so no `fetch` or async loading is needed.
 - Target the latest Chrome, Edge, Firefox and Safari, on desktop and mobile.
 
@@ -157,7 +157,7 @@ npx playwright test --ui         # run and debug tests in a window
 
 - Test **only the most important scenarios**: one per `.feature` file, its main path, or two when a second one protects something that breaks easily. Name each test after its scenario, with the same steps and values. A Scenario Outline is one test, with a `test.step()` per example. The other scenarios are checked by hand, as in the new feature workflow. `specs/europe/europe.feature`, `specs/americas/americas.feature`, `specs/africa/africa.feature`, `specs/asia/asia.feature` and `specs/oceania/oceania.feature` have no test file: don't add tests for each new country.
 - WebKit, the engine of Safari, runs only the tests of offline use, updates and Learn (`testMatch` in `playwright.config.js`), as an iPhone. On Linux it needs system libraries: `npx playwright install --with-deps webkit`.
-- WebKit in Playwright isn't Safari on an iPhone. After a change to `sw.js`, `js/pwa.js` or `js/version.js`, check by hand on a real iPhone, in Safari and in the app on the home screen, that the app opens in airplane mode and that **Update** installs the new version.
+- WebKit in Playwright isn't Safari on an iPhone. After a change to `sw.js`, `js/pwa.js` or `js/version.js`, check by hand on a real iPhone, in Safari and in the app on the home screen, that the app opens in airplane mode and that a new version is installed by itself and with **Check for updates**.
 - To test a lost connection or another version of a file, use `siteTest` from `tests/helpers.js`, which gives the test a server of its own (`site.stop()`, `site.answer()`). Don't use `context.route()` or `context.setOffline()` for this: only in Chromium do they reach the requests of the service worker.
 - Find elements by their ids. Write expected values out instead of importing them from `js/`, so wrong data makes a test fail.
 - `tests/countries.spec.js` has no story: it checks the data and the files of every country at once, without opening their cards. A missing, broken or left over flag, map or photo makes it fail. The other tests visit only a few countries, and never all of them.
@@ -230,10 +230,10 @@ The home screen shows the version of the app and the date it was published. The 
 2. Commit it on its own: `chore(release): version 0.3.0`.
 3. Run `node tools/publish.js`, as in "Merge". It merges the branch into `main`, runs all the tests on the result, pushes it, waits until the site shows the new version and date, and tags the merge commit. The message of the tag has the English texts of `news`.
 
-**News:** the home screen offers a new version by itself only when it has `news`. Without it, people get the version only if they press **Check for updates**, or when a later version has news. So:
+**News:** the app installs every version by itself, **Check for updates** finds every version, and **What's new** lists only those with `news`. So:
 
 - **A fix that people need always has a line in `news`,** even if most of them would not notice the problem: an error, wrong data or security. For example, "The capital of a country was wrong, and is now correct".
-- **Leave `news` out** only when nothing changes for the people who use the app, such as a version with only tests, documentation or tools. For example, `0.24.1` only added the script that publishes a version. Then the app shows no message and doesn't list the version.
+- **Leave `news` out** only when nothing changes for the people who use the app, such as a version with only tests, documentation or tools. For example, `0.24.1` only added the script that publishes a version. Then the app doesn't list the version.
 
 **Tags:** always annotated (`-a`), and only on commits of `main` that are published. The script makes them: don't make them by hand. Never move, reuse or delete a tag that is pushed: if a version is wrong, fix it and publish the next PATCH.
 
