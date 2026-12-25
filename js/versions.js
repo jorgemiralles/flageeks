@@ -3,6 +3,14 @@
 // Only data, without imports: js/version.js loads the published copy again to look for a new version.
 export const VERSIONS = [
   {
+    version: "0.27.1",
+    date: "2026-12-25",
+    news: {
+      en: ["The buttons on the home page no longer move when a message about an update appears"],
+      es: ["Los botones de la página de inicio ya no se mueven cuando aparece un mensaje sobre una actualización"],
+    },
+  },
+  {
     version: "0.27.0",
     date: "2026-12-25",
     news: {
