@@ -189,9 +189,21 @@ Several Claude Code sessions can work on this repo at the same time. Each one th
 
 1. Commit it, push the branch with `git push -u origin <branch>`, and open the pull request with `gh pr create --base main --title "<title>" --body-file <file>`, with the file in a temporary folder outside the repo.
    - **Title:** like a commit message, for example `feat(quiz): choose the continent of the flags`.
-   - **Body:** what changes for the people who use the app, how it was tested, and what wasn't checked. Add `Closes #<number>` if there is an issue. Pull requests are public, so leave out private data.
+   - **Body:** the first line is always the link to the issue that is being worked on: `- Closes #<number>`. As an item of a list, GitHub shows it with the title of the issue. Leave it out only when the work has no issue. Then write what changes for the people who use the app, how it was tested, and what wasn't checked. Pull requests are public, so leave out private data.
+   - **Screenshots:** they go on the issue, as in "Screenshots on the issue" below.
 2. Wait for the tests with `gh pr checks <number> --watch`. If they fail, correct the problem on the branch and push it again.
 3. Give the user the link and the result of the tests, and wait for their review. Make the changes they ask for as new commits on the same branch.
+
+**Screenshots on the issue:** when the work changes something that people can see, always add its screenshots to the issue, in a comment, without asking. Do it when the user has to review a design, and again with the finished app, before opening the pull request. Run this from the worktree, with the pictures and the text in a temporary folder outside the repo:
+
+```
+gh issue comment <number> --body-file <folder>/comment.md --attach <folder>/home.png --attach <folder>/window.png
+```
+
+- In the text, say whether the pictures are of a prototype or of the finished app, and place each one with a description: `![Home page with the profile button](./home.png)`. `gh` uploads the files and changes the paths.
+- When the design changes, add a new comment with the new pictures, and leave the previous ones.
+- Issues are public: use made-up names and progress, never those of a real person.
+- Check that the comment shows the pictures. If they can't be uploaded, tell the user. Never commit them to the repo instead.
 
 Never use the merge button of GitHub or `gh pr merge`: they publish the site without the checks and the tag of `tools/publish.js`. That script merges the branch itself, and GitHub then marks the pull request as merged.
 
