@@ -3,6 +3,14 @@
 // Only data, without imports: js/version.js loads the published copy again to look for a new version.
 export const VERSIONS = [
   {
+    version: "0.28.0",
+    date: "2026-12-25",
+    news: {
+      en: ["Avatars: choose a drawing for each profile, such as an animal, a dragon or a wizard"],
+      es: ["Avatares: elige un dibujo para cada perfil, como un animal, un dragón o un mago"],
+    },
+  },
+  {
     version: "0.27.2",
     date: "2026-12-25",
     news: {

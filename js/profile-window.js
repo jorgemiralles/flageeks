@@ -1,28 +1,36 @@
 import { getLanguage, getTexts } from "./language.js";
 import { getTotal, removeTotal } from "./points.js";
 import {
-  addProfile, checkName, getName, getProfileId, getProfiles, onProfilesChange, removeProfile, renameProfile, useProfile,
+  addProfile, AVATARS, checkName, editProfile, getAvatar, getName, getProfileId, getProfiles, onProfilesChange,
+  removeProfile, useProfile,
 } from "./profiles.js";
 import { countFlags, getLevels, removeLevels } from "./progress.js";
 
+const SVG = "http://www.w3.org/2000/svg";
+
 const button = document.getElementById("profile-button");
+const buttonAvatar = document.getElementById("profile-avatar");
 const buttonName = document.getElementById("profile-name");
 const dialog = document.getElementById("profiles");
 const title = document.getElementById("profiles-title");
 const choice = document.getElementById("profiles-choice");
 const profilesList = document.getElementById("profiles-list");
-const renameButton = document.getElementById("profile-rename");
+const editButton = document.getElementById("profile-rename");
 const deleteButton = document.getElementById("profile-delete");
 const form = document.getElementById("profile-form");
+const avatarOptions = document.getElementById("avatar-options");
 const box = document.getElementById("profile-box");
 const error = document.getElementById("profile-error");
 const check = document.getElementById("profile-check");
 
-let isNew = false; // Whether the form adds a profile or renames the one in use.
+let isNew = false; // Whether the form adds a profile or edits the one in use.
 let startAgain = () => {};
+
+const addressOf = (avatar) => `#avatar-${avatar}`;
 
 /** Shows the profile in use on the home screen. */
 export function showProfile() {
+  buttonAvatar.setAttribute("href", addressOf(getAvatar()));
   buttonName.textContent = getName();
   button.setAttribute("aria-label", getTexts().profileInUse(getName()));
 }
@@ -41,6 +49,30 @@ function showStep(step, text, focused) {
   focused.focus();
 }
 
+/** Returns the drawing of an avatar. Screen readers get a text from the element that holds it. */
+function createAvatar(avatar) {
+  const svg = document.createElementNS(SVG, "svg");
+  svg.setAttribute("class", "avatar");
+  svg.setAttribute("aria-hidden", "true");
+  const use = document.createElementNS(SVG, "use");
+  use.setAttribute("href", addressOf(avatar));
+  svg.append(use);
+  return svg;
+}
+
+function createAvatarOption(avatar, isChosen) {
+  const option = document.createElement("label");
+  option.className = "avatar-option";
+  const radio = document.createElement("input");
+  radio.type = "radio";
+  radio.name = "avatar";
+  radio.value = avatar;
+  radio.checked = isChosen;
+  radio.setAttribute("aria-label", getTexts().avatars[avatar]);
+  option.append(radio, createAvatar(avatar));
+  return option;
+}
+
 function createProfile({ id }) {
   const item = document.createElement("li");
   const option = document.createElement("button");
@@ -55,7 +87,7 @@ function createProfile({ id }) {
   name.textContent = getName(id);
   const progress = document.createElement("span");
   progress.textContent = describeProgress(id);
-  option.append(name, " ", progress);
+  option.append(createAvatar(getAvatar(id)), name, " ", progress);
   item.append(option);
   return item;
 }
@@ -64,7 +96,7 @@ function openProfiles() {
   const texts = getTexts();
   const profiles = getProfiles();
   profilesList.replaceChildren(...profiles.map(createProfile));
-  renameButton.textContent = texts.renameProfile(getName());
+  editButton.textContent = texts.editProfile(getName());
   deleteButton.textContent = texts.deleteProfile(getName());
   deleteButton.hidden = profiles.length === 1;
   showStep(choice, texts.profiles, profilesList.querySelector("[aria-pressed=true]"));
@@ -73,10 +105,13 @@ function openProfiles() {
 function openForm(isAdding) {
   const texts = getTexts();
   isNew = isAdding;
+  const chosen = isNew ? AVATARS[0] : getAvatar();
+  avatarOptions.querySelectorAll(".avatar-option").forEach((option) => option.remove());
+  avatarOptions.append(...AVATARS.map((avatar) => createAvatarOption(avatar, avatar === chosen)));
   box.value = isNew ? "" : getName();
   error.textContent = "";
-  showStep(form, isNew ? texts.addProfile : texts.renameProfile(getName()), box);
-  box.select();
+  // Not the name: the keyboard of a phone would cover the avatars.
+  showStep(form, isNew ? texts.addProfile : texts.editProfile(getName()), avatarOptions.querySelector(":checked"));
 }
 
 function openCheck() {
@@ -93,7 +128,7 @@ function finish() {
   startAgain();
 }
 
-function saveName(event) {
+function saveProfile(event) {
   event.preventDefault();
   const name = box.value.trim().replace(/\s+/g, " ");
   const problem = checkName(name, isNew ? undefined : getProfileId());
@@ -102,11 +137,12 @@ function saveName(event) {
     box.focus();
     return;
   }
+  const avatar = form.elements.avatar.value;
   if (isNew) {
-    addProfile(name);
+    addProfile(name, avatar);
     finish();
   } else {
-    renameProfile(name);
+    editProfile(name, avatar);
     dialog.close();
     showProfile();
   }
@@ -137,9 +173,9 @@ export function onProfile(start) {
 
 button.addEventListener("click", openProfiles);
 document.getElementById("profile-add").addEventListener("click", () => openForm(true));
-renameButton.addEventListener("click", () => openForm(false));
+editButton.addEventListener("click", () => openForm(false));
 deleteButton.addEventListener("click", openCheck);
-form.addEventListener("submit", saveName);
+form.addEventListener("submit", saveProfile);
 document.getElementById("profile-delete-confirm").addEventListener("click", deleteProfile);
 dialog.querySelector(".window-close").addEventListener("click", () => dialog.close());
 // The contents cover the whole dialog, so a click on the dialog itself is on the backdrop.
