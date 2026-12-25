@@ -11,7 +11,7 @@ This feature turns the app into a progressive web app:
 - A **web app manifest** and **icons**, so browsers can install it and open it in its own window.
 - A **service worker** that keeps a copy of the app's files, so it opens without a connection.
 - All flags and maps are saved on the first visit, including those not seen yet.
-- Once it is saved, the app keeps its version until the person presses **Update**. Opening it, with or without a connection, always gives the saved version. This is the same in the installed app and in a browser tab, because both use the same worker. The message and the button are in [`specs/update/spec.md`](../update/spec.md).
+- Opening the app, with or without a connection, always gives the saved version at once. With a connection, the app then downloads a newer one by itself and opens it. This is the same in the installed app and in a browser tab, because both use the same worker. When it does so is in [`specs/update/spec.md`](../update/spec.md).
 
 The screens don't change.
 
@@ -74,7 +74,7 @@ There are two caches. Cache storage is shared by every site on `jorgemiralles.gi
 
 | Cache | Contents |
 |---|---|
-| `flageeks-app` | `APP_FILES`, all of the same version. Only the first visit and **Update** write to it. |
+| `flageeks-app` | `APP_FILES`, all of the same version. Only the first visit and an update write to it. |
 | `flageeks` | The flags, maps and photos. |
 
 Up to version 0.20.0 everything was in `flageeks`. The first worker with two caches finds `flageeks-app` empty, so it saves the latest version there, and removes the old app files from `flageeks` when it becomes active. Until then, the old worker still updates the app each time it opens.
@@ -115,7 +115,7 @@ Asking the network first made people wait for flags that were already on their d
 
 Photos still ask the network first. The photo of a leader keeps its file name when the leader changes, so the saved copy could show the previous person next to the name of the new one after an update.
 
-**Update** doesn't touch the pictures: there are more than a thousand, and downloading them again with each version would use too much data. So a corrected flag, map or photo can be seen before the update.
+An update doesn't touch the pictures: there are more than a thousand, and downloading them again with each version would use too much data. So a corrected flag, map or photo can be seen before the update.
 
 If the browser has no service workers, or blocks them or the cache, the error is ignored: the app works as before, only with a connection.
 
@@ -130,7 +130,7 @@ If the browser has no service workers, or blocks them or the cache, the error is
 | Saved flags don't wait for a slow connection | `showSavedFirst()` |
 | A corrected flag is shown the next time | `updateCopy()` |
 | The first flags don't wait for all the maps and photos | `saveInTurns()` |
-| Opening the app doesn't change its version | `findAppFile()` gives the saved copy; `install()` leaves a saved version as it is |
+| Opening the app never waits for a new version | `findAppFile()` gives the saved copy; `install()` leaves a saved version as it is; `js/version.js` updates it afterwards |
 | The files of two versions are never mixed | `cache: "no-cache"` in `saveAppFiles()`; `findAppFile()` |
 | The connection fails while the app updates | `cache.addAll()` saves all the files or none |
 | The app works when its files cannot be saved | errors ignored in `js/pwa.js` |

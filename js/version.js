@@ -9,6 +9,8 @@ const TIMER = 30 * SECOND; // Also the wait after a failed request.
 const LONGEST_REQUEST = 10 * SECOND;
 const LONGEST_UPDATE = MINUTE;
 
+const APP_CACHE = "flageeks-app"; // The same as in sw.js.
+
 const [current] = VERSIONS;
 
 // The date has no time, so it is midnight UTC: another time zone could show the day before.
@@ -28,27 +30,26 @@ const list = document.getElementById("news-list");
 let newer = []; // The published versions that are newer than the open one, from the newest.
 let lastLook = Date.now();
 let failed = false; // The last request failed, so the app looks again soon.
-let asked = false; // "Check for updates" has been pressed, so versions without news are offered too.
 let message = ""; // The key of the text that answers "Check for updates", or nothing.
-let updating = ""; // "updating" or "updateFailed" after "Update" is pressed, or nothing.
+let update = ""; // The key of the text about the new version: "updating", "updateFailed" or "versionReady", or nothing.
+let saved = false; // The new version is saved, and waits until it can be opened.
 
 const formatDate = (date) => FORMATS[getLanguage()].format(new Date(date));
 
 function renderVersion() {
   const texts = getTexts();
   versionText.textContent = texts.version(current.version, formatDate(current.date));
-  const ready = message !== "checking" && newer.some(({ news }) => news || asked);
-  updateText.textContent = updating ? texts[updating] : ready ? texts.versionReady(newer[0].version) : (texts[message] ?? "");
+  updateText.textContent = update === "versionReady" ? texts.versionReady(newer[0].version) : (texts[update || message] ?? "");
   updateText.hidden = !updateText.textContent;
-  updateButton.hidden = !ready && !updating;
+  updateButton.hidden = update !== "updateFailed" && update !== "versionReady";
 }
 
 /** Fails when the time for a request has passed. */
 const stopWaiting = (time) =>
   new Promise((_, reject) => setTimeout(() => reject(new Error("No answer")), time));
 
-/** Loads the published versions and compares them with the open one. */
-async function findUpdate() {
+/** Loads the published versions and compares them with the open one. A newer one is installed, or only offered. */
+async function findUpdate(install = true) {
   try {
     // With another address each time, because the browser never loads the same module twice.
     const { VERSIONS: published } = await Promise.race([
@@ -60,21 +61,25 @@ async function findUpdate() {
     message = "";
     // If the open version isn't in the list, nothing is newer.
     newer = published.slice(0, Math.max(0, published.findIndex(({ version }) => version === current.version)));
+    if (update !== "updating") {
+      update = newer.length > 0 ? "versionReady" : "";
+      if (install && update) updateNow();
+    }
     renderVersion();
   } catch {
     failed = true; // There is no connection, which is common when a phone has just woken up.
   }
 }
 
-/** Looks for a new version at once, and always says what it found. */
+/** Looks for a new version at once, and offers it with the button or says that there is none. */
 async function checkNow() {
-  if (message === "checking" || updating === "updating") return;
-  asked = true;
-  updating = "";
+  if (message === "checking" || update === "updating") return;
+  update = "";
   message = "checking";
   renderVersion();
-  await findUpdate();
-  message = failed ? "checkFailed" : "latest"; // A newer version is shown instead of these.
+  await findUpdate(false);
+  if (failed) message = "checkFailed";
+  else if (newer.length === 0) message = "latest";
   renderVersion();
 }
 
@@ -95,28 +100,37 @@ async function downloadUpdate(registration) {
   await registration.update();
   const worker = registration.installing ?? registration.waiting ?? registration.active;
   await waitForWorker(worker);
-  const saved = await new Promise((resolve) => {
+  const done = await new Promise((resolve) => {
     const { port1, port2 } = new MessageChannel();
     port1.onmessage = ({ data }) => resolve(data);
     worker.postMessage("update", [port2]);
   });
-  if (!saved) throw new Error("Not saved");
+  if (!done) throw new Error("Not saved");
+  // Just after a deployment, GitHub can still give the old files. Opening them would update again, without end.
+  const versions = await caches.open(APP_CACHE).then((cache) => cache.match("js/versions.js"));
+  if (!(await versions.text()).includes(`"${newer[0].version}"`)) throw new Error("Old files");
 }
 
-/** Downloads the new version and opens it. */
-async function updateNow() {
-  if (updating === "updating") return;
-  updating = "updating";
+/** Opens the saved version, but only from the home screen: loading the page would end a quiz or close a window. */
+function openUpdate() {
+  if (saved && !footer.hidden && !document.querySelector("dialog[open]")) location.reload();
+}
+
+/** Downloads the new version, and opens it as soon as it interrupts nothing. */
+async function updateNow(pressed = false) {
+  if (update === "updating") return;
+  update = "updating";
   renderVersion();
   try {
-    // Without a worker nothing is saved, so loading the page again is enough.
     const registration = await navigator.serviceWorker?.getRegistration().catch(() => undefined);
-    if (registration) await Promise.race([downloadUpdate(registration), stopWaiting(LONGEST_UPDATE)]);
-    updating = "";
-    // Loading the page would end a quiz. The new version is saved, so it opens the next time.
-    if (!footer.hidden) location.reload();
+    if (registration) {
+      await Promise.race([downloadUpdate(registration), stopWaiting(LONGEST_UPDATE)]);
+      saved = true;
+      openUpdate();
+    } else if (pressed) location.reload(); // Nothing is saved without a worker, so loading the page is enough.
+    else update = "versionReady"; // Loading it without being asked could happen again and again.
   } catch {
-    updating = "updateFailed";
+    update = "updateFailed"; // The next look tries again.
   }
   renderVersion();
 }
@@ -161,7 +175,9 @@ setInterval(() => {
 }, TIMER);
 
 checkButton.addEventListener("click", checkNow);
-updateButton.addEventListener("click", updateNow);
+updateButton.addEventListener("click", () => updateNow(true));
+new MutationObserver(openUpdate).observe(footer, { attributeFilter: ["hidden"] }); // The home screen is shown again.
+document.addEventListener("close", openUpdate, true); // A dialog is closed. This event doesn't bubble.
 newsButton.addEventListener("click", () => {
   renderNews();
   dialog.showModal();

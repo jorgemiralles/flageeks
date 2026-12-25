@@ -62,26 +62,25 @@ Feature: Install the app and use it offline
     When I start a quiz
     Then I see the flag of each question before all the maps and photos are saved
 
-  Scenario: Opening the app doesn't change its version
+  Scenario: Opening the app never waits for a new version
     Given I have opened the home page before
     And a new version of the app has been published since then
-    When I open the home page with a connection
-    Then I see the version that I had before
-    When I close the app and open it again
-    Then I still see the version that I had before
+    When I open the home page with a slow connection
+    Then I see at once the version that I had before
+    And I see the new version when it has been downloaded
 
   Scenario: The files of two versions are never mixed
     Given I have opened the home page less than 10 minutes ago
     And a new version of the app has been published since then
     When I open the home page with a connection
     Then I see the texts, the styles and the buttons of the version that I had before
-    When I press the "Update" button
+    When the app has updated
     Then I see the texts, the styles and the buttons of the new version
 
   Scenario: The connection fails while the app updates
     Given I have opened the home page before
     And a new version of the app has been published since then
-    When I press the "Update" button and the connection fails for only some of the files
+    When the app updates and the connection fails for only some of the files
     And I open the home page again
     Then I see the whole version that I had before
     And the "Learn" button works

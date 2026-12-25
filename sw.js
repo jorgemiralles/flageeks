@@ -1,5 +1,5 @@
 // Service worker: keeps a copy of the app's files, so the app opens without a connection.
-// Opening the app gives the saved version. Only the "Update" button, in js/version.js, changes it for the latest one.
+// Opening the app gives the saved version. Then js/version.js looks for a newer one, and asks this worker to save it.
 
 const APP_CACHE = "flageeks-app"; // The files below, all of the same version.
 const PICTURE_CACHE = "flageeks"; // The flags, maps and photos. The same cache as in js/pwa.js.
