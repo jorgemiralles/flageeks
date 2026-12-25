@@ -1,6 +1,7 @@
 import { COUNTRIES } from "./countries.js";
 import { showImage } from "./images.js";
 import { getLanguage, getTexts, translate } from "./language.js";
+import { getProfileId, keyOf } from "./profiles.js";
 
 const STORAGE_KEY = "flageeks-levels";
 const TOP_LEVEL = 3; // The level of the flags that the user knows.
@@ -12,23 +13,40 @@ const dialogTitle = document.getElementById("level-title");
 const dialogFlag = document.getElementById("level-flag");
 const options = [...document.querySelectorAll(".level-option")];
 
-let levels = {}; // The level of each answered flag, by the code of its country.
+const levelsOf = new Map(); // The levels of each profile, by its id, for when storage is blocked.
+let levels = {}; // The level of each flag answered by the profile in use, by the code of its country.
 let chosenCode = ""; // The country of the level window.
 let onLevel = () => {}; // Shows the new level where the window was opened.
 
-/** Takes the saved levels, which can be newer because of another tab. Storage can be blocked. */
-function loadLevels() {
+/** Returns the levels of a profile. The saved ones can be newer because of another tab. Storage can be blocked. */
+export function getLevels(id = getProfileId()) {
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    if (saved === null || typeof saved !== "object") return;
-    const isLevel = (level) => Number.isInteger(level) && level >= 0 && level <= TOP_LEVEL;
-    levels = Object.fromEntries(Object.entries(saved).filter(([, level]) => isLevel(level)));
+    const saved = JSON.parse(localStorage.getItem(keyOf(STORAGE_KEY, id)));
+    if (saved !== null && typeof saved === "object") {
+      const isLevel = (level) => Number.isInteger(level) && level >= 0 && level <= TOP_LEVEL;
+      levelsOf.set(id, Object.fromEntries(Object.entries(saved).filter(([, level]) => isLevel(level))));
+    }
   } catch {}
+  return levelsOf.get(id) ?? {};
+}
+
+function loadLevels() {
+  levels = getLevels();
 }
 
 function saveLevels() {
+  const id = getProfileId();
+  levelsOf.set(id, levels);
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(levels));
+    localStorage.setItem(keyOf(STORAGE_KEY, id), JSON.stringify(levels));
+  } catch {}
+}
+
+/** Deletes the levels of a profile. */
+export function removeLevels(id) {
+  levelsOf.delete(id);
+  try {
+    localStorage.removeItem(keyOf(STORAGE_KEY, id));
   } catch {}
 }
 
@@ -38,11 +56,6 @@ export function recordAnswer(code, isRight) {
   const level = levels[code] ?? 0;
   levels[code] = isRight ? Math.min(level + 1, TOP_LEVEL) : Math.max(level - 1, 0);
   saveLevels();
-}
-
-export function getLevels() {
-  loadLevels();
-  return levels;
 }
 
 export function replaceLevels(newLevels) {

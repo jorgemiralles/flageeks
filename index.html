@@ -26,6 +26,12 @@
 <body>
   <main>
     <section id="home">
+      <button id="profile-button" type="button" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 8a4 4 0 1 1-8 0a4 4 0 0 1 8 0M4.5 20.5c0-4 3.5-6 7.5-6s7.5 2 7.5 6"/>
+        </svg>
+        <span id="profile-name"></span>
+      </button>
       <button id="menu-button" type="button" aria-label="Menu" data-label="menu">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>
@@ -375,8 +381,32 @@
             <tr><th scope="row" data-text="totalPoints">Total points</th><td id="link-points"></td><td id="device-points"></td></tr>
           </tbody>
         </table>
-        <p data-text="restoreWarning">The progress on this device will be replaced.</p>
+        <p id="restore-warning"></p>
         <button id="restore-confirm" type="button" data-text="restore">Restore</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="profiles" aria-labelledby="profiles-title">
+    <div class="window">
+      <h2 id="profiles-title"></h2>
+      <button class="window-close" type="button" data-text="close">Close</button>
+      <div id="profiles-choice">
+        <ul id="profiles-list"></ul>
+        <button id="profile-add" type="button" data-text="addProfile">Add a profile</button>
+        <button id="profile-rename" type="button"></button>
+        <button id="profile-delete" type="button"></button>
+      </div>
+      <form id="profile-form" hidden>
+        <label for="profile-box" data-text="profileNameLabel">Name</label>
+        <input id="profile-box" type="text" maxlength="20" autocomplete="off" spellcheck="false" aria-describedby="profile-error">
+        <p id="profile-error" role="alert"></p>
+        <button id="profile-save" type="submit" data-text="saveName">Save</button>
+      </form>
+      <div id="profile-check" tabindex="-1" hidden>
+        <strong id="profile-check-progress"></strong>
+        <p id="profile-check-text"></p>
+        <button id="profile-delete-confirm" type="button" data-text="delete">Delete</button>
       </div>
     </div>
   </dialog>

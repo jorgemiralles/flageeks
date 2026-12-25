@@ -14,7 +14,7 @@ Feature: Keep my progress in a link
     Given I know "Spain", I am learning "France" at level 2 and "Italy" at level 0, and I have 340 points
     When I press "Save my progress" in the menu
     Then I see a window with the title "Save my progress" and a link
-    And I see the text "Keep this link in a safe place, such as your notes. It has your progress until today: save a new one from time to time."
+    And I see the text "Keep this link in a safe place, such as your notes. It has the progress of Profile 1 until today: save a new one from time to time."
     When I press "Copy"
     Then the link is copied, and the button says "Copied"
 
@@ -37,7 +37,7 @@ Feature: Keep my progress in a link
     When I open the link
     Then I see a window with the title "Restore my progress"
     And I see what the link has, "Known 1", "Learning 2" and "Total points 340", beside what this device has now
-    And I see the text "The progress on this device will be replaced."
+    And I see the text "The progress of Profile 1 will be replaced."
     When I press "Restore"
     Then I see the home page with "1 Known" and "2 Learning"
     And the quiz shows "Total points: 340"

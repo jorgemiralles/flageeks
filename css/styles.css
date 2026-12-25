@@ -127,6 +127,37 @@ select:focus-visible {
   visibility: hidden;
 }
 
+/* Profile button. The menu button and the space beside it are always free. */
+
+#profile-button {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: min(20rem, 100% - 2rem - 44px - 0.75rem);
+  height: 44px;
+  padding: 0 1rem 0 0.75rem;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: 0 2px 6px var(--shadow);
+}
+
+#profile-button svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+#profile-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* Menu button */
 
 #menu-button {
@@ -262,6 +293,7 @@ select:focus-visible {
 /* Home screen */
 
 #home {
+  padding-top: 3rem; /* On a short window, the profile button would cover the title. */
   text-align: center;
 }
 
@@ -1201,11 +1233,12 @@ html:has(#search[open], #level[open]) {
   background: var(--backdrop);
 }
 
-/* Level window, and those to save and to restore the progress */
+/* Level window, and those of the profiles and to save and to restore the progress */
 
 #level,
 #save,
-#restore {
+#restore,
+#profiles {
   width: min(360px, 100vw - 2rem);
   padding: 0;
   border: 0;
@@ -1217,7 +1250,8 @@ html:has(#search[open], #level[open]) {
 
 #level::backdrop,
 #save::backdrop,
-#restore::backdrop {
+#restore::backdrop,
+#profiles::backdrop {
   background: var(--backdrop);
 }
 
@@ -1321,6 +1355,112 @@ html:has(#search[open], #level[open]) {
 
 #restore-check tbody td:nth-child(2) {
   font-weight: 700;
+}
+
+/* Profiles window */
+
+#profiles {
+  overflow-wrap: anywhere;
+}
+
+#profiles-choice,
+#profile-form,
+#profile-check {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 0.75rem;
+}
+
+#profiles-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile {
+  display: grid;
+  grid-template-columns: 1.25rem 1fr;
+  width: 100%;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+}
+
+.profile:hover {
+  background: var(--bg);
+}
+
+.profile[aria-pressed="true"] {
+  border-color: var(--right);
+}
+
+.profile[aria-pressed="true"]::before {
+  content: "✓" / "";
+  color: var(--right);
+  font-weight: 600;
+}
+
+.profile strong,
+.profile span {
+  grid-column: 2;
+}
+
+.profile span {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+#profile-add,
+#profile-save,
+#profile-rename,
+#profile-delete,
+#profile-delete-confirm {
+  padding: 0.5rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+#profile-add:hover,
+#profile-save:hover {
+  background: var(--accent-hover);
+}
+
+#profile-rename {
+  border-color: var(--border);
+  background: var(--bg);
+  color: var(--text);
+}
+
+#profile-rename:hover {
+  background: var(--border);
+}
+
+#profile-delete {
+  border-color: var(--wrong);
+  background: var(--surface);
+  color: var(--wrong);
+}
+
+#profile-delete:hover,
+#profile-delete-confirm {
+  background: var(--wrong);
+  color: var(--on-wrong);
+}
+
+.window #profile-error {
+  color: var(--wrong);
+}
+
+#profile-error:empty {
+  display: none;
 }
 
 #level-flag,
@@ -1601,6 +1741,19 @@ html:has(#search[open], #level[open]) {
 }
 
 @media (max-width: 479px) {
+  /* The home screen makes room for the profile button. */
+  #home h1 {
+    font-size: 2.5rem;
+  }
+
+  #home p {
+    margin: 0.25rem 0 1rem;
+  }
+
+  #progress {
+    margin-top: 1.25rem;
+  }
+
   /* On the learn screen the card is as wide as the phone, below a small home button. */
   body:has(#learn:not([hidden])) {
     justify-items: stretch;
