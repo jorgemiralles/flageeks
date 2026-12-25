@@ -5,6 +5,7 @@ import { flip, showSide } from "./flip.js";
 import { preload, showImage } from "./images.js";
 import { getLanguage, getTexts, translate } from "./language.js";
 import { showPoints } from "./points.js";
+import { onProfile, showProfile } from "./profile-window.js";
 import { getUnknown, isLevelOpen, openLevel, showFlags, showLevel, showProgress } from "./progress.js";
 import { countQuestions, onEnd, startQuiz, stopQuiz } from "./quiz.js";
 import { isSearchOpen, onChoose, onClose, openSearch } from "./search.js";
@@ -432,9 +433,18 @@ function showHome() {
   quiz.hidden = true;
   quizEnd.hidden = true;
   stopQuiz();
+  showProfile();
   showProgress();
   home.hidden = false;
   version.hidden = false;
+}
+
+/** Shows the home screen of another profile. Learn and the quiz start again, without the choices of the previous one. */
+function startProfile() {
+  currentIndex = 0;
+  continent = "";
+  quizContinent = "";
+  showHome();
 }
 
 /**
@@ -542,7 +552,9 @@ document.getElementById("prev").addEventListener("click", () => move(-1));
 document.getElementById("next").addEventListener("click", () => move(1));
 onSwipe(card, move);
 
+showProfile();
 showProgress();
+onProfile(startProfile);
 onRestore(showHome);
 
 document.addEventListener("keydown", (event) => {
