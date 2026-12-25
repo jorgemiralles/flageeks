@@ -5,8 +5,9 @@ const FIRST_ID = 1; // The progress from before the profiles. It keeps the stora
 
 /** The drawings at the end of index.html, in the order in which they are shown. The first one is for who hasn't chosen. */
 export const AVATARS = [
-  "person", "fox", "cat", "panda", "lion", "koala", "frog", "penguin", "owl", "rabbit",
-  "elephant", "octopus", "wizard", "witch", "dragon", "unicorn", "potion", "cauldron", "crystal", "book",
+  "person", "fox", "cat", "panda", "lion", "koala", "frog", "penguin", "owl", "rabbit", "elephant", "octopus",
+  "wizard", "wizard-red", "wizard-purple", "wizard-orange", "wizard-green", "wizard-pink",
+  "witch", "dragon", "unicorn", "potion", "cauldron", "crystal", "book",
 ];
 
 let list = [{ id: FIRST_ID, name: "" }];

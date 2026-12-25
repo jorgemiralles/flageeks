@@ -55,7 +55,7 @@ Feature: Profiles for several people on the same device
   Scenario: Choosing an avatar for a new profile
     Given I am on the home page
     When I press the button of the profile, and then "Add a profile"
-    Then I see 20 avatars: the icon of a person, which is chosen, 11 animals, a wizard, a witch, a dragon, a unicorn, a potion, a cauldron, a crystal ball and a spell book
+    Then I see 25 avatars: the icon of a person, which is chosen, 11 animals, 6 different wizards, a witch, a dragon, a unicorn, a potion, a cauldron, a crystal ball and a spell book
     When I choose the fox, write "Ana" and press "Save"
     Then the button on the home page shows the fox and "Ana"
     When I press the button of the profile
@@ -85,6 +85,20 @@ Feature: Profiles for several people on the same device
     Given there is a profile, "Ana", with the fox
     When I add the profile "Luis" with the fox
     Then the window "Profiles" shows the fox beside "Ana" and beside "Luis"
+
+  Scenario Outline: Each wizard is different
+    Given I use "Ana"
+    When I press "Edit Ana", choose the <wizard> and press "Save"
+    Then the button on the home page shows a wizard with <look>
+
+    Examples:
+      | wizard                    | look                                             |
+      | wizard                    | a teal hat with dots and a red beard             |
+      | wizard with a red hat     | a red hat with a moon and a black beard          |
+      | wizard with a purple hat  | a purple hat with stripes and a blond beard      |
+      | wizard with an orange hat | an orange hat with a patch and a white beard     |
+      | wizard with a green hat   | a green hat with a feather and a brown beard     |
+      | wizard with a pink hat    | a pink hat with dots and a blue beard with a tie |
 
   Scenario: The app remembers the avatar
     Given I use "Ana", with the fox

@@ -3,6 +3,14 @@
 // Only data, without imports: js/version.js loads the published copy again to look for a new version.
 export const VERSIONS = [
   {
+    version: "0.29.0",
+    date: "2026-12-25",
+    news: {
+      en: ["Five more wizards to choose as an avatar, each with a different hat and beard"],
+      es: ["Cinco magos más para elegir como avatar, cada uno con un sombrero y una barba diferentes"],
+    },
+  },
+  {
     version: "0.28.0",
     date: "2026-12-25",
     news: {
