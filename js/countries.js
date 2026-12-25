@@ -29,6 +29,7 @@ export const COUNTRIES = [
     language: "Spanish", religion: "Catholicism", currency: "Euro", currencyCode: "EUR",
     hdi: 0.926, hdiYear: 2025, gdpPerCapita: 38689.55, gdpYear: 2025, flag: "assets/flags/es.svg",
     neighbours: ["Andorra", "France", "Morocco", "Portugal"], map: "assets/maps/es.svg",
+    borderTerritories: ["Gibraltar"],
     peoples: {
       map: "assets/maps/es-peoples.svg",
       key: [
@@ -334,6 +335,10 @@ export const COUNTRIES = [
       { role: "movieStar", name: "Mads Mikkelsen", photo: "assets/famous/dk-movie-star.jpg" },
       { role: "famousPerson", name: "Hans Christian Andersen", photo: "assets/famous/dk-famous-person.jpg" },
     ],
+    territories: [
+      { name: "Faroe Islands", flag: "assets/flags/fo.svg" },
+      { name: "Greenland", flag: "assets/flags/gl.svg" },
+    ],
   },
   {
     code: "ee", name: "Estonia", continent: "Europe", capital: "Tallinn", population: 1331824, populationYear: 2021, populationSource: "census",
@@ -402,6 +407,19 @@ export const COUNTRIES = [
       { role: "sportsperson", name: "Kylian Mbappé", photo: "assets/famous/fr-sportsperson.jpg" },
       { role: "movieStar", name: "Marion Cotillard", photo: "assets/famous/fr-movie-star.jpg" },
       { role: "famousPerson", name: "Napoleon", photo: "assets/famous/fr-famous-person.jpg" },
+    ],
+    territories: [
+      { name: "French Guiana" },
+      { name: "French Polynesia", flag: "assets/flags/pf.svg" },
+      { name: "Guadeloupe" },
+      { name: "Martinique", flag: "assets/flags/mq.svg" },
+      { name: "Mayotte" },
+      { name: "New Caledonia", flag: "assets/flags/nc.svg" },
+      { name: "Réunion" },
+      { name: "Saint Barthélemy" },
+      { name: "Saint Martin", wikipedia: "Collectivity_of_Saint_Martin" },
+      { name: "Saint Pierre and Miquelon" },
+      { name: "Wallis and Futuna" },
     ],
   },
   {
@@ -739,6 +757,12 @@ export const COUNTRIES = [
       { role: "sportsperson", name: "Max Verstappen", photo: "assets/famous/nl-sportsperson.jpg" },
       { role: "movieStar", name: "Rutger Hauer", photo: "assets/famous/nl-movie-star.jpg" },
       { role: "famousPerson", name: "Vincent van Gogh", photo: "assets/famous/nl-famous-person.jpg" },
+    ],
+    territories: [
+      { name: "Aruba", flag: "assets/flags/aw.svg" },
+      { name: "Caribbean Netherlands" },
+      { name: "Curaçao", flag: "assets/flags/cw.svg" },
+      { name: "Sint Maarten", flag: "assets/flags/sx.svg" },
     ],
   },
   {
@@ -1095,6 +1119,21 @@ export const COUNTRIES = [
       { role: "movieStar", name: "Daniel Craig", photo: "assets/famous/gb-movie-star.jpg" },
       { role: "famousPerson", name: "William Shakespeare", photo: "assets/famous/gb-famous-person.jpg" },
     ],
+    territories: [
+      { name: "Anguilla", flag: "assets/flags/ai.svg" },
+      { name: "Bermuda", flag: "assets/flags/bm.svg" },
+      { name: "British Virgin Islands", flag: "assets/flags/vg.svg" },
+      { name: "Cayman Islands", flag: "assets/flags/ky.svg" },
+      { name: "Falkland Islands", flag: "assets/flags/fk.svg" },
+      { name: "Gibraltar", flag: "assets/flags/gi.svg" },
+      { name: "Guernsey", wikipedia: "Bailiwick_of_Guernsey", flag: "assets/flags/gg.svg" },
+      { name: "Isle of Man", flag: "assets/flags/im.svg" },
+      { name: "Jersey", flag: "assets/flags/je.svg" },
+      { name: "Montserrat", flag: "assets/flags/ms.svg" },
+      { name: "Pitcairn Islands", flag: "assets/flags/pn.svg" },
+      { name: "Saint Helena, Ascension and Tristan da Cunha" },
+      { name: "Turks and Caicos Islands", flag: "assets/flags/tc.svg" },
+    ],
   },
   {
     code: "va", name: "Vatican City", continent: "Europe", capital: "Vatican City", population: 882, populationYear: 2024, populationSource: "estimate",
@@ -1218,6 +1257,7 @@ export const COUNTRIES = [
     language: "Portuguese", religion: "Catholicism", currency: "Brazilian real", currencyCode: "BRL",
     hdi: 0.798, hdiYear: 2025, gdpPerCapita: 10713.29, gdpYear: 2025, flag: "assets/flags/br.svg",
     neighbours: ["Argentina", "Bolivia", "Colombia", "Guyana", "Paraguay", "Peru", "Suriname", "Uruguay", "Venezuela"], map: "assets/maps/br.svg",
+    borderTerritories: ["French Guiana"],
     peoples: {
       map: "assets/maps/br-peoples.svg",
       key: [
@@ -1245,6 +1285,7 @@ export const COUNTRIES = [
     language: "English, French", religion: "Christianity", currency: "Canadian dollar", currencyCode: "CAD",
     hdi: 0.938, hdiYear: 2025, gdpPerCapita: 55728.44, gdpYear: 2025, flag: "assets/flags/ca.svg",
     neighbours: ["United States"], map: "assets/maps/ca.svg",
+    borderTerritories: ["Greenland"],
     peoples: {
       map: "assets/maps/ca-peoples.svg",
       key: [
@@ -1728,6 +1769,7 @@ export const COUNTRIES = [
     language: "Dutch", religion: "Christianity", currency: "Surinamese dollar", currencyCode: "SRD",
     hdi: 0.734, hdiYear: 2025, gdpPerCapita: 7416.08, gdpYear: 2025, flag: "assets/flags/sr.svg",
     neighbours: ["Brazil", "Guyana"], map: "assets/maps/sr.svg",
+    borderTerritories: ["French Guiana"],
     peoples: {
       map: "assets/maps/sr-peoples.svg",
       key: [{ colours: [0], text: "Dutch" }],
@@ -1795,6 +1837,13 @@ export const COUNTRIES = [
       { role: "sportsperson", name: "Serena Williams", photo: "assets/famous/us-sportsperson.jpg" },
       { role: "movieStar", name: "Tom Hanks", photo: "assets/famous/us-movie-star.jpg" },
       { role: "famousPerson", name: "Abraham Lincoln", photo: "assets/famous/us-famous-person.jpg" },
+    ],
+    territories: [
+      { name: "American Samoa", flag: "assets/flags/as.svg" },
+      { name: "Guam", flag: "assets/flags/gu.svg" },
+      { name: "Northern Mariana Islands", flag: "assets/flags/mp.svg" },
+      { name: "Puerto Rico", flag: "assets/flags/pr.svg" },
+      { name: "United States Virgin Islands", flag: "assets/flags/vi.svg" },
     ],
   },
   {
@@ -3999,6 +4048,11 @@ export const COUNTRIES = [
       { role: "movieStar", name: "Hugh Jackman", photo: "assets/famous/au-movie-star.jpg" },
       { role: "famousPerson", name: "Steve Irwin", photo: "assets/famous/au-famous-person.jpg" },
     ],
+    territories: [
+      { name: "Christmas Island", flag: "assets/flags/cx.svg" },
+      { name: "Cocos (Keeling) Islands", flag: "assets/flags/cc.svg" },
+      { name: "Norfolk Island", flag: "assets/flags/nf.svg" },
+    ],
   },
   {
     code: "fj", name: "Fiji", continent: "Oceania", capital: "Suva", population: 884887, populationYear: 2017, populationSource: "census",
@@ -4117,6 +4171,9 @@ export const COUNTRIES = [
       { role: "sportsperson", name: "Jonah Lomu", photo: "assets/famous/nz-sportsperson.jpg" },
       { role: "movieStar", name: "Russell Crowe", photo: "assets/famous/nz-movie-star.jpg" },
       { role: "famousPerson", name: "Edmund Hillary", photo: "assets/famous/nz-famous-person.jpg" },
+    ],
+    territories: [
+      { name: "Tokelau", flag: "assets/flags/tk.svg" },
     ],
   },
   {

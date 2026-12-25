@@ -37,6 +37,7 @@ test("Every country has its data and its pictures", async ({ page }) => {
   const pictures = new Set(
     COUNTRIES.flatMap((country) => [
       country.flag, country.map, country.peoples.map, country.religions.map, ...photosOf(country),
+      ...(country.territories ?? []).flatMap(({ flag }) => flag ?? []),
     ]),
   );
 

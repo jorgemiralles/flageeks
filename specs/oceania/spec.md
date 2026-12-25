@@ -15,7 +15,7 @@ The 14 members of the United Nations in Oceania: Australia, New Zealand and twel
 ### Out of scope
 
 - The Cook Islands and Niue, which govern themselves in free association with New Zealand and aren't members of the United Nations.
-- Territories such as New Caledonia, French Polynesia and Guam.
+- Territories such as New Caledonia, French Polynesia and Guam. [`specs/territories/spec.md`](../territories/spec.md) shows them on the card of their country.
 
 ## 2. Data model (`js/countries.js`)
 

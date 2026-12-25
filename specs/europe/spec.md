@@ -20,7 +20,7 @@ The 44 members of the [United Nations geoscheme for Europe](https://en.wikipedia
 
 - Kosovo, which isn't in the UN list.
 - Turkey, Georgia, Armenia, Azerbaijan and Kazakhstan, which the UN lists under Asia.
-- Territories, such as Gibraltar and the Faroe Islands.
+- Territories, such as Gibraltar and the Faroe Islands. [`specs/territories/spec.md`](../territories/spec.md) shows them on the card of their country.
 - Searching, filtering or jumping to a country.
 
 ## 2. Data model (`js/countries.js`)

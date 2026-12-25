@@ -160,6 +160,13 @@ export const TEXTS = {
     photoOf: (name) => `Photo of ${name}`,
     newTab: "(opens in a new tab)",
     government: "Government",
+    territories: "Territories",
+    // By country, because the article before the name changes.
+    sameFlag: {
+      fr: "With the flag of France",
+      gb: "With the flag of the United Kingdom",
+      nl: "With the flag of the Netherlands",
+    },
     sportsperson: "Sportsperson",
     movieStar: "Movie star",
     famousPerson: "Famous person",
@@ -330,6 +337,12 @@ export const TEXTS = {
     photoOf: (name) => `Foto de ${name}`,
     newTab: "(se abre en una pestaña nueva)",
     government: "Gobierno",
+    territories: "Territorios",
+    sameFlag: {
+      fr: "Con la bandera de Francia",
+      gb: "Con la bandera del Reino Unido",
+      nl: "Con la bandera de los Países Bajos",
+    },
     sportsperson: "Deportista",
     movieStar: "Estrella de cine",
     famousPerson: "Personaje famoso",

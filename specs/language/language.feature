@@ -88,7 +88,7 @@ Feature: Use the app in Spanish
 
     Examples:
       | name   | description                                                                        |
-      | España | Mapa de España y sus alrededores: Andorra, Francia, Marruecos, Portugal             |
+      | España | Mapa de España y sus alrededores: Andorra, Francia, Marruecos, Portugal, Gibraltar (Reino Unido) |
       | Ghana  | Mapa de Ghana y sus alrededores: Burkina Faso, Costa de Marfil, Togo               |
       | Suiza  | Mapa de Suiza y sus alrededores: Alemania, Austria, Francia, Italia, Liechtenstein |
       | Malta  | Mapa de Malta y sus alrededores                                                    |
@@ -98,7 +98,7 @@ Feature: Use the app in Spanish
     When I am learning "España"
     Then the page says that its language is Spanish
     And the flag is described as "Bandera de España"
-    And the map is described as "Mapa de España y sus alrededores: Andorra, Francia, Marruecos, Portugal"
+    And the map is described as "Mapa de España y sus alrededores: Andorra, Francia, Marruecos, Portugal, Gibraltar (Reino Unido)"
     And the arrows are called "País anterior" and "País siguiente"
     And "IDH" is explained as "Índice de Desarrollo Humano"
 
