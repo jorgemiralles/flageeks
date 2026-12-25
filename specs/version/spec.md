@@ -9,7 +9,7 @@
 This feature adds:
 
 - A **footer** at the bottom of the home screen only, with the version of the app and the date it was updated, in the current language.
-- A **git tag** with the same number after a `v`, `v0.27.0`, on the commit of `main` that publishes it.
+- A **git tag** with the same number after a `v`, `v0.27.1`, on the commit of `main` that publishes it.
 
 There is no build step, so the version and the date are written by hand in one place, `js/versions.js`, and change only with a new version. A push to `main` that isn't a new version leaves them as they are.
 
@@ -37,7 +37,7 @@ The first one in `VERSIONS` is the version of the app:
 
 ```js
 export const VERSIONS = [
-  { version: "0.27.0", date: "2026-12-25" }, // The day this version was published.
+  { version: "0.27.1", date: "2026-12-25" }, // The day this version was published.
   // …
 ];
 ```
@@ -46,7 +46,7 @@ export const VERSIONS = [
 
 | Key | English | Spanish |
 |---|---|---|
-| `version(version, date)` | Version 0.27.0 · Updated December 25, 2026 | Versión 0.27.0 · Actualizada el 25 de diciembre de 2026 |
+| `version(version, date)` | Version 0.27.1 · Updated December 25, 2026 | Versión 0.27.1 · Actualizada el 25 de diciembre de 2026 |
 
 The date is formatted with `Intl.DateTimeFormat`, with `dateStyle: "long"`, in `en-US` and `es-ES` like the figures. An ISO date without a time is midnight UTC, so the format uses `timeZone: "UTC"`: otherwise it would show the day before in America.
 
@@ -83,7 +83,7 @@ In `sw.js`, `APP_FILES` includes `js/version.js`, and `APP_FILE_COUNT` in `tests
 
 ## 5. Styling (`css/styles.css`)
 
-- **Page:** the body grid has two rows, `1fr auto`: `main` stays centred in the first, and the footer is at the bottom. On the Learn screen the footer is hidden, and the second row takes no space.
+- **Page:** the body grid has two rows, `1fr auto`: `main` stays centred in the first, and the footer is at the bottom. The home screen has another row above them, described in [`specs/update/spec.md`](../update/spec.md). On the Learn screen the footer is hidden, and the second row takes no space.
 - **Window height:** on the home and menu screens the body is `position: fixed` with `inset: 0`, so it is as tall as the visible window. Heights such as `100vh` and `100dvh` can be taller than that on a phone, because of the browser's bars, and the footer was below the visible part. If the window is too short for the content, the body scrolls. The Learn screen keeps `min-height: 100dvh`.
 - **Footer:** centred, `0.875rem`, in the `--muted` colour. It is part of the body's grid and not fixed over it, so it never covers anything on a short one.
 

@@ -228,15 +228,17 @@ In "Versions" in `AGENTS.md`, step 1 changes: instead of setting `VERSION` and `
 | What's new is in Spanish | `news.es`, section 3 and the date formats of `js/version.js` |
 | Everything works without a connection | `js/versions.js` in `APP_FILES`; a failed request changes nothing |
 | Looking for a new version doesn't change the saved app | the worker ignores `?latest=` |
+| The messages don't move the home page | the rows of the body in section 5 |
 | The message and the buttons fit on a small phone | section 5 |
 
 ### Tests
 
-In `tests/update.spec.js`: "The app updates when I come back to it", "Checking for a new version myself", with a version without `news`, which also checks that the look isn't saved, and "The update never interrupts me", with the quiz, because a reload there would lose the test. The tests give the app their own `js/versions.js`, with the versions of the story, so they don't change with each release. In `tests/pwa.spec.js`, "The connection fails while the app updates" finds the version with **Check for updates** and presses **Update**. In `tests/version.spec.js`, the text is in `#version-text`.
+In `tests/update.spec.js`: "The app updates when I come back to it", "Checking for a new version myself", with a version without `news`, which also checks that the look isn't saved and that the message doesn't move the home page, and "The update never interrupts me", with the quiz, because a reload there would lose the test. The tests give the app their own `js/versions.js`, with the versions of the story, so they don't change with each release. In `tests/pwa.spec.js`, "The connection fails while the app updates" finds the version with **Check for updates** and presses **Update**. In `tests/version.spec.js`, the text is in `#version-text`.
 
 ## 5. Styling (`css/styles.css`)
 
 - **Footer:** centred, from top to bottom: the message with its button, the version, and **Check for updates** beside **What's new**, in a row that wraps on a narrow window. The message and its button are in a row that wraps on a narrow window. Without a message, that row takes no space. With any message, there are 0.75rem below it.
+- **Place of the home page:** the messages never move it. A first row in the grid of the body sets its distance from the top only with the height of the window, `max(0px, min(50% - 16.75rem, 100% - 38rem))`. 16.75rem is half the height of the home page and a footer without a message. 38rem is that height when the version and the buttons take two lines each, on a narrow phone, so that the page doesn't scroll there without a message. So the page looks centred, and the message uses the empty space above the version. Where that space is too short, as on a phone 320 pixels wide, the message pushes the version down, and the body scrolls. If the height of the home page changes, change these values too.
 - **Update:** a rounded button in `--right`, the green of the right answers in the quiz, with `--on-right` text. It is smaller than **Learn** and **Quiz**, and doesn't have their colours. A new variable, `--right-hover`, is its colour under the pointer.
 - **Check for updates** and **What's new:** only text, in `--accent`, underlined. All the buttons are at least 44px high.
 - **Dialog:** the same panel, sizes and backdrop as the search. Only the list scrolls. Under 480px it fills the window.

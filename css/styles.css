@@ -107,6 +107,22 @@ body:not(:has(#learn:not([hidden]))) {
   overflow-y: auto;
 }
 
+/* The distance from the top depends only on the window, so the messages in the footer don't move
+   the home screen. 16.75rem is half the height of that screen and a footer without a message.
+   38rem is that height when the texts of the footer take more lines, on a narrow phone. */
+body:has(#home:not([hidden])) {
+  grid-template-rows: max(0px, min(50% - 16.75rem, 100% - 38rem)) 1fr auto;
+}
+
+body:has(#home:not([hidden])) main {
+  grid-row: 2;
+  align-self: start;
+}
+
+body:has(#home:not([hidden])) #version {
+  grid-row: 3;
+}
+
 button {
   min-width: 44px;
   min-height: 44px;
