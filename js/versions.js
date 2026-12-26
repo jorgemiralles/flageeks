@@ -3,6 +3,14 @@
 // Only data, without imports: js/version.js loads the published copy again to look for a new version.
 export const VERSIONS = [
   {
+    version: "0.31.1",
+    date: "2026-12-26",
+    news: {
+      en: ["In Spanish, the hardest difficulty of Find the flag is now called Total pro"],
+      es: ["La dificultad más alta de Encuentra la bandera ahora se llama Total pro"],
+    },
+  },
+  {
     version: "0.31.0",
     date: "2026-12-26",
     news: {
