@@ -93,7 +93,7 @@ Feature: Win points in the quiz
   Scenario: The points are in Spanish
     Given the app is in Spanish
     And I have 12,340 points in total
-    When I press the "Test" button
+    When I press the "Jugar" button
     Then I see "Puntos totales: 12.340"
     And I see the text "10 puntos por cada acierto, y 15 a partir del tercero seguido."
     When I start a test and answer right 3 times in a row

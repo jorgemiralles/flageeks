@@ -225,9 +225,9 @@ Feature: Guess the country of a flag, or the flag of a country
   Scenario: The flags left are in Spanish
     Given the app is in Spanish
     And I know all the flags except that of "España"
-    When I press the "Test" button
+    When I press the "Jugar" button
     Then I see the text "1 pregunta, con 10 segundos."
-    When I know all the flags and press the "Test" button
+    When I know all the flags and press the "Jugar" button
     Then I see the text "¡Ya te sabes todas las banderas! Para volver a practicar una, baja su nivel en Tus banderas."
 
   Scenario: The quiz lets me choose a continent
@@ -299,13 +299,13 @@ Feature: Guess the country of a flag, or the flag of a country
 
   Scenario: The continents of the quiz fit on a small phone
     Given the app is in Spanish on a phone 320 pixels wide
-    When I press the "Test" button
+    When I press the "Jugar" button
     Then I see all the continents and the two types of test without scrolling
 
   Scenario: The continents of the quiz are in Spanish
     Given the app is in Spanish
     And I know all the flags of "América del Sur"
-    When I press the "Test" button
+    When I press the "Jugar" button
     Then I see the continents "Todos", "África", "América del Norte", "América del Sur" and "Europa", in this order
     When I choose the continent "América del Sur"
     Then I see the text "¡Ya te sabes todas las banderas de América del Sur! Para volver a practicar una, baja su nivel en Tus banderas."
@@ -377,7 +377,7 @@ Feature: Guess the country of a flag, or the flag of a country
 
   Scenario: The limits are in Spanish
     Given the app is in Spanish
-    When I press the "Test" button
+    When I press the "Jugar" button
     Then I see the text "10 preguntas, con 10 segundos para cada una."
     When I press the "Nombra el país" button
     And the time runs out with the flag of "España"
@@ -417,9 +417,9 @@ Feature: Guess the country of a flag, or the flag of a country
   Scenario: The quiz is in Spanish
     Given the app is in Spanish
     When I am on the home page
-    Then I see a "Test" button below the "Aprender" button
-    When I press the "Test" button
-    Then I see the title "Test"
+    Then I see a "Jugar" button below the "Aprender" button
+    When I press the "Jugar" button
+    Then I see the title "Jugar"
     And I see the buttons "Nombra el país" and "Encuentra la bandera"
     When I press the "Nombra el país" button
     Then I see the question "¿De qué país es esta bandera?"
@@ -527,7 +527,7 @@ Feature: Guess the country of a flag, or the flag of a country
 
   Scenario: Guessing the flag in Spanish
     Given the app is in Spanish
-    When I press the "Test" button
+    When I press the "Jugar" button
     And I press the "Encuentra la bandera" button
     Then I see a question such as "¿Cuál es la bandera de España?"
     When I press the flag of "España"

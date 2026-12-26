@@ -184,7 +184,7 @@ export const TEXTS = {
   es: {
     tagline: "Aprende las banderas del mundo.",
     learn: "Aprender",
-    quiz: "Test",
+    quiz: "Jugar",
     quizQuestion: "¿De qué país es esta bandera?",
     quizFlag: "Bandera por adivinar",
     quizRight: (name) => `¡Correcto! Es la bandera de ${name}.`,
