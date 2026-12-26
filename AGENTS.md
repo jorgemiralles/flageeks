@@ -234,7 +234,7 @@ Tell the web app what you are doing by running `agents-dashboard report --status
 - `waiting`: just before you ask the user something you need answered to continue.
 - `done`: just before your final message, once the request is finished.
 
-Do this for every request, even short ones. Run it on its own, never joined with other commands, or it will need permission. Keep the note under 100 characters, and leave out code, secrets and full paths. Sub-agents don't report. If a report fails, carry on.
+Do this for every request, even short ones. Run it on its own, never joined with other commands, or it will need permission. Make the note specific: name the branch, pull request or part of the app, such as "Merging feat/new-cart into main" and not "Merging". Keep it under 100 characters, and leave out code, secrets and full paths. Sub-agents don't report. If a report fails, carry on.
 
 ## Versions
 
