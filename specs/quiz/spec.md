@@ -100,7 +100,7 @@ In `#settings`, on the menu screen, after `#theme-picker`:
 
 | Key | English | Spanish |
 |---|---|---|
-| `quiz` | Quiz | Test |
+| `quiz` | Quiz | Jugar |
 | `quizQuestion` | Which country has this flag? | ¿De qué país es esta bandera? |
 | `quizFlag` | Flag to guess | Bandera por adivinar |
 | `quizRight(name)` | Correct! This is the flag of {name}. | ¡Correcto! Es la bandera de {name}. |
