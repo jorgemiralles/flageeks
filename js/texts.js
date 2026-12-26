@@ -208,7 +208,7 @@ export const TEXTS = {
     easy: "Fácil",
     medium: "Medio",
     pro: "Pro",
-    totalPro: "Pro total",
+    totalPro: "Total pro",
     quizRules: {
       easy: "4 banderas muy distintas",
       medium: "4 banderas al azar",

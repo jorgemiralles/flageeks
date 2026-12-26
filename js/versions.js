@@ -3,6 +3,14 @@
 // Only data, without imports: js/version.js loads the published copy again to look for a new version.
 export const VERSIONS = [
   {
+    version: "0.31.1",
+    date: "2026-12-27",
+    news: {
+      en: ["In Spanish, the hardest difficulty of Find the flag is now called Total pro"],
+      es: ["La dificultad más alta de Encuentra la bandera ahora se llama Total pro"],
+    },
+  },
+  {
     version: "0.31.0",
     date: "2026-12-26",
     news: {
@@ -11,7 +19,7 @@ export const VERSIONS = [
         "The harder the difficulty, the more points you win",
       ],
       es: [
-        "Encuentra la bandera tiene cuatro dificultades: Fácil, Medio, Pro y Pro total, desde 4 banderas muy distintas en 15 segundos hasta 9 parecidas en 5",
+        "Encuentra la bandera tiene cuatro dificultades: Fácil, Medio, Pro y Total pro, desde 4 banderas muy distintas en 15 segundos hasta 9 parecidas en 5",
         "Cuanto mayor es la dificultad, más puntos ganas",
       ],
     },

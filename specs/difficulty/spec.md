@@ -58,7 +58,7 @@ After `#quiz-types`:
 | `easy` | Easy | Fácil |
 | `medium` | Medium | Medio |
 | `pro` | Pro | Pro |
-| `totalPro` | Total pro | Pro total |
+| `totalPro` | Total pro | Total pro |
 | `quizRules.easy` | 4 very different flags | 4 banderas muy distintas |
 | `quizRules.medium` | 4 random flags | 4 banderas al azar |
 | `quizRules.pro` | 6 flags, some of them alike | 6 banderas, algunas parecidas |

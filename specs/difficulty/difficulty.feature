@@ -95,8 +95,8 @@ Feature: Choose the difficulty of Find the flag
     Given the app is in Spanish
     When I press the "Jugar" button and the "Encuentra la bandera" button
     Then I see the text "Elige la dificultad."
-    And I see the buttons "Fácil", "Medio", "Pro" and "Pro total"
-    And the button "Pro total" says "9 banderas parecidas" and "5 s · 20 puntos"
+    And I see the buttons "Fácil", "Medio", "Pro" and "Total pro"
+    And the button "Total pro" says "9 banderas parecidas" and "5 s · 20 puntos"
 
   Scenario: Choosing the difficulty with the keyboard
     Given I have pressed the "Quiz" button
@@ -117,7 +117,7 @@ Feature: Choose the difficulty of Find the flag
     Given the app is in Spanish on a phone 320 pixels wide and 568 pixels high
     When I press the "Jugar" button and the "Encuentra la bandera" button
     Then I see the 4 difficulties without scrolling
-    When I press the "Pro total" button
+    When I press the "Total pro" button
     Then I see the whole question and the 9 flags without scrolling
     When I press a flag
     Then the question and the 9 flags stay where they were
