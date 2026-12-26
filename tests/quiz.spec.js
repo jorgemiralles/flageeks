@@ -1,7 +1,7 @@
 // The most important scenarios in specs/quiz/quiz.feature, with the same names and texts.
 // The flag is random, so its country is found by its file, among the names in helpers.js.
 import { expect, test } from "@playwright/test";
-import { countryOf, readQuestion } from "./helpers.js";
+import { readFlagQuestion, readQuestion } from "./helpers.js";
 
 // Each note is followed by the knock of the wood, two octaves higher.
 const RIGHT_NOTES = [523.25, 2093, 659.26, 2637.04, 783.99, 3135.96];
@@ -31,19 +31,13 @@ test.afterEach(() => {
   expect(problems).toEqual([]);
 });
 
-/** Opens a type of test from the home page: "country" or "flag". */
+/** Opens a type of test from the home page: "country" or "flag", with the difficulty Medium. */
 async function openQuiz(page, type) {
   await page.locator("#quiz-button").click();
   await expect(page.locator("#quiz-types-title")).toHaveText("Quiz");
   await expect(page.locator("#quiz")).toBeHidden();
   await page.locator(`#quiz-${type}-button`).click();
-}
-
-/** Returns the country in the question, and the countries of the four flags. */
-async function readFlagQuestion(page) {
-  const text = await page.locator("#quiz-question").textContent();
-  const sources = await page.locator(".quiz-option img").evaluateAll((images) => images.map((image) => image.getAttribute("src")));
-  return { country: text.match(/^Which is the flag of (.+)\?$/)[1], options: sources.map(countryOf) };
+  if (type === "flag") await page.locator("#quiz-medium-button").click();
 }
 
 /** Returns the notes played since the page was opened. */
@@ -128,7 +122,7 @@ test("The test is shorter when I have few flags left", async ({ page }) => {
   });
   const left = ["Ghana", "Italy", "Norway", "Spain"];
   await page.locator("#quiz-button").click();
-  await expect(page.locator("#quiz-limits")).toHaveText("4 questions, with 10 seconds for each one.");
+  await expect(page.locator("#quiz-limits")).toHaveText("4 questions.");
   await page.locator("#quiz-country-button").click();
   const asked = [];
   for (let number = 1; number <= 4; number += 1) {
@@ -155,6 +149,7 @@ test("The quiz asks only for flags of the chosen continent", async ({ page }) =>
       await page.locator("#quiz-button").click();
       await page.locator("#quiz-continents").getByText("South America", { exact: true }).click();
       await page.locator(`#quiz-${type}-button`).click();
+      if (type === "flag") await page.locator("#quiz-medium-button").click();
       for (let number = 1; number <= 10; number += 1) {
         await expect(page.locator("#quiz-number")).toHaveText(`${number}/10`);
         const { country, options } = await read(page);

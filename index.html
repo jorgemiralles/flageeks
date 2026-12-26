@@ -258,10 +258,24 @@
       </fieldset>
       <p id="quiz-total"></p>
       <p id="quiz-limits" role="status"></p>
-      <p id="quiz-points-rule" data-text="pointsRule">10 points for each right answer, and 15 from the third in a row.</p>
-      <button id="quiz-country-button" class="quiz-type" type="button" data-text="quizTypeCountry">Name the country</button>
-      <button id="quiz-flag-button" class="quiz-type" type="button" data-text="quizTypeFlag">Find the flag</button>
+      <p id="quiz-points-rule" data-text="pointsRule">From the third right answer in a row, you win half as many points again.</p>
+      <button id="quiz-country-button" class="quiz-type" type="button"><span data-text="quizTypeCountry">Name the country</span><small id="quiz-country-rule"></small></button>
+      <button id="quiz-flag-button" class="quiz-type" type="button"><span data-text="quizTypeFlag">Find the flag</span><small data-text="quizDifficulties">4 levels of difficulty</small></button>
       <button id="quiz-your-flags-button" class="quiz-type" type="button" data-text="yourFlags" hidden>Your flags</button>
+    </section>
+
+    <section id="quiz-difficulty" aria-labelledby="quiz-difficulty-title" hidden>
+      <button id="quiz-difficulty-home-button" class="home-button" type="button" aria-label="Home" data-label="home">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-6h4v6"/>
+        </svg>
+      </button>
+      <h1 id="quiz-difficulty-title" tabindex="-1" data-text="quizTypeFlag">Find the flag</h1>
+      <p id="quiz-difficulty-text" data-text="quizDifficultyText">Choose the difficulty.</p>
+      <button id="quiz-easy-button" class="quiz-type" type="button" data-difficulty="easy"><span data-text="easy">Easy</span><small></small></button>
+      <button id="quiz-medium-button" class="quiz-type" type="button" data-difficulty="medium"><span data-text="medium">Medium</span><small></small></button>
+      <button id="quiz-pro-button" class="quiz-type" type="button" data-difficulty="pro"><span data-text="pro">Pro</span><small></small></button>
+      <button id="quiz-total-pro-button" class="quiz-type" type="button" data-difficulty="totalPro"><span data-text="totalPro">Total pro</span><small></small></button>
     </section>
 
     <section id="quiz" aria-labelledby="quiz-question" hidden>
@@ -281,6 +295,11 @@
         <h2 id="quiz-question" tabindex="-1"></h2>
         <img id="quiz-flag" alt="">
         <div id="quiz-options">
+          <button class="quiz-option" type="button"></button>
+          <button class="quiz-option" type="button"></button>
+          <button class="quiz-option" type="button"></button>
+          <button class="quiz-option" type="button"></button>
+          <button class="quiz-option" type="button"></button>
           <button class="quiz-option" type="button"></button>
           <button class="quiz-option" type="button"></button>
           <button class="quiz-option" type="button"></button>

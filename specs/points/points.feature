@@ -7,7 +7,7 @@ Feature: Win points in the quiz
     Given I have never answered a flag
     When I press the "Quiz" button
     Then I see "Total points: 0" below the title "Quiz"
-    And I see the text "10 points for each right answer, and 15 from the third in a row."
+    And I see the text "From the third right answer in a row, you win half as many points again."
     When I press the "Name the country" button
     Then I see "Points: 0" above the question
 
@@ -95,7 +95,7 @@ Feature: Win points in the quiz
     And I have 12,340 points in total
     When I press the "Jugar" button
     Then I see "Puntos totales: 12.340"
-    And I see the text "10 puntos por cada acierto, y 15 a partir del tercero seguido."
+    And I see the text "A partir del tercer acierto seguido, ganas la mitad más de puntos."
     When I start a test and answer right 3 times in a row
     Then I see "Puntos: 35" and "+15 · 3 seguidos"
 

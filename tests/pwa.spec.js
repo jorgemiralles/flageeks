@@ -3,7 +3,7 @@ import { expect } from "@playwright/test";
 import { openCountry, pressArrow, siteTest as test } from "./helpers.js";
 
 const COUNTRY_COUNT = 195;
-const APP_FILE_COUNT = 30;
+const APP_FILE_COUNT = 32;
 const PHOTO_COUNT = 772;
 const TERRITORY_FLAG_COUNT = 29; // The territories with a flag of their own.
 const EXTRA_MAP_COUNT = 390; // A map of peoples and a map of religions per country.

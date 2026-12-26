@@ -7,7 +7,7 @@ Flageeks: a web app to learn the flags of the world.
 ## Tech stack and constraints
 
 - Plain HTML5, CSS3 and JavaScript (ES2020). No frameworks, libraries, dependencies or build step.
-- There are three exceptions, and the app never uses any of them: the test tooling (`@playwright/test`, as a dev dependency), `tools/maps.py`, a Python script that draws the country maps, and `tools/publish.js`, a Node.js script that publishes a version.
+- There are four exceptions, and the app never uses any of them: the test tooling (`@playwright/test`, as a dev dependency), `tools/maps.py`, a Python script that draws the country maps, `tools/looks.js`, a Node.js script that writes the colours of each flag, and `tools/publish.js`, a Node.js script that publishes a version.
 - The app is always served over HTTP(S). Opening `index.html` from disk (`file://`) is **not** supported.
 - Use **native ES modules**: one entry point, `<script type="module" src="js/app.js">`, which imports everything else. Write imports with `./` and the `.js` extension (`import { COUNTRIES } from "./countries.js"`), because browsers don't resolve bare names. Only two scripts are outside the modules: the small inline one in the `<head>` of `index.html`, which applies the saved theme and language before the first paint, and the service worker, `sw.js`.
 - The app works offline. When you add, rename or remove a stylesheet or a module, update `APP_FILES` in `sw.js` and `APP_FILE_COUNT` in `tests/pwa.spec.js`. Flags and maps need no change: `js/pwa.js` saves those of every country in `COUNTRIES`, and the photos of their leaders and famous people. When you add a photo, update `PHOTO_COUNT` in `tests/pwa.spec.js`, and when you add the flag of a territory, `TERRITORY_FLAG_COUNT`.
@@ -45,9 +45,11 @@ js/app.js             # entry module: state, rendering, events
 js/backup.js          # link with the levels and the points: saves and restores them
 js/continents.js      # choice of a continent, in the search and in the quiz
 js/countries.js       # module exporting COUNTRIES
+js/difficulty.js      # difficulties of "Find the flag": their rules, and the choice of the wrong flags
 js/flip.js            # flip animation between the two sides of the card
 js/images.js          # shows flags and photos without the previous one, and loads them early
 js/language.js        # language picker, and the functions that give texts and values in that language
+js/looks.js           # module exporting LOOKS: the colours of each flag, written by tools/looks.js
 js/points.js          # points of the quiz: those of each test and the total
 js/profile-window.js  # button and window of the profiles: changes, adds, renames and deletes them
 js/profiles.js        # profiles of the people who share the device: their names and avatars, and the one in use
@@ -82,6 +84,7 @@ tests/site.js         # the static server itself, which can also lose the connec
 tests/port.js         # port of that server, different in each worktree
 tests/helpers.js      # functions shared by the tests
 tools/maps.py         # draws the files in assets/maps/
+tools/looks.js        # writes js/looks.js, to know which flags look alike
 tools/publish.js      # publishes a version: merges, tests, pushes and tags it
 playwright.config.js  # browsers and test settings
 .github/workflows/    # runs the tests, then deploys main to Pages
@@ -107,6 +110,7 @@ To add a country:
 3. Run the script with its name. If it says that a name isn't in Natural Earth, add the name used there to `NATURAL_EARTH_NAMES`.
 4. Look at the map in the app, on a desktop and on a phone, in both languages. If a name is badly placed or the country is too small, adjust it in `SETTINGS`, and run the script again.
 5. Update `COUNTRY_COUNT` and `EXTRA_MAP_COUNT` (two more per country) in `tests/pwa.spec.js`, and add the code and the name to `NAMES` in `tests/helpers.js`.
+6. Run `node tools/looks.js`, which writes the colours of the flags in `js/looks.js`. Run it too when a flag changes. Don't edit that file by hand.
 
 For each country, the script also draws `assets/maps/<code>-peoples.svg`, the map of its official languages, from the Natural Earth provinces. Its areas are in `LANGUAGE_AREAS`, with the same colour numbers as the key in `js/countries.js`: change both together. The choices for those maps are in `specs/peoples/spec.md`.
 

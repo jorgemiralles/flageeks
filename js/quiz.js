@@ -1,4 +1,5 @@
 import { COUNTRIES } from "./countries.js";
+import { chooseOthers, DIFFICULTIES } from "./difficulty.js";
 import { showImage } from "./images.js";
 import { getTexts, translate } from "./language.js";
 import { scoreAnswer, showPoints, startPoints } from "./points.js";
@@ -18,12 +19,13 @@ const next = document.getElementById("quiz-next");
 
 let continent = ""; // The continent of the test. It is empty for all of them.
 let asksFlag = false; // Whether the options are flags instead of names.
+let difficulty = "medium"; // One of DIFFICULTIES.
 let countries = []; // The countries that the test asks for, without repeating any.
 let number = 0; // The number of the question, from 1.
 let rightCount = 0;
 let showEnd = () => {};
 let answer = null; // The country of the question. It is kept when going home, so the next one is another.
-let options = []; // The countries of the buttons, in the same order.
+let options = []; // The countries of the buttons, in the same order. The buttons left over are hidden.
 
 /** Returns a copy of the items in a random order. */
 function shuffle(items) {
@@ -49,26 +51,36 @@ function showFlagOption(button, index) {
   button.replaceChildren(image);
 }
 
-/** Asks for the next country of the test, with three others of the continent to choose from: known ones only if there aren't enough. */
+/** Returns the wrong options of the question, of the same continent: known ones, at random, only if there aren't enough. */
+function chooseWrong() {
+  const count = DIFFICULTIES[difficulty].options - 1;
+  const isOther = (country) => country !== answer;
+  const unknown = shuffle(inContinent(getUnknown(), continent).filter(isOther));
+  if (unknown.length >= count) return chooseOthers(difficulty, answer, unknown, count);
+  const known = inContinent(COUNTRIES, continent).filter((country) => isOther(country) && !unknown.includes(country));
+  return [...unknown, ...shuffle(known)].slice(0, count);
+}
+
+/** Asks for the next country of the test, with others to choose from. */
 function newQuestion() {
   answer = countries[number];
   number += 1;
-  const unknown = inContinent(getUnknown(), continent);
-  const known = inContinent(COUNTRIES, continent).filter((country) => !unknown.includes(country));
-  const others = [...shuffle(unknown), ...shuffle(known)].filter((country) => country !== answer);
-  options = shuffle([answer, ...others.slice(0, buttons.length - 1)]);
+  options = shuffle([answer, ...chooseWrong()]);
   const texts = getTexts();
   numberLabel.textContent = texts.quizNumber(number, countries.length);
   question.textContent = asksFlag ? texts.quizFlagQuestion(translate("name", answer.name)) : texts.quizQuestion;
   next.textContent = asksFlag ? texts.quizFlagNext : texts.quizNext;
   optionList.classList.toggle("flags", asksFlag);
+  optionList.dataset.count = options.length;
   flag.hidden = asksFlag;
   if (!asksFlag) {
     showImage(flag, answer.flag);
     flag.alt = texts.quizFlag; // It never names the country.
   }
   buttons.forEach((button, index) => {
-    if (asksFlag) showFlagOption(button, index);
+    button.hidden = index >= options.length;
+    if (button.hidden) button.replaceChildren();
+    else if (asksFlag) showFlagOption(button, index);
     else button.textContent = translate("name", options[index].name);
     button.disabled = false;
     delete button.dataset.mark;
@@ -77,13 +89,15 @@ function newQuestion() {
   result.textContent = "";
   next.hidden = true;
   question.focus();
-  startTimer(asksFlag ? buttons.map((button) => button.firstChild) : [flag], () => finish());
+  const images = asksFlag ? [...optionList.querySelectorAll("img")] : [flag];
+  startTimer(images, () => finish(), DIFFICULTIES[difficulty].seconds);
 }
 
 /** Starts a type of test: "country", to guess the country of a flag, or "flag", to guess the flag of a country. It uses one continent, or all of them if it is empty. */
-export function startQuiz(type, chosen) {
+export function startQuiz(type, chosen, chosenDifficulty) {
   continent = chosen;
   asksFlag = type === "flag";
+  difficulty = chosenDifficulty;
   countries = shuffle(inContinent(getUnknown(), continent));
   if (countries[0] === answer) countries.push(countries.shift()); // The first one is not the last one asked.
   countries = countries.slice(0, MAX_QUESTIONS);
@@ -128,11 +142,11 @@ function finish(index) {
   buttons[options.indexOf(answer)].dataset.mark = "right";
   result.textContent = isRight ? getTexts().quizRight(translate("name", answer.name)) : wrongText(index);
   if (asksFlag) {
-    buttons.forEach((button, place) => {
-      button.firstChild.alt = getTexts().flagOf(translate("name", options[place].name));
+    options.forEach((country, place) => {
+      buttons[place].firstChild.alt = getTexts().flagOf(translate("name", country.name));
     });
   }
-  scoreAnswer(isRight);
+  scoreAnswer(isRight, DIFFICULTIES[difficulty].points, DIFFICULTIES[difficulty].rowPoints);
   recordAnswer(answer.code, isRight);
   if (number === countries.length) next.textContent = getTexts().quizSeeEnd;
   next.hidden = false;

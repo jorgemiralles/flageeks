@@ -86,5 +86,12 @@ export const countryOf = (src) => NAMES[src.match(/^assets\/flags\/(\w+)\.svg$/)
 /** Returns the country of the flag shown, and the names on the buttons. */
 export async function readQuestion(page) {
   const src = await page.locator("#quiz-flag").getAttribute("src");
-  return { country: countryOf(src), options: await page.locator(".quiz-option").allTextContents() };
+  return { country: countryOf(src), options: await page.locator(".quiz-option:not([hidden])").allTextContents() };
+}
+
+/** Returns the country in the question, and the countries of the flags. */
+export async function readFlagQuestion(page) {
+  const text = await page.locator("#quiz-question").textContent();
+  const sources = await page.locator(".quiz-option img").evaluateAll((images) => images.map((image) => image.getAttribute("src")));
+  return { country: text.match(/^Which is the flag of (.+)\?$/)[1], options: sources.map(countryOf) };
 }

@@ -2,9 +2,7 @@ import { getLanguage, getTexts } from "./language.js";
 import { getProfileId, keyOf } from "./profiles.js";
 
 const STORAGE_KEY = "flageeks-points";
-const POINTS = 10;
-const ROW_POINTS = 15; // From the third right answer in a row.
-const ROW_LENGTH = 3;
+const ROW_LENGTH = 3; // From this right answer in a row, each one wins more points.
 
 const pointsLabels = [document.getElementById("quiz-points"), document.getElementById("quiz-end-points")];
 const totalLabels = [document.getElementById("quiz-total"), document.getElementById("quiz-end-total")];
@@ -58,14 +56,14 @@ export function startPoints() {
 }
 
 /** Adds the points of an answer to the test and to the total, and shows them. */
-export function scoreAnswer(isRight) {
+export function scoreAnswer(isRight, normalPoints, rowPoints) {
   if (!isRight) {
     row = 0;
     return;
   }
   row += 1;
   const isLongRow = row >= ROW_LENGTH;
-  const won = isLongRow ? ROW_POINTS : POINTS;
+  const won = isLongRow ? rowPoints : normalPoints;
   points += won;
   replaceTotal(getTotal() + won);
   showPoints();
