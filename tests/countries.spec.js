@@ -2,6 +2,7 @@
 import { expect, test } from "@playwright/test";
 import { readdir } from "node:fs/promises";
 import { COUNTRIES } from "../js/countries.js";
+import { LOOKS } from "../js/looks.js";
 import { NAMES } from "./helpers.js";
 
 test.skip(({ isMobile }) => isMobile, "The files are the same on every screen, so once is enough.");
@@ -32,6 +33,11 @@ test("Every country has its data and its pictures", async ({ page }) => {
     }));
     const byCode = (a, b) => a.code.localeCompare(b.code);
     expect(actual.sort(byCode)).toEqual(expected.sort(byCode));
+  });
+
+  await test.step("The colours of each flag, from tools/looks.js", () => {
+    expect(Object.keys(LOOKS).sort()).toEqual(Object.keys(NAMES).sort());
+    for (const [code, look] of Object.entries(LOOKS)) expect(look, code).toMatch(/^[wkrmoygbc]{96}$/);
   });
 
   const pictures = new Set(

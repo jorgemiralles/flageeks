@@ -14,7 +14,7 @@ This feature adds:
 - A **sound** with each answer, one for a right answer and another for a wrong one.
 - A **sound picker** in the settings of the menu, to turn the sounds off. The choice is remembered in that browser.
 
-- **Two limits:** a test has 10 questions, or fewer when the user has fewer flags left to learn, with 10 seconds for each one, and ends in a **result screen**.
+- **Two limits:** a test has 10 questions, or fewer when the user has fewer flags left to learn, with a limit of time for each one, and ends in a **result screen**.
 - A **timer picker** in the settings, to answer without the limit of time. The choice is remembered in that browser.
 
 The quiz uses the countries in `COUNTRIES` whose flag the user **doesn't know yet**, so new countries are included without changes. A known flag is one with level 3, as in [`specs/progress/spec.md`](../progress/spec.md). It is never the question. It is a wrong option only when there are fewer than four flags left, to complete the four options. When the user knows all the flags, the types screen says so instead of offering a test.
@@ -23,7 +23,7 @@ The types screen also lets the user choose a **continent**, with the same button
 
 ### Out of scope
 
-Choosing the number of questions or seconds, a history of results, difficulty levels, a volume control (the device has one), other types of test (capitals, maps), remembering the last type, mixing both types, and choosing similar flags as wrong options on purpose. The points are in [`specs/points/spec.md`](../points/spec.md).
+Choosing the number of questions or seconds, a history of results, a volume control (the device has one), other types of test (capitals, maps), remembering the last type, and mixing both types. The points are in [`specs/points/spec.md`](../points/spec.md), and the difficulties of **Find the flag**, with their numbers of flags and seconds, in [`specs/difficulty/spec.md`](../difficulty/spec.md). Here, **Find the flag** is as in the Medium difficulty.
 
 ## 2. HTML structure (`index.html`)
 
@@ -43,8 +43,8 @@ Three new sections of `<main>`, after `#learn`:
     <legend data-text="continent">Continent</legend>
   </fieldset>
   <p id="quiz-limits" role="status"></p>
-  <button id="quiz-country-button" class="quiz-type" type="button" data-text="quizTypeCountry">Name the country</button>
-  <button id="quiz-flag-button" class="quiz-type" type="button" data-text="quizTypeFlag">Find the flag</button>
+  <button id="quiz-country-button" class="quiz-type" type="button"><span data-text="quizTypeCountry">Name the country</span><small id="quiz-country-rule"></small></button>
+  <button id="quiz-flag-button" class="quiz-type" type="button"><span data-text="quizTypeFlag">Find the flag</span><small data-text="quizDifficulties">4 levels of difficulty</small></button>
   <button id="quiz-your-flags-button" class="quiz-type" type="button" data-text="yourFlags" hidden>Your flags</button>
 </section>
 
@@ -118,8 +118,6 @@ In `#settings`, on the menu screen, after `#theme-picker`:
 | `timer` | Timer | Cronómetro |
 | `timerOn` | On | Activado |
 | `timerOff` | Off | Desactivado |
-| `quizLimitsTime(questions, seconds)` | {questions} questions, with {seconds} seconds for each one. | {questions} preguntas, con {seconds} segundos para cada una. |
-| `quizLimitsTime(1, seconds)` | 1 question, with {seconds} seconds. | 1 pregunta, con {seconds} segundos. |
 | `quizLimits(questions)` | {questions} questions. | {questions} preguntas. |
 | `quizLimits(1)` | 1 question. | 1 pregunta. |
 | `quizAllKnown` | You know all the flags! To practise one again, lower its level in Your flags. | ¡Ya te sabes todas las banderas! Para volver a practicar una, baja su nivel en Tus banderas. |
@@ -201,7 +199,7 @@ The timer is on until the user turns it off. **Off** is saved as `localStorage["
 
 | Function | Responsibility |
 |---|---|
-| `renderQuizLimits()` | Write `quizLimitsTime`, or `quizLimits` with the timer off, with `countQuestions(quizContinent)`. Without questions, write `quizAllKnown`, or `quizAllKnownIn` with a continent, hide `#quiz-points-rule` and the two types, and show `#quiz-your-flags-button`. |
+| `renderQuizLimits()` | Write `quizLimits`, with `countQuestions(quizContinent)`, and the rules of **Name the country**, without the seconds when the timer is off. Without questions, write `quizAllKnown`, or `quizAllKnownIn` with a continent, hide `#quiz-points-rule` and the two types, and show `#quiz-your-flags-button`. |
 | `showQuizTypes()` | Fill `#quiz-continents` with `renderContinents()`, and call `renderQuizLimits()`. Hide `#home`, `#version` and `#quiz-end`, show `#quiz-types`, move the focus to `#quiz-types-title`. |
 | `showQuiz(type)` | Without questions, call `showQuizTypes()` instead, which happens when **Play again** follows the last flag. Otherwise, hide `#quiz-types` and `#quiz-end`, show `#quiz`, call `startQuiz(type, quizContinent)`. |
 | `showQuizEnd(right, questions)` | Hide `#quiz`, show `#quiz-end`, write `quizEnd` and move the focus to it. |
@@ -212,7 +210,7 @@ The timer is on until the user turns it off. **Off** is saved as `localStorage["
 | Click `#quiz-button` | `showQuizTypes()` |
 | `change` on `#quiz-continents` | Set `quizContinent` to the chosen continent, then `renderQuizLimits()`. The focus stays on the continent. |
 | Click `#quiz-country-button` | `showQuiz("country")` |
-| Click `#quiz-flag-button` | `showQuiz("flag")` |
+| Click `#quiz-flag-button` | `showDifficulties()` ([`specs/difficulty/spec.md`](../difficulty/spec.md)) |
 | Click `#quiz-again-button` | `showQuiz()` with the same type |
 | Click `#quiz-your-flags-button` | `showFlagsScreen()` ([`specs/progress/spec.md`](../progress/spec.md)), which also hides `#quiz-types` |
 | Click `#quiz-types-home-button`, `#quiz-home-button` or `#quiz-end-home-button` | `showHome()`, then move the focus to `#quiz-button` |
@@ -241,7 +239,7 @@ The timer is on until the user turns it off. **Off** is saved as `localStorage["
 | The quiz works when it cannot play sounds | `play()` ignores errors |
 | Going on to another flag | `#quiz-next` → `newQuestion()` takes another country from `countries` |
 | Flags and options are random | `shuffle()` |
-| A test has 10 questions | `quizLimitsTime`, `quizNumber`, `quizSeeEnd` in `finish()` |
+| A test has 10 questions | `quizLimits`, `quizNumber`, `quizSeeEnd` in `finish()` |
 | The result of a test | `showNext()` → `showQuizEnd()` |
 | Playing again | `#quiz-again-button` → `showQuiz()` |
 | No country is asked twice in a test | `countries` in `startQuiz()` |
@@ -250,7 +248,7 @@ The timer is on until the user turns it off. **Off** is saved as `localStorage["
 | A flag that I no longer know comes back to the quiz | `chooseLevel()` → `getUnknown()` |
 | The test is shorter when I have few flags left | `countQuestions()`, `countries.length` in `newQuestion()`, `finish()` and `showNext()` |
 | Flags that I know complete the options when there are no others | `newQuestion()` |
-| Only one flag left | `quizLimitsTime`, `quizLimits` |
+| Only one flag left | `quizLimits` |
 | I know all the flags | `renderQuizLimits()`, `quizAllKnown`, `#quiz-your-flags-button` → `showFlagsScreen()` |
 | Playing again after learning the last flag | `showQuiz()` → `showQuizTypes()` |
 | The flags left are in Spanish | section 3 |
@@ -320,6 +318,6 @@ The timer is on until the user turns it off. **Off** is saved as `localStorage["
 - `#quiz-limits` is a status, so the new number of questions is announced after choosing a continent.
 - The result is announced through `role="status"`.
 - The focus goes to the question with each new flag and to **Next flag** after an answer, so it is never lost on a disabled or hidden button.
-- The timer can be turned off in the menu, because 10 seconds aren't enough for everyone. The types screen says the limits before a test starts. The seconds aren't announced, so that they don't interrupt the question.
+- The timer can be turned off in the menu, because 10 seconds aren't enough for everyone. The types screen and the difficulty screen say the limits before a test starts. The seconds aren't announced, so that they don't interrupt the question.
 - The result screen moves the focus to its title, so a screen reader says the result.
 - The sounds only repeat what the marks and the result already say, so nobody needs to hear them.

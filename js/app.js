@@ -1,6 +1,7 @@
 import { onRestore } from "./backup.js";
 import { getContinent, renderContinents } from "./continents.js";
 import { COUNTRIES } from "./countries.js";
+import { DIFFICULTIES } from "./difficulty.js";
 import { flip, showSide } from "./flip.js";
 import { preload, showImage } from "./images.js";
 import { getLanguage, getTexts, translate } from "./language.js";
@@ -11,7 +12,7 @@ import { countQuestions, onEnd, startQuiz, stopQuiz } from "./quiz.js";
 import { isSearchOpen, onChoose, onClose, openSearch } from "./search.js";
 import { SPANISH } from "./spanish.js";
 import { onSwipe, slide } from "./slide.js";
-import { isTimerOn, SECONDS } from "./timer.js";
+import { isTimerOn } from "./timer.js";
 import { wikipediaUrl } from "./wikipedia.js";
 import "./pwa.js";
 import "./theme.js";
@@ -25,6 +26,10 @@ const quizContinents = document.getElementById("quiz-continents");
 const quizLimits = document.getElementById("quiz-limits");
 const quizPointsRule = document.getElementById("quiz-points-rule");
 const quizTypeButtons = [document.getElementById("quiz-country-button"), document.getElementById("quiz-flag-button")];
+const quizCountryRule = document.getElementById("quiz-country-rule");
+const quizDifficulty = document.getElementById("quiz-difficulty");
+const quizDifficultyTitle = document.getElementById("quiz-difficulty-title");
+const difficultyButtons = [...document.querySelectorAll("[data-difficulty]")];
 const quizYourFlagsButton = document.getElementById("quiz-your-flags-button");
 const quiz = document.getElementById("quiz");
 const quizEnd = document.getElementById("quiz-end");
@@ -117,6 +122,7 @@ const createFormats = (locale) => ({
 const FORMATS = { en: createFormats("en-US"), es: createFormats("es-ES") };
 
 let quizType = "country"; // The type of the last test, to play it again.
+let quizDifficultyName = "medium"; // The difficulty of the last test, one of DIFFICULTIES.
 let quizContinent = ""; // The continent of the quiz. It is empty for all of them.
 let currentIndex = 0;
 let continent = ""; // The continent that filters the cards. It is empty for all of them.
@@ -409,8 +415,9 @@ function renderQuizLimits() {
   const texts = getTexts();
   const questions = countQuestions(quizContinent);
   const allKnown = quizContinent ? texts.quizAllKnownIn(translate("continent", quizContinent)) : texts.quizAllKnown;
-  if (questions === 0) quizLimits.textContent = allKnown;
-  else quizLimits.textContent = isTimerOn() ? texts.quizLimitsTime(questions, SECONDS) : texts.quizLimits(questions);
+  quizLimits.textContent = questions === 0 ? allKnown : texts.quizLimits(questions);
+  const { seconds, points } = DIFFICULTIES.medium;
+  quizCountryRule.textContent = texts.quizCountryRule(isTimerOn() && seconds, points);
   for (const element of [quizPointsRule, ...quizTypeButtons]) element.hidden = questions === 0;
   quizYourFlagsButton.hidden = questions !== 0;
 }
@@ -427,17 +434,33 @@ function showQuizTypes() {
   quizTypesTitle.focus();
 }
 
+/** Shows the difficulties of "Find the flag" to choose from, with their rules. */
+function showDifficulties() {
+  const texts = getTexts();
+  for (const button of difficultyButtons) {
+    const { difficulty } = button.dataset;
+    const { seconds, points } = DIFFICULTIES[difficulty];
+    const rules = [texts.quizRules[difficulty], texts.quizTimePoints(isTimerOn() && seconds, points)];
+    button.querySelector("small").textContent = rules.join("\n"); // The stylesheet keeps the two lines.
+  }
+  quizTypes.hidden = true;
+  quizDifficulty.hidden = false;
+  quizDifficultyTitle.focus();
+}
+
 /** Starts a test. After the last flag, "Play again" has none to ask for. */
-function showQuiz(type) {
+function showQuiz(type, difficulty) {
   if (countQuestions(quizContinent) === 0) {
     showQuizTypes();
     return;
   }
   quizType = type;
+  quizDifficultyName = difficulty;
   quizTypes.hidden = true;
+  quizDifficulty.hidden = true;
   quizEnd.hidden = true;
   quiz.hidden = false;
-  startQuiz(type, quizContinent);
+  startQuiz(type, quizContinent, difficulty);
 }
 
 /** Shows the result of a test. */
@@ -472,6 +495,7 @@ function showHome() {
   learn.hidden = true;
   menu.hidden = true;
   quizTypes.hidden = true;
+  quizDifficulty.hidden = true;
   quiz.hidden = true;
   quizEnd.hidden = true;
   stopQuiz();
@@ -554,11 +578,14 @@ quizContinents.addEventListener("change", () => {
   quizContinent = getContinent(quizContinents);
   renderQuizLimits();
 });
-document.getElementById("quiz-country-button").addEventListener("click", () => showQuiz("country"));
-document.getElementById("quiz-flag-button").addEventListener("click", () => showQuiz("flag"));
-document.getElementById("quiz-again-button").addEventListener("click", () => showQuiz(quizType));
+document.getElementById("quiz-country-button").addEventListener("click", () => showQuiz("country", "medium"));
+document.getElementById("quiz-flag-button").addEventListener("click", showDifficulties);
+for (const button of difficultyButtons) {
+  button.addEventListener("click", () => showQuiz("flag", button.dataset.difficulty));
+}
+document.getElementById("quiz-again-button").addEventListener("click", () => showQuiz(quizType, quizDifficultyName));
 onEnd(showQuizEnd);
-for (const id of ["quiz-types-home-button", "quiz-home-button", "quiz-end-home-button"]) {
+for (const id of ["quiz-types-home-button", "quiz-difficulty-home-button", "quiz-home-button", "quiz-end-home-button"]) {
   document.getElementById(id).addEventListener("click", () => {
     showHome();
     quizButton.focus();

@@ -1,20 +1,20 @@
 import { getTexts } from "./language.js";
 
 const STORAGE_KEY = "flageeks-timer";
-export const SECONDS = 10; // For each question.
 
 const picker = document.getElementById("timer-select");
 const time = document.getElementById("quiz-time");
 const bar = document.getElementById("quiz-time-bar");
 
 let interval = null;
+let total = 0; // The seconds of the question.
 let run = 0; // Changes when the timer starts or stops, so that a flag that loads too late doesn't start it.
 
 export const isTimerOn = () => picker.value !== "off";
 
 function showTime(seconds) {
   time.textContent = getTexts().quizSeconds(seconds);
-  bar.style.scale = `${seconds / SECONDS} 1`;
+  bar.style.scale = `${seconds / total} 1`;
 }
 
 /** Stops counting. The bar stays as it is. */
@@ -24,13 +24,14 @@ export function stopTimer() {
   time.hidden = true;
 }
 
-/** Shows all the time, and starts to count when the images have loaded or failed. */
-export async function startTimer(images, onTimeUp) {
+/** Shows the seconds of the question, and starts to count when the images have loaded or failed. */
+export async function startTimer(images, onTimeUp, limit) {
   stopTimer();
   bar.classList.toggle("off", !isTimerOn());
   if (!isTimerOn()) return;
   const thisRun = run;
-  let seconds = SECONDS;
+  total = limit;
+  let seconds = limit;
   time.hidden = false;
   showTime(seconds);
   for (const slide of bar.getAnimations()) slide.finish(); // The bar is full at once.

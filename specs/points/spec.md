@@ -6,7 +6,7 @@
 
 ## 1. Overview
 
-This feature adds **points** to the quiz:
+This feature adds **points** to the quiz. These are those of **Name the country**, and of the Medium difficulty of **Find the flag**. The other difficulties have their own, in [`specs/difficulty/spec.md`](../difficulty/spec.md):
 
 | Answer | Points |
 |---|---|
@@ -14,7 +14,7 @@ This feature adds **points** to the quiz:
 | Right, from the third in a row | 15 |
 | Wrong, or no answer in time | 0, and the row starts again |
 
-Each test starts with 0 points and a new row, so its 10 questions give 140 points at most. Every point is also added at once to a **total**, for both types of test, which only goes up and is remembered in that browser.
+Each test starts with 0 points and a new row, so its 10 questions give 140 points at most with these points. Every point is also added at once to a **total**, for both types of test, which only goes up and is remembered in that browser.
 
 ### Out of scope
 
@@ -26,7 +26,7 @@ In `#quiz-types`, `#quiz-total` goes after the title, and the rule after `#quiz-
 
 ```html
 <p id="quiz-total"></p>
-<p id="quiz-points-rule" data-text="pointsRule">10 points for each right answer, and 15 from the third in a row.</p>
+<p id="quiz-points-rule" data-text="pointsRule">From the third right answer in a row, you win half as many points again.</p>
 ```
 
 In `#quiz-status`, after `#quiz-number` and after `#quiz-time`:
@@ -49,7 +49,7 @@ In `#quiz-end`, after the title:
 |---|---|---|
 | `points(points)` | Points: {points} | Puntos: {points} |
 | `pointsTotal(points)` | Total points: {points} | Puntos totales: {points} |
-| `pointsRule` | 10 points for each right answer, and 15 from the third in a row. | 10 puntos por cada acierto, y 15 a partir del tercero seguido. |
+| `pointsRule` | From the third right answer in a row, you win half as many points again. | A partir del tercer acierto seguido, ganas la mitad más de puntos. |
 | `pointsWon(points)` | +{points} | +{points} |
 | `pointsWonRow(points, row)`, from the third in a row | +{points} · {row} in a row | +{points} · {row} seguidos |
 
@@ -72,7 +72,7 @@ State:
 | `loadTotal()` | Take the saved total, if it is a whole number higher than `total`. Anything else is ignored. |
 | `showPoints()` | Exported. Call `loadTotal()`, write the points of the test and the total on the three screens, and remove the points won. |
 | `startPoints()` | Exported. Set `points` and `row` to 0. |
-| `scoreAnswer(isRight)` | Exported. Without a right answer, set `row` to 0. With one, add 1 to `row` and its points to the test and the total, save the total, and show them all with the points won. |
+| `scoreAnswer(isRight, points, rowPoints)` | Exported. Without a right answer, set `row` to 0. With one, add 1 to `row` and its points to the test and the total, save the total, and show them all with the points won. |
 
 The saved total is read again before adding to it, so that two open tabs don't undo each other's points. When storage is blocked, the total is kept until the page is closed or reloaded.
 
@@ -83,7 +83,7 @@ The saved total is read again before adding to it, so that two open tabs don't u
 | `showQuizTypes()` | Also calls `showPoints()`. |
 | `startQuiz(type)` | Also calls `startPoints()`. |
 | `newQuestion()` | Also calls `showPoints()`. |
-| `finish(index)` | Also calls `scoreAnswer(isRight)`. |
+| `finish(index)` | Also calls `scoreAnswer()`, with the points of the difficulty. |
 
 ### Scenario mapping
 
