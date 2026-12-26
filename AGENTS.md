@@ -226,6 +226,16 @@ Afterwards, check the change on the live site, and that the pull request is mark
 
 **Clean up**, after the merge: remove only your own worktree, with the `ExitWorktree` tool, or with `git worktree remove <path>` and `git branch -d <branch>` from the main checkout. Don't use `--force`: if git refuses, there is work that isn't saved. The exception is `git branch -d` when only the main checkout is behind: run `git branch -u origin/main <branch>` first, so that git compares the branch with the published `main`. Don't run `git worktree prune`: on Windows, git can't find the worktrees that were made in a Linux sandbox, and would forget them.
 
+## Report your status
+
+Tell the web app what you are doing by running `agents-dashboard report --status <status> "<note>"`:
+
+- `working`: when you start on a request, and each time you reach a milestone.
+- `waiting`: just before you ask the user something you need answered to continue.
+- `done`: just before your final message, once the request is finished.
+
+Do this for every request, even short ones. Run it on its own, never joined with other commands, or it will need permission. Keep the note under 100 characters, and leave out code, secrets and full paths. Sub-agents don't report. If a report fails, carry on.
+
 ## Versions
 
 The home screen shows the version of the app and the date it was published. The version, the date and the git tag always go together: a tag is never made without updating the home screen first. **Every change gets a new version:** each merge to `main` publishes one, without the user having to ask for it. Several commits merged together share one version.
