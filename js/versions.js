@@ -4,7 +4,7 @@
 export const VERSIONS = [
   {
     version: "0.31.1",
-    date: "2026-12-26",
+    date: "2026-12-27",
     news: {
       en: ["In Spanish, the hardest difficulty of Find the flag is now called Total pro"],
       es: ["La dificultad más alta de Encuentra la bandera ahora se llama Total pro"],
