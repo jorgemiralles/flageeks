@@ -11,7 +11,7 @@ export const VERSIONS = [
         "The harder the difficulty, the more points you win",
       ],
       es: [
-        "Encuentra la bandera tiene cuatro dificultades: Fácil, Medio, Pro y Pro total, desde 4 banderas muy distintas en 15 segundos hasta 9 parecidas en 5",
+        "Encuentra la bandera tiene cuatro dificultades: Fácil, Medio, Pro y Total pro, desde 4 banderas muy distintas en 15 segundos hasta 9 parecidas en 5",
         "Cuanto mayor es la dificultad, más puntos ganas",
       ],
     },
