@@ -3,6 +3,10 @@
 // Only data, without imports: js/version.js loads the published copy again to look for a new version.
 export const VERSIONS = [
   {
+    version: "0.32.1",
+    date: "2026-12-27",
+  },
+  {
     version: "0.32.0",
     date: "2026-12-27",
     news: {
