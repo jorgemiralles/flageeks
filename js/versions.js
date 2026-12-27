@@ -3,6 +3,14 @@
 // Only data, without imports: js/version.js loads the published copy again to look for a new version.
 export const VERSIONS = [
   {
+    version: "0.34.0",
+    date: "2026-12-27",
+    news: {
+      en: ["In the list of Your flags, press the title of a group to collapse or expand it"],
+      es: ["En la lista de Tus banderas, pulsa el título de un grupo para plegarlo o desplegarlo"],
+    },
+  },
+  {
     version: "0.33.0",
     date: "2026-12-27",
     news: {
