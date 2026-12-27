@@ -94,6 +94,7 @@ test("The update never interrupts me", async ({ page, site }) => {
   await expect(page.locator("#update-text")).toHaveText("Updating…");
   await page.locator("#quiz-button").click();
   await page.locator("#quiz-country-button").click();
+  await page.locator("#quiz-medium-button").click();
   const flag = await page.locator("#quiz-flag").getAttribute("src");
   release();
   // The new version is saved while the quiz is on the screen.

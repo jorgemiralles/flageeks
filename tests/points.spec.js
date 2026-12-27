@@ -17,6 +17,7 @@ test("The result shows my points", async ({ page }) => {
   await page.locator("#quiz-button").click();
   await expect(page.locator("#quiz-total")).toHaveText("Total points: 200");
   await page.locator("#quiz-country-button").click();
+  await page.locator("#quiz-medium-button").click();
   await expect(page.locator("#quiz-points")).toHaveText("Points: 0");
 
   const countries = new Set();
@@ -43,6 +44,7 @@ test("The row ends without a right answer", async ({ page }) => {
   await page.goto("./");
   await page.locator("#quiz-button").click();
   await page.locator("#quiz-country-button").click();
+  await page.locator("#quiz-medium-button").click();
   for (let count = 0; count < 3; count += 1) {
     await answer(page, true);
     await page.locator("#quiz-next").click();

@@ -3,6 +3,18 @@
 // Only data, without imports: js/version.js loads the published copy again to look for a new version.
 export const VERSIONS = [
   {
+    version: "0.32.0",
+    date: "2026-12-27",
+    news: {
+      en: [
+        "Name the country has four difficulties too: Easy, Medium, Pro and Total pro, from 4 countries with very different flags in 15 seconds to 8 with flags that look alike in 5",
+      ],
+      es: [
+        "Nombra el país también tiene cuatro dificultades: Fácil, Medio, Pro y Total pro, desde 4 países con banderas muy distintas en 15 segundos hasta 8 con banderas parecidas en 5",
+      ],
+    },
+  },
+  {
     version: "0.31.1",
     date: "2026-12-27",
     news: {

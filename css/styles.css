@@ -1248,13 +1248,32 @@ img.loading {
   border: 1px solid var(--border);
 }
 
+/* With six and eight names, the flag and the buttons are smaller, so the card is about as high as with four. */
+#quiz-card:has([data-count="6"]:not(.flags)) #quiz-flag {
+  width: 80%;
+  margin-inline: auto;
+}
+
+#quiz-card:has([data-count="8"]:not(.flags)) #quiz-flag {
+  width: 60%;
+  margin-inline: auto;
+}
+
+#quiz-options:is([data-count="6"], [data-count="8"]) {
+  gap: 0.375rem;
+}
+
+#quiz-options:is([data-count="6"], [data-count="8"]) .quiz-option {
+  min-height: 44px;
+}
+
 /* Six and nine flags go in three columns, so that they all fit on a phone without scrolling. */
-#quiz-options:is([data-count="6"], [data-count="9"]) {
+#quiz-options.flags:is([data-count="6"], [data-count="9"]) {
   grid-template-columns: repeat(3, 1fr);
   gap: 0.375rem;
 }
 
-#quiz-options:is([data-count="6"], [data-count="9"]) .quiz-option {
+#quiz-options.flags:is([data-count="6"], [data-count="9"]) .quiz-option {
   min-height: 0;
   padding: 0.25rem;
 }
