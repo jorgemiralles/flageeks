@@ -35,6 +35,8 @@ const APP_FILES = [
   "js/version.js",
   "js/versions.js",
   "js/wikipedia.js",
+  "js/world-map.js",
+  "js/world.js",
   "manifest.webmanifest",
   "assets/icons/icon.svg",
   "assets/icons/icon-180.png",

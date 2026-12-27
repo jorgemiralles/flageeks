@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 import { readdir } from "node:fs/promises";
 import { COUNTRIES } from "../js/countries.js";
 import { LOOKS } from "../js/looks.js";
+import { WORLD } from "../js/world.js";
 import { NAMES } from "./helpers.js";
 
 test.skip(({ isMobile }) => isMobile, "The files are the same on every screen, so once is enough.");
@@ -38,6 +39,17 @@ test("Every country has its data and its pictures", async ({ page }) => {
   await test.step("The colours of each flag, from tools/looks.js", () => {
     expect(Object.keys(LOOKS).sort()).toEqual(Object.keys(NAMES).sort());
     for (const [code, look] of Object.entries(LOOKS)) expect(look, code).toMatch(/^[wkrmoygbc]{96}$/);
+  });
+
+  await test.step("The world map, from tools/maps.py", () => {
+    expect(Object.keys(WORLD.countries).sort()).toEqual(Object.keys(NAMES).sort());
+    expect(Object.keys(WORLD.views).sort()).toEqual([...new Set(COUNTRIES.map(({ continent }) => continent))].sort());
+    for (const { code, continent } of COUNTRIES) {
+      const { x, y, size, path } = WORLD.countries[code];
+      if (size >= 3) expect(path, code).toMatch(/^M\d/); // A smaller one is always a dot, so its shape can be empty.
+      const [left, top, width, height] = WORLD.views[continent];
+      expect(x > left && x < left + width && y > top && y < top + height, `${code} is in the view of ${continent}`).toBe(true);
+    }
   });
 
   const pictures = new Set(

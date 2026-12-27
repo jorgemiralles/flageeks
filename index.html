@@ -112,6 +112,37 @@
       </button>
       <h1 id="flags-title" tabindex="-1" data-text="yourFlags">Your flags</h1>
       <p id="flags-rule" data-text="levelRule">Answer a flag right in the quiz to raise its level. At level 3, you know it, and Learn and the quiz leave it out. Press a flag to choose its level yourself.</p>
+      <fieldset id="flags-views" class="continents">
+        <legend data-text="view">View</legend>
+        <label><input type="radio" name="flags-view" value="list" autocomplete="off" checked><span data-text="viewList">List</span></label>
+        <label><input type="radio" name="flags-view" value="map" autocomplete="off"><span data-text="viewMap">Map</span></label>
+      </fieldset>
+      <div id="world" hidden>
+        <ul id="world-counts">
+          <li class="known"><strong id="world-known"></strong> <span data-text="known">Known</span></li>
+          <li class="learning"><strong id="world-learning"></strong> <span data-text="learning">Learning</span></li>
+          <li class="new"><strong id="world-new"></strong> <span data-text="newFlags">New</span></li>
+        </ul>
+        <div id="world-zone">
+          <svg id="world-map" role="img" tabindex="-1"></svg>
+        </div>
+        <div id="world-tools">
+          <p data-text="worldRule">Press a country to see its flag and choose its level.</p>
+          <button id="zoom-out" type="button" aria-label="Zoom out" data-label="zoomOut">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 12h14"/>
+            </svg>
+          </button>
+          <button id="zoom-in" type="button" aria-label="Zoom in" data-label="zoomIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 12h14M12 5v14"/>
+            </svg>
+          </button>
+        </div>
+        <fieldset id="world-continents">
+          <legend data-text="continent">Continent</legend>
+        </fieldset>
+      </div>
       <div id="flags-groups"></div>
     </section>
 
