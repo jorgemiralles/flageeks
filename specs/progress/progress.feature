@@ -84,6 +84,51 @@ Feature: See how well I know each flag
     Then I see the group "New · 195"
     And I do not see the groups "Learning" and "Known"
 
+  Scenario: Collapsing and expanding a group
+    Given I know "Spain", and I am learning "France" and "Italy"
+    When I press the "See all" button
+    Then all the groups are expanded, with an arrow that points down
+    When I press the title "Learning · 2"
+    Then I do not see the flags of "France" and "Italy"
+    And I still see the title "Learning · 2", with an arrow that points to the right
+    And I still see the flag of "Spain" in the group "Known · 1"
+    When I press the title "Learning · 2" again
+    Then I see the flags of "France" and "Italy"
+
+  Scenario: The titles stay in their place
+    Given I am on the screen "Your flags", at the top
+    When I collapse all the groups
+    Then the title of the first group is where it was
+    And the titles of the other groups are right below it
+
+  Scenario: The app keeps my groups until I open it again
+    Given I have collapsed the group "New"
+    When I press the "Home" button
+    And I press the "See all" button
+    Then the group "New" is still collapsed
+    When I choose "Map" and then "List"
+    Then the group "New" is still collapsed
+    When I open the app again
+    And I press the "See all" button
+    Then all the groups are expanded
+
+  Scenario: A flag that moves to a collapsed group
+    Given I have collapsed the group "Known · 1"
+    When I choose "Level 3: I know it" for "Italy", in the group "Learning"
+    Then the group "Known · 2" is still collapsed
+    And the focus is on its title
+    And the screen doesn't jump
+
+  Scenario: Collapsing a group works with the keyboard and with a screen reader
+    Given I am on the screen "Your flags"
+    When I move to the title "Learning · 2" with the Tab key
+    Then a screen reader says that it is a heading and a button, and that it is expanded
+    When I press Enter
+    Then the focus is still on the title
+    And a screen reader says that it is collapsed
+    When I press the Tab key
+    Then the focus is on the title of the next group
+
   Scenario: Choosing the level of a flag myself
     Given the flag of "Spain" is new
     When I press the "See all" button

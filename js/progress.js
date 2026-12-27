@@ -16,6 +16,7 @@ const options = [...document.querySelectorAll(".level-option")];
 const levelsOf = new Map(); // The levels of each profile, by its id, for when storage is blocked.
 let levels = {}; // The level of each flag answered by the profile in use, by the code of its country.
 let chosenCode = ""; // The country of the level window.
+const collapsed = new Set(); // The groups of the flags screen that are collapsed, until the app is opened again.
 let onLevel = () => {}; // Shows the new level where the window was opened.
 
 /** Returns the levels of a profile. The saved ones can be newer because of another tab. Storage can be blocked. */
@@ -135,13 +136,26 @@ function createFlag({ code, flag, name }) {
   return item;
 }
 
+/** Returns the section of a group. Its title is a button that collapses and expands the list of flags. */
 function createGroup(group, name, countries) {
   const section = document.createElement("section");
   const title = document.createElement("h2");
   title.className = group;
-  title.textContent = getTexts().flagGroup(name, countries.length);
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.textContent = getTexts().flagGroup(name, countries.length);
+  title.append(toggle);
   const list = document.createElement("ul");
   list.append(...countries.map(createFlag));
+  const showList = () => {
+    list.hidden = collapsed.has(group);
+    toggle.setAttribute("aria-expanded", !list.hidden);
+  };
+  toggle.addEventListener("click", () => {
+    if (!collapsed.delete(group)) collapsed.add(group);
+    showList();
+  });
+  showList();
   section.append(title, list);
   return section;
 }
@@ -161,11 +175,14 @@ export function showFlags() {
   );
 }
 
-/** Shows a flag in its new group, and leaves the screen where it was. */
+/** Shows a flag in its new group, and leaves the screen where it was. A collapsed group stays so, and its title gets the focus. */
 function updateFlags(code) {
   const top = document.body.scrollTop;
   showFlags();
-  flagGroups.querySelector(`[data-code="${code}"]`).focus({ preventScroll: true });
+  const flag = flagGroups.querySelector(`[data-code="${code}"]`);
+  const list = flag.closest("ul");
+  const target = list.hidden ? list.parentElement.querySelector("h2 button") : flag;
+  target.focus({ preventScroll: true });
   document.body.scrollTop = top;
 }
 

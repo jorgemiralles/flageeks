@@ -37,7 +37,7 @@ The flags are those of `COUNTRIES`, so new countries start as new without change
 
 ### Out of scope
 
-Levels that go down with time, changing the level of the wrong option chosen, levels for each type of test, a button to delete all the levels, choosing the level of several flags at once, opening a country from the flags screen, levels from the points won before this feature, and sharing the levels between devices or people.
+Levels that go down with time, changing the level of the wrong option chosen, levels for each type of test, a button to delete all the levels, choosing the level of several flags at once, opening a country from the flags screen, remembering the collapsed groups after closing the app, a button to collapse all of them, levels from the points won before this feature, and sharing the levels between devices or people.
 
 ## 2. HTML structure (`index.html`)
 
@@ -71,7 +71,16 @@ After `#menu`, the flags screen. Its home button has the same icon as the others
 </section>
 ```
 
-`#flags-groups` has a `<section>` for each group with flags, in the order learning, known, new: an `<h2>` and a `<ul>`. Each `<li>` has a `<button type="button" data-code="es">` with the flag, the name and, unless the flag is new, `<span class="level" role="img" aria-label="Level 2 of 3" data-level="2">` with three `<span>` dots, of which the first ones are `class="on"`.
+`#flags-groups` has a `<section>` for each group with flags, in the order learning, known, new:
+
+```html
+<section>
+  <h2 class="learning"><button type="button" aria-expanded="true">Learning · 2</button></h2>
+  <ul>…</ul> <!-- hidden when the group is collapsed -->
+</section>
+```
+
+Each `<li>` has a `<button type="button" data-code="es">` with the flag, the name and, unless the flag is new, `<span class="level" role="img" aria-label="Level 2 of 3" data-level="2">` with three `<span>` dots, of which the first ones are `class="on"`.
 
 In `#card-front`, after `#country-name`:
 
@@ -125,6 +134,8 @@ The current level has `aria-pressed="true"`, and the others `"false"`. The optio
 
 The module holds the levels and shows them in both places. It is added to `APP_FILES` in `sw.js`, and `APP_FILE_COUNT` in `tests/pwa.spec.js` goes up by one.
 
+State: `collapsed`, a `Set` with the groups of the flags screen that are collapsed, by name: `learning`, `known` or `new`. It starts empty, so all of them are expanded. It is kept in memory only, until the app is opened again, like the view and the continents, and it is the same for all the profiles.
+
 State: `levels`, an object with the level of each answered flag by the code of its country, such as `{ "es": 2, "it": 0 }`. It is saved as JSON in `localStorage["flageeks-levels"]`.
 
 | Function | Responsibility |
@@ -134,11 +145,12 @@ State: `levels`, an object with the level of each answered flag by the code of i
 | `showLevel(code)` | Exported. Call `loadLevels()`, and write the level of a country on `#level-button`. |
 | `openLevel(code, update)` | Exported. Open the window with the flag, the name and the current level of a country, with the focus on that level. |
 | `chooseLevel(level)` | Call `loadLevels()`, set the level of the country of the window, or delete it for "New", and save them all. Close the window, and call the function that `openLevel()` received. |
-| `updateFlags(code)` | That function on the flags screen: call `showFlags()`, and leave the screen at the same height, with the focus on the same flag. In Learn, it is `showLevel()`. |
+| `updateFlags(code)` | That function on the flags screen: call `showFlags()`, and leave the screen at the same height, with the focus on the same flag, or on the title of its group if it is collapsed. In Learn, it is `showLevel()`. |
 | `isLevelOpen()` | Exported. Whether the window is open. |
 | `groupFlags()` | Return the countries of each group. |
 | `getUnknown()` | Exported. Call `loadLevels()`, and return the countries without level 3, which are the ones that Learn and the quiz use. |
 | `showProgress()` | Exported. Call `loadLevels()`, and write the counts and the bar of the home screen. |
+| `createGroup(group, name, countries)` | Return the section of a group, expanded unless it is in `collapsed`. A click on its title adds the group to `collapsed` or takes it out, and then changes the `hidden` of its list and the `aria-expanded` of the title, without filling the screen again. |
 | `showFlags()` | Exported. Call `loadLevels()`, and fill `#flags-groups`. |
 
 The saved levels are read again before changing them, so that two open tabs don't undo each other's answers. When storage is blocked, the levels are kept until the page is closed or reloaded.
@@ -180,6 +192,11 @@ In each group, the flags go from the lowest level to the highest, and then by na
 | Changing several flags keeps my place | `updateFlags()` keeps `document.body.scrollTop`, and moves the focus without scrolling |
 | Choosing a level works with the keyboard | `<dialog>`, focus in `openLevel()` and `chooseLevel()` |
 | Groups without flags are not shown | `showFlags()` |
+| Collapsing and expanding a group | `createGroup()` |
+| The titles stay in their place | section 5 |
+| The app keeps my groups until I open it again | `collapsed` is a variable of the module |
+| A flag that moves to a collapsed group | `updateFlags()` |
+| Collapsing a group works with the keyboard and with a screen reader | a native button in the `<h2>`, `aria-expanded` |
 | My levels are remembered | `localStorage`, `loadLevels()` |
 | The levels work when they cannot be saved | `try`/`catch` around `localStorage`; the levels stay in `levels` |
 | My flags are in Spanish | section 3, `translate()` |
@@ -197,10 +214,13 @@ In each group, the flags go from the lowest level to the highest, and then by na
 - **Colours:** the groups are steps of one colour, because they have an order: `--right` for known, the new `--learning` (a lighter green) for learning, and `--border` for new.
 - **Home section:** a card like that of the settings, at most 360 px wide, below the buttons. The bar is 12 px high, with 2 px between its parts, and a group without flags has no part. The counts are in three columns, each as wide as its text: the number, and below it a dot of its colour and the name. "See all" looks like the links at the bottom of the home screen.
 - **Flags screen:** a grid of cards, each with its flag, name and dots: two columns on a 320 px wide phone, and more on wider windows, up to 720 px. Long names use several lines. The lines of the rule have a similar length.
+- **Titles of the groups:** each one is a button as wide as the grid and at least 44 px high, with the dot and the name on the left. On the right, an arrow drawn with CSS points down when the group is expanded, and to the right when it is collapsed. The groups open and close without an animation.
+- **Top of the flags screen:** it starts at the top of the window, like Learn, instead of being centred. So the titles don't move when there is little left to see.
 - **Button in Learn:** below the name, as wide as its text and at least 44 px high, with a border and round ends. It is styled by its class, because the copy of the card that slides out has no ids.
 - **Level window:** as wide as the other windows at most, and as tall as its contents, on phones too. The options are one below the other, at least 44 px high, and the current one has a tick and a green border.
 
 ## 6. Accessibility
 
 - The bar is hidden from screen readers, because the counts say the same.
+- The title of each group is still a heading, so a screen reader can jump between them. The flags of a collapsed group are `hidden`, so the Tab key and screen readers skip them.
 - The groups have names and numbers, and the levels have filled and empty dots, so nothing depends on the colour alone.

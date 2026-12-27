@@ -92,8 +92,8 @@ body {
   line-height: 1.5;
 }
 
-/* The learn screen starts at the top, so the card doesn't move when its height changes. */
-body:has(#learn:not([hidden])) {
+/* These screens start at the top, so the card and the titles of the groups don't move when the height changes. */
+body:has(:is(#learn, #flags):not([hidden])) {
   align-items: start;
 }
 
@@ -405,7 +405,7 @@ select:focus-visible {
 
 #progress-counts span::before,
 #world-counts span::before,
-#flags h2::before {
+#flags h2 button::before {
   content: "";
   display: inline-block;
   width: 10px;
@@ -418,7 +418,7 @@ select:focus-visible {
 #world-continents .known,
 #progress-counts .known span::before,
 #world-counts .known span::before,
-#flags h2.known::before {
+#flags h2.known button::before {
   background: var(--right);
 }
 
@@ -426,7 +426,7 @@ select:focus-visible {
 #world-continents .learning,
 #progress-counts .learning span::before,
 #world-counts .learning span::before,
-#flags h2.learning::before {
+#flags h2.learning button::before {
   background: var(--learning);
 }
 
@@ -434,7 +434,7 @@ select:focus-visible {
 #world-continents .new,
 #progress-counts .new span::before,
 #world-counts .new span::before,
-#flags h2.new::before {
+#flags h2.new button::before {
   background: var(--border);
 }
 
@@ -521,13 +521,43 @@ select:focus-visible {
 }
 
 #flags h2 {
-  margin: 1.5rem 0 0.75rem;
+  margin: 0.75rem 0 0.25rem;
   font-size: 1.25rem;
   line-height: 1.2;
 }
 
-#flags h2::before {
+#flags h2 button::before {
   margin-right: 0.5rem;
+}
+
+#flags h2 button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  background: none;
+  color: var(--text);
+  font-weight: inherit;
+  text-align: left;
+}
+
+#flags h2 button:hover {
+  color: var(--accent);
+}
+
+/* The arrow points down when the group is expanded, and to the right when it is collapsed. */
+#flags h2 button::after {
+  content: "" / "";
+  width: 0.5rem;
+  height: 0.5rem;
+  margin: 0 0.5rem 0 auto;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+}
+
+#flags h2 button[aria-expanded="false"]::after {
+  rotate: -45deg;
 }
 
 #flags-groups ul {

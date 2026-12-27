@@ -57,3 +57,32 @@ test("Choosing the level in Learn", async ({ page }) => {
   await expect(page.locator("#flags-groups h2")).toHaveText(["New · 195"]);
   await expect(page.locator('[data-code="es"]')).toBeFocused();
 });
+
+test("Collapsing and expanding a group", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("flageeks-levels", '{"es":3,"fr":2,"it":0}'));
+  await page.goto("./");
+  await page.locator("#flags-button").click();
+  const title = page.locator("#flags-groups h2.learning button");
+  await expect(title).toHaveText("Learning · 2");
+  await expect(title).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator('[data-code="it"]')).toBeVisible();
+
+  await title.click();
+  await expect(title).toHaveText("Learning · 2");
+  await expect(title).toHaveAttribute("aria-expanded", "false");
+  await expect(page.locator('[data-code="fr"]')).toBeHidden();
+  await expect(page.locator('[data-code="it"]')).toBeHidden();
+  await expect(page.locator('[data-code="es"]')).toBeVisible();
+
+  // A flag that moves to the collapsed group doesn't expand it.
+  await page.locator('[data-code="es"]').click();
+  await page.locator(".level-option", { hasText: "Level 2" }).click();
+  await expect(title).toHaveText("Learning · 3");
+  await expect(title).toBeFocused();
+  await expect(page.locator('[data-code="es"]')).toBeHidden();
+
+  await title.click();
+  await expect(title).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator('[data-code="es"]')).toBeVisible();
+  await expect(page.locator('[data-code="it"]')).toBeVisible();
+});
