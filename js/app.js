@@ -14,6 +14,7 @@ import { SPANISH } from "./spanish.js";
 import { onSwipe, slide } from "./slide.js";
 import { isTimerOn } from "./timer.js";
 import { wikipediaUrl } from "./wikipedia.js";
+import { showWorld } from "./world-map.js";
 import "./pwa.js";
 import "./theme.js";
 import "./version.js";
@@ -41,6 +42,10 @@ const menuHomeButton = document.getElementById("menu-home-button");
 const flags = document.getElementById("flags");
 const flagsTitle = document.getElementById("flags-title");
 const flagsButton = document.getElementById("flags-button");
+const flagsRule = document.getElementById("flags-rule");
+const flagsViews = document.getElementById("flags-views");
+const flagsGroups = document.getElementById("flags-groups");
+const world = document.getElementById("world");
 const searchButton = document.getElementById("search-button");
 const filterButton = document.getElementById("filter-button");
 const filterName = document.getElementById("filter-name");
@@ -479,6 +484,16 @@ function showMenu() {
   menuHomeButton.focus();
 }
 
+/** Shows the flags in the chosen view: the list, or the world map. */
+function showFlagsView() {
+  const isMap = flagsViews.querySelector(":checked").value === "map";
+  flagsRule.hidden = isMap; // The map has its own.
+  flagsGroups.hidden = isMap;
+  world.hidden = !isMap;
+  if (isMap) showWorld();
+  else showFlags();
+}
+
 /** Shows the level of every flag, from the top of the screen. */
 function showFlagsScreen() {
   home.hidden = true;
@@ -486,7 +501,7 @@ function showFlagsScreen() {
   learn.hidden = true;
   quizTypes.hidden = true;
   flags.hidden = false;
-  showFlags();
+  showFlagsView();
   flagsTitle.focus({ preventScroll: true });
   document.body.scrollTop = 0; // The body scrolls on this screen, and it keeps the place of the home screen.
 }
@@ -602,6 +617,7 @@ filterButton.addEventListener("click", () => {
 for (const button of [flagsButton, learnYourFlagsButton, quizYourFlagsButton]) {
   button.addEventListener("click", showFlagsScreen);
 }
+flagsViews.addEventListener("change", showFlagsView);
 document.getElementById("flags-home-button").addEventListener("click", () => {
   showHome();
   flagsButton.focus();

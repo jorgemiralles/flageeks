@@ -4,7 +4,7 @@ import { getLanguage, getTexts, translate } from "./language.js";
 import { getProfileId, keyOf } from "./profiles.js";
 
 const STORAGE_KEY = "flageeks-levels";
-const TOP_LEVEL = 3; // The level of the flags that the user knows.
+export const TOP_LEVEL = 3; // The level of the flags that the user knows.
 
 const flagGroups = document.getElementById("flags-groups");
 const levelButton = document.getElementById("level-button");

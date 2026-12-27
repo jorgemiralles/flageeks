@@ -2,10 +2,11 @@
 # requires-python = ">=3.12"
 # dependencies = ["numpy==2.5.5", "pillow==13.0.0", "shapely==2.2.0"]
 # ///
-"""Draws assets/maps/<code>.svg from Natural Earth data. The app never uses this file.
+"""Draws assets/maps/<code>.svg and js/world.js from Natural Earth data. The app never uses this file.
 
-    uv run tools/maps.py                  # every country in js/countries.js
-    uv run tools/maps.py Spain "San Marino"  # only these
+    uv run tools/maps.py                  # every country in js/countries.js, and the world map
+    uv run tools/maps.py Spain "San Marino"  # only the maps of these countries
+    uv run tools/maps.py --world          # only the world map
 
 The names and the neighbours come from js/countries.js, and the Spanish names from js/spanish.js. See specs/map/spec.md for the design.
 Always look at the new maps: if a name is badly placed, set its position in SETTINGS.
@@ -23,11 +24,13 @@ from pathlib import Path
 import numpy as np
 import shapely
 from PIL import ImageFont
+from shapely.affinity import translate
 from shapely.geometry import LineString, MultiPolygon, Point, box, shape
 from shapely.ops import linemerge, unary_union
 
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "assets" / "maps"
+WORLD_OUTPUT = ROOT / "js" / "world.js"
 CACHE = Path(tempfile.gettempdir()) / "flageeks-natural-earth"
 
 # A fixed commit, so the same script always draws the same maps.
@@ -1115,15 +1118,105 @@ def draw_religions(name, code, world, provinces, kosovo):
     )
 
 
-def main():
-    countries = read_countries()
-    territories = read_territories()
-    spanish_names = read_spanish_names()
-    chosen = sys.argv[1:] or list(countries)
-    unknown = [name for name in chosen if name not in countries]
-    if unknown:
-        sys.exit(f"Not in js/countries.js: {', '.join(unknown)}")
+# The world map of the progress: see specs/world/spec.md.
+WORLD_WIDTH = 10000  # The coordinates are whole numbers, so this is also the detail of the map.
+WORLD_EDGE = -169  # Longitude of the left and right edges, between Russia and Alaska.
+WORLD_TOP, WORLD_BOTTOM = 83.7, -56
+WORLD_TOLERANCE = 5  # How much the shapes are simplified.
+WORLD_SPECK = 120  # Islands with a smaller area are left out, unless they are the largest part of a country.
+EQUAL_EARTH = (1.340264, -0.081106, 0.000893, 0.003796)
+# Longitude and latitude of the corners of each continent: left, top, right, bottom.
+WORLD_VIEWS = {
+    "Africa": (-27, 38, 59, -36),
+    "Asia": (26, 56, 150, -11),
+    "Europe": (-25, 71.5, 50, 34),
+    "North America": (-150, 72, -55, 6),
+    "Oceania": (112, 20, 190, -48),
+    "South America": (-83, 13, -34, -56),
+}
+# Longitude and latitude of the capitals of the countries whose middle is outside the view of their continent.
+WORLD_DOTS = {"Kiribati": (172.98, 1.36), "Russia": (37.62, 55.75)}
 
+
+def equal_earth(c):
+    """The Equal Earth projection, with the edges of the map at WORLD_EDGE."""
+    a1, a2, a3, a4 = EQUAL_EARTH
+    half = math.sqrt(3) / 2
+    lon = np.radians(c[:, 0] - (WORLD_EDGE + 180))
+    t = np.arcsin(half * np.sin(np.radians(c[:, 1])))
+    x = lon * np.cos(t) / (half * (a1 + 3 * a2 * t**2 + t**6 * (7 * a3 + 9 * a4 * t**2)))
+    return np.c_[x, -t * (a1 + a2 * t**2 + t**6 * (a3 + a4 * t**2))]
+
+
+def to_world(c):
+    """Changes longitudes and latitudes to the coordinates of the world map."""
+    left, top = equal_earth(np.array([[WORLD_EDGE, 0.0]]))[0, 0], equal_earth(np.array([[0.0, WORLD_TOP]]))[0, 1]
+    return (equal_earth(c) - [left, top]) * WORLD_WIDTH / (-2 * left)
+
+
+def project_world(area):
+    """Moves what is to the west of the left edge to the right edge, and projects it."""
+    west = translate(area.intersection(box(-180, -90, WORLD_EDGE, 90)), 360)
+    east = area.intersection(box(WORLD_EDGE, -90, 180, 90))
+    return shapely.transform(shapely.segmentize(unary_union([west, east]), 1), to_world).buffer(0)
+
+
+def short_path(area):
+    """Path data in whole numbers, each point relative to the previous one."""
+    data = ""
+    for index, polygon in enumerate(sorted(polygons(area), key=lambda p: -p.area)):
+        if index and polygon.area < WORLD_SPECK:
+            continue
+        for ring in [polygon.exterior, *polygon.interiors]:
+            points = [(round(x), round(y)) for x, y in ring.coords[:-1]]
+            points = [p for i, p in enumerate(points) if i == 0 or p != points[i - 1]]
+            if len(points) < 3:
+                continue
+            steps = " ".join(f"{x - a} {y - b}" for (a, b), (x, y) in zip(points, points[1:]))
+            data += f"M{points[0][0]} {points[0][1]}l{steps.replace(' -', '-')}z"
+    return data
+
+
+def draw_world(countries, world):
+    """Returns js/world.js, with the shape of every country."""
+    names = [name for name in world if name != "Antarctica"]
+    full = {name: project_world(world[name]) for name in names}
+    # All together, so that neighbours still share the same border.
+    simple = dict(zip(names, shapely.coverage_simplify(np.array(list(full.values()), dtype=object), WORLD_TOLERANCE)))
+
+    views = {}
+    for continent, (left, top, right, bottom) in WORLD_VIEWS.items():
+        grid = to_world(np.array([[x, y] for x in np.linspace(left, right, 30) for y in np.linspace(top, bottom, 30)]))
+        views[continent] = [round(value) for value in (*grid.min(axis=0), *np.ptp(grid, axis=0))]
+
+    keys = {natural_earth_name(name) for name in countries}
+    other = short_path(unary_union([area for name, area in simple.items() if name not in keys]))
+    height = round(to_world(np.array([[0.0, WORLD_BOTTOM]]))[0, 1])
+    lines = [
+        "// The shape of each country on the world map, and the part of the map that shows each continent.",
+        "// Made by tools/maps.py from Natural Earth (public domain): don't edit it by hand.",
+        "export const WORLD = {",
+        f"  size: [{WORLD_WIDTH}, {height}],",
+        "  views: {",
+        *(f"    {json.dumps(continent)}: {view}," for continent, view in views.items()),
+        "  },",
+        "  // Land that isn't of a country of the app.",
+        f'  other: "{other}",',
+        "  // x and y are the place of the dot, and size is the square root of the area of the largest part.",
+        "  countries: {",
+    ]
+    for name, (code, _) in countries.items():
+        key = natural_earth_name(name)
+        largest = max(polygons(full[key]), key=lambda p: p.area)
+        dot = largest.representative_point()
+        x, y = to_world(np.array([WORLD_DOTS[name]]))[0] if name in WORLD_DOTS else (dot.x, dot.y)
+        path = short_path(simple[key])
+        lines.append(f'    {code}: {{ x: {round(x)}, y: {round(y)}, size: {math.sqrt(largest.area):.1f}, path: "{path}" }},')
+    return "\n".join([*lines, "  },", "};", ""])
+
+
+def read_world():
+    """Returns the shapes of the countries, with the choices about borders in specs/map/spec.md, and Kosovo."""
     world = read_shapes(COUNTRIES_FILE)
     world["Brazil"] = world["Brazil"].union(world.pop("Brazilian Island"))  # Disputed with Uruguay.
     standard = read_shapes(STANDARD_FILE)
@@ -1131,7 +1224,27 @@ def main():
     # The Golan Heights are in Syria for the United Nations. The other edition leaves them empty.
     golan = standard["Israel"].difference(world["Israel"].buffer(0.001)).intersection(box(35.5, 32.6, 36, 33.4))
     world["Syria"] = world["Syria"].union(golan.buffer(0.002)).difference(unary_union([world["Israel"], world["Jordan"], world["Lebanon"]]))
-    kosovo = standard["Kosovo"]
+    return world, standard["Kosovo"]
+
+
+def main():
+    countries = read_countries()
+    if sys.argv[1:] in ([], ["--world"]):
+        world, _ = read_world()
+        source = draw_world(countries, world)
+        WORLD_OUTPUT.write_text(source, encoding="utf-8", newline="\n")
+        print(f"js/world.js  {len(source) / 1024:.0f} KB", flush=True)
+        if sys.argv[1:]:
+            return
+
+    territories = read_territories()
+    spanish_names = read_spanish_names()
+    chosen = sys.argv[1:] or list(countries)
+    unknown = [name for name in chosen if name not in countries]
+    if unknown:
+        sys.exit(f"Not in js/countries.js: {', '.join(unknown)}")
+
+    world, kosovo = read_world()
     kosovo_line = kosovo.boundary.intersection(world["Republic of Serbia"].buffer(-0.01))
     if kosovo_line.geom_type != "LineString":
         kosovo_line = linemerge(kosovo_line)

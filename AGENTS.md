@@ -7,7 +7,7 @@ Flageeks: a web app to learn the flags of the world.
 ## Tech stack and constraints
 
 - Plain HTML5, CSS3 and JavaScript (ES2020). No frameworks, libraries, dependencies or build step.
-- There are four exceptions, and the app never uses any of them: the test tooling (`@playwright/test`, as a dev dependency), `tools/maps.py`, a Python script that draws the country maps, `tools/looks.js`, a Node.js script that writes the colours of each flag, and `tools/publish.js`, a Node.js script that publishes a version.
+- There are four exceptions, and the app never uses any of them: the test tooling (`@playwright/test`, as a dev dependency), `tools/maps.py`, a Python script that draws the country maps and the world map, `tools/looks.js`, a Node.js script that writes the colours of each flag, and `tools/publish.js`, a Node.js script that publishes a version.
 - The app is always served over HTTP(S). Opening `index.html` from disk (`file://`) is **not** supported.
 - Use **native ES modules**: one entry point, `<script type="module" src="js/app.js">`, which imports everything else. Write imports with `./` and the `.js` extension (`import { COUNTRIES } from "./countries.js"`), because browsers don't resolve bare names. Only two scripts are outside the modules: the small inline one in the `<head>` of `index.html`, which applies the saved theme and language before the first paint, and the service worker, `sw.js`.
 - The app works offline. When you add, rename or remove a stylesheet or a module, update `APP_FILES` in `sw.js` and `APP_FILE_COUNT` in `tests/pwa.spec.js`. Flags and maps need no change: `js/pwa.js` saves those of every country in `COUNTRIES`, and the photos of their leaders and famous people. When you add a photo, update `PHOTO_COUNT` in `tests/pwa.spec.js`, and when you add the flag of a territory, `TERRITORY_FLAG_COUNT`.
@@ -65,6 +65,8 @@ js/theme.js           # theme picker: system, light or dark
 js/timer.js           # timer of each question of the quiz, and its picker
 js/version.js         # bottom of the home screen: the version, the message of a new one, and What's new
 js/versions.js        # module exporting VERSIONS: the number, the date and the changes of each version
+js/world.js           # module exporting WORLD: the shape of each country on the world map, written by tools/maps.py
+js/world-map.js       # world map of the flags screen: the colour of each country, the continents, the zoom and the presses
 assets/flags/<code>.svg # flag of each country, and of each territory with its own
 assets/flags/license.txt # licence of the flag-icons artwork
 assets/maps/<code>.svg # map of each country, made from Natural Earth (public domain)
@@ -83,7 +85,7 @@ tests/server.js       # serves the app for the tests, and to try it by hand
 tests/site.js         # the static server itself, which can also lose the connection or publish another version
 tests/port.js         # port of that server, different in each worktree
 tests/helpers.js      # functions shared by the tests
-tools/maps.py         # draws the files in assets/maps/
+tools/maps.py         # draws the files in assets/maps/, and writes js/world.js
 tools/looks.js        # writes js/looks.js, to know which flags look alike
 tools/publish.js      # publishes a version: merges, tests, pushes and tags it
 playwright.config.js  # browsers and test settings
@@ -98,7 +100,8 @@ playwright.config.js  # browsers and test settings
 
 ```
 uv run tools/maps.py Japan "South Korea"  # only these countries
-uv run tools/maps.py                      # all of them, in several minutes
+uv run tools/maps.py                      # all of them and the world map, in several minutes
+uv run tools/maps.py --world              # only the world map, js/world.js
 ```
 
 After a change to one country, draw only that one. After a change to the script itself, draw all of them, and check with `git diff --stat` that only the maps you meant to change are different.
@@ -111,6 +114,7 @@ To add a country:
 4. Look at the map in the app, on a desktop and on a phone, in both languages. If a name is badly placed or the country is too small, adjust it in `SETTINGS`, and run the script again.
 5. Update `COUNTRY_COUNT` and `EXTRA_MAP_COUNT` (two more per country) in `tests/pwa.spec.js`, and add the code and the name to `NAMES` in `tests/helpers.js`.
 6. Run `node tools/looks.js`, which writes the colours of the flags in `js/looks.js`. Run it too when a flag changes. Don't edit that file by hand.
+7. Run `uv run tools/maps.py --world`, which writes the shapes of the world map in `js/world.js`, and look at the country on the map of **Your flags**, in its continent. The choices for that map are in `specs/world/spec.md`.
 
 For each country, the script also draws `assets/maps/<code>-peoples.svg`, the map of its official languages, from the Natural Earth provinces. Its areas are in `LANGUAGE_AREAS`, with the same colour numbers as the key in `js/countries.js`: change both together. The choices for those maps are in `specs/peoples/spec.md`.
 
