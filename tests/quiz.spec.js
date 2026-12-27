@@ -37,7 +37,7 @@ async function openQuiz(page, type) {
   await expect(page.locator("#quiz-types-title")).toHaveText("Quiz");
   await expect(page.locator("#quiz")).toBeHidden();
   await page.locator(`#quiz-${type}-button`).click();
-  if (type === "flag") await page.locator("#quiz-medium-button").click();
+  await page.locator("#quiz-medium-button").click();
 }
 
 /** Returns the notes played since the page was opened. */
@@ -124,6 +124,7 @@ test("The test is shorter when I have few flags left", async ({ page }) => {
   await page.locator("#quiz-button").click();
   await expect(page.locator("#quiz-limits")).toHaveText("4 questions.");
   await page.locator("#quiz-country-button").click();
+  await page.locator("#quiz-medium-button").click();
   const asked = [];
   for (let number = 1; number <= 4; number += 1) {
     await expect(page.locator("#quiz-number")).toHaveText(`${number}/4`);
@@ -149,7 +150,7 @@ test("The quiz asks only for flags of the chosen continent", async ({ page }) =>
       await page.locator("#quiz-button").click();
       await page.locator("#quiz-continents").getByText("South America", { exact: true }).click();
       await page.locator(`#quiz-${type}-button`).click();
-      if (type === "flag") await page.locator("#quiz-medium-button").click();
+      await page.locator("#quiz-medium-button").click();
       for (let number = 1; number <= 10; number += 1) {
         await expect(page.locator("#quiz-number")).toHaveText(`${number}/10`);
         const { country, options } = await read(page);

@@ -53,7 +53,8 @@ function showFlagOption(button, index) {
 
 /** Returns the wrong options of the question, of the same continent: known ones, at random, only if there aren't enough. */
 function chooseWrong() {
-  const count = DIFFICULTIES[difficulty].options - 1;
+  const { flags, countries: names } = DIFFICULTIES[difficulty];
+  const count = (asksFlag ? flags : names) - 1;
   const isOther = (country) => country !== answer;
   const unknown = shuffle(inContinent(getUnknown(), continent).filter(isOther));
   if (unknown.length >= count) return chooseOthers(difficulty, answer, unknown, count);

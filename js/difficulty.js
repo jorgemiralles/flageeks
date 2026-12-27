@@ -1,11 +1,11 @@
 import { LOOKS } from "./looks.js";
 
-/** The difficulties of "Find the flag". "Name the country" is as "medium". The row points are from the third right answer in a row. */
+/** The difficulties: how many flags or countries there are to choose from, and their limits. The row points are from the third right answer in a row. */
 export const DIFFICULTIES = {
-  easy: { options: 4, seconds: 15, points: 5, rowPoints: 8 },
-  medium: { options: 4, seconds: 10, points: 10, rowPoints: 15 },
-  pro: { options: 6, seconds: 8, points: 15, rowPoints: 23 },
-  totalPro: { options: 9, seconds: 5, points: 20, rowPoints: 30 },
+  easy: { flags: 4, countries: 4, seconds: 15, points: 5, rowPoints: 8 },
+  medium: { flags: 4, countries: 4, seconds: 10, points: 10, rowPoints: 15 },
+  pro: { flags: 6, countries: 6, seconds: 8, points: 15, rowPoints: 23 },
+  totalPro: { flags: 9, countries: 8, seconds: 5, points: 20, rowPoints: 30 },
 };
 
 const CLOSE_COLOURS = new Set(["bc", "cb", "mr", "rm", "oy", "yo", "or", "ro"]);

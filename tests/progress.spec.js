@@ -14,6 +14,7 @@ test("The home page is up to date after a test", async ({ page }) => {
   await expectCounts(page, "0", "0", "195");
   await page.locator("#quiz-button").click();
   await page.locator("#quiz-country-button").click();
+  await page.locator("#quiz-medium-button").click();
   const { country, options } = await readQuestion(page);
   await page.locator(".quiz-option").nth(options.indexOf(country)).click();
   await page.locator("#quiz-home-button").click();

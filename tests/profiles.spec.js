@@ -62,6 +62,7 @@ test("Each profile has its own progress", async ({ page }) => {
   await addProfile(page, "Ana");
   await page.locator("#quiz-button").click();
   await page.locator("#quiz-country-button").click();
+  await page.locator("#quiz-medium-button").click();
   const { country } = await readQuestion(page);
   await page.locator(".quiz-option").getByText(country, { exact: true }).click();
   await expect(page.locator("#quiz-points")).toHaveText("Points: 10");

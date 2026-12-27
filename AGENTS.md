@@ -45,7 +45,7 @@ js/app.js             # entry module: state, rendering, events
 js/backup.js          # link with the levels and the points: saves and restores them
 js/continents.js      # choice of a continent, in the search and in the quiz
 js/countries.js       # module exporting COUNTRIES
-js/difficulty.js      # difficulties of "Find the flag": their rules, and the choice of the wrong flags
+js/difficulty.js      # difficulties of the quiz: their rules, and the choice of the wrong flags
 js/flip.js            # flip animation between the two sides of the card
 js/images.js          # shows flags and photos without the previous one, and loads them early
 js/language.js        # language picker, and the functions that give texts and values in that language

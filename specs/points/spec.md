@@ -6,7 +6,7 @@
 
 ## 1. Overview
 
-This feature adds **points** to the quiz. These are those of **Name the country**, and of the Medium difficulty of **Find the flag**. The other difficulties have their own, in [`specs/difficulty/spec.md`](../difficulty/spec.md):
+This feature adds **points** to the quiz. These are those of the Medium difficulty. The other difficulties have their own, in [`specs/difficulty/spec.md`](../difficulty/spec.md):
 
 | Answer | Points |
 |---|---|
