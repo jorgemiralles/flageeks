@@ -26,6 +26,13 @@ async function expectTotal(page, points) {
   await page.locator("#quiz-types-home-button").click();
 }
 
+/** Checks the number of flags of each group in Your flags, and goes back to the home screen. */
+async function expectFlags(page, counts) {
+  await page.locator("#flags-button").click();
+  for (const [group, count] of Object.entries(counts)) await expect(page.locator(`#${group}-count`)).toHaveText(count);
+  await page.locator("#flags-home-button").click();
+}
+
 test("Adding a profile", async ({ page }) => {
   await page.goto("./");
   // The progress of a version without profiles.
@@ -36,7 +43,7 @@ test("Adding a profile", async ({ page }) => {
   });
   await page.reload();
   await expect(page.locator("#profile-name")).toHaveText("Profile 1");
-  await expect(page.locator("#known-count")).toHaveText("12");
+  await expectFlags(page, { known: "12" });
   await page.locator("#profile-button").click();
   await expect(page.locator("#profiles-title")).toHaveText("Profiles");
   await expect(page.locator(".profile")).toHaveText("Profile 1 Known: 12 · Points: 340");
@@ -44,15 +51,13 @@ test("Adding a profile", async ({ page }) => {
   await expect(page.locator("#profile-delete")).toBeHidden(); // It is the only one.
   await page.locator(".window-close:visible").click();
   await addProfile(page, "Ana");
-  await expect(page.locator("#known-count")).toHaveText("0");
-  await expect(page.locator("#learning-count")).toHaveText("0");
-  await expect(page.locator("#new-count")).toHaveText("195");
+  await expectFlags(page, { known: "0", learning: "0", new: "195" });
   await expectTotal(page, 0);
 
   await page.reload();
   await expect(page.locator("#profile-name")).toHaveText("Ana");
   await changeTo(page, "Profile 1");
-  await expect(page.locator("#known-count")).toHaveText("12");
+  await expectFlags(page, { known: "12" });
   await expectTotal(page, 340);
 });
 
@@ -69,10 +74,10 @@ test("Each profile has its own progress", async ({ page }) => {
   await page.locator("#quiz-home-button").click();
 
   await changeTo(page, "Luis");
-  await expect(page.locator("#learning-count")).toHaveText("0");
+  await expectFlags(page, { learning: "0" });
   await expectTotal(page, 0);
   await changeTo(page, "Ana");
-  await expect(page.locator("#learning-count")).toHaveText("1");
+  await expectFlags(page, { learning: "1" });
   await expectTotal(page, 10);
 });
 
@@ -104,7 +109,7 @@ test("Changing the avatar of a profile", async ({ page }) => {
     await expect(avatar).toHaveAttribute("href", `#avatar-${value}`);
   }
   await expect(page.locator("#profile-name")).toHaveText("Ana");
-  await expect(page.locator("#known-count")).toHaveText("3");
+  await expectFlags(page, { known: "3" });
   await expectTotal(page, 90);
 
   await page.reload();

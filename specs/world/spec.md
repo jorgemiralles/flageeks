@@ -36,7 +36,7 @@ export const WORLD = {
 
 ## 3. HTML structure (`index.html`)
 
-In `#flags`, after `#flags-rule`:
+In `#flags`, after `#flags-rule` and before `#progress`:
 
 ```html
 <fieldset id="flags-views" class="continents">
@@ -91,7 +91,7 @@ In `#flags`, after `#flags-rule`:
 
 | Function | Change |
 |---|---|
-| `showFlagsView()` in `js/app.js`, new | Show the list or the map, depending on `#flags-views`, and call `showFlags()` or `showWorld()`. It runs when the choice changes. |
+| `showFlagsView()` in `js/app.js`, new | Show the list with `#progress`, or the map, which has its own counts, depending on `#flags-views`, and call `showFlags()` or `showWorld()`. It runs when the choice changes. |
 | `showFlagsScreen()` in `js/app.js` | Calls `showFlagsView()` instead of `showFlags()`. |
 
 ### Scenario mapping
@@ -123,7 +123,7 @@ In `#flags`, after `#flags-rule`:
 
 ## 6. Styling (`css/styles.css`)
 
-- **Colours:** those of the bar on the home screen: `--right`, `--learning` and `--border`, over `--map-sea`. Land without progress has `--surface`. Borders between countries have `--map-line`, always as thin, and dots have a `--text` outline, so that they can be seen on any colour.
+- **Colours:** those of the bar above the list: `--right`, `--learning` and `--border`, over `--map-sea`. Land without progress has `--surface`. Borders between countries have `--map-line`, always as thin, and dots have a `--text` outline, so that they can be seen on any colour.
 - **Map:** 3:2 on phones and 2:1 from 640 px, up to 720 px wide. The buttons are below it, 44 px, so that they don't cover any country.
 - **Rows:** one column on phones and two from 640 px. The chosen one has an `--accent` border.
 - **The rule of the list** (`#flags-rule`) is hidden on the map, which has its own.

@@ -6,8 +6,11 @@ const CODE = "#backup=1.340.it..fr.es.3";
 
 async function expectRestored(page) {
   await expect(page.locator("#restore")).toBeHidden();
+  await expect(page.locator("#flags-button")).toBeFocused();
+  await page.locator("#flags-button").click();
   await expect(page.locator("#known-count")).toHaveText("1");
   await expect(page.locator("#learning-count")).toHaveText("2");
+  await page.locator("#flags-home-button").click();
   await page.locator("#quiz-button").click();
   await expect(page.locator("#quiz-total")).toHaveText("Total points: 340");
 }
@@ -20,10 +23,11 @@ test("Opening the link restores my progress", async ({ page }) => {
     await expect(page.locator(`#device-${id}`)).toHaveText("0");
   }
   expect(new URL(page.url()).hash).toBe("");
-  await expect(page.locator("#known-count")).toHaveText("0"); // Nothing changes before pressing the button.
+  expect(await page.evaluate(() => localStorage.getItem("flageeks-levels"))).toBeNull(); // Nothing changes before pressing the button.
   await page.locator("#restore-confirm").click();
   await expectRestored(page);
   await page.reload();
+  await page.locator("#flags-button").click();
   await expect(page.locator("#known-count")).toHaveText("1");
 });
 

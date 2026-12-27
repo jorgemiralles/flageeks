@@ -89,9 +89,8 @@ function groupFlags() {
   return groups;
 }
 
-/** Shows the number of flags of each group on the home screen, and the bar. */
-export function showProgress() {
-  loadLevels();
+/** Shows the number of flags of each group above the list, and the bar. */
+function showProgress() {
   for (const [group, countries] of Object.entries(groupFlags())) {
     document.getElementById(`${group}-count`).textContent = countries.length;
     const part = document.querySelector(`#progress-bar .${group}`);
@@ -163,6 +162,7 @@ function createGroup(group, name, countries) {
 /** Fills the flags screen with the groups that have flags, each from the lowest level to the highest. */
 export function showFlags() {
   loadLevels();
+  showProgress();
   const texts = getTexts();
   const names = { learning: texts.learning, known: texts.known, new: texts.newFlags };
   const byLevelAndName = (a, b) =>

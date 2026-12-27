@@ -39,7 +39,8 @@ Feature: Keep my progress in a link
     And I see what the link has, "Known 1", "Learning 2" and "Total points 340", beside what this device has now
     And I see the text "The progress of Profile 1 will be replaced."
     When I press "Restore"
-    Then I see the home page with "1 Known" and "2 Learning"
+    Then I see the home page, with the focus on the "Your flags" button
+    And the screen "Your flags" shows "1 Known" and "2 Learning"
     And the quiz shows "Total points: 340"
     And the address no longer has the code
 

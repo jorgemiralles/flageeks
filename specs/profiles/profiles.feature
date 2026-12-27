@@ -7,7 +7,7 @@ Feature: Profiles for several people on the same device
     Given I used the app before it had profiles, and I know 12 flags and have 340 points
     When I open the home page
     Then I see a button with "Profile 1" in the top left corner of the window
-    And I see "12 Known"
+    And the screen "Your flags" shows "12 Known"
     And the quiz shows "Total points: 340"
 
   Scenario: Adding a profile
@@ -18,7 +18,7 @@ Feature: Profiles for several people on the same device
     When I press "Add a profile"
     And I write "Ana" and press "Save"
     Then the window closes, and the button on the home page says "Ana"
-    And I see "0 Known", "0 Learning" and "195 New"
+    And the screen "Your flags" shows "0 Known", "0 Learning" and "195 New"
     And the quiz shows "Total points: 0"
 
   Scenario: Changing to another profile
@@ -26,16 +26,16 @@ Feature: Profiles for several people on the same device
     When I press "Ana" on the home page
     And I press "Profile 1"
     Then the window closes, and the button on the home page says "Profile 1"
-    And I see "12 Known"
+    And the screen "Your flags" shows "12 Known"
     And the quiz shows "Total points: 340"
 
   Scenario: Each profile has its own progress
     Given "Ana" and "Luis" are new profiles
     When I answer 1 flag right in the quiz as "Ana"
     And I change to "Luis"
-    Then I see "0 Learning", and the quiz shows "Total points: 0"
+    Then the screen "Your flags" shows "0 Learning", and the quiz shows "Total points: 0"
     When I change to "Ana"
-    Then I see "1 Learning", and the quiz shows "Total points: 10"
+    Then the screen "Your flags" shows "1 Learning", and the quiz shows "Total points: 10"
 
   Scenario: Learn and the quiz start again for each profile
     Given I have filtered the cards by "Africa" in Learn as "Ana"
@@ -117,7 +117,7 @@ Feature: Profiles for several people on the same device
     And I press "Edit Profile 1"
     And I write "Luis" and press "Save"
     Then the button on the home page says "Luis"
-    And I see "12 Known"
+    And the screen "Your flags" shows "12 Known"
 
   Scenario Outline: The name isn't right
     Given there is a profile called "Ana"
@@ -186,7 +186,7 @@ Feature: Profiles for several people on the same device
     Given my browser does not allow the app to save data
     When I add the profile "Ana" and answer 1 flag right
     And I change to "Profile 1" and back to "Ana"
-    Then I see "1 Learning" until I close the app
+    Then the screen "Your flags" shows "1 Learning" until I close the app
 
   Scenario: The profiles are in Spanish
     Given the app is in Spanish, and the first profile has no name yet

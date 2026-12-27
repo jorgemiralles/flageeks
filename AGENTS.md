@@ -53,7 +53,7 @@ js/looks.js           # module exporting LOOKS: the colours of each flag, writte
 js/points.js          # points of the quiz: those of each test and the total
 js/profile-window.js  # button and window of the profiles: changes, adds, renames and deletes them
 js/profiles.js        # profiles of the people who share the device: their names and avatars, and the one in use
-js/progress.js        # level of each flag in the quiz: the section of the home screen, the flags screen, and the window to choose a level
+js/progress.js        # level of each flag in the quiz: the flags screen, with its numbers, and the window to choose a level
 js/pwa.js             # registers sw.js and saves the flags, maps and photos for offline use
 js/quiz.js            # quiz: guess the country of a random flag, or the flag of a random country, from four options
 js/search.js          # search dialog: finds a country by its name or its capital, and filters the cards by continent

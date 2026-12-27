@@ -2,6 +2,14 @@
 // "news" has the changes that people can notice, and every fix that they need. A version without any has no "news".
 // Only data, without imports: js/version.js loads the published copy again to look for a new version.
 export const VERSIONS = [
+  {
+    version: "0.35.0",
+    date: "2026-12-28",
+    news: {
+      en: ["The home page has a button to Your flags, which now shows how many flags you know above the list"],
+      es: ["La página de inicio tiene un botón a Tus banderas, que ahora muestra cuántas banderas te sabes encima de la lista"],
+    },
+  },
   { version: "0.34.1", date: "2026-12-27" },
   {
     version: "0.34.0",

@@ -41,20 +41,7 @@
       <p data-text="tagline">Learn the flags of the world.</p>
       <button id="learn-button" type="button" data-text="learn">Learn</button>
       <button id="quiz-button" type="button" data-text="quiz">Quiz</button>
-      <section id="progress" aria-labelledby="progress-title">
-        <h2 id="progress-title" data-text="yourFlags">Your flags</h2>
-        <div id="progress-bar" aria-hidden="true">
-          <span class="known"></span>
-          <span class="learning"></span>
-          <span class="new"></span>
-        </div>
-        <ul id="progress-counts">
-          <li class="known"><strong id="known-count"></strong> <span data-text="known">Known</span></li>
-          <li class="learning"><strong id="learning-count"></strong> <span data-text="learning">Learning</span></li>
-          <li class="new"><strong id="new-count"></strong> <span data-text="newFlags">New</span></li>
-        </ul>
-        <button id="flags-button" type="button" data-text="seeAll">See all</button>
-      </section>
+      <button id="flags-button" type="button" data-text="yourFlags">Your flags</button>
     </section>
 
     <section id="menu" hidden>
@@ -142,6 +129,18 @@
         <fieldset id="world-continents">
           <legend data-text="continent">Continent</legend>
         </fieldset>
+      </div>
+      <div id="progress">
+        <div id="progress-bar" aria-hidden="true">
+          <span class="known"></span>
+          <span class="learning"></span>
+          <span class="new"></span>
+        </div>
+        <ul id="progress-counts">
+          <li class="known"><strong id="known-count"></strong> <span data-text="known">Known</span></li>
+          <li class="learning"><strong id="learning-count"></strong> <span data-text="learning">Learning</span></li>
+          <li class="new"><strong id="new-count"></strong> <span data-text="newFlags">New</span></li>
+        </ul>
       </div>
       <div id="flags-groups"></div>
     </section>

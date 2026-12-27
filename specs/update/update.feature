@@ -103,7 +103,7 @@ Feature: Update the app and see what's new
     And version 0.10.0 has just been published
     When I press the "<check>" button at the bottom
     Then I see "<message>" and an "<button>" button above the version
-    And the "Learn" and "Quiz" buttons and "Your flags" stay in the same place
+    And the "Learn", "Quiz" and "Your flags" buttons stay in the same place
     When I press the "<button>" button
     Then I see version 0.10.0 at the bottom of the home page when it has been downloaded
 
@@ -203,7 +203,7 @@ Feature: Update the app and see what's new
   Scenario Outline: The messages don't move the home page
     Given I am at the top of the home page
     When the message "<message>" appears, changes or goes away
-    Then the "Learn" and "Quiz" buttons and "Your flags" stay in the same place
+    Then the "Learn", "Quiz" and "Your flags" buttons stay in the same place
 
     Examples:
       | message                                      |
