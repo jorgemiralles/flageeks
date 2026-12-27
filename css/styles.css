@@ -108,10 +108,10 @@ body:not(:has(#learn:not([hidden]))) {
 }
 
 /* The distance from the top depends only on the window, so the messages in the footer don't move
-   the home screen. 16.75rem is half the height of that screen and a footer without a message.
-   38rem is that height when the texts of the footer take more lines, on a narrow phone. */
+   the home screen. 12.5rem is half the height of that screen and a footer without a message.
+   30.5rem is that height when the texts of the footer take more lines, on a narrow phone. */
 body:has(#home:not([hidden])) {
-  grid-template-rows: max(0px, min(50% - 16.75rem, 100% - 38rem)) 1fr auto;
+  grid-template-rows: max(0px, min(50% - 12.5rem, 100% - 30.5rem)) 1fr auto;
 }
 
 body:has(#home:not([hidden])) main {
@@ -325,7 +325,8 @@ select:focus-visible {
 }
 
 #learn-button,
-#quiz-button {
+#quiz-button,
+#flags-button {
   display: block;
   width: 12rem;
   margin: 0 auto;
@@ -347,6 +348,13 @@ select:focus-visible {
   box-shadow: 0 2px 6px var(--shadow);
 }
 
+#flags-button {
+  margin-top: 1rem;
+  background: var(--right);
+  color: var(--on-right);
+  box-shadow: 0 2px 6px var(--shadow);
+}
+
 #learn-button:hover {
   background: var(--accent-hover);
 }
@@ -355,19 +363,16 @@ select:focus-visible {
   background: var(--quiz-hover);
 }
 
-#progress {
-  width: min(360px, 100vw - 2rem);
-  margin: 2rem auto 1rem;
-  padding: 1rem 1rem 0.5rem;
-  border-radius: 1rem;
-  background: var(--surface);
-  box-shadow: 0 4px 16px var(--shadow);
+#flags-button:hover {
+  background: var(--right-hover);
 }
 
-#progress h2 {
-  margin: 0 0 0.75rem;
-  font-size: 1.25rem;
-  line-height: 1.2;
+/* The bar and the numbers above the list of the flags screen */
+
+#progress {
+  max-width: 360px;
+  margin: 1rem auto 0;
+  text-align: center;
 }
 
 #progress-bar {
@@ -484,7 +489,6 @@ select:focus-visible {
   justify-content: center;
 }
 
-#flags-button,
 #check-button,
 #news-button {
   padding: 0 1rem;
@@ -493,7 +497,6 @@ select:focus-visible {
   text-decoration: underline;
 }
 
-#flags-button:hover,
 #check-button:hover,
 #news-button:hover {
   color: var(--accent-hover);
@@ -2177,10 +2180,6 @@ html:has(#search[open], #level[open]) {
 
   #home p {
     margin: 0.25rem 0 1rem;
-  }
-
-  #progress {
-    margin-top: 1.25rem;
   }
 
   /* On the learn screen the card is as wide as the phone, below a small home button. */

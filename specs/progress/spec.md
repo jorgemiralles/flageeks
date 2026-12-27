@@ -25,10 +25,9 @@ A flag without answers has no level, and its first answer starts from 0. The lev
 | **Learning** | Levels 0 to 2 |
 | **New** | Without answers, or made new by the user |
 
-The levels are remembered in that browser, and shown in three places:
+The levels are remembered in that browser, and shown in two places:
 
-- A **section on the home screen** with the number of flags in each group, and a bar.
-- A **flags screen**, which opens from that section, and from Learn and the quiz when there are no flags left, with every flag and its level.
+- A **flags screen**, with every flag and its level. Above the list, it has a bar and the number of flags in each group. It opens from a button on the home screen, and from Learn and the quiz when there are no flags left.
 - A **button on the front of each card** in Learn, with the level of that flag.
 
 Pressing a flag on the flags screen, or the button in Learn, opens the **level window**, to choose its level.
@@ -44,20 +43,7 @@ Levels that go down with time, changing the level of the wrong option chosen, le
 In `#home`, after `#quiz-button`:
 
 ```html
-<section id="progress" aria-labelledby="progress-title">
-  <h2 id="progress-title" data-text="yourFlags">Your flags</h2>
-  <div id="progress-bar" aria-hidden="true">
-    <span class="known"></span>
-    <span class="learning"></span>
-    <span class="new"></span>
-  </div>
-  <ul id="progress-counts">
-    <li class="known"><strong id="known-count"></strong> <span data-text="known">Known</span></li>
-    <li class="learning"><strong id="learning-count"></strong> <span data-text="learning">Learning</span></li>
-    <li class="new"><strong id="new-count"></strong> <span data-text="newFlags">New</span></li>
-  </ul>
-  <button id="flags-button" type="button" data-text="seeAll">See all</button>
-</section>
+<button id="flags-button" type="button" data-text="yourFlags">Your flags</button>
 ```
 
 After `#menu`, the flags screen. Its home button has the same icon as the others:
@@ -67,6 +53,18 @@ After `#menu`, the flags screen. Its home button has the same icon as the others
   <button id="flags-home-button" class="home-button" type="button" aria-label="Home" data-label="home">…</button>
   <h1 id="flags-title" tabindex="-1" data-text="yourFlags">Your flags</h1>
   <p id="flags-rule" data-text="levelRule">…</p>
+  <div id="progress">
+    <div id="progress-bar" aria-hidden="true">
+      <span class="known"></span>
+      <span class="learning"></span>
+      <span class="new"></span>
+    </div>
+    <ul id="progress-counts">
+      <li class="known"><strong id="known-count"></strong> <span data-text="known">Known</span></li>
+      <li class="learning"><strong id="learning-count"></strong> <span data-text="learning">Learning</span></li>
+      <li class="new"><strong id="new-count"></strong> <span data-text="newFlags">New</span></li>
+    </ul>
+  </div>
   <div id="flags-groups"></div>
 </section>
 ```
@@ -118,7 +116,6 @@ The current level has `aria-pressed="true"`, and the others `"false"`. The optio
 | `known` | Known | Aprendidas |
 | `learning` | Learning | En progreso |
 | `newFlags` | New | Nuevas |
-| `seeAll` | See all | Ver todas |
 | `levelRule` | Answer a flag right in the quiz to raise its level. At level 3, you know it, and Learn and the quiz leave it out. Press a flag to choose its level yourself. | Acierta una bandera en el test para subir su nivel. En el nivel 3, ya te la sabes y no sale en Aprender ni en el test. Pulsa una bandera para elegir tú su nivel. |
 | `levelQuestion` | How well do you know this flag? | ¿Te sabes esta bandera? |
 | `levelNew` | New | Nueva |
@@ -149,9 +146,9 @@ State: `levels`, an object with the level of each answered flag by the code of i
 | `isLevelOpen()` | Exported. Whether the window is open. |
 | `groupFlags()` | Return the countries of each group. |
 | `getUnknown()` | Exported. Call `loadLevels()`, and return the countries without level 3, which are the ones that Learn and the quiz use. |
-| `showProgress()` | Exported. Call `loadLevels()`, and write the counts and the bar of the home screen. |
+| `showProgress()` | Write the counts and the bar. |
 | `createGroup(group, name, countries)` | Return the section of a group, expanded unless it is in `collapsed`. A click on its title adds the group to `collapsed` or takes it out, and then changes the `hidden` of its list and the `aria-expanded` of the title, without filling the screen again. |
-| `showFlags()` | Exported. Call `loadLevels()`, and fill `#flags-groups`. |
+| `showFlags()` | Exported. Call `loadLevels()` and `showProgress()`, and fill `#flags-groups`. The numbers change with it when a level is chosen. |
 
 The saved levels are read again before changing them, so that two open tabs don't undo each other's answers. When storage is blocked, the levels are kept until the page is closed or reloaded.
 
@@ -162,12 +159,11 @@ In each group, the flags go from the lowest level to the highest, and then by na
 | Function | Change |
 |---|---|
 | `finish(index)` in `js/quiz.js` | Also calls `recordAnswer(answer.code, isRight)`. |
-| `showHome()` in `js/app.js` | Also hides `#flags`, and calls `showProgress()`. |
+| `showHome()` in `js/app.js` | Also hides `#flags`. |
 | `showFlagsScreen()` in `js/app.js`, new | Hide the home screen, the version, `#learn` and `#quiz-types`, show `#flags` from its top, call `showFlags()`, and move the focus to the title. |
 | `render()` in `js/app.js` | Also calls `showLevel(country.code)`. |
 | `turnCard(event)` in `js/app.js` | A press on `.level-button` calls `openLevel()` instead of turning the card. After a swipe or a drag, it does nothing. |
 | `keydown` in `js/app.js` | Does nothing while the window is open. |
-| Start of `js/app.js` | Calls `showProgress()` once. |
 
 `#flags-home-button` calls `showHome()` and moves the focus to `#flags-button`.
 
@@ -175,17 +171,18 @@ In each group, the flags go from the lowest level to the highest, and then by na
 
 | Scenario in `progress.feature` | Satisfied by |
 |---|---|
-| I start with all the flags new | `showProgress()` at the start |
+| The home page has a button to my flags | `#flags-button` in `#home` |
+| I start with all the flags new | `showFlags()` → `showProgress()` |
 | A right answer raises the level of the flag | `finish()` → `recordAnswer(code, true)` |
 | I know a flag at level 3 | the limit of 3 in `recordAnswer()`, `groupFlags()`, `getUnknown()` |
 | The level goes down without a right answer | `finish()` → `recordAnswer(code, false)` |
 | A new flag that I answer wrong is one that I am learning | the limit of 0 in `recordAnswer()`, `groupFlags()` |
 | Only the country of the question changes | `finish()` passes `answer.code` only |
 | Both types of test change the same level | one `levels` for both types |
-| The home page sums up my flags | `showProgress()` |
-| The home page is up to date after a test | `showHome()` → `showProgress()` |
+| Your flags sums up my flags | `showProgress()` |
+| Your flags is up to date after a test | `showFlagsScreen()` → `showFlags()` → `showProgress()` |
 | Seeing all my flags | `showFlagsScreen()`, `showFlags()`, `#flags-home-button` |
-| Choosing the level of a flag myself | `openLevel()`, `chooseLevel()`, `showHome()` |
+| Choosing the level of a flag myself | `openLevel()`, `chooseLevel()`, `updateFlags()` |
 | Making a flag new again | `chooseLevel()` without a level |
 | The quiz goes on from the level I choose | the same `levels` in `chooseLevel()` and `recordAnswer()` |
 | Closing the window without choosing | `#level-close`, `<dialog>`, a click on the backdrop |
@@ -212,7 +209,8 @@ In each group, the flags go from the lowest level to the highest, and then by na
 ## 5. Styling (`css/styles.css`)
 
 - **Colours:** the groups are steps of one colour, because they have an order: `--right` for known, the new `--learning` (a lighter green) for learning, and `--border` for new.
-- **Home section:** a card like that of the settings, at most 360 px wide, below the buttons. The bar is 12 px high, with 2 px between its parts, and a group without flags has no part. The counts are in three columns, each as wide as its text: the number, and below it a dot of its colour and the name. "See all" looks like the links at the bottom of the home screen.
+- **Button on the home screen:** as large as **Learn** and **Quiz**, below them, in `--right`, the green of the known flags. The place of the home screen in the window depends on its height: see [`specs/update/spec.md`](../update/spec.md).
+- **Bar and counts:** at most 360 px wide, centred above the groups. The bar is 12 px high, with 2 px between its parts, and a group without flags has no part. The counts are in three columns, each as wide as its text: the number, and below it a dot of its colour and the name.
 - **Flags screen:** a grid of cards, each with its flag, name and dots: two columns on a 320 px wide phone, and more on wider windows, up to 720 px. Long names use several lines. The lines of the rule have a similar length.
 - **Titles of the groups:** each one is a button as wide as the grid and at least 44 px high, with the dot and the name on the left. On the right, an arrow drawn with CSS points down when the group is expanded, and to the right when it is collapsed. The groups open and close without an animation.
 - **Top of the flags screen:** it starts at the top of the window, like Learn, instead of being centred. So the titles don't move when there is little left to see.

@@ -9,7 +9,7 @@ Feature: See my progress on a world map
     And all the other flags are new
 
   Scenario: Your flags starts with the list
-    When I press the "See all" button on the home page
+    When I press the "Your flags" button on the home page
     Then I see the choice "List" and "Map", with "List" chosen
     And I see my flags in groups
 
@@ -106,9 +106,9 @@ Feature: See my progress on a world map
 
   Scenario: The app keeps my view until I open it again
     Given I have chosen "Map" and "Asia"
-    When I go to the home page and press "See all" again
+    When I go to the home page and press "Your flags" again
     Then I see the map with "Asia" chosen
-    When I open the app again and press "See all"
+    When I open the app again and press "Your flags"
     Then I see the list
 
   Scenario: The map is of the profile in use

@@ -7,7 +7,7 @@ import { preload, showImage } from "./images.js";
 import { getLanguage, getTexts, translate } from "./language.js";
 import { showPoints } from "./points.js";
 import { onProfile, showProfile } from "./profile-window.js";
-import { getUnknown, isLevelOpen, openLevel, showFlags, showLevel, showProgress } from "./progress.js";
+import { getUnknown, isLevelOpen, openLevel, showFlags, showLevel } from "./progress.js";
 import { countQuestions, onEnd, startQuiz, stopQuiz } from "./quiz.js";
 import { isSearchOpen, onChoose, onClose, openSearch } from "./search.js";
 import { SPANISH } from "./spanish.js";
@@ -44,6 +44,7 @@ const flagsTitle = document.getElementById("flags-title");
 const flagsButton = document.getElementById("flags-button");
 const flagsRule = document.getElementById("flags-rule");
 const flagsViews = document.getElementById("flags-views");
+const progress = document.getElementById("progress");
 const flagsGroups = document.getElementById("flags-groups");
 const world = document.getElementById("world");
 const searchButton = document.getElementById("search-button");
@@ -488,6 +489,7 @@ function showMenu() {
 function showFlagsView() {
   const isMap = flagsViews.querySelector(":checked").value === "map";
   flagsRule.hidden = isMap; // The map has its own.
+  progress.hidden = isMap; // So are these numbers.
   flagsGroups.hidden = isMap;
   world.hidden = !isMap;
   if (isMap) showWorld();
@@ -516,7 +518,6 @@ function showHome() {
   quizEnd.hidden = true;
   stopQuiz();
   showProfile();
-  showProgress();
   home.hidden = false;
   version.hidden = false;
 }
@@ -640,7 +641,6 @@ document.getElementById("next").addEventListener("click", () => move(1));
 onSwipe(card, move);
 
 showProfile();
-showProgress();
 onProfile(startProfile);
 onRestore(showHome);
 

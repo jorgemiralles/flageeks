@@ -3,12 +3,15 @@ Feature: See how well I know each flag
   I want the app to remember how well I answer each flag in the quiz, and to change it myself
   So that I can see which flags I know and which ones I still have to learn
 
+  Scenario: The home page has a button to my flags
+    When I open the home page
+    Then I see the "Your flags" button below the "Quiz" button
+    And I do not see how many flags I know
+
   Scenario: I start with all the flags new
     Given I have never answered a flag
-    When I open the home page
-    Then I see the section "Your flags" below the "Quiz" button
-    And I see "0 Known", "0 Learning" and "195 New"
-    And I see a "See all" button
+    When I press the "Your flags" button
+    Then I see "0 Known", "0 Learning" and "195 New"
 
   Scenario: A right answer raises the level of the flag
     Given I have never answered the flag of "Spain"
@@ -54,21 +57,22 @@ Feature: See how well I know each flag
     And I answer "Spain" right in "Find the flag"
     Then the flag of "Spain" has level 2 of 3
 
-  Scenario: The home page sums up my flags
+  Scenario: Your flags sums up my flags
     Given I know 12 flags and I am learning 8
-    When I open the home page
-    Then I see "12 Known", "8 Learning" and "114 New"
+    When I press the "Your flags" button
+    Then above the list I see "12 Known", "8 Learning" and "175 New"
     And I see a bar with a part for each group, as long as its number of flags
 
-  Scenario: The home page is up to date after a test
+  Scenario: Your flags is up to date after a test
     Given I have never answered a flag
     When I answer 1 flag in the quiz
     And I press the "Home" button
+    And I press the "Your flags" button
     Then I see "0 Known", "1 Learning" and "194 New"
 
   Scenario: Seeing all my flags
     Given I know "Spain", and I am learning "France" at level 2 and "Italy" at level 0
-    When I press the "See all" button
+    When I press the "Your flags" button
     Then I see the title "Your flags"
     And I see the text "Answer a flag right in the quiz to raise its level. At level 3, you know it, and Learn and the quiz leave it out. Press a flag to choose its level yourself."
     And I see the groups "Learning · 2", "Known · 1" and "New · 192", in that order
@@ -76,17 +80,17 @@ Feature: See how well I know each flag
     And each flag has its name, and the flags that aren't new have their level as 3 dots
     When I press the "Home" button
     Then I see the home page
-    And the focus is on the "See all" button
+    And the focus is on the "Your flags" button
 
   Scenario: Groups without flags are not shown
     Given I have never answered a flag
-    When I press the "See all" button
+    When I press the "Your flags" button
     Then I see the group "New · 195"
     And I do not see the groups "Learning" and "Known"
 
   Scenario: Collapsing and expanding a group
     Given I know "Spain", and I am learning "France" and "Italy"
-    When I press the "See all" button
+    When I press the "Your flags" button
     Then all the groups are expanded, with an arrow that points down
     When I press the title "Learning · 2"
     Then I do not see the flags of "France" and "Italy"
@@ -104,12 +108,12 @@ Feature: See how well I know each flag
   Scenario: The app keeps my groups until I open it again
     Given I have collapsed the group "New"
     When I press the "Home" button
-    And I press the "See all" button
+    And I press the "Your flags" button
     Then the group "New" is still collapsed
     When I choose "Map" and then "List"
     Then the group "New" is still collapsed
     When I open the app again
-    And I press the "See all" button
+    And I press the "Your flags" button
     Then all the groups are expanded
 
   Scenario: A flag that moves to a collapsed group
@@ -131,7 +135,7 @@ Feature: See how well I know each flag
 
   Scenario: Choosing the level of a flag myself
     Given the flag of "Spain" is new
-    When I press the "See all" button
+    When I press the "Your flags" button
     And I press the flag of "Spain"
     Then I see a window with the flag and the name of "Spain"
     And I see the text "How well do you know this flag?"
@@ -141,8 +145,7 @@ Feature: See how well I know each flag
     Then the window closes
     And "Spain" is in the group "Known · 1" with 3 full dots
     And the group "New" has 194 flags
-    When I press the "Home" button
-    Then I see "1 Known", "0 Learning" and "194 New"
+    And above the list I see "1 Known", "0 Learning" and "194 New"
 
   Scenario: Making a flag new again
     Given the flag of "Spain" has level 2 of 3
@@ -191,20 +194,22 @@ Feature: See how well I know each flag
     Given my browser does not allow the app to save data
     When I answer 1 flag in the quiz
     And I press the "Home" button
+    And I press the "Your flags" button
     Then I see "1 Learning"
 
   Scenario: My flags are in Spanish
     Given the app is in Spanish
     And I know 12 flags and I am learning 8
     When I open the home page
-    Then I see the section "Tus banderas" with "12 Aprendidas", "8 En progreso" and "114 Nuevas"
-    When I press the "Ver todas" button
-    Then I see the names of the countries in Spanish
+    Then I see the "Tus banderas" button
+    When I press it
+    Then I see "12 Aprendidas", "8 En progreso" and "175 Nuevas"
+    And I see the names of the countries in Spanish
     And I see the text "Acierta una bandera en el test para subir su nivel. En el nivel 3, ya te la sabes y no sale en Aprender ni en el test. Pulsa una bandera para elegir tú su nivel."
 
   Scenario: Screen readers say the level of each flag
     Given the flag of "Spain" has level 2 of 3
-    When I press the "See all" button
+    When I press the "Your flags" button
     Then a screen reader says "Your flags"
     And it describes the dots of "Spain" as "Level 2 of 3"
 
@@ -225,7 +230,7 @@ Feature: See how well I know each flag
     Then the window closes, and I still see the front of the card of "Spain"
     And the button says "Level 3: I know it"
     And the focus is on that button
-    When I go to the home page
+    When I go to the home page and press the "Your flags" button
     Then I see "1 Known"
 
   Scenario: The arrow keys don't change the country while I choose a level
@@ -254,15 +259,16 @@ Feature: See how well I know each flag
     And the app has finished saving its files
     When I lose the connection
     And I open the home page again
-    And I press the "See all" button
+    And I press the "Your flags" button
     Then I see the flags and their levels
 
   Scenario: My flags fit on a small phone
     Given the app is in Spanish on a phone 320 pixels wide
     When I open the home page
-    Then I see the whole section "Tus banderas"
-    When I press the "Ver todas" button
-    Then I see whole names, such as "Bosnia y Herzegovina"
+    Then I see the "Aprender", "Jugar" and "Tus banderas" buttons and the version without scrolling
+    When I press the "Tus banderas" button
+    Then I see the whole bar and the 3 numbers
+    And I see whole names, such as "Bosnia y Herzegovina"
     And neither page scrolls sideways
     When I press a flag
     Then I see the whole window, with its 5 options

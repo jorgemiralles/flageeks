@@ -29,10 +29,10 @@ async function openAndPublish(page, site, versions = NEW) {
   published = versions;
 }
 
-/** Returns how far from the top of the window the buttons and "Your flags" are. */
+/** Returns how far from the top of the window the three buttons of the home page are. */
 const readPlaces = (page) =>
   page.evaluate(() =>
-    ["learn-button", "quiz-button", "progress"].map((id) => document.getElementById(id).getBoundingClientRect().top),
+    ["learn-button", "quiz-button", "flags-button"].map((id) => document.getElementById(id).getBoundingClientRect().top),
   );
 
 /** Makes the download of the new version wait. Returns a function that lets it end. */
