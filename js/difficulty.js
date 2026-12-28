@@ -1,17 +1,19 @@
 import { LOOKS } from "./looks.js";
 
-/** The difficulties: how many flags or countries there are to choose from, and their limits. The row points are from the third right answer in a row. */
+/** The difficulties: how many flags, countries or capitals there are to choose from, and their limits. The row points are from the third right answer in a row. */
 export const DIFFICULTIES = {
-  easy: { flags: 4, countries: 4, seconds: 15, points: 5, rowPoints: 8 },
-  medium: { flags: 4, countries: 4, seconds: 10, points: 10, rowPoints: 15 },
-  pro: { flags: 6, countries: 6, seconds: 8, points: 15, rowPoints: 23 },
-  totalPro: { flags: 9, countries: 8, seconds: 5, points: 20, rowPoints: 30 },
+  easy: { flags: 4, countries: 4, capitals: 4, seconds: 15, points: 5, rowPoints: 8 },
+  medium: { flags: 4, countries: 4, capitals: 4, seconds: 10, points: 10, rowPoints: 15 },
+  pro: { flags: 6, countries: 6, capitals: 6, seconds: 8, points: 15, rowPoints: 23 },
+  totalPro: { flags: 9, countries: 8, capitals: 8, seconds: 5, points: 20, rowPoints: 30 },
 };
 
 const CLOSE_COLOURS = new Set(["bc", "cb", "mr", "rm", "oy", "yo", "or", "ro"]);
 const PLACE_WEIGHT = 0.6; // For the same colours in the same place. The rest is for the same colours anywhere.
 const DIFFERENT = 0.35; // Two flags under this likeness look different.
 const PRO_ALIKE = 3; // The wrong flags of "pro" that look like the right one.
+
+const SAME_CITY = ["il", "ps"]; // Jerusalem and East Jerusalem are never in the same question.
 
 const countLetter = (look, letter) => look.split(letter).length - 1;
 
@@ -59,4 +61,15 @@ export function chooseOthers(difficulty, answer, countries, count) {
   if (difficulty === "totalPro") return sorted.slice(0, count);
   const alike = sorted.slice(0, PRO_ALIKE);
   return [...alike, ...countries.filter((country) => !alike.includes(country))].slice(0, count);
+}
+
+/** Returns the countries of the wrong capitals of a question, from countries in a random order. */
+export function chooseCapitals(difficulty, answer, countries, count) {
+  const isSameCity = ({ code }) => SAME_CITY.includes(code) && SAME_CITY.includes(answer.code);
+  const others = countries.filter((country) => !isSameCity(country));
+  if (difficulty === "easy") return others.slice(0, count);
+  const isNeighbour = ({ name }) => difficulty === "totalPro" && answer.neighbours.includes(name);
+  const near = others.filter(isNeighbour);
+  const sameContinent = others.filter((country) => country.continent === answer.continent && !isNeighbour(country));
+  return [...near, ...sameContinent].slice(0, count);
 }
