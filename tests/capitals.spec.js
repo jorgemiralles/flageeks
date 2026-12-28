@@ -72,3 +72,27 @@ test("I know all the flags", async ({ page }) => {
   await page.locator("#quiz-medium-button").click();
   await expect(page.locator("#quiz-number")).toHaveText("1/10");
 });
+
+test("Two names for one city are never together", async ({ page }) => {
+  await page.goto("./");
+  /** Returns the wrong capitals of a Total pro question, with the countries in their order and in the opposite one. */
+  const chooseTwice = (name) =>
+    page.evaluate(async (asked) => {
+      const { COUNTRIES } = await import(new URL("js/countries.js", location.href));
+      const { chooseCapitals } = await import(new URL("js/difficulty.js", location.href));
+      const answer = COUNTRIES.find((country) => country.name === asked);
+      const others = COUNTRIES.filter((country) => country !== answer);
+      return [others, others.toReversed()].map((countries) =>
+        chooseCapitals("totalPro", answer, countries, 7).map(({ capital }) => capital),
+      );
+    }, name);
+  for (const capitals of await chooseTwice("Israel")) expect(capitals).not.toContain("East Jerusalem");
+  for (const capitals of await chooseTwice("Palestine")) expect(capitals).not.toContain("Jerusalem");
+  const found = [];
+  for (const capitals of await chooseTwice("Jordan")) { // It has a border with both.
+    expect(capitals).toHaveLength(7);
+    found.push(capitals.filter((capital) => ["Jerusalem", "East Jerusalem"].includes(capital)));
+  }
+  expect(found.flat().sort()).toEqual(["East Jerusalem", "Jerusalem"]); // One each time, and either of them.
+  expect(found.map((names) => names.length)).toEqual([1, 1]);
+});

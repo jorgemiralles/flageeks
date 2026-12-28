@@ -1559,7 +1559,7 @@ img.loading {
   padding: 0.25rem;
 }
 
-/* The mark is in a circle on the corner, so it is clear on any flag and doesn't cover a capital. */
+/* The mark is in a circle on the corner, so it is clear on any flag. */
 :is(.flags, .capitals) .quiz-option[data-mark]::before {
   top: 0;
   left: 0;
@@ -1571,6 +1571,14 @@ img.loading {
   border-radius: 50%;
   background: inherit;
   translate: -25% -25%;
+}
+
+/* A smaller circle, centred on the corner, doesn't cover the first letter of a long capital. */
+.capitals .quiz-option[data-mark]::before {
+  width: 1.25rem;
+  height: 1.25rem;
+  font-size: 0.75rem;
+  translate: -50% -50%;
 }
 
 /* The result and the button keep their space, so nothing moves after an answer. */

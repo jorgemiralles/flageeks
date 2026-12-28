@@ -18,7 +18,7 @@
 - **The levels are of the flags.** So this type asks about all the countries of the chosen continent, whatever their level, and never changes a level. Every continent has at least 12 countries, so a test always has 10 questions.
 - **The flag is shown** because the question already names the country, and it helps to learn it.
 - **With a continent chosen,** all the options are of that continent, also the neighbours. Easy and Medium then differ only in the time and the points.
-- **Jerusalem and East Jerusalem,** the capitals of Israel and Palestine in `COUNTRIES`, are never options of the same question, because the question would not be about capitals.
+- **Jerusalem and East Jerusalem,** the capitals of Israel and Palestine in `COUNTRIES`, are never options of the same question, because the question would not be about capitals. When the question is about another country, such as Jordan, which has a border with both, one of the two is left out at random.
 - Some capitals have the name of their country, such as Mexico City. They are asked like the others.
 
 ### Out of scope
@@ -96,6 +96,6 @@ There are no new files, so `APP_FILES` doesn't change.
 ## 5. Styling (`css/styles.css`)
 
 - **Flag:** half the width of the card and centred, in every difficulty, because it isn't what the user has to guess.
-- **Capitals:** two columns, like the names of the countries. The ✓ or the ✗ is in a circle on the corner, as on the flags, so that the longest words, such as "Jayawardenapura", have the whole width of the button. Only the row of a name with three lines is taller.
+- **Capitals:** two columns, like the names of the countries. The ✓ or the ✗ is in a circle on the corner, as on the flags, but smaller and centred on the corner, so that it doesn't cover the first letter of a long name, and the longest words, such as "Jayawardenapura", have the whole width of the button. Only the row of a name with three lines is taller.
 - **Question:** takes at least two lines, as in **Find the flag**. On a phone 320px wide, that of the Democratic Republic of the Congo takes three.
 - **Types screen:** on a window up to 600px high, the title is smaller and there is less space between the texts and the buttons, so that the three types are seen without scrolling. Each button is still at least 44px high.

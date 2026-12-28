@@ -13,7 +13,7 @@ const PLACE_WEIGHT = 0.6; // For the same colours in the same place. The rest is
 const DIFFERENT = 0.35; // Two flags under this likeness look different.
 const PRO_ALIKE = 3; // The wrong flags of "pro" that look like the right one.
 
-const SAME_CITY = ["il", "ps"]; // Jerusalem and East Jerusalem are never in the same question.
+const SAME_CITY = ["il", "ps"]; // Jerusalem and East Jerusalem are never options of the same question.
 
 const countLetter = (look, letter) => look.split(letter).length - 1;
 
@@ -65,8 +65,9 @@ export function chooseOthers(difficulty, answer, countries, count) {
 
 /** Returns the countries of the wrong capitals of a question, from countries in a random order. */
 export function chooseCapitals(difficulty, answer, countries, count) {
-  const isSameCity = ({ code }) => SAME_CITY.includes(code) && SAME_CITY.includes(answer.code);
-  const others = countries.filter((country) => !isSameCity(country));
+  const isSameCity = ({ code }) => SAME_CITY.includes(code);
+  const kept = isSameCity(answer) ? answer : countries.find(isSameCity); // The only one that can be in the question.
+  const others = countries.filter((country) => !isSameCity(country) || country === kept);
   if (difficulty === "easy") return others.slice(0, count);
   const isNeighbour = ({ name }) => difficulty === "totalPro" && answer.neighbours.includes(name);
   const near = others.filter(isNeighbour);
