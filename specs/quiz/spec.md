@@ -9,7 +9,7 @@
 This feature adds:
 
 - A **Quiz** button on the home screen, below **Learn**.
-- A **types screen**, which opens from that button and offers two types of test: **Name the country** and **Find the flag**.
+- A **types screen**, which opens from that button and offers the types of test: **Name the country** and **Find the flag**, described here, and **Find the capital**, in [`specs/capitals/spec.md`](../capitals/spec.md).
 - A **quiz screen**. **Name the country** shows a random flag and four countries. **Find the flag** asks for a random country and shows four flags. After an answer, it marks the right option, and the chosen one if it was wrong, and offers the next question.
 - A **sound** with each answer, one for a right answer and another for a wrong one.
 - A **sound picker** in the settings of the menu, to turn the sounds off. The choice is remembered in that browser.
@@ -17,13 +17,13 @@ This feature adds:
 - **Two limits:** a test has 10 questions, or fewer when the user has fewer flags left to learn, with a limit of time for each one, and ends in a **result screen**.
 - A **timer picker** in the settings, to answer without the limit of time. The choice is remembered in that browser.
 
-The quiz uses the countries in `COUNTRIES` whose flag the user **doesn't know yet**, so new countries are included without changes. A known flag is one with level 3, as in [`specs/progress/spec.md`](../progress/spec.md). It is never the question. It is a wrong option only when there are fewer flags left than options, to complete them. When the user knows all the flags, the types screen says so instead of offering a test.
+The quiz uses the countries in `COUNTRIES` whose flag the user **doesn't know yet**, so new countries are included without changes. A known flag is one with level 3, as in [`specs/progress/spec.md`](../progress/spec.md). It is never the question. It is a wrong option only when there are fewer flags left than options, to complete them. When the user knows all the flags, the types screen says so and offers only **Find the capital**, which doesn't depend on the levels.
 
 The types screen also lets the user choose a **continent**, with the same buttons as the search. The quiz then uses only its countries, for the questions and for all the options, because options of other continents would give the answer away. It is a different choice from the one that filters the cards in [`specs/search/spec.md`](../search/spec.md): each one keeps its own continent. Both are kept in memory only, until the app is opened again.
 
 ### Out of scope
 
-Choosing the number of questions or seconds, a history of results, a volume control (the device has one), other types of test (capitals, maps), remembering the last type, and mixing both types. The points are in [`specs/points/spec.md`](../points/spec.md), and the difficulties, with their numbers of options and seconds, in [`specs/difficulty/spec.md`](../difficulty/spec.md). Here, both types of test are as in the Medium difficulty.
+Choosing the number of questions or seconds, a history of results, a volume control (the device has one), other types of test (maps), remembering the last type, and mixing both types. The points are in [`specs/points/spec.md`](../points/spec.md), and the difficulties, with their numbers of options and seconds, in [`specs/difficulty/spec.md`](../difficulty/spec.md). Here, both types of test are as in the Medium difficulty.
 
 ## 2. HTML structure (`index.html`)
 
@@ -119,7 +119,6 @@ In `#settings`, on the menu screen, after `#theme-picker`:
 | `timerOn` | On | Activado |
 | `timerOff` | Off | Desactivado |
 | `quizLimits(questions)` | {questions} questions. | {questions} preguntas. |
-| `quizLimits(1)` | 1 question. | 1 pregunta. |
 | `quizAllKnown` | You know all the flags! To practise one again, lower its level in Your flags. | ¡Ya te sabes todas las banderas! Para volver a practicar una, baja su nivel en Tus banderas. |
 | `quizAllKnownIn(continent)` | You know all the flags of {continent}! To practise one again, lower its level in Your flags. | ¡Ya te sabes todas las banderas de {continent}! Para volver a practicar una, baja su nivel en Tus banderas. |
 | `quizNumber(number, questions)` | {number}/{questions} | {number}/{questions} |
@@ -150,7 +149,7 @@ State:
 |---|---|
 | `shuffle(items)` | Return a shuffled copy (Fisher–Yates, with `Math.random()`). |
 | `inContinent(countries, continent)` | Return the countries of the continent, or all of them when it is empty. |
-| `countQuestions(continent)` | Exported. Return the number of questions of the next test: the countries left in the continent, up to 10. |
+| `countQuestions(type, continent)` | Exported. Return the number of questions of the next test: the countries left in the continent, up to 10. |
 | `startQuiz(type, continent)` | Exported. Keep the type, `"country"` or `"flag"`, and the continent, choose up to 10 `countries` of it from `getUnknown()` in `js/progress.js`, the first one different from the previous `answer` unless it is the only one left, set the counts to 0, and call `newQuestion()`. |
 | `newQuestion()` | Take the next `answer` from `countries` and three other countries of the continent at random from `getUnknown()`, completed with known ones when there aren't enough, and shuffle the four. Show the flag and the names or, in **Find the flag**, the question with the name and the four flags. Remove the marks and the result, enable the options, hide `#quiz-next`, move the focus to `#quiz-question`, write the number of the question, and call `startTimer()` with the flags. |
 | `finish(index)` | End the question, with the chosen option or, when the time runs out, without one. Stop the timer. Play the sound of a right or a wrong answer. Mark the option of `answer` as right and, if it is another one, the chosen option as wrong. Disable the four options, write the result (`quizTimeUp` without an option, in both types), and in **Find the flag** name the country in the `alt` of each flag. Then show `#quiz-next`, which says `quizSeeEnd` after the last question, and move the focus to it. |
@@ -199,7 +198,7 @@ The timer is on until the user turns it off. **Off** is saved as `localStorage["
 
 | Function | Responsibility |
 |---|---|
-| `renderQuizLimits()` | Write `quizLimits`, with `countQuestions(quizContinent)`. Without questions, write `quizAllKnown`, or `quizAllKnownIn` with a continent, hide `#quiz-points-rule` and the two types, and show `#quiz-your-flags-button`. |
+| `renderQuizLimits()` | Write `quizLimits`, with `countQuestions("flag", quizContinent)`. Without questions, write `quizAllKnown`, or `quizAllKnownIn` with a continent, hide the two types about flags, and show `#quiz-your-flags-button`. |
 | `showQuizTypes()` | Fill `#quiz-continents` with `renderContinents()`, and call `renderQuizLimits()`. Hide `#home`, `#version` and `#quiz-end`, show `#quiz-types`, move the focus to `#quiz-types-title`. |
 | `showQuiz(type)` | Without questions, call `showQuizTypes()` instead, which happens when **Play again** follows the last flag. Otherwise, hide `#quiz-types` and `#quiz-end`, show `#quiz`, call `startQuiz(type, quizContinent)`. |
 | `showQuizEnd(right, questions)` | Hide `#quiz`, show `#quiz-end`, write `quizEnd` and move the focus to it. |
@@ -248,7 +247,7 @@ The timer is on until the user turns it off. **Off** is saved as `localStorage["
 | A flag that I no longer know comes back to the quiz | `chooseLevel()` → `getUnknown()` |
 | The test is shorter when I have few flags left | `countQuestions()`, `countries.length` in `newQuestion()`, `finish()` and `showNext()` |
 | Flags that I know complete the options when there are no others | `newQuestion()` |
-| Only one flag left | `quizLimits` |
+| Only one flag left | `quizLimitsOfEach` ([`specs/capitals/spec.md`](../capitals/spec.md)) |
 | I know all the flags | `renderQuizLimits()`, `quizAllKnown`, `#quiz-your-flags-button` → `showFlagsScreen()` |
 | Playing again after learning the last flag | `showQuiz()` → `showQuizTypes()` |
 | The flags left are in Spanish | section 3 |
@@ -257,7 +256,7 @@ The timer is on until the user turns it off. **Off** is saved as `localStorage["
 | The quiz lets me choose a continent | `showQuizTypes()` → `renderContinents()` |
 | The quiz and Learn have their own continents | `quizContinent` and `continent` in `js/app.js` |
 | The continent of the quiz stays until I open the app again | `quizContinent` is a variable of the module |
-| The test is shorter when I have few flags left in the continent | `countQuestions(continent)`, `newQuestion()` |
+| The test is shorter when I have few flags left in the continent | `countQuestions("flag", continent)`, `newQuestion()` |
 | I know all the flags of the continent | `renderQuizLimits()`, `quizAllKnownIn`, `#quiz-your-flags-button` |
 | Choosing the continent of the quiz with the keyboard | native radio buttons |
 | The continents of the quiz fit on a small phone | section 5 |
@@ -301,7 +300,7 @@ The timer is on until the user turns it off. **Off** is saved as `localStorage["
 - **Sound picker:** a row in the settings, like the theme picker.
 - **Quiz screen:** centred in the window like the menu, and it scrolls inside when the window is too short. The **Home** button looks as it does on the other screens.
 - **Card:** `min(360px, 100vw - 2rem)` wide, in the `--surface` colour with the same rounded corners and shadow as the country card. The flag is full width, 3:2, with a 1px border.
-- **Types screen:** centred in the window, with the title of the size of the menu's. The two buttons are violet pills like **Quiz**, `min(16rem, 100vw - 2rem)` wide, one above the other, so that the Spanish names fit on one line. **Your flags**, which takes their place when there are no flags left, looks the same.
+- **Types screen:** centred in the window, with the title of the size of the menu's. The two buttons are violet pills like **Quiz**, `min(16rem, 100vw - 2rem)` wide, one above the other, so that the Spanish names fit on one line. **Your flags**, which takes the place of the types about flags when there are none left, looks the same.
 - **Continents:** the pills of the search, centred below the title of the types screen, in two rows at every width.
 - **Options:** a grid of two columns and two rows of equal height, at least 44px high. Long names wrap inside their button. Under 480px the names are smaller (`0.875rem`), so that the longest words fit beside the mark.
 - **Marks:** new variables `--right`, `--on-right`, `--wrong` and `--on-wrong`, for both themes, with a contrast of at least 4.5:1. The right option also has a ✓ before its name, and the wrong one a ✗. They are drawn with CSS, with an empty alternative text, because the result already says it.

@@ -122,7 +122,7 @@ test("The test is shorter when I have few flags left", async ({ page }) => {
   });
   const left = ["Ghana", "Italy", "Norway", "Spain"];
   await page.locator("#quiz-button").click();
-  await expect(page.locator("#quiz-limits")).toHaveText("4 questions.");
+  await expect(page.locator("#quiz-limits")).toHaveText("Flags: 4. Capitals: 10.");
   await page.locator("#quiz-country-button").click();
   await page.locator("#quiz-medium-button").click();
   const asked = [];

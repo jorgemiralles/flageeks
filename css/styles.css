@@ -1346,6 +1346,33 @@ img.loading {
   border-radius: 1.5rem;
 }
 
+/* The three types fit without scrolling on the shortest phones. */
+@media (max-height: 600px) {
+  #quiz-types h1 {
+    margin-bottom: 0.25rem;
+    font-size: 1.5rem;
+  }
+
+  #quiz-continents {
+    margin-bottom: 0.5rem;
+  }
+
+  #quiz-limits,
+  #quiz-points-rule {
+    margin-top: 0.25rem;
+    line-height: 1.3;
+  }
+
+  #quiz-points-rule {
+    margin-bottom: 0.5rem;
+  }
+
+  #quiz-types .quiz-type {
+    margin-top: 0.5rem;
+    padding-block: 0.25rem;
+  }
+}
+
 /* Quiz screen */
 
 #quiz-card {
@@ -1468,8 +1495,8 @@ img.loading {
   content: "✗" / "";
 }
 
-/* Flags as options. The question always takes two lines, so they are in the same place for every country. */
-#quiz-card:has(.flags) #quiz-question {
+/* Flags and capitals as options. The question always takes two lines, so they are in the same place for every country. */
+#quiz-card:has(.flags, .capitals) #quiz-question {
   display: grid;
   align-items: center;
   min-height: 2.4em;
@@ -1487,12 +1514,12 @@ img.loading {
 }
 
 /* With six and eight names, the flag and the buttons are smaller, so the card is about as high as with four. */
-#quiz-card:has([data-count="6"]:not(.flags)) #quiz-flag {
+#quiz-card:has([data-count="6"]:not(.flags, .capitals)) #quiz-flag {
   width: 80%;
   margin-inline: auto;
 }
 
-#quiz-card:has([data-count="8"]:not(.flags)) #quiz-flag {
+#quiz-card:has([data-count="8"]:not(.flags, .capitals)) #quiz-flag {
   width: 60%;
   margin-inline: auto;
 }
@@ -1503,6 +1530,22 @@ img.loading {
 
 #quiz-options:is([data-count="6"], [data-count="8"]) .quiz-option {
   min-height: 44px;
+}
+
+/* The country of a capital is in the question, so its flag is small. */
+#quiz-card:has(.capitals) #quiz-flag {
+  width: 50%;
+  margin-inline: auto;
+}
+
+/* Only the row of a capital with three lines is taller. */
+#quiz-options.capitals {
+  grid-auto-rows: auto;
+}
+
+/* The mark is on the corner, so the longest words have the whole width. */
+.capitals .quiz-option {
+  padding: 0.25rem;
 }
 
 /* Six and nine flags go in three columns, so that they all fit on a phone without scrolling. */
@@ -1516,8 +1559,8 @@ img.loading {
   padding: 0.25rem;
 }
 
-/* The mark is in a circle on the corner, so it is clear on any flag. */
-.flags .quiz-option[data-mark]::before {
+/* The mark is in a circle on the corner, so it is clear on any flag and doesn't cover a capital. */
+:is(.flags, .capitals) .quiz-option[data-mark]::before {
   top: 0;
   left: 0;
   display: grid;

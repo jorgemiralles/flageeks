@@ -11,7 +11,7 @@ Feature: Guess the country of a flag, or the flag of a country
     Given I am on the home page
     When I press the "Quiz" button
     Then I see the title "Quiz"
-    And I see the buttons "Name the country" and "Find the flag", one below the other
+    And I see the buttons "Name the country", "Find the flag" and "Find the capital", one below the other
     And each one says "4 levels of difficulty"
     And I do not see a question yet
 
@@ -189,7 +189,7 @@ Feature: Guess the country of a flag, or the flag of a country
   Scenario: The test is shorter when I have few flags left
     Given I know all the flags except those of "Spain", "Italy", "Ghana" and "Norway"
     When I press the "Quiz" button
-    Then I see the text "4 questions."
+    Then I see the text "Flags: 4. Capitals: 10."
     When I press the "Name the country" button and choose "Medium"
     Then I see "1/4" above the question
     When I answer the 4 flags, 3 of them right, and press the "See result" button
@@ -205,7 +205,7 @@ Feature: Guess the country of a flag, or the flag of a country
   Scenario: Only one flag left
     Given I know all the flags except that of "Spain"
     When I press the "Quiz" button
-    Then I see the text "1 question."
+    Then I see the text "Flags: 1. Capitals: 10."
 
   Scenario: I know all the flags
     Given I know all the flags
@@ -225,7 +225,7 @@ Feature: Guess the country of a flag, or the flag of a country
     Given the app is in Spanish
     And I know all the flags except that of "España"
     When I press the "Jugar" button
-    Then I see the text "1 pregunta."
+    Then I see the text "Banderas: 1. Capitales: 10."
     When I know all the flags and press the "Jugar" button
     Then I see the text "¡Ya te sabes todas las banderas! Para volver a practicar una, baja su nivel en Tus banderas."
 
@@ -273,7 +273,7 @@ Feature: Guess the country of a flag, or the flag of a country
     Given I know all the flags of "South America" except those of "Chile" and "Peru"
     When I press the "Quiz" button
     And I choose the continent "South America"
-    Then I see the text "2 questions."
+    Then I see the text "Flags: 2. Capitals: 10."
     When I start a "Medium" test of "Name the country"
     Then I see 4 different countries of "South America"
     And "Chile" and "Peru" are two of them
@@ -299,7 +299,7 @@ Feature: Guess the country of a flag, or the flag of a country
   Scenario: The continents of the quiz fit on a small phone
     Given the app is in Spanish on a phone 320 pixels wide
     When I press the "Jugar" button
-    Then I see all the continents and the two types of test without scrolling
+    Then I see all the continents and the three types of test without scrolling
 
   Scenario: The continents of the quiz are in Spanish
     Given the app is in Spanish

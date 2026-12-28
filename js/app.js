@@ -25,8 +25,7 @@ const quizTypes = document.getElementById("quiz-types");
 const quizTypesTitle = document.getElementById("quiz-types-title");
 const quizContinents = document.getElementById("quiz-continents");
 const quizLimits = document.getElementById("quiz-limits");
-const quizPointsRule = document.getElementById("quiz-points-rule");
-const quizTypeButtons = [document.getElementById("quiz-country-button"), document.getElementById("quiz-flag-button")];
+const quizFlagTypeButtons = [document.getElementById("quiz-country-button"), document.getElementById("quiz-flag-button")];
 const quizDifficulty = document.getElementById("quiz-difficulty");
 const quizDifficultyTitle = document.getElementById("quiz-difficulty-title");
 const difficultyButtons = [...document.querySelectorAll("[data-difficulty]")];
@@ -415,13 +414,15 @@ function showLearn() {
   render();
 }
 
-/** Says how long the next test is and offers its types, or says that there are no flags left to ask for and offers Your flags. */
+/** Says how long the next test is. Without flags left to ask for, it says so and offers Your flags instead of the types about flags. */
 function renderQuizLimits() {
   const texts = getTexts();
-  const questions = countQuestions(quizContinent);
+  const questions = countQuestions("flag", quizContinent);
+  const capitals = countQuestions("capital", quizContinent);
+  const limits = questions === capitals ? texts.quizLimits(questions) : texts.quizLimitsOfEach(questions, capitals);
   const allKnown = quizContinent ? texts.quizAllKnownIn(translate("continent", quizContinent)) : texts.quizAllKnown;
-  quizLimits.textContent = questions === 0 ? allKnown : texts.quizLimits(questions);
-  for (const element of [quizPointsRule, ...quizTypeButtons]) element.hidden = questions === 0;
+  quizLimits.textContent = questions === 0 ? allKnown : limits;
+  for (const button of quizFlagTypeButtons) button.hidden = questions === 0;
   quizYourFlagsButton.hidden = questions !== 0;
 }
 
@@ -441,9 +442,12 @@ function showQuizTypes() {
 function showDifficulties(type) {
   quizType = type;
   const texts = getTexts();
-  const asksFlag = type === "flag";
-  const countRules = asksFlag ? texts.quizRules : texts.quizCountryRules;
-  quizDifficultyTitle.textContent = asksFlag ? texts.quizTypeFlag : texts.quizTypeCountry;
+  const [title, countRules] = {
+    country: [texts.quizTypeCountry, texts.quizCountryRules],
+    flag: [texts.quizTypeFlag, texts.quizRules],
+    capital: [texts.quizTypeCapital, texts.quizCapitalRules],
+  }[type];
+  quizDifficultyTitle.textContent = title;
   for (const button of difficultyButtons) {
     const { difficulty } = button.dataset;
     const { seconds, points } = DIFFICULTIES[difficulty];
@@ -457,7 +461,7 @@ function showDifficulties(type) {
 
 /** Starts a test. After the last flag, "Play again" has none to ask for. */
 function showQuiz(type, difficulty) {
-  if (countQuestions(quizContinent) === 0) {
+  if (countQuestions(type, quizContinent) === 0) {
     showQuizTypes();
     return;
   }
@@ -595,8 +599,9 @@ quizContinents.addEventListener("change", () => {
   quizContinent = getContinent(quizContinents);
   renderQuizLimits();
 });
-document.getElementById("quiz-country-button").addEventListener("click", () => showDifficulties("country"));
-document.getElementById("quiz-flag-button").addEventListener("click", () => showDifficulties("flag"));
+for (const type of ["country", "flag", "capital"]) {
+  document.getElementById(`quiz-${type}-button`).addEventListener("click", () => showDifficulties(type));
+}
 for (const button of difficultyButtons) {
   button.addEventListener("click", () => showQuiz(quizType, button.dataset.difficulty));
 }

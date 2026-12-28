@@ -45,7 +45,7 @@ js/app.js             # entry module: state, rendering, events
 js/backup.js          # link with the levels and the points: saves and restores them
 js/continents.js      # choice of a continent, in the search and in the quiz
 js/countries.js       # module exporting COUNTRIES
-js/difficulty.js      # difficulties of the quiz: their rules, and the choice of the wrong flags
+js/difficulty.js      # difficulties of the quiz: their rules, and the choice of the wrong flags and capitals
 js/flip.js            # flip animation between the two sides of the card
 js/images.js          # shows flags and photos without the previous one, and loads them early
 js/language.js        # language picker, and the functions that give texts and values in that language
@@ -55,7 +55,7 @@ js/profile-window.js  # button and window of the profiles: changes, adds, rename
 js/profiles.js        # profiles of the people who share the device: their names and avatars, and the one in use
 js/progress.js        # level of each flag in the quiz: the flags screen, with its numbers, and the window to choose a level
 js/pwa.js             # registers sw.js and saves the flags, maps and photos for offline use
-js/quiz.js            # quiz: guess the country of a random flag, or the flag of a random country, from four options
+js/quiz.js            # quiz: guess the country of a random flag, or the flag or the capital of a random country, from several options
 js/search.js          # search dialog: finds a country by its name or its capital, and filters the cards by continent
 js/slide.js           # slide animation and swipe gesture for the card
 js/sound.js           # sounds of the quiz answers, and the picker that turns them off

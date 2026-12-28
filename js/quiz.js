@@ -1,5 +1,5 @@
 import { COUNTRIES } from "./countries.js";
-import { chooseOthers, DIFFICULTIES } from "./difficulty.js";
+import { chooseCapitals, chooseOthers, DIFFICULTIES } from "./difficulty.js";
 import { showImage } from "./images.js";
 import { getTexts, translate } from "./language.js";
 import { scoreAnswer, showPoints, startPoints } from "./points.js";
@@ -18,7 +18,7 @@ const result = document.getElementById("quiz-result");
 const next = document.getElementById("quiz-next");
 
 let continent = ""; // The continent of the test. It is empty for all of them.
-let asksFlag = false; // Whether the options are flags instead of names.
+let type = "country"; // What the test asks for, and what the options are: "country", "flag" or "capital".
 let difficulty = "medium"; // One of DIFFICULTIES.
 let countries = []; // The countries that the test asks for, without repeating any.
 let number = 0; // The number of the question, from 1.
@@ -40,8 +40,14 @@ function shuffle(items) {
 /** Returns the countries of a continent, or all of them if it is empty. */
 const inContinent = (list, chosen) => list.filter((country) => !chosen || country.continent === chosen);
 
-/** Returns the number of questions of the next test, which is 0 when the user knows all the flags of the continent. */
-export const countQuestions = (chosen) => Math.min(inContinent(getUnknown(), chosen).length, MAX_QUESTIONS);
+/** Returns the countries that a type of test can ask for. The levels are of the flags, so the capitals don't depend on them. */
+const getAskable = (chosenType, chosen) => inContinent(chosenType === "capital" ? COUNTRIES : getUnknown(), chosen);
+
+/** Returns the number of questions of the next test. For the flags, it is 0 when the user knows all those of the continent. */
+export const countQuestions = (chosenType, chosen) => Math.min(getAskable(chosenType, chosen).length, MAX_QUESTIONS);
+
+const getName = (country) => translate("name", country.name);
+const getCapital = (country) => translate("capital", country.capital);
 
 /** Shows the flag of an option, without saying which country it is. */
 function showFlagOption(button, index) {
@@ -53,13 +59,23 @@ function showFlagOption(button, index) {
 
 /** Returns the wrong options of the question, of the same continent: known ones, at random, only if there aren't enough. */
 function chooseWrong() {
-  const { flags, countries: names } = DIFFICULTIES[difficulty];
-  const count = (asksFlag ? flags : names) - 1;
+  const { flags, countries: names, capitals } = DIFFICULTIES[difficulty];
+  const count = { flag: flags, country: names, capital: capitals }[type] - 1;
   const isOther = (country) => country !== answer;
+  if (type === "capital") {
+    return chooseCapitals(difficulty, answer, shuffle(getAskable(type, continent).filter(isOther)), count);
+  }
   const unknown = shuffle(inContinent(getUnknown(), continent).filter(isOther));
   if (unknown.length >= count) return chooseOthers(difficulty, answer, unknown, count);
   const known = inContinent(COUNTRIES, continent).filter((country) => isOther(country) && !unknown.includes(country));
   return [...unknown, ...shuffle(known)].slice(0, count);
+}
+
+/** Returns the question about the country of the answer. */
+function questionText() {
+  const texts = getTexts();
+  if (type === "capital") return texts.quizCapitalQuestion(getName(answer));
+  return type === "flag" ? texts.quizFlagQuestion(getName(answer)) : texts.quizQuestion;
 }
 
 /** Asks for the next country of the test, with others to choose from. */
@@ -68,21 +84,24 @@ function newQuestion() {
   number += 1;
   options = shuffle([answer, ...chooseWrong()]);
   const texts = getTexts();
+  const asksFlag = type === "flag";
+  const asksCapital = type === "capital";
   numberLabel.textContent = texts.quizNumber(number, countries.length);
-  question.textContent = asksFlag ? texts.quizFlagQuestion(translate("name", answer.name)) : texts.quizQuestion;
-  next.textContent = asksFlag ? texts.quizFlagNext : texts.quizNext;
+  question.textContent = questionText();
+  next.textContent = type === "country" ? texts.quizNext : texts.quizFlagNext;
   optionList.classList.toggle("flags", asksFlag);
+  optionList.classList.toggle("capitals", asksCapital);
   optionList.dataset.count = options.length;
   flag.hidden = asksFlag;
   if (!asksFlag) {
     showImage(flag, answer.flag);
-    flag.alt = texts.quizFlag; // It never names the country.
+    flag.alt = asksCapital ? texts.flagOf(getName(answer)) : texts.quizFlag; // It never gives the answer away.
   }
   buttons.forEach((button, index) => {
     button.hidden = index >= options.length;
     if (button.hidden) button.replaceChildren();
     else if (asksFlag) showFlagOption(button, index);
-    else button.textContent = translate("name", options[index].name);
+    else button.textContent = (asksCapital ? getCapital : getName)(options[index]);
     button.disabled = false;
     delete button.dataset.mark;
   });
@@ -94,12 +113,12 @@ function newQuestion() {
   startTimer(images, () => finish(), DIFFICULTIES[difficulty].seconds);
 }
 
-/** Starts a type of test: "country", to guess the country of a flag, or "flag", to guess the flag of a country. It uses one continent, or all of them if it is empty. */
-export function startQuiz(type, chosen, chosenDifficulty) {
+/** Starts a type of test: "country", to guess the country of a flag, "flag", to guess the flag of a country, or "capital", to guess its capital. It uses one continent, or all of them if it is empty. */
+export function startQuiz(chosenType, chosen, chosenDifficulty) {
   continent = chosen;
-  asksFlag = type === "flag";
+  type = chosenType;
   difficulty = chosenDifficulty;
-  countries = shuffle(inContinent(getUnknown(), continent));
+  countries = shuffle(getAskable(type, continent));
   if (countries[0] === answer) countries.push(countries.shift()); // The first one is not the last one asked.
   countries = countries.slice(0, MAX_QUESTIONS);
   number = 0;
@@ -121,11 +140,19 @@ function showNext() {
   else showEnd(rightCount, countries.length);
 }
 
-/** Returns what to say without a right answer: the country of the flag shown, or of the flag chosen. */
-function wrongText(index) {
-  if (index === undefined) return getTexts().quizTimeUp(translate("name", answer.name));
-  if (asksFlag) return getTexts().quizFlagWrong(translate("name", options[index].name));
-  return getTexts().quizWrong(translate("name", answer.name));
+/** Returns what to say after the answer with an option, or without one when the time runs out. */
+function resultText(index) {
+  const texts = getTexts();
+  const isTimeUp = index === undefined;
+  const isRight = options[index] === answer;
+  if (type === "capital") {
+    const capital = getCapital(answer);
+    if (isTimeUp) return texts.quizCapitalTimeUp(capital);
+    return isRight ? texts.quizCapitalRight(capital) : texts.quizCapitalWrong(capital);
+  }
+  if (isTimeUp) return texts.quizTimeUp(getName(answer));
+  if (isRight) return texts.quizRight(getName(answer));
+  return type === "flag" ? texts.quizFlagWrong(getName(options[index])) : texts.quizWrong(getName(answer));
 }
 
 /**
@@ -141,14 +168,14 @@ function finish(index) {
   } else playWrong();
   if (!isRight && index !== undefined) buttons[index].dataset.mark = "wrong";
   buttons[options.indexOf(answer)].dataset.mark = "right";
-  result.textContent = isRight ? getTexts().quizRight(translate("name", answer.name)) : wrongText(index);
-  if (asksFlag) {
+  result.textContent = resultText(index);
+  if (type === "flag") {
     options.forEach((country, place) => {
-      buttons[place].firstChild.alt = getTexts().flagOf(translate("name", country.name));
+      buttons[place].firstChild.alt = getTexts().flagOf(getName(country));
     });
   }
   scoreAnswer(isRight, DIFFICULTIES[difficulty].points, DIFFICULTIES[difficulty].rowPoints);
-  recordAnswer(answer.code, isRight);
+  if (type !== "capital") recordAnswer(answer.code, isRight);
   if (number === countries.length) next.textContent = getTexts().quizSeeEnd;
   next.hidden = false;
   next.focus();
