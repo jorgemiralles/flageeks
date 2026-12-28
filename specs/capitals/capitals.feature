@@ -90,6 +90,8 @@ Feature: Find the capital of a country
     Then "East Jerusalem" is not among the options
     When a test asks for the capital of "Palestine"
     Then "Jerusalem" is not among the options
+    When a "Total pro" test asks for the capital of "Jordan"
+    Then only one of "Jerusalem" and "East Jerusalem" is among the options
 
   Scenario: The capitals of the chosen continent
     Given I have pressed the "Quiz" button and chosen the continent "South America"

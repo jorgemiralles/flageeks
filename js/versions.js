@@ -3,6 +3,20 @@
 // Only data, without imports: js/version.js loads the published copy again to look for a new version.
 export const VERSIONS = [
   {
+    version: "0.36.1",
+    date: "2026-12-28",
+    news: {
+      en: [
+        "In Find the capital, Jerusalem and East Jerusalem could be options of the same question, and now they never are",
+        "In Find the capital, the mark of the answer covered the first letter of long names, and now they are seen whole",
+      ],
+      es: [
+        "En Encuentra la capital, Jerusalén y Jerusalén Este podían ser opciones de la misma pregunta, y ahora nunca lo son",
+        "En Encuentra la capital, la marca de la respuesta tapaba la primera letra de los nombres largos, y ahora se ven enteros",
+      ],
+    },
+  },
+  {
     version: "0.36.0",
     date: "2026-12-28",
     news: {
