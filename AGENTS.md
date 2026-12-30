@@ -17,7 +17,9 @@ Flageeks: a web app to learn the flags of the world.
 
 ## Running locally
 
-Use the **Live Server** extension for VS Code (`ritwickdey.LiveServer`):
+Use the **Live Server** extension for VS Code (`ritwickdey.LiveServer`), version **5.7.10 or later**. With an older one, a malicious web page can read the files of the project while the server is running ([CVE-2025-65717](https://nvd.nist.gov/vuln/detail/CVE-2025-65717)).
+
+To run the app:
 
 1. Open the repository root folder in VS Code.
 2. Click **Go Live** in the status bar, or right-click `index.html` → **Open with Live Server**.
