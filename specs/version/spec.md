@@ -37,7 +37,7 @@ The first one in `VERSIONS` is the version of the app:
 
 ```js
 export const VERSIONS = [
-  { version: "0.36.2", date: "2026-12-30" }, // The day this version was published.
+  { version: "0.36.2", date: "2026-12-31" }, // The day this version was published.
   // …
 ];
 ```
@@ -46,7 +46,7 @@ export const VERSIONS = [
 
 | Key | English | Spanish |
 |---|---|---|
-| `version(version, date)` | Version 0.36.2 · Updated December 30, 2026 | Versión 0.36.2 · Actualizada el 30 de diciembre de 2026 |
+| `version(version, date)` | Version 0.36.2 · Updated December 31, 2026 | Versión 0.36.2 · Actualizada el 31 de diciembre de 2026 |
 
 The date is formatted with `Intl.DateTimeFormat`, with `dateStyle: "long"`, in `en-US` and `es-ES` like the figures. An ISO date without a time is midnight UTC, so the format uses `timeZone: "UTC"`: otherwise it would show the day before in America.
 
