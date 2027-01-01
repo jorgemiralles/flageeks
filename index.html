@@ -152,18 +152,20 @@
         </svg>
       </button>
       <h1 id="learn-choice-title" tabindex="-1" data-text="learn">Learn</h1>
-      <fieldset id="learn-continents" class="continents">
+      <fieldset id="learn-continents">
         <legend data-text="continents">Continents</legend>
       </fieldset>
-      <fieldset id="learn-flags" class="continents">
+      <fieldset id="learn-flags">
         <legend data-text="flags">Flags</legend>
-        <label><input type="radio" name="learn-flags" value="all" autocomplete="off"><span data-text="allFlags">All</span></label>
-        <label><input type="radio" name="learn-flags" value="toLearn" autocomplete="off" checked><span data-text="toLearn">Not yet learned</span></label>
-        <label><input type="radio" name="learn-flags" value="learned" autocomplete="off"><span data-text="learned">Learned</span></label>
+        <div>
+          <label><input type="radio" name="learn-flags" value="all" autocomplete="off"><strong></strong> <span data-text="allFlags">All</span></label>
+          <label><input type="radio" name="learn-flags" value="toLearn" autocomplete="off" checked><strong></strong> <span data-text="toLearn">Not yet learned</span></label>
+          <label><input type="radio" name="learn-flags" value="learned" autocomplete="off"><strong></strong> <span data-text="learned">Learned</span></label>
+        </div>
       </fieldset>
       <p id="learn-rule" data-text="learnedRule">A flag is learned at level 3.</p>
       <p id="learn-count" role="status"></p>
-      <button id="learn-start-button" type="button" data-text="start">Start</button>
+      <button id="learn-start-button" type="button"><span data-text="start">Start</span> <small id="learn-start-count"></small></button>
       <button id="learn-choice-your-flags-button" type="button" data-text="yourFlags" hidden>Your flags</button>
     </section>
 

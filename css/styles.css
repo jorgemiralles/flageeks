@@ -93,7 +93,7 @@ body {
 }
 
 /* These screens start at the top, so the card and the titles of the groups don't move when the height changes. */
-body:has(:is(#learn, #flags):not([hidden])) {
+body:has(:is(#learn, #learn-choice, #flags):not([hidden])) {
   align-items: start;
 }
 
@@ -1279,55 +1279,192 @@ img.loading {
 /* What to learn: the continents and the flags, before the cards */
 
 #learn-choice {
-  text-align: center;
+  width: min(30rem, 100vw - 2rem);
 }
 
 #learn-choice h1 {
-  margin: 0 0 0.5rem;
+  margin: 0 0 1rem;
   font-size: 2rem;
   line-height: 1.2;
+  text-align: center;
 }
 
-#learn-choice .continents {
-  justify-content: center;
-  width: min(20rem, 100vw - 1.5rem);
-  margin: 0 auto 1rem;
+#learn-choice fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
-/* Visible here, because both groups have an "All". */
 #learn-choice legend {
-  position: static;
-  width: 100%;
-  height: auto;
   margin-bottom: 0.5rem;
   padding: 0;
-  clip-path: none;
   font-weight: 600;
 }
 
-#learn-rule {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.875rem;
+#learn-choice label {
+  position: relative;
+  display: grid;
+  align-content: center;
+  line-height: 1.2;
+  cursor: pointer;
 }
 
-#learn-count {
-  width: min(18rem, 100vw - 2rem);
-  margin: 0.75rem auto 0;
+#learn-choice label:has(:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Covers its label, which shows the choice and the focus. */
+#learn-choice input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+#learn-continents {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+#learn-continents label {
+  grid-template: "shape name" auto "shape count" auto / 3.5rem 1fr;
+  column-gap: 0.625rem;
+  min-height: 64px;
+  padding: 0.375rem 0.625rem;
+  border: 2px solid transparent;
+  border-radius: 0.875rem;
+  background: var(--surface);
+  box-shadow: 0 2px 6px var(--shadow);
+}
+
+/* The whole world, above the continents. */
+#learn-continents label:first-of-type {
+  grid-column: 1 / -1;
+}
+
+#learn-continents svg {
+  grid-area: shape;
+  align-self: center;
+  width: 100%;
+  height: 2.5rem;
+  fill: var(--muted);
+}
+
+#learn-continents span {
+  align-self: end;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+#learn-continents small {
+  align-self: start;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+#learn-continents label:has(:checked) {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+}
+
+#learn-continents label:has(:checked) svg {
+  fill: var(--accent);
+}
+
+#learn-continents label:has(:checked) small {
+  color: var(--text);
+}
+
+/* A tick in the corner, so that colour isn't the only sign of the choice. */
+#learn-continents label:has(:checked)::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  right: -6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+#learn-continents label:has(:checked)::after {
+  content: "";
+  position: absolute;
+  top: -3.5px;
+  right: 2px;
+  width: 6px;
+  height: 11px;
+  border: solid var(--on-accent);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+#learn-choice #learn-flags {
+  margin-top: 1.25rem;
+}
+
+#learn-flags div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  border-radius: 1rem;
+  background: var(--border);
+}
+
+#learn-flags label {
+  justify-items: center;
+  min-height: 56px;
+  padding: 0.25rem;
+  border-radius: 0.75rem;
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+#learn-flags strong {
   font-size: 1.25rem;
-  font-weight: 700;
+}
+
+#learn-flags label:has(:checked) {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 2px 6px var(--shadow);
+}
+
+#learn-rule {
+  margin: 0.375rem 0 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+/* Only for screen readers: the button to start shows the same number. */
+#learn-count {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 #learn-count.empty {
-  font-size: 1rem;
-  font-weight: 400;
+  position: static;
+  width: auto;
+  height: auto;
+  margin-top: 1rem;
+  clip-path: none;
+  text-align: center;
 }
 
 #learn-start-button,
 #learn-choice-your-flags-button {
-  display: block;
-  width: min(16rem, 100vw - 2rem);
-  margin: 1rem auto 0;
+  width: 100%;
+  margin-top: 1.25rem;
   padding: 0.75rem 1rem;
   border-radius: 999px;
   background: var(--accent);
@@ -1337,34 +1474,88 @@ img.loading {
   font-weight: 600;
 }
 
+#learn-start-button {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.625rem;
+}
+
+#learn-start-count {
+  font-size: 1rem;
+  font-weight: 400;
+}
+
 #learn-start-button:hover,
 #learn-choice-your-flags-button:hover {
   background: var(--accent-hover);
 }
 
-/* Everything fits without scrolling on the shortest phones. */
-@media (max-height: 600px) {
-  #learn-choice h1 {
-    margin-bottom: 0.25rem;
-    font-size: 1.5rem;
+@media (max-width: 420px) {
+  #learn-continents label:not(:first-of-type) {
+    grid-template-columns: 2.5rem 1fr;
+    column-gap: 0.5rem;
+    padding-inline: 0.5rem;
   }
 
-  #learn-choice .continents {
-    margin-bottom: 0.5rem;
+  #learn-continents span {
+    font-size: 0.875rem;
+  }
+}
+
+/* Everything fits without scrolling on the shortest phones. */
+@media (max-height: 700px) {
+  #learn-choice h1 {
+    margin-bottom: 0;
+    font-size: 1.5rem;
   }
 
   #learn-choice legend {
     margin-bottom: 0.25rem;
+    font-size: 0.875rem;
   }
 
-  #learn-count {
+  #learn-continents label {
+    min-height: 48px;
+    padding-block: 0.125rem;
+  }
+
+  #learn-continents svg {
+    height: 2rem;
+  }
+
+  #learn-choice #learn-flags {
+    margin-top: 0.5rem;
+  }
+
+  #learn-flags label {
+    min-height: 44px;
+    padding-block: 0;
+  }
+
+  #learn-rule {
     margin-top: 0.25rem;
+  }
+
+  /* The text for an empty choice takes its place. */
+  #learn-rule:has(+ .empty) {
+    display: none;
+  }
+
+  #learn-count.empty {
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    line-height: 1.3;
   }
 
   #learn-start-button,
   #learn-choice-your-flags-button {
     margin-top: 0.5rem;
-    padding-block: 0.5rem;
+    padding-block: 0.375rem;
+  }
+
+  #learn-choice-your-flags-button {
+    margin-top: 0.25rem;
   }
 }
 

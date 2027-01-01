@@ -1,5 +1,5 @@
 import { onRestore } from "./backup.js";
-import { getContinent, onContinentChoices, renderContinentChoices, renderContinents } from "./continents.js";
+import { getContinent, onContinentChoices, renderContinents, renderContinentTiles } from "./continents.js";
 import { COUNTRIES } from "./countries.js";
 import { DIFFICULTIES } from "./difficulty.js";
 import { flip, showSide } from "./flip.js";
@@ -26,6 +26,7 @@ const learnChoiceTitle = document.getElementById("learn-choice-title");
 const learnContinents = document.getElementById("learn-continents");
 const learnFlagOptions = document.getElementById("learn-flags");
 const learnCount = document.getElementById("learn-count");
+const learnStartCount = document.getElementById("learn-start-count");
 const learnStartButton = document.getElementById("learn-start-button");
 const learnChoiceYourFlagsButton = document.getElementById("learn-choice-your-flags-button");
 const learn = document.getElementById("learn");
@@ -417,10 +418,23 @@ function turnCard(event) {
   else flip(cardFront, cardBack, -1);
 }
 
-/** Says how many flags the choice has. Without any, it says why and offers Your flags instead of the cards. */
+/**
+ * Says how many flags the choice has, and how many it would have with each of the other options.
+ * Without any, it says why and offers Your flags instead of the cards.
+ */
 function renderLearnChoice() {
   const count = getToLearn().length;
+  const flags = getFlags(learnFlags);
+  for (const label of learnContinents.querySelectorAll("label")) {
+    const { value } = label.querySelector("input");
+    label.querySelector("small").textContent = flags.filter(({ continent }) => !value || continent === value).length;
+  }
+  for (const label of learnFlagOptions.querySelectorAll("label")) {
+    const { value } = label.querySelector("input");
+    label.querySelector("strong").textContent = getFlags(value).filter(isShown).length;
+  }
   learnCount.textContent = count === 0 ? emptyText() : getTexts().flagCount(count);
+  learnStartCount.textContent = getTexts().flagCount(count);
   learnCount.classList.toggle("empty", count === 0);
   learnStartButton.hidden = count === 0;
   learnChoiceYourFlagsButton.hidden = count !== 0;
@@ -428,7 +442,7 @@ function renderLearnChoice() {
 
 /** Shows the continents and the flags to choose from, before the cards. */
 function showLearnChoice() {
-  renderContinentChoices(learnContinents, continents);
+  renderContinentTiles(learnContinents, continents);
   for (const input of learnFlagOptions.querySelectorAll("input")) input.checked = input.value === learnFlags;
   renderLearnChoice();
   home.hidden = true;
