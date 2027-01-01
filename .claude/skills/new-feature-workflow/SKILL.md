@@ -10,7 +10,7 @@ Feature requested: $ARGUMENTS
 
 If that line is empty, take the feature from the conversation. If it still isn't clear, ask what to build.
 
-Do the steps in order and don't skip any. `AGENTS.md` has the project's rules for code, specs, accessibility and commits: follow them in every step. Commit, push or merge only when the user asks. The issue, its linked branch and the comments with its screenshots, in steps 1, 2, 6 and 9, are the exception: create them without asking.
+Do the steps in order and don't skip any. `AGENTS.md` has the project's rules for code, specs, accessibility and commits: follow them in every step. Commit, push or merge only when the user asks. The issue, its status, its linked branch and the comments with its screenshots, in steps 1, 2, 6 and 9, are the exception: create or change them without asking.
 
 ## 1. Create the issue on GitHub
 
@@ -18,7 +18,14 @@ Do the steps in order and don't skip any. `AGENTS.md` has the project's rules fo
 2. Otherwise, create it: `gh issue create --title "<title>" --label enhancement --body-file <file>`, with the file in a temporary folder outside the repo.
    - **Title:** a descriptive name that says what people will be able to do, in English and without a type before it, for example "Choose the continent of the flags in the quiz".
    - **Body:** why the feature is needed, what is proposed, and a "Done when" list. Issues are public, so leave out private data.
-3. Tell the user the number, the title and the link of the issue.
+3. Set its status to **In progress**, so that GitHub counts it as active while you work on it. Check that the answer is `In progress`:
+
+   ```
+   gh api -X PATCH repos/{owner}/{repo}/issues/<number> -f status="In progress" -q .status.name
+   ```
+
+   The merge closes the issue, and GitHub then changes the status by itself. If the work stops without a merge, set it back to `Backlog`.
+4. Tell the user the number, the title and the link of the issue.
 
 If GitHub can't be reached, say so, continue without an issue, and create and link it when the connection is back.
 
