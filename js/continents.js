@@ -1,5 +1,8 @@
 import { COUNTRIES } from "./countries.js";
 import { getLanguage, getTexts, translate } from "./language.js";
+import { WORLD } from "./world.js";
+
+const SVG = "http://www.w3.org/2000/svg";
 
 function createOption(type, name, { value, text }) {
   const label = document.createElement("label");
@@ -36,6 +39,28 @@ export const getContinent = (fieldset) => fieldset.querySelector(":checked").val
 /** Fills a group where several continents can be chosen. The list of those chosen is empty for all of them. */
 export function renderContinentChoices(fieldset, chosen) {
   fill(fieldset, "checkbox", (value) => (value === "" ? chosen.length === 0 : chosen.includes(value)));
+}
+
+/** Draws the countries of a continent, or those of the whole world if it is empty. */
+function createShape(continent) {
+  const countries = COUNTRIES.filter((country) => !continent || country.continent === continent);
+  const shape = document.createElementNS(SVG, "svg");
+  const path = document.createElementNS(SVG, "path");
+  shape.setAttribute("viewBox", (continent ? WORLD.views[continent] : [0, 0, ...WORLD.size]).join(" "));
+  shape.setAttribute("aria-hidden", "true");
+  path.setAttribute("d", countries.map(({ code }) => WORLD.countries[code].path).join(""));
+  shape.append(path);
+  return shape;
+}
+
+/** The same as renderContinentChoices(), with the shape of each continent, its name and a place for its number. */
+export function renderContinentTiles(fieldset, chosen) {
+  renderContinentChoices(fieldset, chosen);
+  for (const input of fieldset.querySelectorAll("input")) {
+    const name = document.createElement("span");
+    name.textContent = input.value ? translate("continent", input.value) : getTexts().wholeWorld;
+    input.parentElement.replaceChildren(input, createShape(input.value), name, " ", document.createElement("small"));
+  }
 }
 
 /** Returns the list of chosen continents of a group, which is empty for all of them. */

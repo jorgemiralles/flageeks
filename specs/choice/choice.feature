@@ -12,18 +12,37 @@ Feature: Choose what to learn
     Given I am on the home page
     When I press the "Learn" button
     Then I see the title "Learn"
-    And I see the continents "All", "Africa", "Asia", "Europe", "North America", "Oceania" and "South America", in this order
-    And "All" is chosen
-    And I see the flags "All", "Not yet learned" and "Learned", in this order
+    And I see "The whole world", "Africa", "Asia", "Europe", "North America", "Oceania" and "South America", in this order
+    And each of them has its shape on the map and its number of flags
+    And only "The whole world" is chosen, with a tick
+    And I see the flags "All", "Not yet learned" and "Learned", in this order, each with its number
     And "Not yet learned" is chosen
     And I see the text "A flag is learned at level 3."
-    And I see "195 flags" and the "Start" button
+    And I see the "Start" button, with "195 flags"
     And I do not see a card yet
+
+  Scenario: The numbers of the continents are those of the chosen flags
+    Given I have learned only the flags of "Spain" and "Ghana"
+    When I press the "Learn" button
+    Then I see these numbers:
+      | The whole world | Africa | Asia | Europe | North America | Oceania | South America |
+      | 193             | 53     | 47   | 44     | 23            | 14      | 12            |
+    When I choose the flags "Learned"
+    Then I see these numbers:
+      | The whole world | Africa | Asia | Europe | North America | Oceania | South America |
+      | 2               | 1      | 0    | 1      | 0             | 0       | 0             |
+
+  Scenario: The numbers of the flags are those of the chosen continents
+    Given I have learned only the flags of "Spain" and "Ghana"
+    When I press the "Learn" button
+    Then I see "All" with 195, "Not yet learned" with 193 and "Learned" with 2
+    When I choose the continent "Europe"
+    Then I see "All" with 45, "Not yet learned" with 44 and "Learned" with 1
 
   Scenario: Learning the flags of several continents
     Given I have pressed the "Learn" button
     When I choose the continent "Europe"
-    Then "All" is no longer chosen
+    Then "The whole world" is no longer chosen
     And I see "45 flags"
     When I also choose the continent "Africa"
     Then "Europe" and "Africa" are chosen
@@ -41,24 +60,24 @@ Feature: Choose what to learn
     Then only "Africa" is chosen
     And I see "54 flags"
     When I press "Africa"
-    Then "All" is chosen
+    Then "The whole world" is chosen
     And I see "195 flags"
 
-  Scenario: Choosing all the continents at once
+  Scenario: Choosing the whole world at once
     Given I have chosen the continents "Europe" and "Africa" in Learn
-    When I press "All"
-    Then only "All" is chosen
+    When I press "The whole world"
+    Then only "The whole world" is chosen
     And I see "195 flags"
 
   Scenario: Choosing the continents one by one until I have them all
     Given I have chosen all the continents in Learn except "Oceania"
     When I press "Oceania"
-    Then only "All" is chosen
+    Then only "The whole world" is chosen
 
-  Scenario: "All" cannot be taken out
-    Given "All" is the only continent chosen in Learn
-    When I press "All"
-    Then "All" is still chosen
+  Scenario: "The whole world" cannot be taken out
+    Given only "The whole world" is chosen in Learn
+    When I press "The whole world"
+    Then "The whole world" is still chosen
 
   Scenario Outline: Choosing which flags I see
     Given I have learned only the flags of "Spain" and "Ghana"
@@ -128,12 +147,12 @@ Feature: Choose what to learn
     Then "Europe" and "Africa" are chosen, and the flags "All"
     When I open the app again
     And I press the "Learn" button
-    Then the continent "All" and the flags "Not yet learned" are chosen
+    Then "The whole world" and the flags "Not yet learned" are chosen
 
   Scenario: Another profile starts with its own choice
     Given "Ana" is learning with the continent "Africa" and the flags "Learned"
     When I change to "Luis" and press the "Learn" button
-    Then the continent "All" and the flags "Not yet learned" are chosen
+    Then "The whole world" and the flags "Not yet learned" are chosen
 
   Scenario: The search and Learn share the continents
     Given I am learning with the continents "Europe" and "Africa"
@@ -154,7 +173,7 @@ Feature: Choose what to learn
     Given I have pressed the "Learn" button with a screen reader
     Then the title "Learn" is announced
     When I move to the continents with the Tab key
-    Then they are announced as a group called "Continents", and each one says whether it is chosen
+    Then they are announced as a group called "Continents", and each one says its name, its number and whether it is chosen
     When I press the Space key on "Europe"
     Then "45 flags" is announced
     And the focus stays on "Europe"
@@ -163,10 +182,17 @@ Feature: Choose what to learn
     Given the app is in Spanish
     When I press the "Aprender" button
     Then I see the titles "Continentes" and "Banderas"
+    And I see "Todo el mundo", "África", "América del Norte", "América del Sur", "Asia", "Europa" and "Oceanía", in this order
     And I see the flags "Todas", "Por aprender" and "Aprendidas"
-    And I see "Una bandera está aprendida en el nivel 3.", "195 banderas" and the "Empezar" button
+    And I see "Una bandera está aprendida en el nivel 3.", and the "Empezar" button with "195 banderas"
 
   Scenario: The choice fits on a small phone
     Given the app is in Spanish on a phone 320 pixels wide and 568 pixels high
     When I press the "Aprender" button
     Then I see all the choices and the "Empezar" button without scrolling
+
+  Scenario: The text for an empty choice fits on a small phone
+    Given the app is in Spanish on a phone 320 pixels wide and 568 pixels high
+    And I have learned all the flags of "Oceania"
+    When I press the "Aprender" button and choose the continent "Oceanía"
+    Then I see all the choices, the text and the "Tus banderas" button without scrolling
