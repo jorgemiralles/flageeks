@@ -518,7 +518,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "ie", name: "Ireland", continent: "Europe", capital: "Dublin", population: 5149139, populationYear: 2022, populationSource: "census",
+    code: "ie", name: "Ireland", wikipedia: "Republic_of_Ireland", continent: "Europe", capital: "Dublin", population: 5149139, populationYear: 2022, populationSource: "census",
     language: "Irish, English", religion: "Catholicism", currency: "Euro", currencyCode: "EUR",
     hdi: 0.956, hdiYear: 2025, gdpPerCapita: 124327.97, gdpYear: 2025, flag: "assets/flags/ie.svg",
     neighbours: ["United Kingdom"], map: "assets/maps/ie.svg",
@@ -3198,7 +3198,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "ge", name: "Georgia", continent: "Asia", capital: "Tbilisi", population: 3929581, populationYear: 2024, populationSource: "census",
+    code: "ge", name: "Georgia", wikipedia: "Georgia_(country)", continent: "Asia", capital: "Tbilisi", population: 3929581, populationYear: 2024, populationSource: "census",
     language: "Georgian", religion: "Eastern Orthodoxy", currency: "Georgian lari", currencyCode: "GEL",
     hdi: 0.854, hdiYear: 2025, gdpPerCapita: 10045.48, gdpYear: 2025, flag: "assets/flags/ge.svg",
     neighbours: ["Armenia", "Azerbaijan", "Russia", "Turkey"], map: "assets/maps/ge.svg",
@@ -4111,7 +4111,7 @@ export const COUNTRIES = [
     ],
   },
   {
-    code: "fm", name: "Micronesia", continent: "Oceania", capital: "Palikir", population: 75817, populationYear: 2023, populationSource: "census",
+    code: "fm", name: "Micronesia", wikipedia: "Federated_States_of_Micronesia", continent: "Oceania", capital: "Palikir", population: 75817, populationYear: 2023, populationSource: "census",
     language: "English", religion: "Catholicism", currency: "United States dollar", currencyCode: "USD",
     hdi: 0.619, hdiYear: 2025, gdpPerCapita: 4525.92, gdpYear: 2025, flag: "assets/flags/fm.svg",
     neighbours: [], map: "assets/maps/fm.svg",

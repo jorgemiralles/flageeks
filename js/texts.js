@@ -210,6 +210,7 @@ export const TEXTS = {
       `Map of ${name} and the surrounding area${neighbours.length ? `: ${neighbours.join(", ")}` : ""}`,
     photoOf: (name) => `Photo of ${name}`,
     newTab: "(opens in a new tab)",
+    readMore: "Read more on Wikipedia",
     government: "Government",
     territories: "Territories",
     // By country, because the article before the name changes.
@@ -438,6 +439,7 @@ export const TEXTS = {
       `Mapa de ${name} y sus alrededores${neighbours.length ? `: ${neighbours.join(", ")}` : ""}`,
     photoOf: (name) => `Foto de ${name}`,
     newTab: "(se abre en una pestaña nueva)",
+    readMore: "Leer más en Wikipedia",
     government: "Gobierno",
     territories: "Territorios",
     sameFlag: {
