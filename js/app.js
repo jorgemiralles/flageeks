@@ -80,6 +80,7 @@ const cardBack = document.getElementById("card-back");
 const mapButton = document.getElementById("map-button");
 const flagButton = document.getElementById("flag-button");
 const mapCountryName = document.getElementById("map-country-name");
+const countryArticle = document.getElementById("country-article");
 /** The elements that show one person: the prefix is the same in all their ids. */
 function personSlot(prefix, item = prefix) {
   return {
@@ -150,7 +151,7 @@ function renderFigure(figure, yearLabel, format, value, year) {
   yearLabel.hidden = !hasData;
 }
 
-/** Writes a person's name as a link to their Wikipedia article, in a new tab. */
+/** Writes a name as a link to the Wikipedia article of a person, a territory or a country, in a new tab. */
 function setNameLink(span, person, name) {
   span.textContent = "";
   if (!person) return;
@@ -301,6 +302,7 @@ function renderMap(country) {
   neighbours.sort((a, b) => a.localeCompare(b, language));
   const borderTerritories = (country.borderTerritories ?? []).map(nameWithCountry);
   mapCountryName.textContent = name;
+  setNameLink(countryArticle, country, getTexts().readMore);
   countryMapShape.setAttribute("href", `${country.map}#map`);
   countryMapNames.setAttribute("href", `${country.map}#names-${language}`);
   countryMap.setAttribute("aria-label", texts.mapOf(name, [...neighbours, ...borderTerritories]));

@@ -795,6 +795,9 @@ export const SPANISH = {
     "Christmas Island": "Isla_de_Navidad",
     "Cocos (Keeling) Islands": "Islas_Cocos",
     "Norfolk Island": "Isla_Norfolk",
+    "Georgia": "Georgia",
+    "Grenada": "Granada_(país)",
+    "Micronesia": "Estados_Federados_de_Micronesia",
   },
   // People with no article in the Spanish Wikipedia: their link goes to the English one.
   noSpanishArticle: [

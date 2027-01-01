@@ -1131,6 +1131,13 @@ img.loading {
   grid-column: 1 / -1;
 }
 
+/* The link to the article of the country. It is taller than its text, which stays at the same distance from the map. */
+.card .article {
+  margin: -0.625rem 0 1rem;
+  padding-bottom: 0.375rem;
+  border-bottom: 1px solid var(--border);
+}
+
 /* The heads of state and government, separated from the famous people by a line. */
 .card .government {
   margin-bottom: 1rem;
@@ -1159,7 +1166,8 @@ img.loading {
   object-fit: cover;
 }
 
-/* Names are links to Wikipedia. */
+/* Links to Wikipedia. */
+.card .article a,
 .card .president a,
 .card .territories a {
   display: inline-flex;
@@ -1168,11 +1176,13 @@ img.loading {
   color: var(--accent);
 }
 
+.card .article a:hover,
 .card .president a:hover,
 .card .territories a:hover {
   color: var(--accent-hover);
 }
 
+.card .article a:focus-visible,
 .card .president a:focus-visible,
 .card .territories a:focus-visible {
   outline: 3px solid var(--accent);
