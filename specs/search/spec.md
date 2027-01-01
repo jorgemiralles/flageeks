@@ -121,8 +121,6 @@ A new module, shared with the quiz. It is also added to `APP_FILES`, and counted
 
 | Function | Responsibility |
 |---|---|
-| `renderContinents(fieldset, chosen)` | Exported. Fills a group with **All** and the continents, with that one chosen, or **All** when it is empty. |
-| `getContinent(fieldset)` | Exported. Returns the chosen continent, empty for **All**. |
 
 ### `js/search.js`
 

@@ -98,7 +98,7 @@
         </svg>
       </button>
       <h1 id="flags-title" tabindex="-1" data-text="yourFlags">Your flags</h1>
-      <p id="flags-rule" data-text="levelRule">Answer a flag right in the quiz to raise its level. At level 3, you know it, and the quiz leaves it out. Press a flag to choose its level yourself.</p>
+      <p id="flags-rule" data-text="levelRule">Answer a flag right in the quiz to raise its level. At level 3, you know it, and the quiz asks for it only if you choose so. Press a flag to choose its level yourself.</p>
       <fieldset id="flags-views" class="continents">
         <legend data-text="view">View</legend>
         <label><input type="radio" name="flags-view" value="list" autocomplete="off" checked><span data-text="viewList">List</span></label>
@@ -145,17 +145,17 @@
       <div id="flags-groups"></div>
     </section>
 
-    <section id="learn-choice" aria-labelledby="learn-choice-title" hidden>
+    <section id="learn-choice" class="choice" aria-labelledby="learn-choice-title" hidden>
       <button id="learn-choice-home-button" class="home-button" type="button" aria-label="Home" data-label="home">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-6h4v6"/>
         </svg>
       </button>
       <h1 id="learn-choice-title" tabindex="-1" data-text="learn">Learn</h1>
-      <fieldset id="learn-continents">
+      <fieldset id="learn-continents" class="continent-tiles">
         <legend data-text="continents">Continents</legend>
       </fieldset>
-      <fieldset id="learn-flags">
+      <fieldset id="learn-flags" class="flag-choice">
         <legend data-text="flags">Flags</legend>
         <div>
           <label><input type="radio" name="learn-flags" value="all" autocomplete="off"><strong></strong> <span data-text="allFlags">All</span></label>
@@ -163,8 +163,8 @@
           <label><input type="radio" name="learn-flags" value="learned" autocomplete="off"><strong></strong> <span data-text="learned">Learned</span></label>
         </div>
       </fieldset>
-      <p id="learn-rule" data-text="learnedRule">A flag is learned at level 3.</p>
-      <p id="learn-count" role="status"></p>
+      <p id="learn-rule" class="flag-rule" data-text="learnedRule">A flag is learned at level 3.</p>
+      <p id="learn-count" class="choice-status" role="status"></p>
       <button id="learn-start-button" type="button"><span data-text="start">Start</span> <small id="learn-start-count"></small></button>
       <button id="learn-choice-your-flags-button" type="button" data-text="yourFlags" hidden>Your flags</button>
     </section>
@@ -301,23 +301,33 @@
       </p>
     </section>
 
-    <section id="quiz-types" aria-labelledby="quiz-types-title" hidden>
+    <section id="quiz-types" class="choice" aria-labelledby="quiz-types-title" hidden>
       <button id="quiz-types-home-button" class="home-button" type="button" aria-label="Home" data-label="home">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-6h4v6"/>
         </svg>
       </button>
       <h1 id="quiz-types-title" tabindex="-1" data-text="quiz">Quiz</h1>
-      <fieldset id="quiz-continents" class="continents">
-        <legend data-text="continent">Continent</legend>
-      </fieldset>
       <p id="quiz-total"></p>
-      <p id="quiz-limits" role="status"></p>
-      <p id="quiz-points-rule" data-text="pointsRule">From the third right answer in a row, you win half as many points again.</p>
-      <button id="quiz-country-button" class="quiz-type" type="button"><span data-text="quizTypeCountry">Name the country</span><small data-text="quizDifficulties">4 levels of difficulty</small></button>
-      <button id="quiz-flag-button" class="quiz-type" type="button"><span data-text="quizTypeFlag">Find the flag</span><small data-text="quizDifficulties">4 levels of difficulty</small></button>
-      <button id="quiz-capital-button" class="quiz-type" type="button"><span data-text="quizTypeCapital">Find the capital</span><small data-text="quizDifficulties">4 levels of difficulty</small></button>
-      <button id="quiz-your-flags-button" class="quiz-type" type="button" data-text="yourFlags" hidden>Your flags</button>
+      <fieldset id="quiz-continents" class="continent-tiles">
+        <legend data-text="continents">Continents</legend>
+      </fieldset>
+      <fieldset id="quiz-flags" class="flag-choice">
+        <legend data-text="flags">Flags</legend>
+        <div>
+          <label><input type="radio" name="quiz-flags" value="all" autocomplete="off"><strong></strong> <span data-text="allFlags">All</span></label>
+          <label><input type="radio" name="quiz-flags" value="toLearn" autocomplete="off" checked><strong></strong> <span data-text="toLearn">Not yet learned</span></label>
+          <label><input type="radio" name="quiz-flags" value="learned" autocomplete="off"><strong></strong> <span data-text="learned">Learned</span></label>
+        </div>
+      </fieldset>
+      <p id="quiz-rule" class="flag-rule" data-text="learnedRule">A flag is learned at level 3.</p>
+      <p id="quiz-limits" class="choice-status" role="status"></p>
+      <div id="quiz-type-buttons">
+        <button id="quiz-country-button" class="quiz-type" type="button"><span data-text="quizTypeCountry">Name the country</span><small></small></button>
+        <button id="quiz-flag-button" class="quiz-type" type="button"><span data-text="quizTypeFlag">Find the flag</span><small></small></button>
+        <button id="quiz-capital-button" class="quiz-type" type="button"><span data-text="quizTypeCapital">Find the capital</span><small></small></button>
+        <button id="quiz-your-flags-button" class="quiz-type" type="button" data-text="yourFlags" hidden>Your flags</button>
+      </div>
     </section>
 
     <section id="quiz-difficulty" aria-labelledby="quiz-difficulty-title" hidden>
@@ -332,6 +342,7 @@
       <button id="quiz-medium-button" class="quiz-type" type="button" data-difficulty="medium"><span data-text="medium">Medium</span><small></small></button>
       <button id="quiz-pro-button" class="quiz-type" type="button" data-difficulty="pro"><span data-text="pro">Pro</span><small></small></button>
       <button id="quiz-total-pro-button" class="quiz-type" type="button" data-difficulty="totalPro"><span data-text="totalPro">Total pro</span><small></small></button>
+      <p id="quiz-points-rule" data-text="pointsRule">From the third right answer in a row, you win half as many points again.</p>
     </section>
 
     <section id="quiz" aria-labelledby="quiz-question" hidden>

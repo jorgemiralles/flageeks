@@ -18,20 +18,20 @@ Without flags for the choice, a text says why, and the **Your flags** button tak
 
 ### Out of scope
 
-Choosing several continents in the quiz, which keeps its own single choice, choosing the flags by each level, filtering the results of the search by the flags chosen, showing the choice of flags above the card, and remembering the choice after the app is closed. The search and the quiz keep their pills.
+Choosing the flags by each level, filtering the results of the search by the flags chosen, showing the choice of flags above the card, and remembering the choice after the app is closed. The search keeps its pills. The quiz has the same menu, with a choice of its own: [`specs/quiz/spec.md`](../quiz/spec.md).
 
 ## 2. HTML structure (`index.html`)
 
 Before `#learn`:
 
 ```html
-<section id="learn-choice" aria-labelledby="learn-choice-title" hidden>
+<section id="learn-choice" class="choice" aria-labelledby="learn-choice-title" hidden>
   <button id="learn-choice-home-button" class="home-button" type="button" aria-label="Home" data-label="home"><!-- house icon --></button>
   <h1 id="learn-choice-title" tabindex="-1" data-text="learn">Learn</h1>
-  <fieldset id="learn-continents">
+  <fieldset id="learn-continents" class="continent-tiles">
     <legend data-text="continents">Continents</legend>
   </fieldset>
-  <fieldset id="learn-flags">
+  <fieldset id="learn-flags" class="flag-choice">
     <legend data-text="flags">Flags</legend>
     <div>
       <label><input type="radio" name="learn-flags" value="all" autocomplete="off"><strong></strong> <span data-text="allFlags">All</span></label>
@@ -39,8 +39,8 @@ Before `#learn`:
       <label><input type="radio" name="learn-flags" value="learned" autocomplete="off"><strong></strong> <span data-text="learned">Learned</span></label>
     </div>
   </fieldset>
-  <p id="learn-rule" data-text="learnedRule">A flag is learned at level 3.</p>
-  <p id="learn-count" role="status"></p>
+  <p id="learn-rule" class="flag-rule" data-text="learnedRule">A flag is learned at level 3.</p>
+  <p id="learn-count" class="choice-status" role="status"></p>
   <button id="learn-start-button" type="button"><span data-text="start">Start</span> <small id="learn-start-count"></small></button>
   <button id="learn-choice-your-flags-button" type="button" data-text="yourFlags" hidden>Your flags</button>
 </section>
@@ -91,16 +91,14 @@ In `#learn-continents` and `#search-continents`, the continents are checkboxes i
 | `renderContinentTiles(fieldset, chosen)` | Exported. `renderContinentChoices()`, and then turn each option into a tile: the shape, the name, which is `wholeWorld` instead of **All**, and an empty number. |
 | `createShape(continent)` | The drawing of a continent: the shapes of its countries in `js/world.js`, in one path, seen through `WORLD.views`. Without a continent, those of every country, on the whole map. |
 
-In the tiles of Learn, **All** is **The whole world**. The group is kept consistent like this:
+In the tiles, **All** is **The whole world**. The group is kept consistent like this:
 
 - Choosing **All** takes out the continents, and choosing a continent takes out **All**.
 - Without any continent, or with all of them, **All** is the one chosen.
 
-`renderContinents()` and `getContinent()` stay as they are, for the quiz.
-
 ### `js/progress.js`
 
-`getFlags(which)`, exported, calls `loadLevels()` and returns the countries of `COUNTRIES` for `"all"`, `"toLearn"` or `"learned"`. `getUnknown()` stays, for the quiz.
+`getFlags(which)`, exported, calls `loadLevels()` and returns the countries of `COUNTRIES` for `"all"`, `"toLearn"` or `"learned"`.
 
 ### `js/search.js`
 
@@ -113,8 +111,8 @@ State: `continents`, a list that replaces `continent`, and `learnFlags`, `"toLea
 | Function | Change |
 |---|---|
 | `showLearnChoice()` | New. Render the tiles and the flags of the last choice, call `renderLearnChoice()`, hide `#home` and `#version`, show `#learn-choice`, and move the focus to its title. |
-| `renderLearnChoice()` | New. Write the number of each continent, for the chosen flags, and of each kind of flags, for the chosen continents. Write `flagCount` in `#learn-count` and `#learn-start-count`, or `emptyText()` in `#learn-count` without flags. Show **Start** or **Your flags**. |
-| `emptyText()` | New. `noLearned` with `"learned"`. Otherwise `quizAllKnown`, `quizAllKnownIn` with one continent, or `allKnownInThese` with several. `showAllKnown()` uses it too. |
+| `renderLearnChoice()` | New. Write the numbers with `renderChoice()`, shared with the quiz: that of each continent, for the chosen flags, and that of each kind of flags, for the chosen continents. Write `flagCount` in `#learn-count` and `#learn-start-count`, or `emptyText()` in `#learn-count` without flags. Show **Start** or **Your flags**. |
+| `emptyText(continents, flags)` | New, shared with the quiz. `noLearned` with `"learned"`. Otherwise `quizAllKnown`, `quizAllKnownIn` with one continent, or `allKnownInThese` with several. `showAllKnown()` uses it too. |
 | `getToLearn()` | Return `getFlags(learnFlags)` in the chosen continents. The arrows, the early loading of the flags and `filterCards()` use it. |
 | `showLearn()` | It now opens from **Start**, and hides `#learn-choice`. The country on the card stays if it is part of the choice, and otherwise gives way to the next one that is. |
 | `renderFilter()` | With several continents, the button says `continentCount`. Pressing it removes all of them. |

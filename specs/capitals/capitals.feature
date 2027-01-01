@@ -6,8 +6,8 @@ Feature: Find the capital of a country
   Scenario: The quiz offers to find the capital
     Given I am on the home page
     When I press the "Quiz" button
-    Then I see the button "Find the capital" below "Find the flag"
-    And it says "4 levels of difficulty"
+    Then I see the button "Find the capital" beside "Find the flag"
+    And it says "10 questions"
 
   Scenario: Find the capital asks for the difficulty
     Given I have pressed the "Quiz" button
@@ -120,7 +120,8 @@ Feature: Find the capital of a country
   Scenario: Few flags left
     Given I know all the flags except those of "Spain", "Italy", "Ghana" and "Norway"
     When I press the "Quiz" button
-    Then I see the text "Flags: 4. Capitals: 10."
+    Then the "Name the country" button and the "Find the flag" button say "4 questions"
+    And the "Find the capital" button says "10 questions"
 
   Scenario: The points add to the same total
     Given I have 20 points in total
@@ -161,7 +162,7 @@ Feature: Find the capital of a country
   Scenario: Find the capital fits on a small phone
     Given the app is in Spanish on a phone 320 pixels wide and 568 pixels high
     When I press the "Jugar" button
-    Then I see all the continents and the three types of test without scrolling
+    Then I see the continents, the flags and the three types of test without scrolling
     When I start a "Total pro" test of "Encuentra la capital"
     Then I see the question, the whole flag and the 8 capitals without scrolling
     And I see every name whole, even "Sri Jayawardenapura Kotte"

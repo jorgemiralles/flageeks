@@ -116,7 +116,7 @@ The current level has `aria-pressed="true"`, and the others `"false"`. The optio
 | `known` | Known | Aprendidas |
 | `learning` | Learning | En progreso |
 | `newFlags` | New | Nuevas |
-| `levelRule` | Answer a flag right in the quiz to raise its level. At level 3, you know it, and the quiz leaves it out. Press a flag to choose its level yourself. | Acierta una bandera en el test para subir su nivel. En el nivel 3, ya te la sabes y no sale en el test. Pulsa una bandera para elegir tú su nivel. |
+| `levelRule` | Answer a flag right in the quiz to raise its level. At level 3, you know it, and the quiz asks for it only if you choose so. Press a flag to choose its level yourself. | Acierta una bandera en el test para subir su nivel. En el nivel 3, ya te la sabes y solo sale en el test si tú lo eliges. Pulsa una bandera para elegir tú su nivel. |
 | `levelQuestion` | How well do you know this flag? | ¿Te sabes esta bandera? |
 | `levelNew` | New | Nueva |
 | `level0`, `level1`, `level2` | Level 0, Level 1, Level 2 | Nivel 0, Nivel 1, Nivel 2 |
@@ -145,7 +145,6 @@ State: `levels`, an object with the level of each answered flag by the code of i
 | `updateFlags(code)` | That function on the flags screen: call `showFlags()`, and leave the screen at the same height, with the focus on the same flag, or on the title of its group if it is collapsed. In Learn, it is `showLevel()`. |
 | `isLevelOpen()` | Exported. Whether the window is open. |
 | `groupFlags()` | Return the countries of each group. |
-| `getUnknown()` | Exported. Call `loadLevels()`, and return the countries without level 3, which are the ones that the quiz uses. Learn uses `getFlags()`, in [`specs/choice/spec.md`](../choice/spec.md). |
 | `showProgress()` | Write the counts and the bar. |
 | `createGroup(group, name, countries)` | Return the section of a group, expanded unless it is in `collapsed`. A click on its title adds the group to `collapsed` or takes it out, and then changes the `hidden` of its list and the `aria-expanded` of the title, without filling the screen again. |
 | `showFlags()` | Exported. Call `loadLevels()` and `showProgress()`, and fill `#flags-groups`. The numbers change with it when a level is chosen. |
@@ -174,7 +173,7 @@ In each group, the flags go from the lowest level to the highest, and then by na
 | The home page has a button to my flags | `#flags-button` in `#home` |
 | I start with all the flags new | `showFlags()` → `showProgress()` |
 | A right answer raises the level of the flag | `finish()` → `recordAnswer(code, true)` |
-| I know a flag at level 3 | the limit of 3 in `recordAnswer()`, `groupFlags()`, `getUnknown()` |
+| I know a flag at level 3 | the limit of 3 in `recordAnswer()`, `groupFlags()`, `getFlags()` ([`specs/choice/spec.md`](../choice/spec.md)) |
 | The level goes down without a right answer | `finish()` → `recordAnswer(code, false)` |
 | A new flag that I answer wrong is one that I am learning | the limit of 0 in `recordAnswer()`, `groupFlags()` |
 | Only the country of the question changes | `finish()` passes `answer.code` only |

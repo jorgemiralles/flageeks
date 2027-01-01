@@ -22,7 +22,7 @@ Losing points, more points for a quick answer, a best score, levels, prizes, poi
 
 ## 2. HTML structure (`index.html`)
 
-In `#quiz-types`, `#quiz-total` goes after the title, and the rule after `#quiz-limits`:
+In `#quiz-types`, `#quiz-total` goes after the title. The rule is at the end of `#quiz-difficulty`, below the points of each difficulty:
 
 ```html
 <p id="quiz-total"></p>

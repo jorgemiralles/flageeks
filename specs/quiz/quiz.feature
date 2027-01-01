@@ -11,8 +11,9 @@ Feature: Guess the country of a flag, or the flag of a country
     Given I am on the home page
     When I press the "Quiz" button
     Then I see the title "Quiz"
-    And I see the buttons "Name the country", "Find the flag" and "Find the capital", one below the other
-    And each one says "4 levels of difficulty"
+    And I see the continents and the flags to choose from, as in Learn
+    And below them I see the buttons "Name the country", "Find the flag" and "Find the capital", side by side
+    And each one says "10 questions"
     And I do not see a question yet
 
   Scenario: Going home without choosing a type of test
@@ -139,7 +140,7 @@ Feature: Guess the country of a flag, or the flag of a country
   Scenario: A test has 10 questions
     Given there are 10 or more flags that I don't know yet
     When I press the "Quiz" button
-    Then I see the text "10 questions."
+    Then the "Name the country" button says "10 questions"
     When I press the "Name the country" button and choose "Medium"
     Then I see "1/10" above the question
     When I answer the flag and press the "Next flag" button
@@ -164,8 +165,9 @@ Feature: Guess the country of a flag, or the flag of a country
     When I answer the 10 flags of a test
     Then they are the flags of 10 different countries
 
-  Scenario Outline: The quiz leaves out the flags that I know
+  Scenario Outline: The quiz leaves out the flags that I know, unless I choose them
     Given I know the flag of "Spain", because it has level 3 of 3
+    And I have chosen the flags "Not yet learned", as at first
     When I answer all the questions of a "<type>" test
     Then no question is about "Spain"
     And "Spain" is never one of the 4 options
@@ -189,7 +191,8 @@ Feature: Guess the country of a flag, or the flag of a country
   Scenario: The test is shorter when I have few flags left
     Given I know all the flags except those of "Spain", "Italy", "Ghana" and "Norway"
     When I press the "Quiz" button
-    Then I see the text "Flags: 4. Capitals: 10."
+    Then the "Name the country" button and the "Find the flag" button say "4 questions"
+    And the "Find the capital" button says "10 questions"
     When I press the "Name the country" button and choose "Medium"
     Then I see "1/4" above the question
     When I answer the 4 flags, 3 of them right, and press the "See result" button
@@ -205,7 +208,7 @@ Feature: Guess the country of a flag, or the flag of a country
   Scenario: Only one flag left
     Given I know all the flags except that of "Spain"
     When I press the "Quiz" button
-    Then I see the text "Flags: 1. Capitals: 10."
+    Then the "Name the country" button and the "Find the flag" button say "1 question"
 
   Scenario: I know all the flags
     Given I know all the flags
@@ -225,15 +228,68 @@ Feature: Guess the country of a flag, or the flag of a country
     Given the app is in Spanish
     And I know all the flags except that of "España"
     When I press the "Jugar" button
-    Then I see the text "Banderas: 1. Capitales: 10."
+    Then the "Nombra el país" button says "1 pregunta"
     When I know all the flags and press the "Jugar" button
     Then I see the text "¡Ya te sabes todas las banderas! Para volver a practicar una, baja su nivel en Tus banderas."
 
-  Scenario: The quiz lets me choose a continent
-    Given I have never chosen a continent
+  Scenario: The quiz lets me choose the continents and the flags
+    Given I know only the flags of "Spain" and "Ghana"
     When I press the "Quiz" button
-    Then I see the continents "All", "Africa", "Asia", "Europe", "North America", "Oceania" and "South America", in this order
-    And "All" is chosen
+    Then I see "The whole world", "Africa", "Asia", "Europe", "North America", "Oceania" and "South America", in this order
+    And each of them has its shape on the map and its number of flags
+    And only "The whole world" is chosen, with 193 flags
+    And I see the flags "All" with 195, "Not yet learned" with 193 and "Learned" with 2, in this order
+    And "Not yet learned" is chosen
+    When I choose the continents "Europe" and "Africa"
+    Then I see "All" with 99, "Not yet learned" with 97 and "Learned" with 2
+    And "The whole world" is no longer chosen
+
+  Scenario: The quiz asks for the flags of several continents
+    Given I have pressed the "Quiz" button
+    When I choose the continents "Oceania" and "South America"
+    And I answer all the questions of a "Find the flag" test
+    Then all the questions and all the options are of countries of "Oceania" or "South America"
+
+  Scenario Outline: Choosing which flags the quiz asks for
+    Given I know only the flags of "Spain", "Italy", "Ghana" and "Norway"
+    When I press the "Quiz" button
+    And I choose the flags "<flags>"
+    Then the "Name the country" button says "<questions>"
+    And the "Name the country" test can ask for these countries: <countries>
+
+    Examples:
+      | flags           | questions    | countries                                |
+      | All             | 10 questions | all of them                              |
+      | Not yet learned | 10 questions | all except Spain, Italy, Ghana and Norway |
+      | Learned         | 4 questions  | only Spain, Italy, Ghana and Norway      |
+
+  Scenario: The options of a test of learned flags
+    Given I know only the flags of "Spain", "Italy", "Ghana" and "Norway"
+    When I start a "Medium" test of "Name the country" with the flags "Learned"
+    Then the 4 options are "Spain", "Italy", "Ghana" and "Norway"
+    When I start a "Pro" test of "Name the country" with the flags "Learned"
+    Then those 4 countries and 2 others are the options
+
+  Scenario: A learned flag that I answer wrong is no longer learned
+    Given I know the flag of "Spain"
+    When a test of the flags "Learned" asks for "Spain" and I answer it wrong
+    Then the flag of "Spain" has level 2 of 3
+    And the next test of the flags "Learned" does not ask for "Spain"
+
+  Scenario: I have no learned flags for the quiz
+    Given I know no flags
+    When I press the "Quiz" button
+    And I choose the flags "Learned"
+    Then I see the text "You have no learned flags here yet."
+    And I see the buttons "Find the capital" and "Your flags"
+    And I do not see the "Name the country" button or the "Find the flag" button
+
+  Scenario: The capitals don't depend on the chosen flags
+    Given I know only the flag of "Spain"
+    When I press the "Quiz" button
+    And I choose the flags "Learned"
+    Then the "Name the country" button says "1 question"
+    And the "Find the capital" button says "10 questions"
 
   Scenario Outline: The quiz asks only for flags of the chosen continent
     Given I have pressed the "Quiz" button
@@ -247,34 +303,40 @@ Feature: Guess the country of a flag, or the flag of a country
       | Name the country |
       | Find the flag    |
 
-  Scenario: Playing again keeps the continent
-    Given I see the result of a test with the continent "South America"
+  Scenario: Playing again keeps the continents and the flags
+    Given I see the result of a test with the continent "South America" and the flags "All"
     When I press the "Play again" button
     Then the question and the options are about countries of "South America"
+    And the test still asks for all the flags
 
-  Scenario: The quiz and Learn have their own continents
-    Given I chose the continent "South America" in the search of Learn
+  Scenario: The quiz and Learn have their own choice
+    Given I chose the continent "South America" and the flags "All" in Learn
     When I press the "Quiz" button on the home page
-    Then the continent "All" is chosen
+    Then "The whole world" and "Not yet learned" are chosen
     When I choose the continent "Europe"
     And I go to Learn
-    And I press the "Start" button
-    Then I see the filter "South America" above the card
+    Then "South America" and "All" are chosen
 
-  Scenario: The continent of the quiz stays until I open the app again
-    Given I chose the continent "Europe" in the quiz
+  Scenario: The choice of the quiz stays until I open the app again
+    Given I chose the continent "Europe" and the flags "Learned" in the quiz
     When I go to the home page
     And I press the "Quiz" button
-    Then the continent "Europe" is chosen
+    Then "Europe" and "Learned" are chosen
     When I open the app again
     And I press the "Quiz" button
-    Then the continent "All" is chosen
+    Then "The whole world" and "Not yet learned" are chosen
+
+  Scenario: Another profile starts the quiz with its own choice
+    Given I chose the continent "Europe" and the flags "Learned" in the quiz
+    When I change to another profile
+    And I press the "Quiz" button
+    Then "The whole world" and "Not yet learned" are chosen
 
   Scenario: The test is shorter when I have few flags left in the continent
     Given I know all the flags of "South America" except those of "Chile" and "Peru"
     When I press the "Quiz" button
     And I choose the continent "South America"
-    Then I see the text "Flags: 2. Capitals: 10."
+    Then the "Name the country" button says "2 questions"
     When I start a "Medium" test of "Name the country"
     Then I see 4 different countries of "South America"
     And "Chile" and "Peru" are two of them
@@ -286,27 +348,33 @@ Feature: Guess the country of a flag, or the flag of a country
     Then I see the text "You know all the flags of South America! To practise one again, lower its level in Your flags."
     And I see the "Your flags" button below the text
     And I do not see the "Name the country" button or the "Find the flag" button
-    When I choose the continent "All"
+    When I choose "The whole world"
     Then I see the "Name the country" button and the "Find the flag" button
     And I do not see the "Your flags" button
 
-  Scenario: Choosing the continent of the quiz with the keyboard
+  Scenario: Choosing in the quiz with the keyboard and a screen reader
     Given I have pressed the "Quiz" button
-    When I press the Tab key
-    And I press the right arrow key
-    Then the continent "Africa" is chosen
-    And the focus is on "Africa"
+    When I press the Tab key 2 times
+    Then the focus is on "Africa"
+    When I press the space bar
+    Then "Africa" is chosen, and the focus is still on it
+    And a screen reader says "10 questions"
+    When I move to the flags with the Tab key and press the right arrow key
+    Then "Learned" is chosen
 
-  Scenario: The continents of the quiz fit on a small phone
-    Given the app is in Spanish on a phone 320 pixels wide
+  Scenario: The choice of the quiz fits on a small phone
+    Given the app is in Spanish on a phone 320 pixels wide and 568 pixels high
     When I press the "Jugar" button
-    Then I see all the continents and the three types of test without scrolling
+    Then I see the continents, the flags and the three types of test without scrolling
+    When I know all the flags of "Europa" and "Oceanía" and choose those continents
+    Then I see the text that says so and the two buttons below it without scrolling
 
-  Scenario: The continents of the quiz are in Spanish
+  Scenario: The choice of the quiz is in Spanish
     Given the app is in Spanish
     And I know all the flags of "América del Sur"
     When I press the "Jugar" button
-    Then I see the continents "Todos", "África", "América del Norte", "América del Sur" and "Europa", in this order
+    Then I see "Todo el mundo", "África", "América del Norte", "América del Sur", "Asia", "Europa" and "Oceanía", in this order
+    And I see the flags "Todas", "Por aprender" and "Aprendidas"
     When I choose the continent "América del Sur"
     Then I see the text "¡Ya te sabes todas las banderas de América del Sur! Para volver a practicar una, baja su nivel en Tus banderas."
 
@@ -378,8 +446,7 @@ Feature: Guess the country of a flag, or the flag of a country
   Scenario: The limits are in Spanish
     Given the app is in Spanish
     When I press the "Jugar" button
-    Then I see the text "10 preguntas."
-    And the "Nombra el país" button says "4 niveles de dificultad"
+    Then the "Nombra el país" button says "10 preguntas"
     When I press the "Nombra el país" button and choose "Medio"
     And the time runs out with the flag of "España"
     Then I see the text "¡Tiempo! Es la bandera de España."
@@ -439,8 +506,7 @@ Feature: Guess the country of a flag, or the flag of a country
   Scenario: The quiz works with the keyboard
     Given I am on the home page
     When I move to the "Quiz" button with the Tab key and press Enter
-    And I press the Tab key 2 times
-    Then the focus is on the "Name the country" button
+    And I move to the "Name the country" button with the Tab key
     When I press Enter
     And I move to the "Medium" button with the Tab key and press Enter
     And I move to a country with the Tab key and press Enter

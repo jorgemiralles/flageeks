@@ -15,9 +15,9 @@
 | Pro | 6 | Of the same continent |
 | Total pro | 8 | Of the countries with a land border, and then of the same continent |
 
-- **The levels are of the flags.** So this type asks about all the countries of the chosen continent, whatever their level, and never changes a level. Every continent has at least 12 countries, so a test always has 10 questions.
+- **The levels are of the flags.** So this type asks about all the countries of the chosen continents, whichever flags are chosen and whatever their level, and never changes a level. Every continent has at least 12 countries, so a test always has 10 questions.
 - **The flag is shown** because the question already names the country, and it helps to learn it.
-- **With a continent chosen,** all the options are of that continent, also the neighbours. Easy and Medium then differ only in the time and the points.
+- **With continents chosen,** all the options are of them, also the neighbours. With only one, Easy and Medium then differ only in the time and the points.
 - **Jerusalem and East Jerusalem,** the capitals of Israel and Palestine in `COUNTRIES`, are never options of the same question, because the question would not be about capitals. When the question is about another country, such as Jordan, which has a border with both, one of the two is left out at random.
 - Some capitals have the name of their country, such as Mexico City. They are asked like the others.
 
@@ -30,7 +30,7 @@ Levels for the capitals, finding the country of a capital, and the other cities 
 In `#quiz-types`, after `#quiz-flag-button`:
 
 ```html
-<button id="quiz-capital-button" class="quiz-type" type="button"><span data-text="quizTypeCapital">Find the capital</span><small data-text="quizDifficulties">4 levels of difficulty</small></button>
+<button id="quiz-capital-button" class="quiz-type" type="button"><span data-text="quizTypeCapital">Find the capital</span><small></small></button>
 ```
 
 The question uses `#quiz-flag` and the `.quiz-option` buttons that already exist. `#quiz-options` has the class `capitals` in this type.
@@ -48,17 +48,16 @@ The question uses `#quiz-flag` and the `.quiz-option` buttons that already exist
 | `quizCapitalRight(capital)` | Correct! It is {capital}. | ¡Correcto! Es {capital}. |
 | `quizCapitalWrong(capital)` | Not this one. It is {capital}. | No es esa. Es {capital}. |
 | `quizCapitalTimeUp(capital)` | Time's up! It is {capital}. | ¡Tiempo! Es {capital}. |
-| `quizLimitsOfEach(flags, capitals)` | Flags: {flags}. Capitals: {capitals}. | Banderas: {flags}. Capitales: {capitals}. |
 
-`quizLimits(questions)` is used when both numbers are the same. The capitals come from `translate("capital", capital)`. The next question uses `quizFlagNext`, "Next country".
+Each type says its number of questions with `questionCount` ([`specs/quiz/spec.md`](../quiz/spec.md)). The capitals come from `translate("capital", capital)`. The next question uses `quizFlagNext`, "Next country".
 
 ## 4. Behaviour
 
 | Module | Change |
 |---|---|
 | `js/difficulty.js` | `DIFFICULTIES` gets `capitals`, the number of options: 4, 4, 6 and 8. `chooseCapitals(difficulty, answer, countries, count)`, exported, returns the wrong options from countries in a random order, as in section 1. The neighbours are those in `neighbours` of `js/countries.js`. |
-| `js/quiz.js` | The type of test is kept as `"country"`, `"flag"` or `"capital"`. `countQuestions(type, continent)` and `startQuiz()` use all of `COUNTRIES` for the capitals, instead of `getUnknown()`. `newQuestion()` writes the question, the flag with `flagOf` as its `alt`, and the capitals. `finish()` writes the result with the capital, and doesn't call `recordAnswer()` in this type. |
-| `js/app.js` | `showDifficulties("capital")` uses `quizTypeCapital` and `quizCapitalRules`. `renderQuizLimits()` writes `quizLimitsOfEach` when fewer than 10 flags are left. Without any, it hides only the two types about flags, and still shows `#quiz-capital-button` and `#quiz-points-rule`. `showQuiz()` goes back to the types only when that type has no questions. |
+| `js/quiz.js` | The type of test is kept as `"country"`, `"flag"` or `"capital"`. `getAskable()` uses all of `COUNTRIES` for the capitals, whatever the chosen flags. `newQuestion()` writes the question, the flag with `flagOf` as its `alt`, and the capitals. `finish()` writes the result with the capital, and doesn't call `recordAnswer()` in this type. |
+| `js/app.js` | `showDifficulties("capital")` uses `quizTypeCapital` and `quizCapitalRules`. Without flags for the choice, `renderQuizTypes()` hides only the two types about flags, and still shows `#quiz-capital-button`. `showQuiz()` goes back to the types only when that type has no questions. |
 
 | Trigger | Action |
 |---|---|
@@ -81,11 +80,11 @@ There are no new files, so `APP_FILES` doesn't change.
 | Total pro has the capitals of the neighbours | `chooseCapitals("totalPro")` |
 | Total pro with a country without neighbours | the same |
 | Two names for one city are never together | `chooseCapitals()` |
-| The capitals of the chosen continent | `inContinent()` in `startQuiz()` and in the wrong options |
+| The capitals of the chosen continent | `inContinents()` in `startQuiz()` and in the wrong options |
 | The capitals don't change the levels of my flags | `finish()` doesn't call `recordAnswer()` |
 | The quiz asks for the capitals of the flags that I know | `COUNTRIES` in `startQuiz()` and in the wrong options |
-| I know all the flags | `renderQuizLimits()`, `countQuestions("capital", continent)` |
-| Few flags left | `quizLimitsOfEach` |
+| I know all the flags | `renderQuizTypes()`, `countQuestions("capital", …)` |
+| Few flags left | `questionCount` |
 | The points add to the same total | `scoreAnswer()` |
 | Playing again | `#quiz-again-button` → `showQuiz()` |
 | Find the capital is in Spanish | section 3, `translate()` |
