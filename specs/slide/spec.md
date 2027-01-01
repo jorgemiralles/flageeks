@@ -82,7 +82,7 @@ At the top of the page nothing scrolls, so the name and the map stay in view. Th
 | The card follows my finger and goes back after a short swipe | `pointermove` sets the card's `transform`; 50 px threshold on release |
 | Scrolling up or down doesn't change the country | direction check in the first 10 px, and `touch-action` |
 | Moving again doesn't wait for the slide to end | `slide()` finishes the running slide and removes its ghost first |
-| Opening Learn doesn't slide the card | `showLearn()` → `render()` |
+| Opening Learn doesn't slide the card | `#learn-start-button` → `showLearn()` → `render()` |
 | The cards don't slide when my device asks for less motion | reduced motion check in `slide()` |
 | The arrows are hidden only on phones | phone media query in section 4 |
 | Screen readers can still use the arrows on a phone | the arrows are hidden visually, not with `display: none` |

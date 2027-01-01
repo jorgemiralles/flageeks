@@ -45,7 +45,7 @@ sw.js                 # service worker: saves the app's files for offline use
 css/styles.css
 js/app.js             # entry module: state, rendering, events
 js/backup.js          # link with the levels and the points: saves and restores them
-js/continents.js      # choice of a continent, in the search and in the quiz
+js/continents.js      # choice of one continent, in the quiz, or of several, in Learn and its search
 js/countries.js       # module exporting COUNTRIES
 js/difficulty.js      # difficulties of the quiz: their rules, and the choice of the wrong flags and capitals
 js/flip.js            # flip animation between the two sides of the card

@@ -1,6 +1,6 @@
 // The most important scenarios in specs/famous/famous.feature, with the same names and values.
 import { expect, test } from "@playwright/test";
-import { openCountry, tapCard } from "./helpers.js";
+import { openCountry, openLearn, tapCard } from "./helpers.js";
 
 let problems = [];
 
@@ -29,7 +29,7 @@ async function expectFamous(page, id, label, name, alt) {
 
 test("The back of the Argentina card shows three famous people", async ({ page }) => {
   await page.goto("./");
-  await page.locator("#learn-button").click();
+  await openLearn(page);
   await expect(page.locator("#country-name")).toHaveText("Argentina");
   await tapCard(page);
   await expectFamous(page, "sportsperson", "Sportsperson", "Lionel Messi", "Photo of Lionel Messi");
@@ -48,7 +48,7 @@ test("Every other country shows its famous people too", async ({ page }) => {
     { name: "United Kingdom", people: ["David Beckham", "Daniel Craig", "William Shakespeare"] },
   ];
   await page.goto("./");
-  await page.locator("#learn-button").click();
+  await openLearn(page);
   for (const { name, people } of examples) {
     await test.step(name, async () => {
       await openCountry(page, name);
@@ -64,7 +64,7 @@ test("Every other country shows its famous people too", async ({ page }) => {
 test("Famous people are in Spanish", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("flageeks-language", "es"));
   await page.goto("./");
-  await page.locator("#learn-button").click();
+  await openLearn(page);
   await expect(page.locator("#country-name")).toHaveText("Argentina");
   await tapCard(page);
   await expectFamous(page, "sportsperson", "Deportista", "Lionel Messi", "Foto de Lionel Messi");

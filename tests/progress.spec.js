@@ -1,6 +1,6 @@
 // The most important scenarios in specs/progress/progress.feature, with the same names and texts.
 import { expect, test } from "@playwright/test";
-import { readQuestion } from "./helpers.js";
+import { openLearn, readQuestion } from "./helpers.js";
 
 /** Checks the number of flags of each group above the list of the flags screen. */
 async function expectCounts(page, known, learning, newFlags) {
@@ -39,7 +39,7 @@ test("Choosing the level in Learn", async ({ page }) => {
     if (!localStorage.getItem("flageeks-levels")) localStorage.setItem("flageeks-levels", '{"es":2}');
   });
   await page.goto("./");
-  await page.locator("#learn-button").click();
+  await openLearn(page);
   await expect(page.locator("#level-button")).toHaveText("New flag");
   await page.keyboard.press("ArrowRight");
   await expect(page.locator("#country-name")).toHaveText("Spain");

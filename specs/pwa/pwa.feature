@@ -21,6 +21,7 @@ Feature: Install the app and use it offline
     And I open the home page again
     Then I see the "Learn" button
     When I press the "Learn" button
+    And I press the "Start" button
     Then I see the name "Argentina"
     And I see the flag of "Argentina"
 
@@ -30,6 +31,7 @@ Feature: Install the app and use it offline
     And I have not opened Learn
     When I lose the connection
     And I press the "Learn" button
+    And I press the "Start" button
     And I search for "<name>" and open its card
     Then I see the flag and the map of "<name>"
 
@@ -44,6 +46,7 @@ Feature: Install the app and use it offline
     And the app has finished saving its files
     When the connection becomes so slow that no flag arrives
     And I press the "Learn" button
+    And I press the "Start" button
     Then I see the flag of "Argentina" at once
     When I press the next arrow
     Then I see the flag of the next country at once
@@ -89,5 +92,6 @@ Feature: Install the app and use it offline
     Given my browser does not allow the app to save files
     When I open the home page with a connection
     And I press the "Learn" button
+    And I press the "Start" button
     Then I see the name "Argentina"
     And I see the flag of "Argentina"

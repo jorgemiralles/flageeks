@@ -146,7 +146,7 @@ A name and a figure are written with `textContent`, like everything else.
 | `js/progress.js` | The levels in memory are kept by profile id. `getLevels(id)` returns those of any profile, by default the one in use, and `removeLevels(id)` deletes them. |
 | `js/points.js` | The same for the total, with `getTotal(id)` and `removeTotal(id)`. |
 | `js/backup.js` | The texts have the name of the profile in use. The link and its format don't change. |
-| `js/app.js` | `showHome()` calls `showProfile()`. After a change of profile, Learn goes back to the first card, the continents of Learn and of the quiz are removed, and `showHome()` runs. |
+| `js/app.js` | `showHome()` calls `showProfile()`. After a change of profile, Learn goes back to the first card, the choice of Learn and the continent of the quiz are removed, and `showHome()` runs. |
 
 ### Scenario mapping
 

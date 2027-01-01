@@ -1,4 +1,4 @@
-import { getContinent, renderContinents } from "./continents.js";
+import { getContinentChoices, onContinentChoices, renderContinentChoices } from "./continents.js";
 import { COUNTRIES } from "./countries.js";
 import { getLanguage, getTexts, translate } from "./language.js";
 import { SPANISH } from "./spanish.js";
@@ -20,13 +20,13 @@ const simplify = (text) =>
 /** Says whether a word of the value starts with the text, which is already simplified. */
 const matches = (value, text) => ` ${simplify(value)}`.includes(` ${text}`);
 
-/** Returns the countries of the continent, or of all of them if it is empty, with a name or a capital that matches, in either language. */
+/** Returns the countries of the chosen continents, or of all of them if there are none, with a name or a capital that matches, in either language. */
 function findCountries(search, chosen) {
   const text = simplify(search);
   const language = getLanguage();
   return COUNTRIES.filter(
     ({ name, capital, continent }) =>
-      (!chosen || continent === chosen) &&
+      (chosen.length === 0 || chosen.includes(continent)) &&
       [name, SPANISH.name[name] ?? name, capital, SPANISH.capital[capital] ?? capital].some((value) => matches(value, text)),
   )
     .map((country) => {
@@ -61,7 +61,7 @@ function createResult(country) {
 }
 
 function renderResults() {
-  const countries = findCountries(box.value, getContinent(continents));
+  const countries = findCountries(box.value, getContinentChoices(continents));
   count.textContent = getTexts().countryCount(countries.length);
   results.replaceChildren(...countries.map(createResult));
   results.scrollTop = 0;
@@ -72,10 +72,10 @@ function chooseResult(button) {
   choose(button.dataset.code);
 }
 
-/** Opens the search with a continent chosen, or all of them if it is empty. */
-export function openSearch(continent) {
+/** Opens the search with a list of continents chosen, or all of them if it is empty. */
+export function openSearch(chosen) {
   box.value = "";
-  renderContinents(continents, continent);
+  renderContinentChoices(continents, chosen);
   dialog.showModal();
   renderResults(); // After showModal(), because a hidden list can't scroll to its top.
 }
@@ -87,13 +87,13 @@ export function onChoose(callback) {
   choose = callback;
 }
 
-/** Sets the function that receives the chosen continent, empty for all of them, when the search closes. */
+/** Sets the function that receives the list of chosen continents, empty for all of them, when the search closes. */
 export function onClose(callback) {
   closed = callback;
 }
 
 box.addEventListener("input", renderResults);
-continents.addEventListener("change", renderResults);
+onContinentChoices(continents, renderResults);
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   const first = results.querySelector("button");
@@ -106,7 +106,7 @@ results.addEventListener("click", (event) => {
 // The on-screen keyboard covers the end of the list: scrolling hides it.
 results.addEventListener("touchmove", () => box.blur(), { passive: true });
 document.getElementById("search-close").addEventListener("click", () => dialog.close());
-dialog.addEventListener("close", () => closed(getContinent(continents)));
+dialog.addEventListener("close", () => closed(getContinentChoices(continents)));
 // The contents cover the whole dialog, so a click on the dialog itself is on the backdrop.
 dialog.addEventListener("click", (event) => {
   if (event.target === dialog) dialog.close();

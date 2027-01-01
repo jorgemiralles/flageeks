@@ -74,7 +74,7 @@ Feature: See how well I know each flag
     Given I know "Spain", and I am learning "France" at level 2 and "Italy" at level 0
     When I press the "Your flags" button
     Then I see the title "Your flags"
-    And I see the text "Answer a flag right in the quiz to raise its level. At level 3, you know it, and Learn and the quiz leave it out. Press a flag to choose its level yourself."
+    And I see the text "Answer a flag right in the quiz to raise its level. At level 3, you know it, and the quiz leaves it out. Press a flag to choose its level yourself."
     And I see the groups "Learning · 2", "Known · 1" and "New · 192", in that order
     And "Italy" is before "France", because its level is lower
     And each flag has its name, and the flags that aren't new have their level as 3 dots
@@ -216,6 +216,7 @@ Feature: See how well I know each flag
   Scenario: Learn shows my level of each flag
     Given the flag of "Spain" has level 2 of 3, and the flag of "Argentina" is new
     When I press the "Learn" button
+    And I press the "Start" button
     Then I see a button with "New flag" below the name "Argentina"
     When I go to "Spain"
     Then the button says "Level 2" and shows 3 dots, 2 of them full

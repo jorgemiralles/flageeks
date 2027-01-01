@@ -1,7 +1,7 @@
 Feature: Search for a country
   As a person who wants to learn the flags of the world
-  I want to search for a country by its name or its capital, and to see only the cards of one continent
-  So that I can go straight to a card, or learn one continent at a time
+  I want to search for a country by its name or its capital, and to see only the cards of the continents that I choose
+  So that I can go straight to a card, or learn some continents at a time
 
   Background:
     Given there are 195 available countries
@@ -111,7 +111,10 @@ Feature: Search for a country
     And I choose the continent "Europe"
     Then I see "4 countries"
     And I see only "Malta", "North Macedonia", "San Marino" and "Spain", in this order
-    When I choose the continent "South America"
+    When I also choose the continent "Oceania"
+    Then I see "5 countries"
+    And I see only "Malta", "Marshall Islands", "North Macedonia", "San Marino" and "Spain", in this order
+    When I choose the continent "All", and then "South America"
     Then I see "No countries found"
     And the search box still says "ma"
     When I choose the continent "All"
@@ -181,17 +184,19 @@ Feature: Search for a country
     Given I am learning "Spain", with the cards of "Europe"
     When I go to the home page
     And I press the "Learn" button
+    And I press the "Start" button
     Then I see the name "Spain"
     And I see the filter "Europe" above the card
     When I open the app again
     And I press the "Learn" button
+    And I press the "Start" button
     Then I see the name "Argentina"
     And I see no filter above the card
 
   Scenario: Choosing a continent with the keyboard
     Given the search is open
     When I move from the empty search box to the continents with the Tab key
-    And I press the right arrow key
+    And I move to "Africa" with the Tab key and press the Space key
     Then the continent "Africa" is chosen
     And I see "54 countries"
 
@@ -265,7 +270,7 @@ Feature: Search for a country
     Given I open the search with a screen reader
     Then the box is announced as "Country or capital"
     And each country is announced with its name and its capital
-    And the continents are announced as a group called "Continent", with the one that is chosen
+    And the continents are announced as a group called "Continent", and each one says whether it is chosen
     When I type "ma"
     Then "20 countries" is announced
     When I choose the continent "Europe" and close the search

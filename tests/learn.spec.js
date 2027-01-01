@@ -1,7 +1,7 @@
 // The most important scenarios in specs/start/learn.feature, with the same names and values.
 // The values are written out on purpose: importing COUNTRIES would hide wrong data.
 import { expect, test } from "@playwright/test";
-import { NAMES } from "./helpers.js";
+import { NAMES, openLearn } from "./helpers.js";
 
 let problems = [];
 
@@ -18,8 +18,8 @@ test.afterEach(() => {
   expect(problems).toEqual([]);
 });
 
-test("Opening Learn shows the first country", async ({ page }) => {
-  await page.locator("#learn-button").click();
+test("Starting to learn shows the first country", async ({ page }) => {
+  await openLearn(page);
 
   const flag = page.locator("#flag");
   await expect(flag).toBeVisible();
@@ -44,7 +44,7 @@ test("Opening Learn shows the first country", async ({ page }) => {
 
 test("Learn leaves out the countries that I know", async ({ page }) => {
   await page.evaluate(() => localStorage.setItem("flageeks-levels", '{"es":3}'));
-  await page.locator("#learn-button").click();
+  await openLearn(page);
   const name = page.locator("#country-name");
   await expect(name).toHaveText("Argentina");
   await page.keyboard.press("ArrowRight");
@@ -57,17 +57,17 @@ test("Going to Your flags to practise a flag again", async ({ page }) => {
   const levels = Object.fromEntries(Object.keys(NAMES).map((code) => [code, 3]));
   await page.evaluate((saved) => localStorage.setItem("flageeks-levels", saved), JSON.stringify(levels));
   await page.locator("#learn-button").click();
-  await expect(page.locator("#learn-all-known")).toBeVisible();
-  await expect(page.locator("#country-browser")).toBeHidden();
+  await expect(page.locator("#learn-count")).toHaveText(/^You know all the flags!/);
+  await expect(page.locator("#learn-start-button")).toBeHidden();
 
-  await page.locator("#learn-your-flags-button").click();
+  await page.locator("#learn-choice-your-flags-button").click();
   await expect(page.locator("#flags-title")).toBeInViewport();
-  await expect(page.locator("#learn")).toBeHidden();
+  await expect(page.locator("#learn-choice")).toBeHidden();
 
   await page.locator('#flags-groups [data-code="es"]').click();
   await page.locator('.level-option[data-level="2"]').click();
   await page.locator("#flags-home-button").click();
-  await page.locator("#learn-button").click();
+  await openLearn(page);
   await expect(page.locator("#country-name")).toHaveText("Spain");
   await expect(page.locator("#learn-your-flags-button")).toBeHidden();
 });
@@ -83,7 +83,7 @@ test.describe(() => {
       await route.continue();
     });
     await page.reload();
-    await page.locator("#learn-button").click();
+    await openLearn(page);
     const flag = page.locator("#flag");
     await expect(flag).not.toHaveClass("loading");
 

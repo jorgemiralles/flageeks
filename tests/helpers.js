@@ -71,6 +71,12 @@ export async function tapCard(page) {
   else await side.click({ position });
 }
 
+/** From the home screen, opens the cards of Learn without changing the choice of continents and flags. */
+export async function openLearn(page) {
+  await page.locator("#learn-button").click();
+  await page.locator("#learn-start-button").click();
+}
+
 /** From Learn, opens the front of the card of a country with the search, without going through the others. */
 export async function openCountry(page, name) {
   await page.locator("#search-button").click();

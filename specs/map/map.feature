@@ -88,6 +88,7 @@ Feature: See each country on a map
     Given I am looking at the map of "Spain"
     When I go back to the home page
     And I press the "Learn" button
+    And I press the "Start" button
     Then I see the flag of "Spain" and not its map
 
   Scenario: The card doesn't turn when my device asks for less motion

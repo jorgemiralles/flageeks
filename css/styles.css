@@ -1266,6 +1266,98 @@ img.loading {
   }
 }
 
+/* What to learn: the continents and the flags, before the cards */
+
+#learn-choice {
+  text-align: center;
+}
+
+#learn-choice h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+#learn-choice .continents {
+  justify-content: center;
+  width: min(20rem, 100vw - 1.5rem);
+  margin: 0 auto 1rem;
+}
+
+/* Visible here, because both groups have an "All". */
+#learn-choice legend {
+  position: static;
+  width: 100%;
+  height: auto;
+  margin-bottom: 0.5rem;
+  padding: 0;
+  clip-path: none;
+  font-weight: 600;
+}
+
+#learn-rule {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+#learn-count {
+  width: min(18rem, 100vw - 2rem);
+  margin: 0.75rem auto 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+#learn-count.empty {
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+#learn-start-button,
+#learn-choice-your-flags-button {
+  display: block;
+  width: min(16rem, 100vw - 2rem);
+  margin: 1rem auto 0;
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 2px 6px var(--shadow);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+#learn-start-button:hover,
+#learn-choice-your-flags-button:hover {
+  background: var(--accent-hover);
+}
+
+/* Everything fits without scrolling on the shortest phones. */
+@media (max-height: 600px) {
+  #learn-choice h1 {
+    margin-bottom: 0.25rem;
+    font-size: 1.5rem;
+  }
+
+  #learn-choice .continents {
+    margin-bottom: 0.5rem;
+  }
+
+  #learn-choice legend {
+    margin-bottom: 0.25rem;
+  }
+
+  #learn-count {
+    margin-top: 0.25rem;
+  }
+
+  #learn-start-button,
+  #learn-choice-your-flags-button {
+    margin-top: 0.5rem;
+    padding-block: 0.5rem;
+  }
+}
+
 /* Types of test, and the result of a test */
 
 #quiz-types,

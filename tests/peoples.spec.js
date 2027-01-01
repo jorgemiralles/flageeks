@@ -1,6 +1,6 @@
 // The most important scenarios in specs/peoples/peoples.feature, with the same names and values.
 import { expect, test } from "@playwright/test";
-import { openCountry, tapCard } from "./helpers.js";
+import { openCountry, openLearn, tapCard } from "./helpers.js";
 
 let problems = [];
 
@@ -18,7 +18,7 @@ test.afterEach(() => {
 
 test("The back of the Spain card shows the peoples by language", async ({ page }) => {
   await page.goto("./");
-  await page.locator("#learn-button").click();
+  await openLearn(page);
   await openCountry(page, "Spain");
   await tapCard(page);
   await expect(page.locator("#languages-title")).toBeVisible();
@@ -52,7 +52,7 @@ test("Every country shows its map of languages", async ({ page }) => {
     },
   ];
   await page.goto("./");
-  await page.locator("#learn-button").click();
+  await openLearn(page);
   for (const { name, code, key } of examples) {
     await test.step(name, async () => {
       await openCountry(page, name);

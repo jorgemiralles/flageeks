@@ -49,6 +49,8 @@ Feature: Menu screen
   Scenario: The menu opens only from the home page
     Given I am on the home page
     When I press the "Learn" button
+    Then I do not see the menu button
+    When I press the "Start" button
     Then I see the name "Argentina"
     And I do not see the menu button
 

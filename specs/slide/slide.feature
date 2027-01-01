@@ -80,8 +80,8 @@ Feature: Slide between countries
     And I see only one card when the slide ends
 
   Scenario: Opening Learn doesn't slide the card
-    Given I am on the home page
-    When I press the "Learn" button
+    Given I have pressed the "Learn" button
+    When I press the "Start" button
     Then the "Argentina" card appears in its place without sliding
 
   Scenario: The cards don't slide when my device asks for less motion

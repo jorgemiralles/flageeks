@@ -1,6 +1,6 @@
 // The most important scenarios in specs/slide/slide.feature, with the same names and values.
 import { expect, test } from "@playwright/test";
-import { pressArrow, tapCard } from "./helpers.js";
+import { openLearn, pressArrow, tapCard } from "./helpers.js";
 
 let problems = [];
 
@@ -22,7 +22,7 @@ const ghost = (page) => page.locator(".ghost");
 
 /** Opens Learn and goes to the given country, with no slide running at the end. */
 async function startLearning(page, country) {
-  await page.locator("#learn-button").click();
+  await openLearn(page);
   if (country === "Spain") await pressArrow(page, "#next");
   if (country === "Vanuatu") await pressArrow(page, "#prev");
   await expect(name(page)).toHaveText(country);
