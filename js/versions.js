@@ -3,6 +3,14 @@
 // Only data, without imports: js/version.js loads the published copy again to look for a new version.
 export const VERSIONS = [
   {
+    version: "0.39.0",
+    date: "2027-01-01",
+    news: {
+      en: ["Choosing what to learn is clearer: each continent has its shape and its number of flags"],
+      es: ["Elegir qué aprender es más claro: cada continente tiene su forma y su número de banderas"],
+    },
+  },
+  {
     version: "0.38.0",
     date: "2027-01-01",
     news: {
