@@ -3,7 +3,7 @@ import { chooseCapitals, chooseOthers, DIFFICULTIES } from "./difficulty.js";
 import { showImage } from "./images.js";
 import { getTexts, translate } from "./language.js";
 import { scoreAnswer, showPoints, startPoints } from "./points.js";
-import { getUnknown, recordAnswer } from "./progress.js";
+import { getFlags, recordAnswer } from "./progress.js";
 import { playRight, playWrong } from "./sound.js";
 import { startTimer, stopTimer } from "./timer.js";
 
@@ -17,7 +17,8 @@ const buttons = [...document.querySelectorAll(".quiz-option")];
 const result = document.getElementById("quiz-result");
 const next = document.getElementById("quiz-next");
 
-let continent = ""; // The continent of the test. It is empty for all of them.
+let continents = []; // The continents of the test. The list is empty for all of them.
+let flags = "toLearn"; // The flags of the test: "all", "toLearn" or "learned".
 let type = "country"; // What the test asks for, and what the options are: "country", "flag" or "capital".
 let difficulty = "medium"; // One of DIFFICULTIES.
 let countries = []; // The countries that the test asks for, without repeating any.
@@ -37,14 +38,16 @@ function shuffle(items) {
   return copy;
 }
 
-/** Returns the countries of a continent, or all of them if it is empty. */
-const inContinent = (list, chosen) => list.filter((country) => !chosen || country.continent === chosen);
+/** Returns the countries of some continents, or all of them if the list is empty. */
+const inContinents = (list, chosen) => list.filter(({ continent }) => chosen.length === 0 || chosen.includes(continent));
 
 /** Returns the countries that a type of test can ask for. The levels are of the flags, so the capitals don't depend on them. */
-const getAskable = (chosenType, chosen) => inContinent(chosenType === "capital" ? COUNTRIES : getUnknown(), chosen);
+const getAskable = (chosenType, chosen, chosenFlags) =>
+  inContinents(chosenType === "capital" ? COUNTRIES : getFlags(chosenFlags), chosen);
 
-/** Returns the number of questions of the next test. For the flags, it is 0 when the user knows all those of the continent. */
-export const countQuestions = (chosenType, chosen) => Math.min(getAskable(chosenType, chosen).length, MAX_QUESTIONS);
+/** Returns the number of questions of the next test. For the flags, it is 0 when the choice has none. */
+export const countQuestions = (chosenType, chosen, chosenFlags) =>
+  Math.min(getAskable(chosenType, chosen, chosenFlags).length, MAX_QUESTIONS);
 
 const getName = (country) => translate("name", country.name);
 const getCapital = (country) => translate("capital", country.capital);
@@ -57,18 +60,16 @@ function showFlagOption(button, index) {
   button.replaceChildren(image);
 }
 
-/** Returns the wrong options of the question, of the same continent: known ones, at random, only if there aren't enough. */
+/** Returns the wrong options of the question, of the same continents: others than the chosen flags only if there aren't enough. */
 function chooseWrong() {
-  const { flags, countries: names, capitals } = DIFFICULTIES[difficulty];
-  const count = { flag: flags, country: names, capital: capitals }[type] - 1;
+  const counts = DIFFICULTIES[difficulty];
+  const count = { flag: counts.flags, country: counts.countries, capital: counts.capitals }[type] - 1;
   const isOther = (country) => country !== answer;
-  if (type === "capital") {
-    return chooseCapitals(difficulty, answer, shuffle(getAskable(type, continent).filter(isOther)), count);
-  }
-  const unknown = shuffle(inContinent(getUnknown(), continent).filter(isOther));
-  if (unknown.length >= count) return chooseOthers(difficulty, answer, unknown, count);
-  const known = inContinent(COUNTRIES, continent).filter((country) => isOther(country) && !unknown.includes(country));
-  return [...unknown, ...shuffle(known)].slice(0, count);
+  const askable = shuffle(getAskable(type, continents, flags).filter(isOther));
+  if (type === "capital") return chooseCapitals(difficulty, answer, askable, count);
+  if (askable.length >= count) return chooseOthers(difficulty, answer, askable, count);
+  const rest = inContinents(COUNTRIES, continents).filter((country) => isOther(country) && !askable.includes(country));
+  return [...askable, ...shuffle(rest)].slice(0, count);
 }
 
 /** Returns the question about the country of the answer. */
@@ -113,12 +114,13 @@ function newQuestion() {
   startTimer(images, () => finish(), DIFFICULTIES[difficulty].seconds);
 }
 
-/** Starts a type of test: "country", to guess the country of a flag, "flag", to guess the flag of a country, or "capital", to guess its capital. It uses one continent, or all of them if it is empty. */
-export function startQuiz(chosenType, chosen, chosenDifficulty) {
-  continent = chosen;
+/** Starts a type of test: "country", to guess the country of a flag, "flag", to guess the flag of a country, or "capital", to guess its capital. It uses the flags of some continents, or of all of them if the list is empty. */
+export function startQuiz(chosenType, chosen, chosenFlags, chosenDifficulty) {
+  continents = chosen;
+  flags = chosenFlags;
   type = chosenType;
   difficulty = chosenDifficulty;
-  countries = shuffle(getAskable(type, continent));
+  countries = shuffle(getAskable(type, continents, flags));
   if (countries[0] === answer) countries.push(countries.shift()); // The first one is not the last one asked.
   countries = countries.slice(0, MAX_QUESTIONS);
   number = 0;

@@ -27,7 +27,7 @@ test("The capitals of the chosen continent", async ({ page }) => {
   await page.evaluate(() => localStorage.setItem("flageeks-timer", "off"));
   await page.reload();
   await page.locator("#quiz-button").click();
-  await page.locator("#quiz-continents").getByText("South America", { exact: true }).click();
+  await page.locator("#quiz-continents").getByLabel("South America 12", { exact: true }).check();
   await page.locator("#quiz-capital-button").click();
   await expect(page.locator("#quiz-difficulty-title")).toHaveText("Find the capital");
   await page.locator("#quiz-total-pro-button").click();

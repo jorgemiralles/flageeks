@@ -122,7 +122,7 @@ test("The test is shorter when I have few flags left", async ({ page }) => {
   });
   const left = ["Ghana", "Italy", "Norway", "Spain"];
   await page.locator("#quiz-button").click();
-  await expect(page.locator("#quiz-limits")).toHaveText("Flags: 4. Capitals: 10.");
+  await expect(page.locator("#quiz-type-buttons small")).toHaveText(["4 questions", "4 questions", "10 questions"]);
   await page.locator("#quiz-country-button").click();
   await page.locator("#quiz-medium-button").click();
   const asked = [];
@@ -148,7 +148,7 @@ test("The quiz asks only for flags of the chosen continent", async ({ page }) =>
     await test.step(type, async () => {
       await page.goto("./");
       await page.locator("#quiz-button").click();
-      await page.locator("#quiz-continents").getByText("South America", { exact: true }).click();
+      await page.locator("#quiz-continents").getByLabel("South America 12", { exact: true }).check();
       await page.locator(`#quiz-${type}-button`).click();
       await page.locator("#quiz-medium-button").click();
       for (let number = 1; number <= 10; number += 1) {
@@ -162,6 +162,36 @@ test("The quiz asks only for flags of the chosen continent", async ({ page }) =>
       await expect(page.locator("#quiz-end")).toBeVisible();
     });
   }
+});
+
+test("Choosing which flags the quiz asks for", async ({ page }) => {
+  await page.evaluate(() => localStorage.setItem("flageeks-levels", JSON.stringify({ es: 3, it: 3, gh: 3, no: 3 })));
+  const learned = ["Ghana", "Italy", "Norway", "Spain"];
+  await page.locator("#quiz-button").click();
+  const flags = page.locator("#quiz-flags");
+  await expect(flags.getByLabel("191 Not yet learned", { exact: true })).toBeChecked();
+  await flags.getByLabel("4 Learned", { exact: true }).check();
+  await expect(page.locator("#quiz-type-buttons small")).toHaveText(["4 questions", "4 questions", "10 questions"]);
+
+  // Two continents at once, which leave out Ghana.
+  const continents = page.locator("#quiz-continents");
+  await continents.getByLabel("Europe 3", { exact: true }).check();
+  await continents.getByLabel("Asia 0", { exact: true }).check();
+  await expect(flags.getByLabel("3 Learned", { exact: true })).toBeChecked();
+  await continents.getByLabel("The whole world 4", { exact: true }).check();
+
+  await page.locator("#quiz-country-button").click();
+  await page.locator("#quiz-medium-button").click();
+  const asked = [];
+  for (let number = 1; number <= 4; number += 1) {
+    await expect(page.locator("#quiz-number")).toHaveText(`${number}/4`);
+    const { country, options } = await readQuestion(page);
+    asked.push(country);
+    expect(options.sort()).toEqual(learned);
+    await page.locator(".quiz-option", { hasText: country }).click();
+    await page.locator("#quiz-next").click();
+  }
+  expect(asked.sort()).toEqual(learned);
 });
 
 test("The time runs out", async ({ page }) => {

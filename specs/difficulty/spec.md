@@ -19,7 +19,7 @@ From the third in a row, the points are half as many again, rounded up.
 
 In **Name the country**, the wrong options are chosen by their flags too: they are the names of countries whose flags look like the one shown, or don't. Total pro has 8 names instead of 9, because names need two columns to be read on a phone, and 9 would leave one alone.
 
-The rules of [`specs/quiz/spec.md`](../quiz/spec.md) stay the same: a test uses only the chosen continent, and flags that the user knows are options only when there aren't enough others. So the more flags the user knows, the less alike those of Pro and Total pro can be.
+The rules of [`specs/quiz/spec.md`](../quiz/spec.md) stay the same: a test uses only the chosen continents, and flags that weren't chosen are options only when there aren't enough others. So the more flags the user knows, the less alike those of Pro and Total pro can be.
 
 Some flags are almost the same, such as those of Chad and Romania, or Monaco and Indonesia. They can be together in one question, on purpose, in both types of test: only the shade of a colour tells them apart.
 
@@ -32,8 +32,8 @@ Remembering the last difficulty, and a best score for each one.
 The two types have the same second line:
 
 ```html
-<button id="quiz-country-button" class="quiz-type" type="button"><span data-text="quizTypeCountry">Name the country</span><small data-text="quizDifficulties">4 levels of difficulty</small></button>
-<button id="quiz-flag-button" class="quiz-type" type="button"><span data-text="quizTypeFlag">Find the flag</span><small data-text="quizDifficulties">4 levels of difficulty</small></button>
+<button id="quiz-country-button" class="quiz-type" type="button"><span data-text="quizTypeCountry">Name the country</span><small></small></button>
+<button id="quiz-flag-button" class="quiz-type" type="button"><span data-text="quizTypeFlag">Find the flag</span><small></small></button>
 ```
 
 After `#quiz-types`:
@@ -56,7 +56,6 @@ After `#quiz-types`:
 
 | Key | English | Spanish |
 |---|---|---|
-| `quizDifficulties` | 4 levels of difficulty | 4 niveles de dificultad |
 | `quizDifficultyText` | Choose the difficulty. | Elige la dificultad. |
 | `easy` | Easy | Fácil |
 | `medium` | Medium | Medio |
@@ -104,7 +103,7 @@ Both new modules are added to `APP_FILES` in `sw.js`.
 
 | Module | Change |
 |---|---|
-| `js/quiz.js` | `startQuiz(type, continent, difficulty)` keeps the difficulty. The number of options is `flags` or `countries`, depending on the type. `newQuestion()` gets the wrong options from `chooseOthers()`, among the flags that the user doesn't know. When there aren't enough, it takes all of those, and completes them with known ones at random. It hides the buttons left over, writes the number of options in `data-count` of `#quiz-options`, and gives the seconds to `startTimer()`. `finish()` gives the points to `scoreAnswer()`. |
+| `js/quiz.js` | `startQuiz(type, continents, flags, difficulty)` keeps the difficulty. The number of options is `flags` or `countries`, depending on the type. `newQuestion()` gets the wrong options from `chooseOthers()`, among the chosen flags. When there aren't enough, it takes all of those, and completes them with others at random. It hides the buttons left over, writes the number of options in `data-count` of `#quiz-options`, and gives the seconds to `startTimer()`. `finish()` gives the points to `scoreAnswer()`. |
 | `js/timer.js` | `startTimer(images, onTimeUp, seconds)` counts from those seconds. `SECONDS` is removed. |
 | `js/points.js` | `scoreAnswer(isRight, points, rowPoints)` adds those points. |
 | `js/app.js` | `showDifficulties(type)` keeps the type, writes its name in the title and its rules in the buttons, from `quizCountryRules` or `quizRules`, hides `#quiz-types`, shows `#quiz-difficulty` and moves the focus to its title. `showQuiz(type, difficulty)` keeps both for **Play again**, and hides `#quiz-difficulty`. `showHome()` hides it too. |
@@ -129,8 +128,8 @@ Both new modules are added to `APP_FILES` in `sw.js`.
 | Some flags of Pro look alike | `chooseOthers("pro")` |
 | The flags of Easy look different | `chooseOthers("easy")` |
 | The countries of Name the country have flags like the one shown | `chooseOthers()`, for both types |
-| The flags that I know stay out of every difficulty | `getUnknown()` in `newQuestion()` |
-| The difficulty keeps the continent | `inContinent()` in `newQuestion()` |
+| The flags that I know stay out of every difficulty | `getAskable()` in `chooseWrong()`, with **Not yet learned** |
+| The difficulty keeps the continent | `inContinents()` in `newQuestion()` |
 | Flags that I know complete the options when there are no others | `newQuestion()` |
 | Playing again keeps the difficulty | `#quiz-again-button` → `showQuiz()` |
 | Playing Name the country again keeps the difficulty | `#quiz-again-button` → `showQuiz()` |

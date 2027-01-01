@@ -1,5 +1,5 @@
 import { onRestore } from "./backup.js";
-import { getContinent, onContinentChoices, renderContinents, renderContinentTiles } from "./continents.js";
+import { onContinentChoices, renderContinentTiles } from "./continents.js";
 import { COUNTRIES } from "./countries.js";
 import { DIFFICULTIES } from "./difficulty.js";
 import { flip, showSide } from "./flip.js";
@@ -32,12 +32,17 @@ const learnChoiceYourFlagsButton = document.getElementById("learn-choice-your-fl
 const learn = document.getElementById("learn");
 const quizTypes = document.getElementById("quiz-types");
 const quizTypesTitle = document.getElementById("quiz-types-title");
-const quizContinents = document.getElementById("quiz-continents");
+const quizContinentTiles = document.getElementById("quiz-continents");
+const quizFlagOptions = document.getElementById("quiz-flags");
 const quizLimits = document.getElementById("quiz-limits");
-const quizFlagTypeButtons = [document.getElementById("quiz-country-button"), document.getElementById("quiz-flag-button")];
 const quizDifficulty = document.getElementById("quiz-difficulty");
 const quizDifficultyTitle = document.getElementById("quiz-difficulty-title");
 const difficultyButtons = [...document.querySelectorAll("[data-difficulty]")];
+const quizTypeButtons = {
+  country: document.getElementById("quiz-country-button"),
+  flag: document.getElementById("quiz-flag-button"),
+  capital: document.getElementById("quiz-capital-button"),
+};
 const quizYourFlagsButton = document.getElementById("quiz-your-flags-button");
 const quiz = document.getElementById("quiz");
 const quizEnd = document.getElementById("quiz-end");
@@ -137,7 +142,8 @@ const FORMATS = { en: createFormats("en-US"), es: createFormats("es-ES") };
 
 let quizType = "country"; // The type of the last test, or of the one whose difficulty is being chosen.
 let quizDifficultyName = "medium"; // The difficulty of the last test, one of DIFFICULTIES.
-let quizContinent = ""; // The continent of the quiz. It is empty for all of them.
+let quizContinents = []; // The continents of the quiz. The list is empty for all of them.
+let quizFlags = "toLearn"; // The flags of the quiz: "all", "toLearn" or "learned".
 let currentIndex = 0;
 let continents = []; // The continents that filter the cards. The list is empty for all of them.
 let learnFlags = "toLearn"; // The flags on the cards: "all", "toLearn" or "learned".
@@ -315,8 +321,11 @@ function renderMap(country) {
   renderTerritories(country);
 }
 
-/** Says whether the country is in one of the chosen continents. */
-const isShown = ({ continent }) => continents.length === 0 || continents.includes(continent);
+/** Says whether the country is in one of some continents. The list is empty for all of them. */
+const isIn = ({ continent }, chosen) => chosen.length === 0 || chosen.includes(continent);
+
+/** Says whether the country is in one of the chosen continents of Learn. */
+const isShown = (country) => isIn(country, continents);
 
 /** The countries that the arrows go through: those of the chosen continents and flags. */
 const getToLearn = () => getFlags(learnFlags).filter(isShown);
@@ -351,16 +360,16 @@ function showCard(isCard) {
   learnYourFlagsButton.hidden = isCard;
 }
 
-/** Says why there are no cards for the chosen continents and flags. */
-function emptyText() {
+/** Says why there are no flags for the chosen continents and kind of flags. */
+function emptyText(chosen, which) {
   const texts = getTexts();
-  if (learnFlags === "learned") return texts.noLearned;
-  if (continents.length > 1) return texts.allKnownInThese;
-  return continents.length === 1 ? texts.quizAllKnownIn(translate("continent", continents[0])) : texts.quizAllKnown;
+  if (which === "learned") return texts.noLearned;
+  if (chosen.length > 1) return texts.allKnownInThese;
+  return chosen.length === 1 ? texts.quizAllKnownIn(translate("continent", chosen[0])) : texts.quizAllKnown;
 }
 
 function showAllKnown() {
-  learnAllKnown.textContent = emptyText();
+  learnAllKnown.textContent = emptyText(continents, learnFlags);
   showCard(false);
   renderFilter();
   learnAllKnown.focus(); // The arrows are hidden now.
@@ -418,22 +427,30 @@ function turnCard(event) {
   else flip(cardFront, cardBack, -1);
 }
 
-/**
- * Says how many flags the choice has, and how many it would have with each of the other options.
- * Without any, it says why and offers Your flags instead of the cards.
- */
-function renderLearnChoice() {
-  const count = getToLearn().length;
-  const flags = getFlags(learnFlags);
-  for (const label of learnContinents.querySelectorAll("label")) {
+/** Writes the number of flags of each continent, and of each kind of flags in the chosen continents. */
+function renderChoice(continentTiles, flagOptions, chosen, which) {
+  const flags = getFlags(which);
+  for (const label of continentTiles.querySelectorAll("label")) {
     const { value } = label.querySelector("input");
     label.querySelector("small").textContent = flags.filter(({ continent }) => !value || continent === value).length;
   }
-  for (const label of learnFlagOptions.querySelectorAll("label")) {
+  for (const label of flagOptions.querySelectorAll("label")) {
     const { value } = label.querySelector("input");
-    label.querySelector("strong").textContent = getFlags(value).filter(isShown).length;
+    label.querySelector("strong").textContent = getFlags(value).filter((country) => isIn(country, chosen)).length;
   }
-  learnCount.textContent = count === 0 ? emptyText() : getTexts().flagCount(count);
+}
+
+/** Shows the last choice of a menu of continents and flags, in the current language. */
+function showChoice(continentTiles, flagOptions, chosen, which) {
+  renderContinentTiles(continentTiles, chosen);
+  for (const input of flagOptions.querySelectorAll("input")) input.checked = input.value === which;
+}
+
+/** Says how many flags the choice has. Without any, it says why and offers Your flags instead of the cards. */
+function renderLearnChoice() {
+  const count = getToLearn().length;
+  renderChoice(learnContinents, learnFlagOptions, continents, learnFlags);
+  learnCount.textContent = count === 0 ? emptyText(continents, learnFlags) : getTexts().flagCount(count);
   learnStartCount.textContent = getTexts().flagCount(count);
   learnCount.classList.toggle("empty", count === 0);
   learnStartButton.hidden = count === 0;
@@ -442,8 +459,7 @@ function renderLearnChoice() {
 
 /** Shows the continents and the flags to choose from, before the cards. */
 function showLearnChoice() {
-  renderContinentTiles(learnContinents, continents);
-  for (const input of learnFlagOptions.querySelectorAll("input")) input.checked = input.value === learnFlags;
+  showChoice(learnContinents, learnFlagOptions, continents, learnFlags);
   renderLearnChoice();
   home.hidden = true;
   version.hidden = true;
@@ -467,22 +483,26 @@ function showLearn() {
   render();
 }
 
-/** Says how long the next test is. Without flags left to ask for, it says so and offers Your flags instead of the types about flags. */
-function renderQuizLimits() {
+/** Says how long each type of test is. Without flags to ask for, it says why and offers Your flags instead of their types. */
+function renderQuizTypes() {
   const texts = getTexts();
-  const questions = countQuestions("flag", quizContinent);
-  const capitals = countQuestions("capital", quizContinent);
-  const limits = questions === capitals ? texts.quizLimits(questions) : texts.quizLimitsOfEach(questions, capitals);
-  const allKnown = quizContinent ? texts.quizAllKnownIn(translate("continent", quizContinent)) : texts.quizAllKnown;
-  quizLimits.textContent = questions === 0 ? allKnown : limits;
-  for (const button of quizFlagTypeButtons) button.hidden = questions === 0;
-  quizYourFlagsButton.hidden = questions !== 0;
+  renderChoice(quizContinentTiles, quizFlagOptions, quizContinents, quizFlags);
+  for (const [type, button] of Object.entries(quizTypeButtons)) {
+    const questions = countQuestions(type, quizContinents, quizFlags);
+    button.querySelector("small").textContent = texts.questionCount(questions);
+    button.hidden = questions === 0;
+  }
+  const flagQuestions = countQuestions("flag", quizContinents, quizFlags);
+  const isEmpty = flagQuestions === 0;
+  quizLimits.textContent = isEmpty ? emptyText(quizContinents, quizFlags) : texts.questionCount(flagQuestions);
+  quizLimits.classList.toggle("empty", isEmpty);
+  quizYourFlagsButton.hidden = !isEmpty;
 }
 
-/** Shows the continents and the types of test to choose from. */
+/** Shows the continents, the flags and the types of test to choose from. */
 function showQuizTypes() {
-  renderContinents(quizContinents, quizContinent);
-  renderQuizLimits();
+  showChoice(quizContinentTiles, quizFlagOptions, quizContinents, quizFlags);
+  renderQuizTypes();
   showPoints();
   home.hidden = true;
   version.hidden = true;
@@ -514,7 +534,7 @@ function showDifficulties(type) {
 
 /** Starts a test. After the last flag, "Play again" has none to ask for. */
 function showQuiz(type, difficulty) {
-  if (countQuestions(type, quizContinent) === 0) {
+  if (countQuestions(type, quizContinents, quizFlags) === 0) {
     showQuizTypes();
     return;
   }
@@ -524,7 +544,7 @@ function showQuiz(type, difficulty) {
   quizDifficulty.hidden = true;
   quizEnd.hidden = true;
   quiz.hidden = false;
-  startQuiz(type, quizContinent, difficulty);
+  startQuiz(type, quizContinents, quizFlags, difficulty);
 }
 
 /** Shows the result of a test. */
@@ -586,7 +606,8 @@ function startProfile() {
   currentIndex = 0;
   continents = [];
   learnFlags = "toLearn";
-  quizContinent = "";
+  quizContinents = [];
+  quizFlags = "toLearn";
   showHome();
 }
 
@@ -665,12 +686,16 @@ document.getElementById("learn-choice-home-button").addEventListener("click", ()
 });
 document.getElementById("home-button").addEventListener("click", showHome);
 quizButton.addEventListener("click", showQuizTypes);
-quizContinents.addEventListener("change", () => {
-  quizContinent = getContinent(quizContinents);
-  renderQuizLimits();
+onContinentChoices(quizContinentTiles, (chosen) => {
+  quizContinents = chosen;
+  renderQuizTypes();
 });
-for (const type of ["country", "flag", "capital"]) {
-  document.getElementById(`quiz-${type}-button`).addEventListener("click", () => showDifficulties(type));
+quizFlagOptions.addEventListener("change", ({ target }) => {
+  quizFlags = target.value;
+  renderQuizTypes();
+});
+for (const [type, button] of Object.entries(quizTypeButtons)) {
+  button.addEventListener("click", () => showDifficulties(type));
 }
 for (const button of difficultyButtons) {
   button.addEventListener("click", () => showQuiz(quizType, button.dataset.difficulty));

@@ -7,7 +7,8 @@ Feature: Win points in the quiz
     Given I have never answered a flag
     When I press the "Quiz" button
     Then I see "Total points: 0" below the title "Quiz"
-    And I see the text "From the third right answer in a row, you win half as many points again."
+    When I press the "Name the country" button
+    Then I see the text "From the third right answer in a row, you win half as many points again."
     When I press the "Name the country" button and choose "Medium"
     Then I see "Points: 0" above the question
 
