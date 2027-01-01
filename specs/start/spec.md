@@ -9,7 +9,8 @@ This first feature adds:
 - A **home screen** with a **Learn** button.
 - A **Learn screen** that shows one country at a time: its flag, name, capital, continent, population, language, main religion, currency, Human Development Index (HDI) and GDP per capita. The population, HDI and GDP per capita show their year.
 - **Previous/next arrows** (and the keyboard ← and → keys) to move between countries. They wrap around at both ends.
-- A **Home** button on the Learn screen. Pressing **Learn** again continues with the same country.
+- A **Home** button on the Learn screen. Learning again continues with the same country.
+- [`specs/choice/spec.md`](../choice/spec.md) adds a screen between **Learn** and the cards, to choose the continents and the flags.
 
 The first countries are Argentina, Spain and Ghana, in that order. [`specs/europe/spec.md`](../europe/spec.md) adds the rest.
 
@@ -149,9 +150,9 @@ export const COUNTRIES = [
 
 | Function | Responsibility |
 |---|---|
-| `getToLearn()` | Return the countries that the arrows go through: those in the continent of the filter ([`specs/search/spec.md`](../search/spec.md)) whose level isn't 3, from `getUnknown()` ([`specs/progress/spec.md`](../progress/spec.md)). |
-| `showLearn()` | Hide `#home`, show `#learn`. If the country isn't to learn, go to the next one that is. Call `render()`, or `showAllKnown()` if there is none. |
-| `showAllKnown()` | Hide `#country-browser` and `#flip-hint`, and show `#learn-all-known` with the text `quizAllKnown`, or `quizAllKnownIn` with a continent, the ones of the quiz. Also show `#learn-your-flags-button`, whose text is `yourFlags`, the title of the screen it opens. |
+| `getToLearn()` | Return the countries that the arrows go through: those of the continents and the flags chosen ([`specs/choice/spec.md`](../choice/spec.md)). |
+| `showLearn()` | Hide `#learn-choice`, show `#learn`. If the country isn't to learn, go to the next one that is. Call `render()`, or `showAllKnown()` if there is none. |
+| `showAllKnown()` | Hide `#country-browser` and `#flip-hint`, and show `#learn-all-known` with the text of `emptyText()`, in [`specs/choice/spec.md`](../choice/spec.md). Also show `#learn-your-flags-button`, whose text is `yourFlags`, the title of the screen it opens. |
 | `showHome()` | Hide `#learn`, show `#home`. |
 | `indexAfter(step)` | The index of the next country to learn, or of the previous one, wrapping around at both ends. If there is no other, `-1`. |
 | `move(step)` | Go to `indexAfter(step)`, then `render()`. If there is no other country to learn, do nothing when the one on the screen still is, and call `showAllKnown()` when it isn't. |
@@ -172,7 +173,8 @@ When the `src` of an `<img>` changes, browsers keep the old picture until the ne
 
 | Trigger | Action |
 |---|---|
-| Click `#learn-button` | `showLearn()` |
+| Click `#learn-button` | `showLearnChoice()` ([`specs/choice/spec.md`](../choice/spec.md)) |
+| Click `#learn-start-button` | `showLearn()` |
 | Click `#home-button` | `showHome()` |
 | Click `#prev` | `move(-1)` |
 | Click `#next` | `move(1)` |
@@ -185,7 +187,7 @@ When the `src` of an `<img>` changes, browsers keep the old picture until the ne
 | Scenario in `learn.feature` | Satisfied by |
 |---|---|
 | The home page offers a way to start learning | `#home` visible on load, with `#learn-button` |
-| Opening Learn shows the first country | `showLearn()` → index 0 → `render()` |
+| Starting to learn shows the first country | `showLearn()` → index 0 → `render()` |
 | Each country shows its facts | `#next` → `move(1)` → `render()` sets every fact and year |
 | The arrows wrap around at both ends | `#prev` and `#next` → modulo in `move()` (0 → last, last → 0) |
 | The flag of another country is never shown | `showImage()` and the class `loading` |
@@ -201,11 +203,11 @@ When the `src` of an `<img>` changes, browsers keep the old picture until the ne
 | Seeing a country that I know with the search | `showCountry()` shows any country; `move()` → `indexAfter()` |
 | The countries of a continent that I know are left out too | `filterCards()`, `getToLearn()` |
 | Only one country left | `move()` |
-| I know all the countries | `showLearn()` → `showAllKnown()` |
-| Going to Your flags to practise a flag again | `#learn-your-flags-button` → `showFlagsScreen()`; `showLearn()` |
-| Going to Your flags with the keyboard | a native button after `#learn-all-known`, which has the focus; `showFlagsScreen()` moves it to `#flags-title` |
-| The button to Your flags is only there when no country is left | `showCard()` |
-| The button to Your flags fits on a small phone | section 6 |
+| I know all the countries | `renderLearnChoice()` |
+| Going to Your flags to practise a flag again | `#learn-choice-your-flags-button` → `showFlagsScreen()`; `showLearn()` |
+| Going to Your flags with the keyboard | a native button; `showFlagsScreen()` moves the focus to `#flags-title` |
+| The button to Your flags is only there when no country is left | `renderLearnChoice()` |
+| The button to Your flags fits on a small phone | section 5 of [`specs/choice/spec.md`](../choice/spec.md) |
 | I know all the countries of a continent | `filterCards()` → `showAllKnown()` |
 
 ## 6. Styling (`css/styles.css`)

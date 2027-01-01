@@ -1,6 +1,6 @@
 // The most important scenarios in specs/map/map.feature, with the same names and values.
 import { expect, test } from "@playwright/test";
-import { tapCard } from "./helpers.js";
+import { openLearn, tapCard } from "./helpers.js";
 
 const EXAMPLES = [
   { name: "Argentina", neighbours: ["Bolivia", "Brazil", "Chile", "Paraguay", "Uruguay"] },
@@ -10,7 +10,7 @@ const EXAMPLES = [
 
 async function learn(page, name) {
   await page.goto("./");
-  await page.locator("#learn-button").click();
+  await openLearn(page);
   for (const example of EXAMPLES) {
     if (example.name === name) break;
     // Not the arrow buttons: on phones, a focused one disappears and moves the page during the next tap.

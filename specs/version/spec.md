@@ -9,7 +9,7 @@
 This feature adds:
 
 - A **footer** at the bottom of the home screen only, with the version of the app and the date it was updated, in the current language.
-- A **git tag** with the same number after a `v`, `v0.36.2`, on the commit of `main` that publishes it.
+- A **git tag** with the same number after a `v`, `v0.37.0`, on the commit of `main` that publishes it.
 
 There is no build step, so the version and the date are written by hand in one place, `js/versions.js`, and change only with a new version. A push to `main` that isn't a new version leaves them as they are.
 
@@ -37,7 +37,7 @@ The first one in `VERSIONS` is the version of the app:
 
 ```js
 export const VERSIONS = [
-  { version: "0.36.2", date: "2026-12-31" }, // The day this version was published.
+  { version: "0.37.0", date: "2027-01-01" }, // The day this version was published.
   // …
 ];
 ```
@@ -46,7 +46,7 @@ export const VERSIONS = [
 
 | Key | English | Spanish |
 |---|---|---|
-| `version(version, date)` | Version 0.36.2 · Updated December 31, 2026 | Versión 0.36.2 · Actualizada el 31 de diciembre de 2026 |
+| `version(version, date)` | Version 0.37.0 · Updated January 1, 2027 | Versión 0.37.0 · Actualizada el 1 de enero de 2027 |
 
 The date is formatted with `Intl.DateTimeFormat`, with `dateStyle: "long"`, in `en-US` and `es-ES` like the figures. An ISO date without a time is midnight UTC, so the format uses `timeZone: "UTC"`: otherwise it would show the day before in America.
 
@@ -65,7 +65,7 @@ A new module, imported by `js/app.js` with `import "./version.js";`. It exports 
 | Module loads | `renderVersion()` |
 | `change` on `#language-select` | `renderVersion()`. It runs after the listener of `js/language.js`, which sets the language, because that module is imported first. |
 
-In `js/app.js`, `showLearn()` and `showMenu()` hide `#version`, and `showHome()` shows it.
+In `js/app.js`, `showLearnChoice()` and `showMenu()` hide `#version`, and `showHome()` shows it.
 
 In `sw.js`, `APP_FILES` includes `js/version.js`, and `APP_FILE_COUNT` in `tests/pwa.spec.js` goes up by one.
 
@@ -76,7 +76,7 @@ In `sw.js`, `APP_FILES` includes `js/version.js`, and `APP_FILE_COUNT` in `tests
 | The home page shows the version and its date | `renderVersion()`; the body grid in section 5 |
 | The version changes language at once | `change` on `#language-select` |
 | The date is the same everywhere | `timeZone: "UTC"` |
-| The version is only on the home page | `showLearn()`, `showMenu()` and `showHome()` |
+| The version is only on the home page | `showLearnChoice()`, `showMenu()` and `showHome()` |
 | The version is shown without a connection | `js/version.js` in `APP_FILES` |
 | The version is visible on a phone without scrolling | the fixed body in section 5 |
 | The version fits on a small phone | the text wraps; section 5 |

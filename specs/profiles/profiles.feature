@@ -40,6 +40,7 @@ Feature: Profiles for several people on the same device
   Scenario: Learn and the quiz start again for each profile
     Given I have filtered the cards by "Africa" in Learn as "Ana"
     When I change to "Luis" and press the "Learn" button
+    And I press the "Start" button
     Then I see the first flag that "Luis" doesn't know, without a filter
 
   Scenario: The settings are the same for all the profiles

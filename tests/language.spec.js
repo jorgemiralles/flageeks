@@ -1,7 +1,7 @@
 // The most important scenarios in specs/language/language.feature, with the same names and values.
 // The texts are written out on purpose: importing them from js/ would hide wrong ones.
 import { expect, test } from "@playwright/test";
-import { openCountry, openMenu, tapCard } from "./helpers.js";
+import { openCountry, openLearn, openMenu, tapCard } from "./helpers.js";
 
 let problems = [];
 
@@ -41,7 +41,7 @@ async function expectFact(page, id, label, value) {
 
 test("Each country shows its facts in Spanish", async ({ page }) => {
   await openInSpanish(page);
-  await page.locator("#learn-button").click();
+  await openLearn(page);
   for (const { name, continent, capital, population, source, language, religion, currency, hdi, gdp } of [
     {
       name: "Argentina", continent: "América del Sur", capital: "Buenos Aires", population: "45.892.285",
@@ -77,7 +77,7 @@ test("Each country shows its facts in Spanish", async ({ page }) => {
 
 test("The map is in Spanish", async ({ page }) => {
   await openInSpanish(page);
-  await page.locator("#learn-button").click();
+  await openLearn(page);
   for (const { name, neighbours } of [
     { name: "España", neighbours: ["Andorra", "Francia", "Marruecos", "Portugal", "Gibraltar (Reino Unido)"] },
     { name: "Ghana", neighbours: ["Burkina Faso", "Costa de Marfil", "Togo"] },

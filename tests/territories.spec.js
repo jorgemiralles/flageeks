@@ -1,6 +1,6 @@
 // The most important scenarios in specs/territories/territories.feature, with the same names and values.
 import { expect, test } from "@playwright/test";
-import { openCountry, tapCard } from "./helpers.js";
+import { openCountry, openLearn, tapCard } from "./helpers.js";
 
 let problems = [];
 
@@ -32,7 +32,7 @@ async function expectTerritories(page, own, same) {
 
 test("The back of the France card ends with its territories", async ({ page }) => {
   await page.goto("./");
-  await page.locator("#learn-button").click();
+  await openLearn(page);
   await openCountry(page, "France");
   await tapCard(page);
   await expect(page.locator("#territories-title")).toHaveText("Territories");
@@ -68,7 +68,7 @@ test("Every other country with territories shows them too", async ({ page }) => 
     { name: "New Zealand", own: ["Tokelau"], same: [] },
   ];
   await page.goto("./");
-  await page.locator("#learn-button").click();
+  await openLearn(page);
   for (const { name, own, same } of examples) {
     await test.step(name, async () => {
       await openCountry(page, name);

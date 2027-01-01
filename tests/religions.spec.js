@@ -1,6 +1,6 @@
 // The most important scenarios in specs/religions/religions.feature, with the same names and values.
 import { expect, test } from "@playwright/test";
-import { openCountry, tapCard } from "./helpers.js";
+import { openCountry, openLearn, tapCard } from "./helpers.js";
 
 let problems = [];
 
@@ -42,7 +42,7 @@ async function expectReligions(page, code, name, key) {
 
 test("The back of every card shows a map of the main religion", async ({ page }) => {
   await page.goto("./");
-  await page.locator("#learn-button").click();
+  await openLearn(page);
   for (const [code, name, key] of [
     ["dk", "Denmark", ["Lutheranism 69.8%"]],
     ["ie", "Ireland", ["Catholicism 69.1%"]],
@@ -55,7 +55,7 @@ test("The back of every card shows a map of the main religion", async ({ page })
 
 test("A country is split where its religions change", async ({ page }) => {
   await page.goto("./");
-  await page.locator("#learn-button").click();
+  await openLearn(page);
   for (const [code, name, key] of [
     ["gh", "Ghana", [
       "Christianity 80.5%",

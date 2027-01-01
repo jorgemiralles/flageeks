@@ -1,6 +1,6 @@
 // The most important scenarios in specs/leader/leader.feature, with the same names and values.
 import { expect, test } from "@playwright/test";
-import { openCountry, tapCard } from "./helpers.js";
+import { openCountry, openLearn, tapCard } from "./helpers.js";
 
 let problems = [];
 
@@ -34,7 +34,7 @@ async function expectLeader(page, title, leader, alt) {
 
 test("A country with a president and a prime minister shows both", async ({ page }) => {
   await page.goto("./");
-  await page.locator("#learn-button").click();
+  await openLearn(page);
   for (const { name, firstTitle, president, secondTitle, leader } of [
     { name: "France", firstTitle: "President", president: "Emmanuel Macron", secondTitle: "Prime Minister", leader: "Sébastien Lecornu" },
     { name: "Germany", firstTitle: "President", president: "Frank-Walter Steinmeier", secondTitle: "Chancellor", leader: "Friedrich Merz" },
@@ -58,7 +58,7 @@ test("A country with a president and a prime minister shows both", async ({ page
 test("Titles are in Spanish, for women too", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("flageeks-language", "es"));
   await page.goto("./");
-  await page.locator("#learn-button").click();
+  await openLearn(page);
   for (const { name, title, leader } of [
     { name: "Argentina", title: "Presidente", leader: "Javier Milei" },
     { name: "España", title: "Presidente del Gobierno", leader: "Pedro Sánchez" },

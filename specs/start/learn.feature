@@ -1,6 +1,6 @@
 Feature: Learn countries
   As a person who wants to learn the flags of the world
-  I want to browse the countries that I don't know yet, one at a time
+  I want to browse the countries, one at a time, starting with those that I don't know yet
   So that I can see each country's flag, name and key facts, and the year of the facts that change over time
 
   Background:
@@ -30,9 +30,10 @@ Feature: Learn countries
     Given I am on the home page
     Then I see a "Learn" button
 
-  Scenario: Opening Learn shows the first country
+  Scenario: Starting to learn shows the first country
     Given I am on the home page
     When I press the "Learn" button
+    And I press the "Start" button
     Then I see the flag of "Argentina"
     And I see the name "Argentina"
     And I see the capital "Buenos Aires"
@@ -48,6 +49,7 @@ Feature: Learn countries
   Scenario Outline: Each country shows its facts
     Given I am on the home page
     When I press the "Learn" button
+    And I press the "Start" button
     And I press the next arrow until I see the name "<name>"
     Then I see the capital "<capital>"
     And I see the continent "<continent>"
@@ -106,11 +108,13 @@ Feature: Learn countries
     Then I see the "Learn" button
     And I do not see the name "Spain"
     When I press the "Learn" button
+    And I press the "Start" button
     Then I see the name "Spain"
 
   Scenario: Learn leaves out the countries that I know
     Given I know the flag of "Spain", because it has level 3 of 3
     When I press the "Learn" button
+    And I press the "Start" button
     Then I see the name "Argentina"
     When I press the next arrow
     Then I see the name "Ghana"
@@ -120,6 +124,7 @@ Feature: Learn countries
   Scenario: Learn opens at the first country that I don't know
     Given I know the flags of "Argentina" and "Spain"
     When I press the "Learn" button
+    And I press the "Start" button
     Then I see the name "Ghana"
 
   Scenario: A country that I get to know stays until I move
@@ -134,13 +139,15 @@ Feature: Learn countries
   Scenario: Coming back to Learn after getting to know the country in the quiz
     Given I am learning "Spain", with level 2 of 3
     When I go to the home page and answer the flag of "Spain" right in the quiz
-    And I open Learn again
+    And I press the "Learn" button
+    And I press the "Start" button
     Then I see the name "Ghana"
 
   Scenario: A country that I no longer know comes back to Learn
     Given I know the flag of "Spain"
     When I choose "Level 2" for "Spain" on the screen "Your flags"
     And I press the "Learn" button
+    And I press the "Start" button
     And I press the next arrow
     Then I see the name "Spain"
 
@@ -161,6 +168,7 @@ Feature: Learn countries
   Scenario: Only one country left
     Given I know all the flags except that of "Spain"
     When I press the "Learn" button
+    And I press the "Start" button
     Then I see the name "Spain"
     When I press the next arrow
     Then I still see the name "Spain"
@@ -171,13 +179,12 @@ Feature: Learn countries
     When I press the "<learn>" button
     Then I see the text "<text>"
     And I see the "<flags>" button below the text
-    And I do not see a card or the arrows
-    And I see the "<search>" button
+    And I do not see the "<start>" button
 
     Examples:
-      | language | learn    | search | flags        | text                                                                                        |
-      | English  | Learn    | Search | Your flags   | You know all the flags! To practise one again, lower its level in Your flags.               |
-      | Spanish  | Aprender | Buscar | Tus banderas | ¡Ya te sabes todas las banderas! Para volver a practicar una, baja su nivel en Tus banderas. |
+      | language | learn    | start   | flags        | text                                                                                        |
+      | English  | Learn    | Start   | Your flags   | You know all the flags! To practise one again, lower its level in Your flags.               |
+      | Spanish  | Aprender | Empezar | Tus banderas | ¡Ya te sabes todas las banderas! Para volver a practicar una, baja su nivel en Tus banderas. |
 
   Scenario: Going to Your flags to practise a flag again
     Given I know all the flags
@@ -187,21 +194,21 @@ Feature: Learn countries
     When I choose "Level 2" for "Spain"
     And I press the "Home" button
     And I press the "Learn" button
+    And I press the "Start" button
     Then I see the card of "Spain"
 
   Scenario: Going to Your flags with the keyboard
     Given I know all the flags
     And I have pressed the "Learn" button
-    When I press the Tab key
-    Then the focus is on the "Your flags" button
-    When I press Enter
+    When I move to the "Your flags" button with the Tab key
+    And I press Enter
     Then I see the screen "Your flags"
     And the focus is on its title
 
   Scenario: The button to Your flags is only there when no country is left
     Given I don't know the flag of "Spain"
     When I press the "Learn" button
-    Then I see a card
+    Then I see the "Start" button
     And I do not see the "Your flags" button
 
   Scenario: The button to Your flags fits on a small phone

@@ -2,6 +2,20 @@
 // "news" has the changes that people can notice, and every fix that they need. A version without any has no "news".
 // Only data, without imports: js/version.js loads the published copy again to look for a new version.
 export const VERSIONS = [
+  {
+    version: "0.37.0",
+    date: "2027-01-01",
+    news: {
+      en: [
+        "Learn asks first what you want to learn: one, several or all the continents, and all the flags, those not yet learned or those learned",
+        "The search in Learn lets you choose several continents",
+      ],
+      es: [
+        "Aprender te pregunta primero qué quieres aprender: uno, varios o todos los continentes, y todas las banderas, las que están por aprender o las aprendidas",
+        "La búsqueda de Aprender te deja elegir varios continentes",
+      ],
+    },
+  },
   { version: "0.36.2", date: "2026-12-31" },
   {
     version: "0.36.1",

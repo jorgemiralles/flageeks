@@ -54,6 +54,7 @@ Feature: System, light and dark theme
     And I choose the "Dark" theme
     And I press the "Home" button
     And I press the "Learn" button
+    And I press the "Start" button
     Then I see the name "Argentina"
     And I do not see the "Theme" picker
     And I see the dark theme

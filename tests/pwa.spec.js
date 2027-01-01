@@ -1,6 +1,6 @@
 // The most important scenarios in specs/pwa/pwa.feature, with the same names and values.
 import { expect } from "@playwright/test";
-import { openCountry, pressArrow, siteTest as test } from "./helpers.js";
+import { openCountry, openLearn, pressArrow, siteTest as test } from "./helpers.js";
 
 const COUNTRY_COUNT = 195;
 const APP_FILE_COUNT = 34;
@@ -59,7 +59,7 @@ test("The app opens without a connection after one visit", async ({ page, site }
   await site.stop();
   await page.goto("./");
   await expect(page.locator("#learn-button")).toBeVisible();
-  await page.locator("#learn-button").click();
+  await openLearn(page);
   await expect(page.locator("#country-name")).toHaveText("Argentina");
   await expectFlag(page, "Argentina");
 });
@@ -67,7 +67,7 @@ test("The app opens without a connection after one visit", async ({ page, site }
 test("Saved flags don't wait for a slow connection", async ({ page, site }) => {
   await openHomeAndSave(page);
   site.answer("assets/flags/", () => {}); // The requests never get an answer.
-  await page.locator("#learn-button").click();
+  await openLearn(page);
   await expectFlag(page, "Argentina");
   await pressArrow(page, "#next");
   await expect(page.locator("#country-name")).not.toHaveText("Argentina");
@@ -91,14 +91,14 @@ test("The connection fails while the app updates", async ({ page, site }) => {
   await expect(page.locator("#update-text")).toHaveText("Couldn't update. Try again with a connection");
   await page.goto("./");
   await expect(page.locator("#version-text")).toHaveText(version);
-  await page.locator("#learn-button").click();
+  await openLearn(page);
   await expect(page.locator("#country-name")).toHaveText("Argentina");
 });
 
 test("Flags and maps I have never seen are shown without a connection", async ({ page, site }) => {
   await openHomeAndSave(page); // The number of saved files is that of all the countries.
   await site.stop();
-  await page.locator("#learn-button").click();
+  await openLearn(page);
   // The last one is also the last to be saved.
   for (const name of ["Spain", "Switzerland", "Vanuatu"]) {
     await test.step(name, async () => {

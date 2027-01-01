@@ -258,6 +258,7 @@ Feature: Guess the country of a flag, or the flag of a country
     Then the continent "All" is chosen
     When I choose the continent "Europe"
     And I go to Learn
+    And I press the "Start" button
     Then I see the filter "South America" above the card
 
   Scenario: The continent of the quiz stays until I open the app again
@@ -412,6 +413,7 @@ Feature: Guess the country of a flag, or the flag of a country
     And I answer a flag
     And I press the "Home" button
     And I press the "Learn" button
+    And I press the "Start" button
     Then I see the name "Spain"
 
   Scenario: The quiz is in Spanish

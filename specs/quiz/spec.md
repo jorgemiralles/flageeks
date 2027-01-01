@@ -19,7 +19,7 @@ This feature adds:
 
 The quiz uses the countries in `COUNTRIES` whose flag the user **doesn't know yet**, so new countries are included without changes. A known flag is one with level 3, as in [`specs/progress/spec.md`](../progress/spec.md). It is never the question. It is a wrong option only when there are fewer flags left than options, to complete them. When the user knows all the flags, the types screen says so and offers only **Find the capital**, which doesn't depend on the levels.
 
-The types screen also lets the user choose a **continent**, with the same buttons as the search. The quiz then uses only its countries, for the questions and for all the options, because options of other continents would give the answer away. It is a different choice from the one that filters the cards in [`specs/search/spec.md`](../search/spec.md): each one keeps its own continent. Both are kept in memory only, until the app is opened again.
+The types screen also lets the user choose a **continent**, with buttons like those of the search, but only one at a time. The quiz then uses only its countries, for the questions and for all the options, because options of other continents would give the answer away. It is a different choice from the one that filters the cards in [`specs/search/spec.md`](../search/spec.md): each one keeps its own continent. Both are kept in memory only, until the app is opened again.
 
 ### Out of scope
 
@@ -254,7 +254,7 @@ The timer is on until the user turns it off. **Off** is saved as `localStorage["
 | The quiz asks only for flags of the chosen continent | `inContinent()` in `startQuiz()` and `newQuestion()` |
 | Playing again keeps the continent | `showQuiz()` passes `quizContinent` |
 | The quiz lets me choose a continent | `showQuizTypes()` → `renderContinents()` |
-| The quiz and Learn have their own continents | `quizContinent` and `continent` in `js/app.js` |
+| The quiz and Learn have their own continents | `quizContinent` and `continents` in `js/app.js` |
 | The continent of the quiz stays until I open the app again | `quizContinent` is a variable of the module |
 | The test is shorter when I have few flags left in the continent | `countQuestions("flag", continent)`, `newQuestion()` |
 | I know all the flags of the continent | `renderQuizLimits()`, `quizAllKnownIn`, `#quiz-your-flags-button` |

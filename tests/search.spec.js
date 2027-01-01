@@ -1,6 +1,6 @@
 // The most important scenarios in specs/search/search.feature, with the same names and values.
 import { expect, test } from "@playwright/test";
-import { pressArrow } from "./helpers.js";
+import { openLearn, pressArrow } from "./helpers.js";
 
 let problems = [];
 
@@ -11,7 +11,7 @@ test.beforeEach(async ({ page }) => {
     if (response.status() >= 400) problems.push(`${response.status()} ${response.url()}`);
   });
   await page.goto("./");
-  await page.locator("#learn-button").click();
+  await openLearn(page);
   await expect(page.locator("#country-name")).toHaveText("Argentina");
   await page.locator("#search-button").click();
 });
@@ -83,6 +83,10 @@ test("The continent and the text work together", async ({ page }) => {
   await page.locator("#search-continents").getByText("Europe", { exact: true }).click();
   await expect(page.locator("#search-count")).toHaveText("4 countries");
   await expect(names).toHaveText(["Malta", "North Macedonia", "San Marino", "Spain"]);
+  await page.locator("#search-continents").getByText("Oceania", { exact: true }).click();
+  await expect(page.locator("#search-count")).toHaveText("5 countries");
+  await expect(names).toHaveText(["Malta", "Marshall Islands", "North Macedonia", "San Marino", "Spain"]);
+  await page.locator("#search-continents").getByText("All", { exact: true }).click();
   await page.locator("#search-continents").getByText("South America", { exact: true }).click();
   await expect(page.locator("#search-count")).toHaveText("No countries found");
   await expect(names).toHaveCount(0);

@@ -73,8 +73,14 @@ export function countFlags(someLevels) {
 
 /** Returns the countries whose flags the user doesn't know yet: the ones that the quiz uses. */
 export function getUnknown() {
+  return getFlags("toLearn");
+}
+
+/** Returns all the countries with "all", those that the user knows with "learned", or the others with "toLearn". */
+export function getFlags(which) {
   loadLevels();
-  return COUNTRIES.filter(({ code }) => levels[code] !== TOP_LEVEL);
+  if (which === "all") return COUNTRIES;
+  return COUNTRIES.filter(({ code }) => (levels[code] === TOP_LEVEL) === (which === "learned"));
 }
 
 /** Returns the countries of each group, in the order of the flags screen. */
